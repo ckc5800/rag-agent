@@ -72,7 +72,7 @@ PM 겸 풀스택 단독 개발 (Backend·Frontend·Infra)
 
 ### TTS 운영 · 품질 관리 (2025.10 ~ 2026.02)
 
-- 기존 TTS(ZipVoice) 서비스의 운영과 품질을 맡아 합성 결과 QA, TTS 학습 데이터 정제, ZipVoice 모델 학습, 사내 운영 테스트를 수행
+- 기존 TTS(ZipVoice) 서비스의 운영과 품질을 맡아 합성 결과 QA, TTS 학습 데이터 정제, ZipVoice 한국어 모델 학습, 사내 운영 테스트를 수행
 - 서버 상태·평균 응답, 에러 로그 조회·필터, 엔진별 요청·성공률·응답 시간과 GPU·CPU 이력을 한 화면에서 보는 운영 페이지를 직접 제작
 - 기술: TTS, QA, Data Curation, Service Operation
 

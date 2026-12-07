@@ -59,7 +59,7 @@ AI언어개발팀 (2025.09~)
 - TTS(2025.09~)
     - QA 업무
     - TTS 데이터 정제
-    - ZipVoice 모델 학습
+    - ZipVoice 한국어 모델 학습
         - [음성 샘플(1)](https://drive.google.com/file/d/1ZyhsduB2POS8jQTAKQE57XlmH8-fzt4L/view?usp=drive_link)
         - [음성 샘플(2)](https://drive.google.com/file/d/15gcy1TERrs6M9-ovSs_ExBAsNtJ9JPi2/view?usp=drive_link)
     - 사내 운영 테스트
