@@ -782,13 +782,13 @@
     ],
     "gold_anchor_sets": [
       [
-        "M.S. Computer Science | Inha University (2021.08)",
-        "B.S. Computer Science | Hannam University (2018.02)"
+        "석사 인하대학교 대학원 전기컴퓨터공학과 | Inha University (2021.08)",
+        "학사 한남대학교 컴퓨터공학과 | Hannam University (2018.02)"
       ]
     ],
     "gold_anchors": [
-      "M.S. Computer Science | Inha University (2021.08)",
-      "B.S. Computer Science | Hannam University (2018.02)"
+      "석사 인하대학교 대학원 전기컴퓨터공학과 | Inha University (2021.08)",
+      "학사 한남대학교 컴퓨터공학과 | Hannam University (2018.02)"
     ]
   },
   {
