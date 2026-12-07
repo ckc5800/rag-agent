@@ -93,7 +93,7 @@ PM 겸 풀스택 단독 개발 (Backend·Frontend·Infra)
 
 ### 화자 분리(Speaker Diarization) 검토 (2025.04 ~ 2025.07)
 
-- 자사 메신저 제품의 영상통화 회의록·전사에 화자 구분이 필요해 Pyannote 사전 학습 모델을 평가하고 데이터를 모아 파인튜닝 시도
+- 자사 메신저 제품의 영상통화 회의록·전사에 화자 구분이 필요해 Pyannote 사전 학습 모델을 평가하고 공개 화자 분리 데이터로 파인튜닝 시도
 - 사전 학습 모델 대비 DER 개선이 없어 미채택 — 판정 근거를 남기고 종료. 화자 분리는 이후 사내 회의록 STT 작업(2025.07 ~ 09)에서 STT와 연동
 - 기술: Pyannote, PyTorch, Audio Processing
 
@@ -158,8 +158,8 @@ Part-time | Oct 2017 – Jan 2018
 
 ## EDUCATION & CREDENTIALS
 
-- M.S. Computer Science | Inha University (2021.08)
-- B.S. Computer Science | Hannam University (2018.02)
+- 석사 인하대학교 대학원 전기컴퓨터공학과 | Inha University (2021.08)
+- 학사 한남대학교 컴퓨터공학과 | Hannam University (2018.02)
 - Certifications: Linux Master Level 2 (2016.03), ADsP 데이터분석 준전문가 (2021.02)
 - Language: English (OPIc IM1, 2021.10)
 
