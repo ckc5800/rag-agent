@@ -765,7 +765,7 @@
     "question": "STT 배포와 Kubernetes 기반 AI 인프라 중 나중에 시작한 쪽의 시작 시점은 언제인가요?",
     "type": "comparison",
     "answer_patterns": [
-      "2024\\.?\\s*0?8|2024년\\s*8월"
+      "2025[.\\s]*0?7|2025년\\s*7월"
     ],
     "gold_anchor_sets": [
       [
