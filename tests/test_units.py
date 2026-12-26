@@ -2070,3 +2070,90 @@ def test_num_ctx_covers_the_longest_measured_prompt():
     assert config.NUM_CTX >= MEASURED_MAX_TOKENS, (
         f"NUM_CTX={config.NUM_CTX} 가 실측 최대 프롬프트 "
         f"{MEASURED_MAX_TOKENS}토큰보다 작다 — 긴 문항이 400 으로 죽는다")
+
+
+def test_comparison_date_labels_point_at_the_right_side():
+    """"먼저/나중" 비교 문항의 정답 패턴이 **반대쪽 날짜**를 가리키지 않는지.
+
+    permissive 측정(§24)에서 걸린 실제 버그 — `STT 배포와 Kubernetes 기반 AI
+    인프라 중 나중에 시작한 쪽의 시작 시점` 의 정답 패턴이 `2024.08`(=먼저
+    시작한 쪽)이었다. 증상이 조용했던 이유가 중요하다. 두 날짜를 **모두
+    나열하는** 장황한 답변은 어느 쪽 패턴이든 통과하므로, 틀린 라벨이
+    위양성으로 가려졌다. 간결하게 정답만 쓴 답변이 들어오고 나서야 드러났다.
+
+    그래서 사람의 눈이 아니라 앵커로 검증한다 — 앵커에 날짜가 둘 이상 있고
+    정답 패턴이 연도를 담고 있으면, 질문의 방향(먼저/나중)에 맞는 쪽의
+    날짜가 패턴에 맞아야 한다.
+    """
+    import json
+    import re
+
+    cases = json.loads((ROOT / "eval" / "eval_set.json").read_text(encoding="utf-8"))
+    DATE = re.compile(r"(20\d\d)[.\s]*(\d\d)")
+    LATER = ("나중에", "더 늦게", "늦게")
+    EARLIER = ("먼저", "더 이른", "더 일찍")
+
+    checked = 0
+    for case in cases:
+        q = case["question"]
+        pats = case.get("answer_patterns") or []
+        # 정답이 날짜인 문항만 — "먼저 입사한 회사는 어디인가요?"처럼 답이
+        # 회사명이면 이 검사가 할 말이 없다.
+        if not any(re.search(r"20\d\d", p) for p in pats):
+            continue
+        later = any(k in q for k in LATER)
+        earlier = any(k in q for k in EARLIER)
+        if later == earlier:                      # 둘 다거나 둘 다 아니면 방향 불명
+            continue
+        dates = []
+        for anchor in case.get("gold_anchors", []):
+            dates += [(int(y), int(m)) for y, m in DATE.findall(anchor)]
+        if len(set(dates)) < 2:                   # 비교할 날짜가 둘은 있어야 한다
+            continue
+
+        want = max(set(dates)) if later else min(set(dates))
+        wrong = min(set(dates)) if later else max(set(dates))
+        as_text = f"{want[0]}.{want[1]:02d}"
+        wrong_text = f"{wrong[0]}.{wrong[1]:02d}"
+        hit = any(re.search(p, as_text) for p in pats)
+        bad = any(re.search(p, wrong_text) for p in pats)
+        checked += 1
+        assert hit and not bad, (
+            f"비교 문항의 정답 날짜가 반대쪽을 가리킨다: {q!r}\n"
+            f"  앵커 날짜 {sorted(set(dates))} · 방향 "
+            f"{'나중' if later else '먼저'} → 정답이어야 할 날짜 {as_text}\n"
+            f"  패턴 {pats} (정답쪽 일치={hit}, 반대쪽 일치={bad})")
+
+    assert checked >= 4, f"검사된 비교 문항이 {checked}개뿐 — 추출 규칙을 확인할 것"
+
+
+def test_permissive_variant_only_swaps_the_refusal_clause():
+    """permissive 가 base 보다 **길어지지 않았는지**.
+
+    이 저장소는 프롬프트에 줄을 더해 다른 곳이 깨지는 것을 세 번 겪었다
+    (§9 targeted · §15 한자 가드 · §17 집계 주입). permissive 를 "조금 더
+    보강" 하는 순간 그 실험이 재현되므로, 교체 한 곳 말고는 같아야 한다는
+    것을 게이트로 둔다.
+    """
+    import config
+    import graph
+
+    before = config.GENERATE_PROMPT_VARIANT
+    try:
+        rendered = {}
+        for variant in ("base", "permissive"):
+            config.GENERATE_PROMPT_VARIANT = variant
+            rendered[variant] = graph.generate_prompt().messages[0].prompt.template
+    finally:
+        config.GENERATE_PROMPT_VARIANT = before
+
+    base_lines = rendered["base"].split("\n")
+    perm_lines = rendered["permissive"].split("\n")
+    assert len(base_lines) == len(perm_lines), (
+        f"줄 수가 달라졌다 (base {len(base_lines)} vs "
+        f"permissive {len(perm_lines)}) — permissive 는 교체지 추가가 아니다")
+    differing = [i for i, (a, b) in enumerate(zip(base_lines, perm_lines)) if a != b]
+    assert len(differing) == 1, (
+        f"달라진 줄이 {len(differing)}개 — 거부 조항 한 줄만 바뀌어야 한다")
+    assert "찾을 수 없습니다" in perm_lines[differing[0]], (
+        "바뀐 줄이 거부 조항이 아니다")
