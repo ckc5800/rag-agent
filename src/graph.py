@@ -331,7 +331,7 @@ def hybrid_search(query: str) -> list[Document]:
     return rrf_fuse(lists)
 
 
-_llm_cache: dict[tuple[str, float, bool], ChatOllama] = {}
+_llm_cache: dict[tuple[str, float, bool, int], ChatOllama] = {}
 
 
 # 판정(grade)·생성(generate)은 재현성이 중요하므로 temperature 0으로 고정.
@@ -341,11 +341,13 @@ def get_llm(temperature: float = 0.0) -> ChatOllama:
     # config.LLM_MODEL을 바꿔 모델 간 비교를 하는 스크립트가 있어서,
     # temperature만 키로 쓰면 3b용 인스턴스가 7b 실행에 재사용된다.
     # LLM_REASONING도 키에 넣는다 — 같은 모델을 사고 모드만 바꿔 A/B 하므로.
-    key = (config.LLM_MODEL, temperature, config.LLM_REASONING)
+    key = (config.LLM_MODEL, temperature, config.LLM_REASONING,
+           config.NUM_CTX)
     if key not in _llm_cache:
         _llm_cache[key] = ChatOllama(
             model=config.LLM_MODEL, temperature=temperature,
             reasoning=config.LLM_REASONING,
+            num_ctx=config.NUM_CTX,
         )
     return _llm_cache[key]
 

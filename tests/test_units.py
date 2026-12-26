@@ -2020,3 +2020,53 @@ def test_superseded_chunks_are_labelled_in_the_context():
                              "version": "2024-06", "superseded": True})
     text = graph.context_text([cur, old])
     assert text == "현행 내용\n---\n[2024-06판 보관본] 옛 내용"
+def test_num_ctx_is_passed_to_the_model():
+    """num_ctx 를 안 넘기면 Ollama 가 VRAM 보고 제멋대로 정한다 (§22).
+
+    8GB 환경에서 그 기본값이 4096 이었고, 878청크에서 프롬프트 4,199토큰이
+    103토큰 차로 안 들어가 평가가 83/140 에서 죽었다. 인자가 조용히 빠지면
+    같은 사고가 그대로 돌아오므로 여기서 막는다.
+    """
+    import config
+    import graph
+
+    llm = graph.get_llm()
+    assert llm.num_ctx == config.NUM_CTX, (
+        f"ChatOllama 에 num_ctx 가 안 넘어갔다 "
+        f"(모델 {llm.num_ctx!r} vs 설정 {config.NUM_CTX!r})")
+
+
+def test_num_ctx_is_part_of_the_llm_cache_key():
+    """num_ctx 가 캐시 키에 없으면 A/B 가 옛 인스턴스를 재사용한다.
+
+    실제로 이 키 덕분에 A/B 스크립트가 값을 바꿀 때마다 런너가 새로 떠서,
+    "한 프로세스 안에서 두 값을 번갈아 재면 안 된다"는 것이 드러났다.
+    """
+    import config
+    import graph
+
+    before = config.NUM_CTX
+    try:
+        config.NUM_CTX = before
+        a = graph.get_llm()
+        config.NUM_CTX = before + 1024
+        b = graph.get_llm()
+        assert a is not b, "num_ctx 를 바꿨는데 같은 인스턴스가 돌아왔다"
+        assert b.num_ctx == before + 1024
+    finally:
+        config.NUM_CTX = before
+
+
+def test_num_ctx_covers_the_longest_measured_prompt():
+    """기본값이 실측 최대 프롬프트를 덮는지 (§22 — 4,345토큰).
+
+    코퍼스가 자라면 이 여유가 먼저 닳는다. 토큰 수를 테스트에서 직접
+    잴 수는 없으므로(Ollama 필요) 실측치를 상수로 박아 두고 기본값이
+    그 아래로 내려가는 것만 막는다.
+    """
+    import config
+
+    MEASURED_MAX_TOKENS = 4345          # 2026-12-26, 878청크, 140문항 실측
+    assert config.NUM_CTX >= MEASURED_MAX_TOKENS, (
+        f"NUM_CTX={config.NUM_CTX} 가 실측 최대 프롬프트 "
+        f"{MEASURED_MAX_TOKENS}토큰보다 작다 — 긴 문항이 400 으로 죽는다")

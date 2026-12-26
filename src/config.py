@@ -91,6 +91,31 @@ EMBED_MODEL = _env("EMBED_MODEL", "bge-m3")
 # 이 저장소의 다른 손잡이와 같은 원칙(켜기 전에 잰다).
 LLM_REASONING = _env("LLM_REASONING", "0", lambda v: v == "1")
 
+# 모델에 넘길 컨텍스트 창 크기(토큰). **명시하지 않으면 Ollama가 VRAM을 보고
+# 멋대로 정한다** — 0.40.19 는 로그에 그대로 남긴다:
+#
+#     msg="vram-based default context" total_vram="8.0 GiB" default_num_ctx=4096
+#
+# 그 4096 때문에 2026-12-26 평가가 83/140 에서 죽었다. 코퍼스가 878청크로
+# 자라면서 aggregation 한 문항의 generate 프롬프트가 7,517자(4,345토큰)가
+# 되어 창을 103토큰 넘겼고, Ollama 0.40 은 구버전처럼 조용히 자르지 않고
+# 400을 돌려준다(구버전 0.32 는 잘라서 넘겼다 — 조용한 쪽이 더 나쁘다).
+#
+# 값은 재서 골랐다. 140문항 전체의 프롬프트를 실측하니 최대가 4,345토큰이고
+# 2위가 3,676토큰이라, 출력 여유를 얹어 6144 면 충분하다. 더 올리지 않는
+# 이유는 8GB VRAM 에서 통째로 GPU 에 올라가는 상한이기 때문:
+#
+#     num_ctx   모델 크기   프로세서
+#     4096      5.6 GB      100% GPU
+#     5120      5.6 GB      100% GPU
+#     6144      5.7 GB      100% GPU      <- 기본값
+#     8192      6.4 GB      12% CPU / 88% GPU
+#
+# 코퍼스를 더 키우면 이 값도 같이 재야 한다. 8192 이상이 필요해지면
+# OLLAMA_FLASH_ATTENTION=1 · OLLAMA_KV_CACHE_TYPE=q8_0 으로 KV 캐시를
+# 줄이는 쪽을 먼저 재 볼 것(둘 다 서버 단위 환경변수라 재시작 필요).
+NUM_CTX = _env("NUM_CTX", "6144", int)
+
 # 청킹 / 검색 파라미터
 CHUNK_SIZE = 800
 CHUNK_OVERLAP = 100
