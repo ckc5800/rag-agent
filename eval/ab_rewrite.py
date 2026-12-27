@@ -25,6 +25,7 @@ README의 재작성률 30%는 "3건이 재작성 경로로 갔다"는 뜻일 뿐
 """
 import argparse
 import json
+import statistics
 import sys
 import time
 from pathlib import Path
@@ -70,7 +71,15 @@ def run_condition(cases: list[dict], max_rewrites: int, repeat: int) -> list[dic
         rows.append({
             "question": q, "passed": passes, "of": repeat,
             "rewrote": rewrites,
+            # **캐시 오염됨 — 조건 간 지연 비교에 쓰지 말 것.** 같은 질문을
+            # 연속으로 repeat회 돌리므로 2회차부터는 ollama 프롬프트 캐시를
+            # 그대로 맞고, 3회의 중앙값은 그 캐시된 값이 대표값이 된다.
+            # 실측(2026-12-27): 1회차 중앙값 OFF 2.00s / ON 4.00s 인데
+            # 2·3회차는 양쪽 다 1.00s 로 수렴해 차이가 사라졌다(§26).
             "median_sec": round(sorted(secs)[len(secs) // 2]),
+            # 캐시를 안 맞은 유일한 값. 지연은 이쪽으로 본다.
+            "first_sec": round(secs[0], 2),
+            "secs": [round(x, 2) for x in secs],
             "answers": [a[:200] for a in answers],
         })
     return rows
@@ -81,7 +90,12 @@ def main() -> int:
     ap.add_argument("--repeat", type=int, default=3,
                     help="조건별·질문별 반복 횟수 (3B 편차 때문에 기본 3)")
     ap.add_argument("--limit", type=int, default=None, help="앞 N문항만")
+    # 기본 경로로 쓰면 3b·58청크 때의 기록을 덮어쓴다. 그 기록은 "비용은
+    # 지금 코퍼스, 편익은 옛 코퍼스"라는 섞임을 보여 주는 증거라 남긴다(§26).
+    ap.add_argument("--out", default=str(RESULTS),
+                    help="결과 저장 경로 (기본: results_ab_rewrite.json)")
     args = ap.parse_args()
+    out_path = Path(args.out)
 
     cases = json.loads(EVAL_SET.read_text(encoding="utf-8"))
     if args.limit:
@@ -89,6 +103,16 @@ def main() -> int:
 
     total_calls = len(cases) * 2 * args.repeat
     print(f"{len(cases)}문항 × 2조건 × {args.repeat}회 = RAG 실행 {total_calls}회\n")
+
+    # 예열 — OFF 조건이 먼저 도는데, 첫 질의가 모델 VRAM 적재를 뒤집어쓰면
+    # 그 비용이 OFF 쪽 지연으로 집계된다. 질문별 median_sec 은 repeat 중앙값
+    # 이라 1회 콜드는 걸러지지만, 조건 간 지연 비교가 걸려 있으므로 끈다.
+    # (profile_nodes 에서 예열 없이 재 보니 첫 질의 52.3s / 정상 4.6s 였다.)
+    from graph import build_graph as _bg, run as _run, warmup as _warm
+    print("예열 중 (인덱스 + 모델 적재, 결과는 버림)...", flush=True)
+    _warm()
+    _run(cases[0]["question"], graph=_bg())
+    print()
 
     print("── OFF: MAX_REWRITES=0 (grade·rewrite 없음) ──")
     off = run_condition(cases, 0, args.repeat)
@@ -116,6 +140,9 @@ def main() -> int:
     on_rate = sum(r["passed"] for r in on) / max(sum(r["of"] for r in on), 1)
     off_med = sorted(r["median_sec"] for r in off)[len(off) // 2]
     on_med = sorted(r["median_sec"] for r in on)[len(on) // 2]
+    # 1회차만 모은 중앙값 — 캐시를 안 맞은 값이라 조건 간 비교가 성립한다.
+    off_first = statistics.median([r["first_sec"] for r in off])
+    on_first = statistics.median([r["first_sec"] for r in on])
 
     # **재작성이 실제로 일어난 문항만이 변수다.** ON에서 한 번도 재작성되지
     # 않은 문항(rewrote == 0)은 grade가 "충분하다"고 통과시킨 것이라 generate가
@@ -133,7 +160,10 @@ def main() -> int:
     c_on, _ = tally(ctl_idx, on)
 
     print(f"\n정답률(전체)  OFF {off_rate * 100:.0f}%  →  ON {on_rate * 100:.0f}%")
-    print(f"지연(중앙값)  OFF {off_med}s  →  ON {on_med}s")
+    print(f"지연(1회차 중앙값) OFF {off_first:.2f}s  →  ON {on_first:.2f}s"
+          f"   ← 조건 비교는 이 줄로 한다")
+    print(f"지연(전 회차 중앙값) OFF {off_med}s  →  ON {on_med}s"
+          f"   ← 2회차부터 프롬프트 캐시를 맞아 양쪽이 수렴한다. 쓰지 말 것")
     print(f"\n변수(ON에서 실제 재작성됨 {len(var_idx)}문항) : "
           f"{v_off}/{v_tot} → {v_on}/{v_tot}  ({v_on - v_off:+d}판정)")
     print(f"대조군(재작성 0회 {len(ctl_idx)}문항, 경로 동일): "
@@ -147,13 +177,16 @@ def main() -> int:
           "\n      전체 합계만 보면 재작성이 안 일어난 문항의 노이즈가 섞여"
           "\n      결론이 뒤집힐 수 있다(이 저장소에서 세 번 겪었다).")
 
-    RESULTS.write_text(json.dumps({
+    out_path.write_text(json.dumps({
         "repeat": args.repeat, "model": config.LLM_MODEL,
         "env": run_metadata(),
         # 합계는 참고용 — 변수와 대조군이 섞여 있다.
         "off_accuracy": round(off_rate * 100, 1),
         "on_accuracy": round(on_rate * 100, 1),
+        # 캐시 오염됨(위 주석) — 남기되 결론에 쓰지 않는다.
         "off_median_sec": off_med, "on_median_sec": on_med,
+        "off_first_repeat_median_sec": round(off_first, 2),
+        "on_first_repeat_median_sec": round(on_first, 2),
         # 판단은 이 둘로 한다.
         "rewritten": {"off": v_off, "on": v_on, "judgements": v_tot,
                       "questions": len(var_idx)},
@@ -162,7 +195,7 @@ def main() -> int:
         "rescued": rescued, "broken": broken,
         "off": off, "on": on,
     }, ensure_ascii=False, indent=2), encoding="utf-8")
-    print(f"\n저장: {RESULTS}")
+    print(f"\n저장: {out_path}")
     return 0
 
 

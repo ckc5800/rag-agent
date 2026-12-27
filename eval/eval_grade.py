@@ -37,6 +37,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "src"))
 import config  # noqa: E402
 from graph import (GRADE_NO, GRADE_UNPARSED, GRADE_YES, context_docs,  # noqa: E402
                    hybrid_search, judge_relevance)
+from runmeta import run_metadata  # noqa: E402
 
 RETRIEVAL_SET = Path(__file__).parent / "retrieval_set.json"
 RESULTS = Path(__file__).parent / "results_grade.json"
@@ -108,7 +109,12 @@ def main() -> int:
     ap = argparse.ArgumentParser(description="grade 노드 단독 평가")
     ap.add_argument("--repeat", type=int, default=3,
                     help="케이스별 반복 횟수 (판정이 흔들리는지 보려면 2 이상)")
+    # 기본 경로로 쓰면 3b 때의 기록(results_grade.json)을 덮어쓴다. 이 저장소는
+    # 옛 측정을 지우지 않고 남겨 모델 간 비교에 쓴다(results_grade_14b.json).
+    ap.add_argument("--out", default=str(RESULTS),
+                    help="결과 저장 경로 (기본: results_grade.json)")
     args = ap.parse_args()
+    out_path = Path(args.out)
 
     print(f"모델 {config.LLM_MODEL} · 케이스별 {args.repeat}회\n")
     cases = build_cases()
@@ -184,10 +190,11 @@ def main() -> int:
     print(f"판정이 흔들린 케이스: {summary['flip_cases']}/{len(rows)}  "
           f"(temperature 0인데도 뒤집히면 판정기를 신뢰할 수 없다)")
 
-    RESULTS.write_text(json.dumps({"summary": summary, "cases": rows},
-                                  ensure_ascii=False, indent=2),
-                       encoding="utf-8")
-    print(f"\n저장: {RESULTS}")
+    out_path.write_text(json.dumps({"env": run_metadata(), "summary": summary,
+                                    "cases": rows},
+                                   ensure_ascii=False, indent=2),
+                        encoding="utf-8")
+    print(f"\n저장: {out_path}")
     return 0
 
 

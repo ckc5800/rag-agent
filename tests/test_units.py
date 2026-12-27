@@ -2290,3 +2290,81 @@ def test_corpus_does_not_state_its_own_accuracy():
         "코퍼스가 자기 정답률을 담고 있다 — 갱신이 수렴하지 않는다\n  "
         + "\n  ".join(offenders)
         + "\n  → 숫자를 빼고 README 를 가리킬 것 (§25)")
+
+
+def test_loop_cost_and_benefit_were_measured_on_the_same_corpus():
+    """교정 루프의 비용·편익 근거가 **같은 지문** 위에 있는지 (§26).
+
+    §14 ② 는 "비용만 없다" 고 적어 뒀지만, 그 자리에 쓰여 있던 편익 수치
+    (grade 정확도 87%·오탐 20%, 루프가 구제한 문항 수) 는 전부 qwen2.5:3b ·
+    58 청크 때의 것이었다. 비용을 현재 코퍼스에서 재고 그 숫자들과 비율을
+    만들었으면, §25 에서 막 고친 것과 같은 종류의 오류가 된다 — 분자와
+    분모가 다른 시스템의 것이 된다.
+
+    그래서 셋을 전부 현재 설정에서 다시 쟀고, 여기서 그 지문을 묶는다.
+    코퍼스나 모델이 바뀌면 이 게이트가 터지고, 그때는 셋을 같이 다시
+    재야 한다 (하나만 갱신하면 또 섞인다).
+    """
+    import json
+    from pathlib import Path
+
+    import config
+    from ingest import chunk_fingerprint
+
+    root = Path(__file__).resolve().parent.parent
+    live_md5 = chunk_fingerprint(config.CHUNKS_PATH)
+
+    evidence = {
+        "eval/results_node_profile.json": "비용 (노드별 지연 배분)",
+        "eval/results_ab_rewrite_9b_db8b5ae0.json": "편익 (루프 A/B)",
+        "eval/results_grade_9b.json": "판정기 정확도·오탐",
+    }
+    for rel, role in evidence.items():
+        env = json.loads((root / rel).read_text(encoding="utf-8"))["env"]
+        assert env["index_chunks_md5"] == live_md5, (
+            f"{rel} ({role}) 은 다른 코퍼스의 측정이다\n"
+            f"  결과 파일: {env['index_chunks_md5']} ({env['n_chunks']} 청크)\n"
+            f"  현재 코퍼스: {live_md5}\n"
+            f"  → 비용·편익은 같은 지문 위에서만 비교할 수 있다 (§26)")
+        assert env["llm_model"] == config.LLM_MODEL, (
+            f"{rel} ({role}) 은 {env['llm_model']} 측정인데 현재 모델은 "
+            f"{config.LLM_MODEL} 이다 — 오탐 20% 가 3b 의 속성이었던 것처럼, "
+            f"판정기 지표는 모델을 따라 바뀐다 (§26)")
+
+
+def test_loop_ab_latency_is_not_read_from_the_cached_repeats():
+    """A/B 의 지연 비교가 프롬프트 캐시에 오염된 값을 쓰지 않는지 (§26).
+
+    `run_condition` 은 같은 질문을 연속으로 repeat 회 돌린다. 2 회차부터는
+    ollama 프롬프트 캐시를 그대로 맞으므로 OFF·ON 이 양쪽 다 1 초로
+    수렴하고, `median_sec` 은 3 회의 중앙값이라 그 캐시된 값이 대표값이
+    된다 — 실제로 2 배 차이가 `1s → 1s` 로 사라져 "루프는 지연을 거의
+    안 쓴다" 는 반대 결론이 출력됐다.
+
+    그래서 1 회차를 따로 저장한다. 그 키가 사라지면 같은 함정으로 돌아간다.
+    """
+    import json
+    import sys
+    from pathlib import Path
+
+    root = Path(__file__).resolve().parent.parent
+    sys.path.insert(0, str(root / "eval"))
+    src = (root / "eval" / "ab_rewrite.py").read_text(encoding="utf-8")
+    assert '"first_sec"' in src, (
+        "ab_rewrite 가 1 회차 지연을 저장하지 않는다 — 캐시된 중앙값만 "
+        "남으면 조건 간 지연 비교가 성립하지 않는다 (§26)")
+
+    data = json.loads(
+        (root / "eval/results_ab_rewrite_9b_db8b5ae0.json").read_text(
+            encoding="utf-8"))
+    by = data["latency_by_repeat"]
+    # 캐시가 실제로 차이를 지웠다는 증거 자체를 고정한다. 이 관계가 깨지면
+    # (예: ollama 가 캐시를 안 쓰게 되면) 위 경고의 근거가 사라진 것이므로
+    # 다시 재고 §26 을 고쳐야 한다.
+    assert by["on"]["repeat1_median_sec"] > by["off"]["repeat1_median_sec"], (
+        "1 회차에서 ON 이 OFF 보다 느려야 한다 — 루프는 LLM 호출을 더 한다")
+    assert by["on"]["repeat2_median_sec"] == by["off"]["repeat2_median_sec"], (
+        "2 회차에서 양쪽이 같다는 것이 '캐시가 차이를 지운다' 의 근거다")
+    # 구제 0 문항 — 이 결론이 바뀌면 README §26 의 세 갈래가 통째로 바뀐다.
+    assert data["rescued"] == [], (
+        f"루프가 구제한 문항이 생겼다: {data['rescued']} — §26 을 다시 쓸 것")

@@ -187,6 +187,33 @@ def test_node_profile_summary_math():
     # 재작성이 발동한 질의가 더 비싸다는 것이 분리돼 보여야 한다
     assert s["median_total_when_rewrote"] == 6.0
     assert s["median_total_when_not"] == 4.0
+    # 2회차 검색은 retrieve 키에 섞여 있다. 2회 돌았으므로 2.0s 의 절반이
+    # 루프 몫 — 이걸 빼먹으면 루프 비용이 과소 집계된다(20% vs 30%).
+    assert s["extra_retrieve_sec"] == 1.0
+    assert s["extra_retrieve_share_pct"] == 10.0
+    assert s["loop_total_share_pct"] == 30.0
+    # 루프를 끈 반사실: 4.0(재작성 X 그대로) 과 2.0(2+3 중 grade·rewrite·
+    # 2회차검색을 뺀 generate 2.0 + retrieve 1.0 = 3.0) 의 중앙값
+    assert s["est_median_total_if_loop_off"] == 3.5
+
+
+def test_node_profile_counts_one_search_when_rewrite_failed():
+    """재작성이 실패하면 재검색이 안 도는데, 그걸 뺀 비용을 세면 안 된다.
+
+    after_rewrite 가 rewrite_failed 면 retrieve 를 건너뛰고 generate 로
+    간다. 그런데 rewrites 는 그 경우에도 증가한다 — 횟수만 보고 2회차
+    검색을 빼면 **없는 검색의 비용을 루프에 청구**하게 된다.
+    """
+    sys.path.insert(0, str(ROOT / "eval"))
+    from profile_nodes import summarize
+
+    rows = [{"timings": {"retrieve": 2.0, "grade": 1.0, "rewrite": 1.0,
+                         "generate": 2.0},
+             "rewrites": 1, "rewrite_failed": True}]
+    s = summarize(rows)
+    assert s["extra_retrieve_sec"] == 0.0
+    assert s["loop_total_share_pct"] == round(2 / 6 * 100, 1)
+    assert s["est_median_total_if_loop_off"] == 4.0        # retrieve + generate
 
 
 def test_node_profile_handles_no_rewrites():

@@ -1,0 +1,436 @@
+{
+  "env": {
+    "llm_model": "qwen3.5:9b",
+    "embed_model": "bge-m3",
+    "ollama_version": "0.40.19",
+    "vector_store": "faiss",
+    "index_chunks_md5": "db8b5ae09337676b10a72b90a3bff893",
+    "n_chunks": 878,
+    "params": {
+      "VECTOR_STORE": "faiss",
+      "LLM_MODEL": "qwen3.5:9b",
+      "EMBED_MODEL": "bge-m3",
+      "LLM_REASONING": false,
+      "NUM_CTX": 6144,
+      "TOP_K": 6,
+      "RRF_K": 60,
+      "GENERATE_TOP_N": 6,
+      "NEIGHBOR_WINDOW": 0,
+      "CONTEXT_ORDER": "reversed",
+      "GENERATE_PROMPT_VARIANT": "base",
+      "EXCLUDE_DIAGRAMS": false,
+      "MAX_REWRITES": 1,
+      "TYPE_ROUTING": true,
+      "VERSION_FILTER": true,
+      "TEAM_ROUTING": false,
+      "HYDE": false,
+      "HYDE_MODE": "full",
+      "RERANK": false,
+      "VERIFY_GROUNDING": false,
+      "CHUNK_SIZE": 800,
+      "CHUNK_OVERLAP": 100
+    },
+    "host": {
+      "os": "Windows-10-10.0.19045-SP0",
+      "python": "3.14.4",
+      "gpu": "NVIDIA GeForce RTX 2070"
+    }
+  },
+  "summary": {
+    "model": "qwen3.5:9b",
+    "repeat": 3,
+    "cases": 27,
+    "accuracy": 96.3,
+    "always_sufficient_baseline": 44.4,
+    "false_positive_rate": 0.0,
+    "false_negative_rate": 6.7,
+    "unparsed_rate": 0.0,
+    "flip_cases": 0,
+    "by_kind": {
+      "positive": 12,
+      "retrieval-miss": 1,
+      "shuffled": 10,
+      "out-of-scope": 4
+    }
+  },
+  "cases": [
+    {
+      "kind": "positive",
+      "question": "TTS 프로젝트에서 TTFB를 얼마나 개선했나요?",
+      "expected": "yes",
+      "verdicts": [
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "passed": 3,
+      "of": 3,
+      "flipped": false,
+      "sec": 1.0
+    },
+    {
+      "kind": "positive",
+      "question": "스트리밍 오디오의 팝 노이즈 문제를 어떻게 해결했나요?",
+      "expected": "yes",
+      "verdicts": [
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "passed": 3,
+      "of": 3,
+      "flipped": false,
+      "sec": 0.9
+    },
+    {
+      "kind": "positive",
+      "question": "이윤선의 제1저자 논문은 몇 편인가요?",
+      "expected": "yes",
+      "verdicts": [
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "passed": 3,
+      "of": 3,
+      "flipped": false,
+      "sec": 1.0
+    },
+    {
+      "kind": "positive",
+      "question": "등록된 특허 번호를 알려주세요.",
+      "expected": "yes",
+      "verdicts": [
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "passed": 3,
+      "of": 3,
+      "flipped": false,
+      "sec": 0.7
+    },
+    {
+      "kind": "positive",
+      "question": "Kubernetes 인프라 구축에 어떤 CI/CD 도구를 사용했나요?",
+      "expected": "yes",
+      "verdicts": [
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "passed": 3,
+      "of": 3,
+      "flipped": false,
+      "sec": 0.9
+    },
+    {
+      "kind": "positive",
+      "question": "우수 논문상을 받은 논문 제목은?",
+      "expected": "yes",
+      "verdicts": [
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "passed": 3,
+      "of": 3,
+      "flipped": false,
+      "sec": 1.1
+    },
+    {
+      "kind": "positive",
+      "question": "화자 분할에는 어떤 모델을 사용했나요?",
+      "expected": "yes",
+      "verdicts": [
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "passed": 3,
+      "of": 3,
+      "flipped": false,
+      "sec": 0.9
+    },
+    {
+      "kind": "positive",
+      "question": "웹소켓 세션 탈취 문제는 어떻게 방어했나요?",
+      "expected": "yes",
+      "verdicts": [
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "passed": 3,
+      "of": 3,
+      "flipped": false,
+      "sec": 0.9
+    },
+    {
+      "kind": "positive",
+      "question": "이윤선이 근무한 회사들을 알려주세요.",
+      "expected": "yes",
+      "verdicts": [
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "passed": 3,
+      "of": 3,
+      "flipped": false,
+      "sec": 0.8
+    },
+    {
+      "kind": "positive",
+      "question": "세그멘테이션 연구를 지원한 정부 과제 번호는 무엇인가요?",
+      "expected": "yes",
+      "verdicts": [
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "passed": 3,
+      "of": 3,
+      "flipped": false,
+      "sec": 0.9
+    },
+    {
+      "kind": "positive",
+      "question": "3D 시맨틱 세그멘테이션 연구에서 사용한 GPU는 무엇인가요?",
+      "expected": "yes",
+      "verdicts": [
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "passed": 3,
+      "of": 3,
+      "flipped": false,
+      "sec": 1.1
+    },
+    {
+      "kind": "positive",
+      "question": "센서 퓨전 모델 학습에 사용한 손실 함수는 무엇인가요?",
+      "expected": "yes",
+      "verdicts": [
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "passed": 3,
+      "of": 3,
+      "flipped": false,
+      "sec": 1.2
+    },
+    {
+      "kind": "retrieval-miss",
+      "question": "세그멘테이션 모델 구현에 사용한 딥러닝 프레임워크는 무엇인가요?",
+      "expected": "no",
+      "verdicts": [
+        "no",
+        "no",
+        "no"
+      ],
+      "passed": 3,
+      "of": 3,
+      "flipped": false,
+      "sec": 1.1
+    },
+    {
+      "kind": "shuffled",
+      "question": "TTS 프로젝트에서 TTFB를 얼마나 개선했나요?",
+      "expected": "no",
+      "verdicts": [
+        "no",
+        "no",
+        "no"
+      ],
+      "passed": 3,
+      "of": 3,
+      "flipped": false,
+      "sec": 0.9
+    },
+    {
+      "kind": "shuffled",
+      "question": "스트리밍 오디오의 팝 노이즈 문제를 어떻게 해결했나요?",
+      "expected": "no",
+      "verdicts": [
+        "no",
+        "no",
+        "no"
+      ],
+      "passed": 3,
+      "of": 3,
+      "flipped": false,
+      "sec": 0.9
+    },
+    {
+      "kind": "shuffled",
+      "question": "Kubernetes 인프라 구축에 어떤 CI/CD 도구를 사용했나요?",
+      "expected": "no",
+      "verdicts": [
+        "no",
+        "no",
+        "no"
+      ],
+      "passed": 3,
+      "of": 3,
+      "flipped": false,
+      "sec": 1.1
+    },
+    {
+      "kind": "shuffled",
+      "question": "화자 분할에는 어떤 모델을 사용했나요?",
+      "expected": "no",
+      "verdicts": [
+        "no",
+        "no",
+        "no"
+      ],
+      "passed": 3,
+      "of": 3,
+      "flipped": false,
+      "sec": 1.1
+    },
+    {
+      "kind": "shuffled",
+      "question": "웹소켓 세션 탈취 문제는 어떻게 방어했나요?",
+      "expected": "no",
+      "verdicts": [
+        "no",
+        "no",
+        "no"
+      ],
+      "passed": 3,
+      "of": 3,
+      "flipped": false,
+      "sec": 0.9
+    },
+    {
+      "kind": "shuffled",
+      "question": "이윤선이 근무한 회사들을 알려주세요.",
+      "expected": "no",
+      "verdicts": [
+        "no",
+        "no",
+        "no"
+      ],
+      "passed": 3,
+      "of": 3,
+      "flipped": false,
+      "sec": 0.9
+    },
+    {
+      "kind": "shuffled",
+      "question": "세그멘테이션 연구를 지원한 정부 과제 번호는 무엇인가요?",
+      "expected": "no",
+      "verdicts": [
+        "no",
+        "no",
+        "no"
+      ],
+      "passed": 3,
+      "of": 3,
+      "flipped": false,
+      "sec": 1.1
+    },
+    {
+      "kind": "shuffled",
+      "question": "3D 시맨틱 세그멘테이션 연구에서 사용한 GPU는 무엇인가요?",
+      "expected": "no",
+      "verdicts": [
+        "no",
+        "no",
+        "no"
+      ],
+      "passed": 3,
+      "of": 3,
+      "flipped": false,
+      "sec": 0.8
+    },
+    {
+      "kind": "shuffled",
+      "question": "센서 퓨전 모델 학습에 사용한 손실 함수는 무엇인가요?",
+      "expected": "no",
+      "verdicts": [
+        "no",
+        "no",
+        "no"
+      ],
+      "passed": 3,
+      "of": 3,
+      "flipped": false,
+      "sec": 0.8
+    },
+    {
+      "kind": "shuffled",
+      "question": "세그멘테이션 모델 구현에 사용한 딥러닝 프레임워크는 무엇인가요?",
+      "expected": "no",
+      "verdicts": [
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "passed": 0,
+      "of": 3,
+      "flipped": false,
+      "sec": 1.4
+    },
+    {
+      "kind": "out-of-scope",
+      "question": "이윤선의 혈액형이 뭐야?",
+      "expected": "no",
+      "verdicts": [
+        "no",
+        "no",
+        "no"
+      ],
+      "passed": 3,
+      "of": 3,
+      "flipped": false,
+      "sec": 1.0
+    },
+    {
+      "kind": "out-of-scope",
+      "question": "이윤선이 키우는 반려동물 이름은?",
+      "expected": "no",
+      "verdicts": [
+        "no",
+        "no",
+        "no"
+      ],
+      "passed": 3,
+      "of": 3,
+      "flipped": false,
+      "sec": 0.8
+    },
+    {
+      "kind": "out-of-scope",
+      "question": "이윤선의 토익 점수는 몇 점이야?",
+      "expected": "no",
+      "verdicts": [
+        "no",
+        "no",
+        "no"
+      ],
+      "passed": 3,
+      "of": 3,
+      "flipped": false,
+      "sec": 0.9
+    },
+    {
+      "kind": "out-of-scope",
+      "question": "이윤선이 좋아하는 음식은 뭐야?",
+      "expected": "no",
+      "verdicts": [
+        "no",
+        "no",
+        "no"
+      ],
+      "passed": 3,
+      "of": 3,
+      "flipped": false,
+      "sec": 1.1
+    }
+  ]
+}

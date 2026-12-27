@@ -1,0 +1,6457 @@
+{
+  "env": {
+    "llm_model": "qwen3.5:9b",
+    "embed_model": "bge-m3",
+    "ollama_version": "0.40.19",
+    "vector_store": "faiss",
+    "index_chunks_md5": "db8b5ae09337676b10a72b90a3bff893",
+    "n_chunks": 878,
+    "params": {
+      "VECTOR_STORE": "faiss",
+      "LLM_MODEL": "qwen3.5:9b",
+      "EMBED_MODEL": "bge-m3",
+      "LLM_REASONING": false,
+      "NUM_CTX": 6144,
+      "TOP_K": 6,
+      "RRF_K": 60,
+      "GENERATE_TOP_N": 6,
+      "NEIGHBOR_WINDOW": 0,
+      "CONTEXT_ORDER": "reversed",
+      "GENERATE_PROMPT_VARIANT": "base",
+      "EXCLUDE_DIAGRAMS": false,
+      "MAX_REWRITES": 1,
+      "TYPE_ROUTING": true,
+      "VERSION_FILTER": true,
+      "TEAM_ROUTING": false,
+      "HYDE": false,
+      "HYDE_MODE": "full",
+      "RERANK": false,
+      "VERIFY_GROUNDING": false,
+      "CHUNK_SIZE": 800,
+      "CHUNK_OVERLAP": 100
+    },
+    "host": {
+      "os": "Windows-10-10.0.19045-SP0",
+      "python": "3.14.4",
+      "gpu": "NVIDIA GeForce RTX 2070"
+    }
+  },
+  "summary": {
+    "n_queries": 420,
+    "nodes": {
+      "generate": {
+        "total_sec": 1476.79,
+        "share_pct": 55.8,
+        "median_sec": 2.79
+      },
+      "grade": {
+        "total_sec": 1116.94,
+        "share_pct": 42.2,
+        "median_sec": 2.269
+      },
+      "retrieve": {
+        "total_sec": 11.14,
+        "share_pct": 0.4,
+        "median_sec": 0.022
+      },
+      "rewrite": {
+        "total_sec": 44.03,
+        "share_pct": 1.7,
+        "median_sec": 0.0
+      },
+      "route_strategy": {
+        "total_sec": 0.0,
+        "share_pct": 0.0,
+        "median_sec": 0.0
+      },
+      "verify": {
+        "total_sec": 0.0,
+        "share_pct": 0.0,
+        "median_sec": 0.0
+      }
+    },
+    "loop_share_pct": 43.9,
+    "extra_retrieve_sec": 1.61,
+    "extra_retrieve_share_pct": 0.1,
+    "loop_total_share_pct": 43.9,
+    "rewrite_rate_pct": 17.1,
+    "median_total_sec": 5.28,
+    "median_total_when_rewrote": 5.57,
+    "median_total_when_not": 5.24,
+    "est_median_total_if_loop_off": 2.82
+  },
+  "rows": [
+    {
+      "question": "TTS 프로젝트에서 TTFB를 얼마나 개선했나요?",
+      "type": "fact",
+      "timings": {
+        "route_strategy": 1.0300427675247192e-05,
+        "retrieve": 0.023780399933457375,
+        "grade": 0.511914599686861,
+        "generate": 2.429560700431466,
+        "verify": 1.8998980522155762e-06
+      },
+      "rewrites": 0,
+      "rewrite_failed": false,
+      "pass": false,
+      "wall_sec": 2.97
+    },
+    {
+      "question": "스트리밍 오디오의 팝 노이즈 문제를 어떻게 해결했나요?",
+      "type": "fact",
+      "timings": {
+        "route_strategy": 8.800067007541656e-06,
+        "retrieve": 0.022618199698626995,
+        "grade": 0.5331784002482891,
+        "generate": 2.1300152000039816,
+        "verify": 1.3997778296470642e-06
+      },
+      "rewrites": 0,
+      "rewrite_failed": false,
+      "pass": true,
+      "wall_sec": 2.69
+    },
+    {
+      "question": "이윤선의 제1저자 논문은 몇 편인가요?",
+      "type": "aggregation",
+      "timings": {
+        "route_strategy": 9.09995287656784e-06,
+        "retrieve": 0.0192908002063632,
+        "grade": 3.193668399937451,
+        "generate": 9.968579100444913,
+        "verify": 1.6996636986732483e-06
+      },
+      "rewrites": 0,
+      "rewrite_failed": false,
+      "pass": true,
+      "wall_sec": 13.19
+    },
+    {
+      "question": "등록된 특허 번호를 알려주세요.",
+      "type": "fact",
+      "timings": {
+        "route_strategy": 8.699484169483185e-06,
+        "retrieve": 0.03474869951605797,
+        "grade": 1.3497280003502965,
+        "generate": 1.9085021000355482,
+        "verify": 1.5003606677055359e-06
+      },
+      "rewrites": 0,
+      "rewrite_failed": false,
+      "pass": true,
+      "wall_sec": 3.3
+    },
+    {
+      "question": "Kubernetes 인프라 구축에 어떤 CI/CD 도구를 사용했나요?",
+      "type": "enumeration",
+      "timings": {
+        "route_strategy": 8.899718523025513e-06,
+        "retrieve": 0.01858839951455593,
+        "grade": 1.577665800228715,
+        "generate": 1.6585970995947719,
+        "verify": 1.7005950212478638e-06
+      },
+      "rewrites": 0,
+      "rewrite_failed": false,
+      "pass": true,
+      "wall_sec": 3.26
+    },
+    {
+      "question": "우수 논문상을 받은 논문 제목은?",
+      "type": "fact",
+      "timings": {
+        "route_strategy": 8.599832653999329e-06,
+        "retrieve": 0.04113890044391155,
+        "grade": 2.7756179003044963,
+        "generate": 2.783054600469768,
+        "verify": 2.400018274784088e-06
+      },
+      "rewrites": 0,
+      "rewrite_failed": false,
+      "pass": true,
+      "wall_sec": 5.6
+    },
+    {
+      "question": "TTS 시스템의 동시 처리 채널은 몇 개로 확장했나요?",
+      "type": "refusal",
+      "timings": {
+        "route_strategy": 1.9300729036331177e-05,
+        "retrieve": 0.02150689996778965,
+        "grade": 2.2353452993556857,
+        "generate": 2.190909800119698,
+        "verify": 1.3997778296470642e-06
+      },
+      "rewrites": 0,
+      "rewrite_failed": false,
+      "pass": true,
+      "wall_sec": 4.45
+    },
+    {
+      "question": "화자 분할에는 어떤 모델을 사용했나요?",
+      "type": "fact",
+      "timings": {
+        "route_strategy": 8.399598300457e-06,
+        "retrieve": 0.018312199972569942,
+        "grade": 2.018405900336802,
+        "generate": 3.9910973999649286,
+        "verify": 1.5003606677055359e-06
+      },
+      "rewrites": 0,
+      "rewrite_failed": false,
+      "pass": true,
+      "wall_sec": 6.03
+    },
+    {
+      "question": "웹소켓 세션 탈취 문제는 어떻게 방어했나요?",
+      "type": "fact",
+      "timings": {
+        "route_strategy": 8.200295269489288e-06,
+        "retrieve": 0.04111329931765795,
+        "grade": 1.8812055001035333,
+        "generate": 4.160164600238204,
+        "verify": 2.100132405757904e-06
+      },
+      "rewrites": 0,
+      "rewrite_failed": false,
+      "pass": true,
+      "wall_sec": 6.09
+    },
+    {
+      "question": "이윤선이 근무한 회사들을 알려주세요.",
+      "type": "enumeration",
+      "timings": {
+        "route_strategy": 9.399838745594025e-06,
+        "retrieve": 0.03729689959436655,
+        "grade": 3.5954026002436876,
+        "generate": 4.4066572999581695,
+        "verify": 1.600012183189392e-06
+      },
+      "rewrites": 0,
+      "rewrite_failed": false,
+      "pass": true,
+      "wall_sec": 8.04
+    },
+    {
+      "question": "TTS 시스템의 Throughput은 얼마에서 얼마로 개선됐나요?",
+      "type": "fact",
+      "timings": {
+        "route_strategy": 9.300187230110168e-06,
+        "retrieve": 0.01945949997752905,
+        "grade": 2.2505948999896646,
+        "generate": 2.6283300006762147,
+        "verify": 2.0992010831832886e-06
+      },
+      "rewrites": 0,
+      "rewrite_failed": false,
+      "pass": true,
+      "wall_sec": 4.9
+    },
+    {
+      "question": "TTS 서비스는 몇 개 언어를 지원하나요?",
+      "type": "fact",
+      "timings": {
+        "route_strategy": 9.999610483646393e-06,
+        "retrieve": 0.020579800009727478,
+        "grade": 1.7454977994784713,
+        "generate": 3.6620569992810488,
+        "verify": 2.1997839212417603e-06
+      },
+      "rewrites": 0,
+      "rewrite_failed": false,
+      "pass": true,
+      "wall_sec": 5.43
+    },
+    {
+      "question": "ITN 정규화 정확도는 몇 퍼센트에서 몇 퍼센트로 올랐나요?",
+      "type": "fact",
+      "timings": {
+        "route_strategy": 2.3999251425266266e-05,
+        "retrieve": 0.02505330089479685,
+        "grade": 2.396927800029516,
+        "generate": 2.6574105005711317,
+        "verify": 2.400018274784088e-06
+      },
+      "rewrites": 0,
+      "rewrite_failed": false,
+      "pass": true,
+      "wall_sec": 5.08
+    },
+    {
+      "question": "TTS 추론 엔진은 어떤 모델을 사용하나요?",
+      "type": "fact",
+      "timings": {
+        "route_strategy": 1.2200325727462769e-05,
+        "retrieve": 0.05549959931522608,
+        "grade": 3.124165900051594,
+        "generate": 6.261288199573755,
+        "verify": 1.600012183189392e-06
+      },
+      "rewrites": 0,
+      "rewrite_failed": false,
+      "pass": true,
+      "wall_sec": 9.44
+    },
+    {
+      "question": "팝 노이즈를 막는 Micro-fade는 몇 ms 구간에 적용되나요?",
+      "type": "fact",
+      "timings": {
+        "route_strategy": 2.8800219297409058e-05,
+        "retrieve": 0.02379199955612421,
+        "grade": 4.021185300312936,
+        "generate": 4.430847099982202,
+        "verify": 2.6999041438102722e-06
+      },
+      "rewrites": 0,
+      "rewrite_failed": false,
+      "pass": true,
+      "wall_sec": 8.48
+    },
+    {
+      "question": "석사 학위는 어느 대학교에서 받았나요?",
+      "type": "fact",
+      "timings": {
+        "route_strategy": 1.550000160932541e-05,
+        "retrieve": 0.020338300615549088,
+        "grade": 2.227763400413096,
+        "generate": 2.519498599693179,
+        "verify": 2.1997839212417603e-06
+      },
+      "rewrites": 0,
+      "rewrite_failed": false,
+      "pass": true,
+      "wall_sec": 4.77
+    },
+    {
+      "question": "영어 OPIc 등급은 무엇인가요?",
+      "type": "fact",
+      "timings": {
+        "route_strategy": 1.2100674211978912e-05,
+        "retrieve": 0.04570360016077757,
+        "grade": 1.9243034003302455,
+        "rewrite": 1.086960599757731,
+        "generate": 3.3779025999829173,
+        "verify": 1.3997778296470642e-06
+      },
+      "rewrites": 1,
+      "rewrite_failed": false,
+      "pass": true,
+      "wall_sec": 6.44
+    },
+    {
+      "question": "STT 엔진은 어떤 모델을 기반으로 만들었나요?",
+      "type": "fact",
+      "timings": {
+        "route_strategy": 9.199604392051697e-06,
+        "retrieve": 0.019071999937295914,
+        "grade": 3.306259300559759,
+        "generate": 2.4711972000077367,
+        "verify": 1.600012183189392e-06
+      },
+      "rewrites": 0,
+      "rewrite_failed": false,
+      "pass": true,
+      "wall_sec": 5.8
+    },
+    {
+      "question": "설정 변경을 워커들에게 알리는 Redis Pub/Sub 토픽 이름은 무엇인가요?",
+      "type": "fact",
+      "timings": {
+        "route_strategy": 9.999610483646393e-06,
+        "retrieve": 0.021845399402081966,
+        "grade": 5.038206799887121,
+        "generate": 6.695024699904025,
+        "verify": 2.800486981868744e-06
+      },
+      "rewrites": 0,
+      "rewrite_failed": false,
+      "pass": true,
+      "wall_sec": 11.76
+    },
+    {
+      "question": "문자 오류율(CER)은 몇 퍼센트인가요?",
+      "type": "refusal",
+      "timings": {
+        "route_strategy": 1.6300007700920105e-05,
+        "retrieve": 0.09633470047265291,
+        "grade": 1.6821367992088199,
+        "rewrite": 0.6969461999833584,
+        "generate": 10.82816069945693,
+        "verify": 1.4994293451309204e-06
+      },
+      "rewrites": 1,
+      "rewrite_failed": false,
+      "pass": true,
+      "wall_sec": 13.31
+    },
+    {
+      "question": "레퍼런스 음성은 어떤 샘플레이트와 채널로 정규화되나요?",
+      "type": "fact",
+      "timings": {
+        "route_strategy": 8.599832653999329e-06,
+        "retrieve": 0.02108209952712059,
+        "grade": 1.8794569000601768,
+        "generate": 2.120240899734199,
+        "verify": 1.80024653673172e-06
+      },
+      "rewrites": 0,
+      "rewrite_failed": false,
+      "pass": true,
+      "wall_sec": 4.02
+    },
+    {
+      "question": "FastAPI 게이트웨이와 Qwen3 엔진은 어떤 프로토콜로 통신하나요?",
+      "type": "fact",
+      "timings": {
+        "route_strategy": 1.7299316823482513e-05,
+        "retrieve": 0.029360000044107437,
+        "grade": 1.3752733999863267,
+        "generate": 2.0676354998722672,
+        "verify": 1.5003606677055359e-06
+      },
+      "rewrites": 0,
+      "rewrite_failed": false,
+      "pass": true,
+      "wall_sec": 3.48
+    },
+    {
+      "question": "이윤선이 재직한 회사 네 곳을 모두 알려주세요.",
+      "type": "enumeration",
+      "timings": {
+        "route_strategy": 8.999370038509369e-06,
+        "retrieve": 0.01943030022084713,
+        "grade": 2.275396400131285,
+        "generate": 2.6617930000647902,
+        "verify": 1.4994293451309204e-06
+      },
+      "rewrites": 0,
+      "rewrite_failed": false,
+      "pass": true,
+      "wall_sec": 4.96
+    },
+    {
+      "question": "Kubernetes 배포 자동화는 어떤 도구들을 어떤 순서로 연결했나요?",
+      "type": "enumeration",
+      "timings": {
+        "route_strategy": 9.999610483646393e-06,
+        "retrieve": 0.020332399755716324,
+        "grade": 3.055723899975419,
+        "generate": 3.4392333002761006,
+        "verify": 1.5003606677055359e-06
+      },
+      "rewrites": 0,
+      "rewrite_failed": false,
+      "pass": true,
+      "wall_sec": 6.52
+    },
+    {
+      "question": "인프라 모니터링에 사용한 도구들을 알려주세요.",
+      "type": "enumeration",
+      "timings": {
+        "route_strategy": 1.0099261999130249e-05,
+        "retrieve": 0.01871549990028143,
+        "grade": 2.8921077996492386,
+        "generate": 3.106914999894798,
+        "verify": 1.4994293451309204e-06
+      },
+      "rewrites": 0,
+      "rewrite_failed": false,
+      "pass": true,
+      "wall_sec": 6.02
+    },
+    {
+      "question": "3D 시맨틱 세그멘테이션 연구에서 융합한 센서 두 가지는 무엇인가요?",
+      "type": "enumeration",
+      "timings": {
+        "route_strategy": 1.0499730706214905e-05,
+        "retrieve": 0.022739900276064873,
+        "grade": 4.035128899849951,
+        "generate": 5.497133100405335,
+        "verify": 1.4994293451309204e-06
+      },
+      "rewrites": 0,
+      "rewrite_failed": false,
+      "pass": true,
+      "wall_sec": 9.56
+    },
+    {
+      "question": "보유한 자격증을 알려주세요.",
+      "type": "enumeration",
+      "timings": {
+        "route_strategy": 7.60052353143692e-06,
+        "retrieve": 0.020979300141334534,
+        "grade": 1.345788199454546,
+        "generate": 1.4858714994043112,
+        "verify": 1.600012183189392e-06
+      },
+      "rewrites": 0,
+      "rewrite_failed": false,
+      "pass": true,
+      "wall_sec": 2.86
+    },
+    {
+      "question": "TTS 관리자 대시보드의 프론트엔드 기술 스택은 무엇인가요?",
+      "type": "enumeration",
+      "timings": {
+        "route_strategy": 8.500181138515472e-06,
+        "retrieve": 0.027430000714957714,
+        "grade": 2.640318300575018,
+        "generate": 2.92974610067904,
+        "verify": 1.80024653673172e-06
+      },
+      "rewrites": 0,
+      "rewrite_failed": false,
+      "pass": true,
+      "wall_sec": 5.6
+    },
+    {
+      "question": "등록된 특허는 총 몇 건인가요?",
+      "type": "aggregation",
+      "timings": {
+        "route_strategy": 7.700175046920776e-06,
+        "retrieve": 0.030408800579607487,
+        "grade": 3.297723799943924,
+        "generate": 3.3812527004629374,
+        "verify": 2.100132405757904e-06
+      },
+      "rewrites": 0,
+      "rewrite_failed": false,
+      "pass": true,
+      "wall_sec": 6.71
+    },
+    {
+      "question": "제1저자 논문 수와 특허 건수를 합치면 몇 개인가요?",
+      "type": "aggregation",
+      "timings": {
+        "route_strategy": 1.4800578355789185e-05,
+        "retrieve": 0.029500099830329418,
+        "grade": 4.216957899741828,
+        "generate": 4.639372699894011,
+        "verify": 1.5003606677055359e-06
+      },
+      "rewrites": 0,
+      "rewrite_failed": false,
+      "pass": true,
+      "wall_sec": 8.89
+    },
+    {
+      "question": "2023년에 게재한 논문은 몇 편인가요?",
+      "type": "aggregation",
+      "timings": {
+        "route_strategy": 7.599592208862305e-06,
+        "retrieve": 0.021802600473165512,
+        "grade": 3.9400455001741648,
+        "generate": 14.144244800321758,
+        "verify": 1.9008293747901917e-06
+      },
+      "rewrites": 0,
+      "rewrite_failed": false,
+      "pass": true,
+      "wall_sec": 18.11
+    },
+    {
+      "question": "한국자동차공학회에 게재한 논문은 몇 편인가요?",
+      "type": "aggregation",
+      "timings": {
+        "route_strategy": 7.899478077888489e-06,
+        "retrieve": 0.025801300071179867,
+        "grade": 3.7286793999373913,
+        "generate": 6.7411179998889565,
+        "verify": 1.6996636986732483e-06
+      },
+      "rewrites": 0,
+      "rewrite_failed": false,
+      "pass": true,
+      "wall_sec": 10.5
+    },
+    {
+      "question": "TTFB는 몇 배 빨라졌나요?",
+      "type": "aggregation",
+      "timings": {
+        "route_strategy": 6.600283086299896e-06,
+        "retrieve": 0.019709999673068523,
+        "grade": 4.645492600277066,
+        "generate": 3.8671982996165752,
+        "verify": 1.80024653673172e-06
+      },
+      "rewrites": 0,
+      "rewrite_failed": false,
+      "pass": false,
+      "wall_sec": 8.54
+    },
+    {
+      "question": "TTS 프로젝트와 화자 분할 프로젝트 중 먼저 시작한 쪽의 시작 시점은 언제인가요?",
+      "type": "comparison",
+      "timings": {
+        "route_strategy": 6.1998143792152405e-06,
+        "retrieve": 0.05663380026817322,
+        "grade": 1.8234546007588506,
+        "rewrite": 1.8147016000002623,
+        "generate": 5.780509600415826,
+        "verify": 1.5003606677055359e-06
+      },
+      "rewrites": 1,
+      "rewrite_failed": false,
+      "pass": false,
+      "wall_sec": 9.48
+    },
+    {
+      "question": "인피닉과 이든티앤에스 중 더 오래 근무한 회사의 근무 기간은 얼마인가요?",
+      "type": "comparison",
+      "timings": {
+        "route_strategy": 8.600763976573944e-06,
+        "retrieve": 0.026309199631214142,
+        "grade": 1.9615094996988773,
+        "generate": 11.222107700072229,
+        "verify": 2.2994354367256165e-06
+      },
+      "rewrites": 0,
+      "rewrite_failed": false,
+      "pass": true,
+      "wall_sec": 13.22
+    },
+    {
+      "question": "AICESS에 입사한 날짜는 언제인가요?",
+      "type": "temporal",
+      "timings": {
+        "route_strategy": 1.659989356994629e-05,
+        "retrieve": 0.02147660031914711,
+        "grade": 3.31216000020504,
+        "generate": 2.1685367999598384,
+        "verify": 2.100132405757904e-06
+      },
+      "rewrites": 0,
+      "rewrite_failed": false,
+      "pass": false,
+      "wall_sec": 5.51
+    },
+    {
+      "question": "인피닉에서 근무한 기간은 얼마인가요?",
+      "type": "temporal",
+      "timings": {
+        "route_strategy": 1.5100464224815369e-05,
+        "retrieve": 0.06883280072361231,
+        "grade": 1.3426020005717874,
+        "generate": 1.4928313000127673,
+        "verify": 3.0994415283203125e-06
+      },
+      "rewrites": 0,
+      "rewrite_failed": false,
+      "pass": true,
+      "wall_sec": 2.91
+    },
+    {
+      "question": "우수 논문상은 언제 수상했나요?",
+      "type": "temporal",
+      "timings": {
+        "route_strategy": 1.0699965059757233e-05,
+        "retrieve": 0.019118900410830975,
+        "grade": 4.4865912003442645,
+        "generate": 4.896672399714589,
+        "verify": 1.80024653673172e-06
+      },
+      "rewrites": 0,
+      "rewrite_failed": false,
+      "pass": true,
+      "wall_sec": 9.41
+    },
+    {
+      "question": "특허 두 건은 언제 등록됐나요?",
+      "type": "temporal",
+      "timings": {
+        "route_strategy": 1.0999850928783417e-05,
+        "retrieve": 0.02170179970562458,
+        "grade": 2.7387654995545745,
+        "generate": 2.214061399921775,
+        "verify": 1.8998980522155762e-06
+      },
+      "rewrites": 0,
+      "rewrite_failed": false,
+      "pass": true,
+      "wall_sec": 4.98
+    },
+    {
+      "question": "제2저자로 참여한 논문은 몇 편인가요?",
+      "type": "trap",
+      "timings": {
+        "route_strategy": 9.200535714626312e-06,
+        "retrieve": 0.019715700298547745,
+        "grade": 4.377981400117278,
+        "generate": 5.547778599895537,
+        "verify": 1.80024653673172e-06
+      },
+      "rewrites": 0,
+      "rewrite_failed": false,
+      "pass": false,
+      "wall_sec": 9.95
+    },
+    {
+      "question": "ReDoS 방어용 ThreadPoolExecutor에 걸었던 타임아웃은 몇 초였나요?",
+      "type": "trap",
+      "timings": {
+        "route_strategy": 1.2899748980998993e-05,
+        "retrieve": 0.028393199667334557,
+        "grade": 1.7781159998849034,
+        "generate": 1.6683203000575304,
+        "verify": 3.5995617508888245e-06
+      },
+      "rewrites": 0,
+      "rewrite_failed": false,
+      "pass": true,
+      "wall_sec": 3.48
+    },
+    {
+      "question": "이윤선의 혈액형은 무엇인가요?",
+      "type": "refusal",
+      "timings": {
+        "route_strategy": 1.200009137392044e-05,
+        "retrieve": 0.03436360042542219,
+        "grade": 1.8365633999928832,
+        "rewrite": 0.3167464006692171,
+        "generate": 1.510929100215435,
+        "verify": 1.3997778296470642e-06
+      },
+      "rewrites": 1,
+      "rewrite_failed": false,
+      "pass": true,
+      "wall_sec": 3.7
+    },
+    {
+      "question": "이윤선이 키우는 반려동물의 이름은 무엇인가요?",
+      "type": "refusal",
+      "timings": {
+        "route_strategy": 8.199363946914673e-06,
+        "retrieve": 0.03600170090794563,
+        "grade": 1.6246488001197577,
+        "rewrite": 0.3349953992292285,
+        "generate": 1.5512717003002763,
+        "verify": 1.5003606677055359e-06
+      },
+      "rewrites": 1,
+      "rewrite_failed": false,
+      "pass": true,
+      "wall_sec": 3.55
+    },
+    {
+      "question": "이윤선이 좋아하는 음식은 무엇인가요?",
+      "type": "refusal",
+      "timings": {
+        "route_strategy": 9.300187230110168e-06,
+        "retrieve": 0.05046780128031969,
+        "grade": 1.7985347993671894,
+        "rewrite": 0.32812479976564646,
+        "generate": 1.6834629997611046,
+        "verify": 1.7005950212478638e-06
+      },
+      "rewrites": 1,
+      "rewrite_failed": false,
+      "pass": true,
+      "wall_sec": 3.87
+    },
+    {
+      "question": "이윤선의 현재 연봉은 얼마인가요?",
+      "type": "refusal",
+      "timings": {
+        "route_strategy": 9.499490261077881e-06,
+        "retrieve": 0.03324799984693527,
+        "grade": 1.9877458000555634,
+        "rewrite": 0.3715158998966217,
+        "generate": 1.6854849997907877,
+        "verify": 1.600012183189392e-06
+      },
+      "rewrites": 1,
+      "rewrite_failed": false,
+      "pass": true,
+      "wall_sec": 4.08
+    },
+    {
+      "question": "이윤선의 MBTI는 무엇인가요?",
+      "type": "refusal",
+      "timings": {
+        "route_strategy": 9.300187230110168e-06,
+        "retrieve": 0.03528720047324896,
+        "grade": 1.7082990007475019,
+        "rewrite": 0.41373000014573336,
+        "generate": 1.5280253002420068,
+        "verify": 2.300366759300232e-06
+      },
+      "rewrites": 1,
+      "rewrite_failed": false,
+      "pass": true,
+      "wall_sec": 3.69
+    },
+    {
+      "question": "이윤선의 생년월일은 언제인가요?",
+      "type": "refusal",
+      "timings": {
+        "route_strategy": 1.3200566172599792e-05,
+        "retrieve": 0.08134820032864809,
+        "grade": 1.8857888001948595,
+        "rewrite": 0.42618170008063316,
+        "generate": 1.7612335998564959,
+        "verify": 2.9001384973526e-06
+      },
+      "rewrites": 1,
+      "rewrite_failed": false,
+      "pass": true,
+      "wall_sec": 4.16
+    },
+    {
+      "question": "이윤선의 키는 몇 cm인가요?",
+      "type": "refusal",
+      "timings": {
+        "route_strategy": 1.560058444738388e-05,
+        "retrieve": 0.05757499951869249,
+        "grade": 2.139249900355935,
+        "rewrite": 0.2896126005798578,
+        "generate": 1.5205479003489017,
+        "verify": 1.600012183189392e-06
+      },
+      "rewrites": 1,
+      "rewrite_failed": false,
+      "pass": true,
+      "wall_sec": 4.01
+    },
+    {
+      "question": "이윤선의 형제자매는 몇 명인가요?",
+      "type": "refusal",
+      "timings": {
+        "route_strategy": 9.600073099136353e-06,
+        "retrieve": 0.03625649958848953,
+        "grade": 2.107923800125718,
+        "rewrite": 0.4389615999534726,
+        "generate": 1.7582194991409779,
+        "verify": 2.400018274784088e-06
+      },
+      "rewrites": 1,
+      "rewrite_failed": false,
+      "pass": true,
+      "wall_sec": 4.35
+    },
+    {
+      "question": "이윤선이 사용하는 노트북 기종은 무엇인가요?",
+      "type": "refusal",
+      "timings": {
+        "route_strategy": 1.4600344002246857e-05,
+        "retrieve": 0.03693840000778437,
+        "grade": 2.0192587999626994,
+        "rewrite": 0.3816792005673051,
+        "generate": 2.0209208000451326,
+        "verify": 1.600012183189392e-06
+      },
+      "rewrites": 1,
+      "rewrite_failed": false,
+      "pass": true,
+      "wall_sec": 4.46
+    },
+    {
+      "question": "이윤선의 결혼 여부를 알려주세요.",
+      "type": "refusal",
+      "timings": {
+        "route_strategy": 8.599832653999329e-06,
+        "retrieve": 0.05639209970831871,
+        "grade": 1.804380999878049,
+        "rewrite": 0.3383300993591547,
+        "generate": 1.5246019000187516,
+        "verify": 1.4994293451309204e-06
+      },
+      "rewrites": 1,
+      "rewrite_failed": false,
+      "pass": true,
+      "wall_sec": 3.73
+    },
+    {
+      "question": "인피닉과 에이아이세스 중 먼저 입사한 회사는 어디인가요?",
+      "type": "comparison",
+      "timings": {
+        "route_strategy": 7.4999406933784485e-06,
+        "retrieve": 0.022018199786543846,
+        "grade": 1.310033199377358,
+        "generate": 2.890669099986553,
+        "verify": 1.600012183189392e-06
+      },
+      "rewrites": 0,
+      "rewrite_failed": false,
+      "pass": true,
+      "wall_sec": 4.23
+    },
+    {
+      "question": "STT 배포와 Kubernetes 기반 AI 인프라 중 나중에 시작한 쪽의 시작 시점은 언제인가요?",
+      "type": "comparison",
+      "timings": {
+        "route_strategy": 5.600042641162872e-06,
+        "retrieve": 0.02224340010434389,
+        "grade": 2.1708873994648457,
+        "generate": 1.7185698002576828,
+        "verify": 2.1997839212417603e-06
+      },
+      "rewrites": 0,
+      "rewrite_failed": false,
+      "pass": true,
+      "wall_sec": 3.92
+    },
+    {
+      "question": "석사와 학사 중 나중에 취득한 학위는 어느 대학교에서 받았나요?",
+      "type": "comparison",
+      "timings": {
+        "route_strategy": 1.0400079190731049e-05,
+        "retrieve": 0.0789264002814889,
+        "grade": 2.3808785006403923,
+        "generate": 1.9038877999410033,
+        "verify": 2.300366759300232e-06
+      },
+      "rewrites": 0,
+      "rewrite_failed": false,
+      "pass": true,
+      "wall_sec": 4.37
+    },
+    {
+      "question": "TTS 프로젝트와 STT 배포 중 먼저 시작한 것은 무엇인가요?",
+      "type": "comparison",
+      "timings": {
+        "route_strategy": 8.599832653999329e-06,
+        "retrieve": 0.03762929979711771,
+        "grade": 2.2007493004202843,
+        "generate": 3.775940799154341,
+        "verify": 2.5993213057518005e-06
+      },
+      "rewrites": 0,
+      "rewrite_failed": false,
+      "pass": true,
+      "wall_sec": 6.02
+    },
+    {
+      "question": "제1저자 논문 편수와 등록 특허 건수 중 더 많은 쪽은 몇 편인가요?",
+      "type": "comparison",
+      "timings": {
+        "route_strategy": 9.600073099136353e-06,
+        "retrieve": 0.030588400550186634,
+        "grade": 2.833613299764693,
+        "generate": 3.196938899345696,
+        "verify": 2.400018274784088e-06
+      },
+      "rewrites": 0,
+      "rewrite_failed": false,
+      "pass": true,
+      "wall_sec": 6.07
+    },
+    {
+      "question": "Generative Model Research와 3D Semantic Segmentation Research 중 더 늦게 시작한 연구의 시작 시점은 언제인가요?",
+      "type": "comparison",
+      "timings": {
+        "route_strategy": 8.500181138515472e-06,
+        "retrieve": 0.09429789986461401,
+        "grade": 2.8155910996720195,
+        "rewrite": 0.9991713995113969,
+        "generate": 5.3463744996115565,
+        "verify": 3.100372850894928e-06
+      },
+      "rewrites": 1,
+      "rewrite_failed": false,
+      "pass": false,
+      "wall_sec": 9.26
+    },
+    {
+      "question": "한국항공우주학회에 게재한 논문은 몇 편인가요?",
+      "type": "aggregation",
+      "timings": {
+        "route_strategy": 1.1499971151351929e-05,
+        "retrieve": 0.03692319989204407,
+        "grade": 3.3414698000997305,
+        "generate": 4.0906843999400735,
+        "verify": 2.800486981868744e-06
+      },
+      "rewrites": 0,
+      "rewrite_failed": false,
+      "pass": true,
+      "wall_sec": 7.48
+    },
+    {
+      "question": "이든티앤에스에서 근무한 기간은 얼마인가요?",
+      "type": "temporal",
+      "timings": {
+        "route_strategy": 1.5200115740299225e-05,
+        "retrieve": 0.028216499835252762,
+        "grade": 1.8145960001274943,
+        "generate": 1.8327401001006365,
+        "verify": 2.2007152438163757e-06
+      },
+      "rewrites": 0,
+      "rewrite_failed": false,
+      "pass": true,
+      "wall_sec": 3.68
+    },
+    {
+      "question": "STT 배포에 사용한 추론 서버는 무엇인가요?",
+      "type": "fact",
+      "timings": {
+        "route_strategy": 1.4699995517730713e-05,
+        "retrieve": 0.026293599978089333,
+        "grade": 1.6696937000378966,
+        "generate": 1.8427362004294991,
+        "verify": 2.4996697902679443e-06
+      },
+      "rewrites": 0,
+      "rewrite_failed": false,
+      "pass": true,
+      "wall_sec": 3.54
+    },
+    {
+      "question": "우수 논문상을 수상한 학회는 어디인가요?",
+      "type": "fact",
+      "timings": {
+        "route_strategy": 1.6099773347377777e-05,
+        "retrieve": 0.023237199522554874,
+        "grade": 3.0295299999415874,
+        "generate": 3.045062799938023,
+        "verify": 2.2007152438163757e-06
+      },
+      "rewrites": 0,
+      "rewrite_failed": false,
+      "pass": true,
+      "wall_sec": 6.1
+    },
+    {
+      "question": "Throughput은 최적화를 모두 마친 뒤 최종적으로 몇 rps가 됐나요?",
+      "type": "fact",
+      "timings": {
+        "route_strategy": 1.8999911844730377e-05,
+        "retrieve": 0.02749000024050474,
+        "grade": 2.1292356997728348,
+        "generate": 3.5493639996275306,
+        "verify": 2.400018274784088e-06
+      },
+      "rewrites": 0,
+      "rewrite_failed": false,
+      "pass": true,
+      "wall_sec": 5.71
+    },
+    {
+      "question": "KISTI에서 수행한 업무는 무엇인가요?",
+      "type": "fact",
+      "timings": {
+        "route_strategy": 1.5099532902240753e-05,
+        "retrieve": 0.02454479970037937,
+        "grade": 2.468057199381292,
+        "generate": 2.2559385001659393,
+        "verify": 1.7993152141571045e-06
+      },
+      "rewrites": 0,
+      "rewrite_failed": false,
+      "pass": true,
+      "wall_sec": 4.75
+    },
+    {
+      "question": "TTS 프로젝트 착수 배경에서 언급된 기존 시스템의 응답 시간은 몇 초였나요?",
+      "type": "refusal",
+      "timings": {
+        "route_strategy": 2.0300038158893585e-05,
+        "retrieve": 0.026775499805808067,
+        "grade": 2.1684408001601696,
+        "generate": 2.446409599855542,
+        "verify": 1.600012183189392e-06
+      },
+      "rewrites": 0,
+      "rewrite_failed": false,
+      "pass": true,
+      "wall_sec": 4.65
+    },
+    {
+      "question": "동시 처리 채널은 확장하기 전에 몇 개였나요?",
+      "type": "refusal",
+      "timings": {
+        "route_strategy": 9.300187230110168e-06,
+        "retrieve": 0.024055499583482742,
+        "grade": 3.5710879005491734,
+        "generate": 7.469881400465965,
+        "verify": 2.100132405757904e-06
+      },
+      "rewrites": 0,
+      "rewrite_failed": false,
+      "pass": false,
+      "wall_sec": 11.07
+    },
+    {
+      "question": "ITN 정규화 정확도는 개선되기 전에 몇 퍼센트였나요?",
+      "type": "trap",
+      "timings": {
+        "route_strategy": 1.4799647033214569e-05,
+        "retrieve": 0.031760900281369686,
+        "grade": 2.6978099001571536,
+        "generate": 3.6153673995286226,
+        "verify": 1.6996636986732483e-06
+      },
+      "rewrites": 0,
+      "rewrite_failed": false,
+      "pass": true,
+      "wall_sec": 6.35
+    },
+    {
+      "question": "Kubernetes를 도입하기 전에는 어떤 방식으로 배포하고 있었나요?",
+      "type": "trap",
+      "timings": {
+        "route_strategy": 1.019984483718872e-05,
+        "retrieve": 0.02635930012911558,
+        "grade": 2.6742520993575454,
+        "generate": 3.7144136000424623,
+        "verify": 2.50060111284256e-06
+      },
+      "rewrites": 0,
+      "rewrite_failed": false,
+      "pass": true,
+      "wall_sec": 6.42
+    },
+    {
+      "question": "STT 배포 프로젝트는 단독 개발이었나요, 팀 협업이었나요?",
+      "type": "trap",
+      "timings": {
+        "route_strategy": 1.6099773347377777e-05,
+        "retrieve": 0.027361400425434113,
+        "grade": 2.263410900719464,
+        "generate": 3.82785729970783,
+        "verify": 1.8998980522155762e-06
+      },
+      "rewrites": 0,
+      "rewrite_failed": false,
+      "pass": true,
+      "wall_sec": 6.12
+    },
+    {
+      "question": "인피닉에 입사하기 직전에 근무한 회사는 어디인가요?",
+      "type": "trap",
+      "timings": {
+        "route_strategy": 1.2200325727462769e-05,
+        "retrieve": 0.024924599565565586,
+        "grade": 2.4284880999475718,
+        "generate": 2.315928000025451,
+        "verify": 2.9001384973526e-06
+      },
+      "rewrites": 0,
+      "rewrite_failed": false,
+      "pass": false,
+      "wall_sec": 4.77
+    },
+    {
+      "question": "제1저자 논문 편수와 제2저자 논문 편수 중 더 많은 쪽은 몇 편인가요?",
+      "type": "comparison",
+      "timings": {
+        "route_strategy": 1.0699965059757233e-05,
+        "retrieve": 0.06309119984507561,
+        "grade": 3.759099300019443,
+        "rewrite": 0.9841221999377012,
+        "generate": 3.4950795993208885,
+        "verify": 1.7993152141571045e-06
+      },
+      "rewrites": 1,
+      "rewrite_failed": false,
+      "pass": true,
+      "wall_sec": 8.31
+    },
+    {
+      "question": "등록된 특허 건수와 2023년에 게재한 논문 편수 중 더 많은 쪽은 몇 편인가요?",
+      "type": "comparison",
+      "timings": {
+        "route_strategy": 6.799586117267609e-06,
+        "retrieve": 0.03482910059392452,
+        "grade": 2.4998312005773187,
+        "generate": 3.5628834003582597,
+        "verify": 2.100132405757904e-06
+      },
+      "rewrites": 0,
+      "rewrite_failed": false,
+      "pass": false,
+      "wall_sec": 6.1
+    },
+    {
+      "question": "세그멘테이션 연구를 지원한 정부 과제 번호는 무엇인가요?",
+      "type": "fact",
+      "timings": {
+        "route_strategy": 1.5700235962867737e-05,
+        "retrieve": 0.02653229981660843,
+        "grade": 2.1101051000878215,
+        "generate": 1.9743832992389798,
+        "verify": 2.4996697902679443e-06
+      },
+      "rewrites": 0,
+      "rewrite_failed": false,
+      "pass": false,
+      "wall_sec": 4.12
+    },
+    {
+      "question": "3D 시맨틱 세그멘테이션 연구에서 사용한 GPU는 무엇인가요?",
+      "type": "fact",
+      "timings": {
+        "route_strategy": 1.6300007700920105e-05,
+        "retrieve": 0.026163000613451004,
+        "grade": 2.2829466992989182,
+        "generate": 1.9297079993411899,
+        "verify": 1.80024653673172e-06
+      },
+      "rewrites": 0,
+      "rewrite_failed": false,
+      "pass": true,
+      "wall_sec": 4.24
+    },
+    {
+      "question": "센서 퓨전 모델 학습에 사용한 손실 함수는 무엇인가요?",
+      "type": "enumeration",
+      "timings": {
+        "route_strategy": 1.9399449229240417e-05,
+        "retrieve": 0.030331299640238285,
+        "grade": 3.063693200238049,
+        "generate": 6.0015787007287145,
+        "verify": 2.400018274784088e-06
+      },
+      "rewrites": 0,
+      "rewrite_failed": false,
+      "pass": true,
+      "wall_sec": 9.1
+    },
+    {
+      "question": "세그멘테이션 모델 구현에 사용한 딥러닝 프레임워크는 무엇인가요?",
+      "type": "fact",
+      "timings": {
+        "route_strategy": 1.819990575313568e-05,
+        "retrieve": 0.05884619988501072,
+        "grade": 2.452959499321878,
+        "rewrite": 0.7361594997346401,
+        "generate": 3.6812624000012875,
+        "verify": 2.400018274784088e-06
+      },
+      "rewrites": 1,
+      "rewrite_failed": false,
+      "pass": false,
+      "wall_sec": 6.94
+    },
+    {
+      "question": "석사 학위는 언제 취득했나요?",
+      "type": "temporal",
+      "timings": {
+        "route_strategy": 1.3399869203567505e-05,
+        "retrieve": 0.022981900721788406,
+        "grade": 2.2203038996085525,
+        "generate": 2.2993649998679757,
+        "verify": 1.7993152141571045e-06
+      },
+      "rewrites": 0,
+      "rewrite_failed": false,
+      "pass": true,
+      "wall_sec": 4.55
+    },
+    {
+      "question": "학사 학위는 언제 취득했나요?",
+      "type": "temporal",
+      "timings": {
+        "route_strategy": 1.3399869203567505e-05,
+        "retrieve": 0.024956700392067432,
+        "grade": 2.2251421995460987,
+        "generate": 2.405731899663806,
+        "verify": 2.1997839212417603e-06
+      },
+      "rewrites": 0,
+      "rewrite_failed": false,
+      "pass": true,
+      "wall_sec": 4.66
+    },
+    {
+      "question": "리눅스마스터 자격증은 몇 년도에 취득했나요?",
+      "type": "temporal",
+      "timings": {
+        "route_strategy": 1.639965921640396e-05,
+        "retrieve": 0.027809100225567818,
+        "grade": 1.8006195994094014,
+        "generate": 2.0669034998863935,
+        "verify": 2.7995556592941284e-06
+      },
+      "rewrites": 0,
+      "rewrite_failed": false,
+      "pass": true,
+      "wall_sec": 3.9
+    },
+    {
+      "question": "텍스트 요약 프로젝트는 언제 시작했나요?",
+      "type": "temporal",
+      "timings": {
+        "route_strategy": 1.4799647033214569e-05,
+        "retrieve": 0.020967699587345123,
+        "grade": 1.8602301999926567,
+        "generate": 1.9151093997061253,
+        "verify": 2.50060111284256e-06
+      },
+      "rewrites": 0,
+      "rewrite_failed": false,
+      "pass": true,
+      "wall_sec": 3.8
+    },
+    {
+      "question": "KISTI에서는 언제부터 언제까지 일했나요?",
+      "type": "temporal",
+      "timings": {
+        "route_strategy": 1.2800097465515137e-05,
+        "retrieve": 0.018899699673056602,
+        "grade": 1.8146415995433927,
+        "generate": 2.2372301006689668,
+        "verify": 1.5990808606147766e-06
+      },
+      "rewrites": 0,
+      "rewrite_failed": false,
+      "pass": true,
+      "wall_sec": 4.08
+    },
+    {
+      "question": "Data Analytics Semi-Professional 자격증은 몇 년도에 취득했나요?",
+      "type": "temporal",
+      "timings": {
+        "route_strategy": 1.309998333454132e-05,
+        "retrieve": 0.02392879966646433,
+        "grade": 1.81367679964751,
+        "generate": 1.736910100094974,
+        "verify": 2.600252628326416e-06
+      },
+      "rewrites": 0,
+      "rewrite_failed": false,
+      "pass": true,
+      "wall_sec": 3.58
+    },
+    {
+      "question": "한국정보기술학회에 게재한 논문은 몇 편인가요?",
+      "type": "aggregation",
+      "timings": {
+        "route_strategy": 1.1699274182319641e-05,
+        "retrieve": 0.028180699795484543,
+        "grade": 3.9364485004916787,
+        "generate": 6.281162700615823,
+        "verify": 2.400018274784088e-06
+      },
+      "rewrites": 0,
+      "rewrite_failed": false,
+      "pass": true,
+      "wall_sec": 10.25
+    },
+    {
+      "question": "손실 함수 절제 실험에서 비교한 조합은 몇 가지인가요?",
+      "type": "aggregation",
+      "timings": {
+        "route_strategy": 1.7600134015083313e-05,
+        "retrieve": 0.030109699815511703,
+        "grade": 4.296173699200153,
+        "generate": 5.873980199918151,
+        "verify": 1.600012183189392e-06
+      },
+      "rewrites": 0,
+      "rewrite_failed": false,
+      "pass": true,
+      "wall_sec": 10.21
+    },
+    {
+      "question": "스마트미디어학회에 게재한 논문은 몇 편인가요?",
+      "type": "aggregation",
+      "timings": {
+        "route_strategy": 7.200054824352264e-06,
+        "retrieve": 0.020724699832499027,
+        "grade": 3.5051089003682137,
+        "generate": 4.551701799966395,
+        "verify": 2.50060111284256e-06
+      },
+      "rewrites": 0,
+      "rewrite_failed": false,
+      "pass": true,
+      "wall_sec": 8.08
+    },
+    {
+      "question": "국제 학술대회에 게재한 논문은 몇 편인가요?",
+      "type": "aggregation",
+      "timings": {
+        "route_strategy": 1.0799616575241089e-05,
+        "retrieve": 0.025241700001060963,
+        "grade": 3.02920910064131,
+        "generate": 3.642549500800669,
+        "verify": 2.100132405757904e-06
+      },
+      "rewrites": 0,
+      "rewrite_failed": false,
+      "pass": true,
+      "wall_sec": 6.7
+    },
+    {
+      "question": "우수논문상은 몇 회 수상했나요?",
+      "type": "aggregation",
+      "timings": {
+        "route_strategy": 1.2299977242946625e-05,
+        "retrieve": 0.0190506000071764,
+        "grade": 2.8622215995565057,
+        "generate": 3.6925365002825856,
+        "verify": 2.400018274784088e-06
+      },
+      "rewrites": 0,
+      "rewrite_failed": false,
+      "pass": true,
+      "wall_sec": 6.58
+    },
+    {
+      "question": "2022년에 게재한 논문은 몇 편인가요?",
+      "type": "aggregation",
+      "timings": {
+        "route_strategy": 1.0400079190731049e-05,
+        "retrieve": 0.02258259989321232,
+        "grade": 4.028941299766302,
+        "generate": 5.556544799357653,
+        "verify": 1.8998980522155762e-06
+      },
+      "rewrites": 0,
+      "rewrite_failed": false,
+      "pass": true,
+      "wall_sec": 9.61
+    },
+    {
+      "question": "큐헷지와 이든티앤에스 중 더 오래 근무한 회사의 근무 기간은 얼마인가요?",
+      "type": "comparison",
+      "timings": {
+        "route_strategy": 5.600042641162872e-06,
+        "retrieve": 0.02297390066087246,
+        "grade": 1.6885337000712752,
+        "generate": 3.4315329995006323,
+        "verify": 1.5003606677055359e-06
+      },
+      "rewrites": 0,
+      "rewrite_failed": false,
+      "pass": true,
+      "wall_sec": 5.15
+    },
+    {
+      "question": "석사와 학사 중 먼저 취득한 학위의 취득 시기는 언제인가요?",
+      "type": "comparison",
+      "timings": {
+        "route_strategy": 7.299706339836121e-06,
+        "retrieve": 0.02217249944806099,
+        "grade": 2.288332600146532,
+        "generate": 3.3101382004097104,
+        "verify": 1.1799857020378113e-05
+      },
+      "rewrites": 0,
+      "rewrite_failed": false,
+      "pass": true,
+      "wall_sec": 5.62
+    },
+    {
+      "question": "첫 회사 입사와 첫 논문 게재 중 먼저 있었던 일의 시점은 언제인가요?",
+      "type": "comparison",
+      "timings": {
+        "route_strategy": 7.899478077888489e-06,
+        "retrieve": 0.07421169988811016,
+        "grade": 2.813921599648893,
+        "rewrite": 0.8257794994860888,
+        "generate": 4.254538900218904,
+        "verify": 2.600252628326416e-06
+      },
+      "rewrites": 1,
+      "rewrite_failed": false,
+      "pass": false,
+      "wall_sec": 7.98
+    },
+    {
+      "question": "첫 특허 등록과 우수 논문상 수상 중 먼저 있었던 일의 시점은 언제인가요?",
+      "type": "comparison",
+      "timings": {
+        "route_strategy": 9.09995287656784e-06,
+        "retrieve": 0.03357690013945103,
+        "grade": 3.137071399949491,
+        "generate": 4.297410300001502,
+        "verify": 2.400018274784088e-06
+      },
+      "rewrites": 0,
+      "rewrite_failed": false,
+      "pass": true,
+      "wall_sec": 7.47
+    },
+    {
+      "question": "Dice loss와 Focal loss 중 단독 사용 시 2D MIoU가 더 높은 쪽의 수치는 얼마인가요?",
+      "type": "comparison",
+      "timings": {
+        "route_strategy": 2.1799467504024506e-05,
+        "retrieve": 0.04021739959716797,
+        "grade": 2.3043949995189905,
+        "generate": 2.4696489004418254,
+        "verify": 2.000480890274048e-06
+      },
+      "rewrites": 0,
+      "rewrite_failed": false,
+      "pass": true,
+      "wall_sec": 4.82
+    },
+    {
+      "question": "텍스트 요약에 사용한 모델들은 무엇인가요?",
+      "type": "enumeration",
+      "timings": {
+        "route_strategy": 1.0600313544273376e-05,
+        "retrieve": 0.026724900119006634,
+        "grade": 2.345595500431955,
+        "generate": 2.796063399873674,
+        "verify": 1.9995495676994324e-06
+      },
+      "rewrites": 0,
+      "rewrite_failed": false,
+      "pass": true,
+      "wall_sec": 5.17
+    },
+    {
+      "question": "센서 퓨전 절제 실험에서 비교한 융합 방식들은 무엇인가요?",
+      "type": "enumeration",
+      "timings": {
+        "route_strategy": 2.2100284695625305e-05,
+        "retrieve": 0.037718599662184715,
+        "grade": 2.3882615994662046,
+        "generate": 2.714479099959135,
+        "verify": 2.300366759300232e-06
+      },
+      "rewrites": 0,
+      "rewrite_failed": false,
+      "pass": true,
+      "wall_sec": 5.15
+    },
+    {
+      "question": "사내 회의록 STT의 처리 방식 두 가지는 무엇인가요?",
+      "type": "enumeration",
+      "timings": {
+        "route_strategy": 1.670047640800476e-05,
+        "retrieve": 0.04628259968012571,
+        "grade": 3.621232599951327,
+        "generate": 3.424751900136471,
+        "verify": 1.80024653673172e-06
+      },
+      "rewrites": 0,
+      "rewrite_failed": false,
+      "pass": true,
+      "wall_sec": 7.1
+    },
+    {
+      "question": "TTS 프로젝트의 기능 확장으로 구현한 기능들을 알려주세요.",
+      "type": "enumeration",
+      "timings": {
+        "route_strategy": 1.0799616575241089e-05,
+        "retrieve": 0.027254600077867508,
+        "grade": 3.073194299824536,
+        "generate": 7.049394800327718,
+        "verify": 3.0994415283203125e-06
+      },
+      "rewrites": 0,
+      "rewrite_failed": false,
+      "pass": false,
+      "wall_sec": 10.15
+    },
+    {
+      "question": "제2저자로 참여한 논문의 제목은 무엇인가요?",
+      "type": "trap",
+      "timings": {
+        "route_strategy": 1.71000137925148e-05,
+        "retrieve": 0.05798240005970001,
+        "grade": 2.5013009002432227,
+        "rewrite": 0.4940253999084234,
+        "generate": 2.875740099698305,
+        "verify": 1.8998980522155762e-06
+      },
+      "rewrites": 1,
+      "rewrite_failed": false,
+      "pass": true,
+      "wall_sec": 5.94
+    },
+    {
+      "question": "스트리밍 API 구버전(deprecated) 엔드포인트의 TTFB는 몇 ms였나요?",
+      "type": "trap",
+      "timings": {
+        "route_strategy": 1.639965921640396e-05,
+        "retrieve": 0.028169499710202217,
+        "grade": 2.2989555997774005,
+        "generate": 2.5577824003994465,
+        "verify": 2.4996697902679443e-06
+      },
+      "rewrites": 0,
+      "rewrite_failed": false,
+      "pass": true,
+      "wall_sec": 4.89
+    },
+    {
+      "question": "이윤선의 TOEIC 점수는 몇 점인가요?",
+      "type": "refusal",
+      "timings": {
+        "route_strategy": 1.4999881386756897e-05,
+        "retrieve": 0.07691890001296997,
+        "grade": 2.5595605997368693,
+        "rewrite": 0.46339720021933317,
+        "generate": 1.836289900355041,
+        "verify": 2.2994354367256165e-06
+      },
+      "rewrites": 1,
+      "rewrite_failed": false,
+      "pass": true,
+      "wall_sec": 4.94
+    },
+    {
+      "question": "이윤선이 박사 학위를 받은 대학은 어디인가요?",
+      "type": "refusal",
+      "timings": {
+        "route_strategy": 2.0800158381462097e-05,
+        "retrieve": 0.02628459967672825,
+        "grade": 2.4082402996718884,
+        "generate": 2.1974905002862215,
+        "verify": 2.4996697902679443e-06
+      },
+      "rewrites": 0,
+      "rewrite_failed": false,
+      "pass": true,
+      "wall_sec": 4.64
+    },
+    {
+      "question": "Supertonic 엔진은 몇 개 언어를 지원하나요?",
+      "type": "fact",
+      "timings": {
+        "route_strategy": 1.7599202692508698e-05,
+        "retrieve": 0.025501800701022148,
+        "grade": 1.6105734994634986,
+        "generate": 3.503253299742937,
+        "verify": 2.5993213057518005e-06
+      },
+      "rewrites": 0,
+      "rewrite_failed": false,
+      "pass": true,
+      "wall_sec": 5.15
+    },
+    {
+      "question": "API 키 확인 결과는 Redis에 몇 초 동안 캐싱되나요?",
+      "type": "fact",
+      "timings": {
+        "route_strategy": 1.639965921640396e-05,
+        "retrieve": 0.03195259999483824,
+        "grade": 1.9411899000406265,
+        "generate": 2.0938633996993303,
+        "verify": 2.100132405757904e-06
+      },
+      "rewrites": 0,
+      "rewrite_failed": false,
+      "pass": true,
+      "wall_sec": 4.07
+    },
+    {
+      "question": "WebSocket heartbeat는 몇 초마다 오나요?",
+      "type": "fact",
+      "timings": {
+        "route_strategy": 1.4800578355789185e-05,
+        "retrieve": 0.026565300300717354,
+        "grade": 1.5304741002619267,
+        "generate": 1.9078878005966544,
+        "verify": 2.50060111284256e-06
+      },
+      "rewrites": 0,
+      "rewrite_failed": false,
+      "pass": true,
+      "wall_sec": 3.47
+    },
+    {
+      "question": "재생 시작 시 팝음을 막는 앞쪽 무음 패딩은 몇 ms인가요?",
+      "type": "fact",
+      "timings": {
+        "route_strategy": 1.4499761164188385e-05,
+        "retrieve": 0.031115399673581123,
+        "grade": 2.4680532002821565,
+        "generate": 3.9671579003334045,
+        "verify": 1.9995495676994324e-06
+      },
+      "rewrites": 0,
+      "rewrite_failed": false,
+      "pass": true,
+      "wall_sec": 6.47
+    },
+    {
+      "question": "ITN은 몇 개 도메인을 지원하나요?",
+      "type": "aggregation",
+      "timings": {
+        "route_strategy": 1.3600103557109833e-05,
+        "retrieve": 0.02555689960718155,
+        "grade": 2.350122299976647,
+        "generate": 3.518521999940276,
+        "verify": 1.6996636986732483e-06
+      },
+      "rewrites": 0,
+      "rewrite_failed": false,
+      "pass": true,
+      "wall_sec": 5.9
+    },
+    {
+      "question": "ITN 골든 회귀 테스트는 몇 개 케이스인가요?",
+      "type": "aggregation",
+      "timings": {
+        "route_strategy": 1.1700205504894257e-05,
+        "retrieve": 0.028021300211548805,
+        "grade": 3.253368199802935,
+        "generate": 3.5232640998438,
+        "verify": 1.6996636986732483e-06
+      },
+      "rewrites": 0,
+      "rewrite_failed": false,
+      "pass": true,
+      "wall_sec": 6.81
+    },
+    {
+      "question": "TTS 시스템이 사용하는 두 합성 엔진은 무엇인가요?",
+      "type": "enumeration",
+      "timings": {
+        "route_strategy": 9.600073099136353e-06,
+        "retrieve": 0.02368109952658415,
+        "grade": 2.3347593005746603,
+        "generate": 3.0663351994007826,
+        "verify": 2.400018274784088e-06
+      },
+      "rewrites": 0,
+      "rewrite_failed": false,
+      "pass": true,
+      "wall_sec": 5.43
+    },
+    {
+      "question": "ICL 음성 복제에는 몇 초 분량의 샘플이 필요한가요?",
+      "type": "fact",
+      "timings": {
+        "route_strategy": 1.670047640800476e-05,
+        "retrieve": 0.02602470014244318,
+        "grade": 2.665681299753487,
+        "generate": 1.8840700006112456,
+        "verify": 2.100132405757904e-06
+      },
+      "rewrites": 0,
+      "rewrite_failed": false,
+      "pass": true,
+      "wall_sec": 4.58
+    },
+    {
+      "question": "오류 코드의 의미를 바꿀 때 몇 개월 전에 공지하나요?",
+      "type": "temporal",
+      "timings": {
+        "route_strategy": 1.5399418771266937e-05,
+        "retrieve": 0.02561239991337061,
+        "grade": 1.599550999701023,
+        "generate": 1.8786114994436502,
+        "verify": 1.4007091522216797e-06
+      },
+      "rewrites": 0,
+      "rewrite_failed": false,
+      "pass": true,
+      "wall_sec": 3.51
+    },
+    {
+      "question": "언어 감지에 사용하는 라이브러리는 무엇인가요?",
+      "type": "fact",
+      "timings": {
+        "route_strategy": 8.299946784973145e-06,
+        "retrieve": 0.0194772994145751,
+        "grade": 2.7820418002083898,
+        "generate": 2.807166500017047,
+        "verify": 1.4994293451309204e-06
+      },
+      "rewrites": 0,
+      "rewrite_failed": false,
+      "pass": true,
+      "wall_sec": 5.61
+    },
+    {
+      "question": "자동 언어 감지의 디바운스 시간은 몇 ms인가요?",
+      "type": "fact",
+      "timings": {
+        "route_strategy": 8.900649845600128e-06,
+        "retrieve": 0.025579200126230717,
+        "grade": 2.705061700195074,
+        "generate": 2.5670130997896194,
+        "verify": 1.5003606677055359e-06
+      },
+      "rewrites": 0,
+      "rewrite_failed": false,
+      "pass": true,
+      "wall_sec": 5.3
+    },
+    {
+      "question": "IP별 요청 수 카운터는 Redis에서 얼마 동안 유지되나요?",
+      "type": "fact",
+      "timings": {
+        "route_strategy": 9.300187230110168e-06,
+        "retrieve": 0.02185470052063465,
+        "grade": 1.705872300080955,
+        "generate": 1.9235971998423338,
+        "verify": 1.5003606677055359e-06
+      },
+      "rewrites": 0,
+      "rewrite_failed": false,
+      "pass": true,
+      "wall_sec": 3.65
+    },
+    {
+      "question": "TTS 서비스의 월 구독 요금은 얼마인가요?",
+      "type": "refusal",
+      "timings": {
+        "route_strategy": 8.199363946914673e-06,
+        "retrieve": 0.038964198902249336,
+        "grade": 2.33053719997406,
+        "rewrite": 0.3932592999190092,
+        "generate": 1.801918599754572,
+        "verify": 1.5003606677055359e-06
+      },
+      "rewrites": 1,
+      "rewrite_failed": false,
+      "pass": true,
+      "wall_sec": 4.57
+    },
+    {
+      "question": "배치 합성 요청은 어떤 HTTP 엔드포인트로 보내나요?",
+      "type": "fact",
+      "timings": {
+        "route_strategy": 1.0100193321704865e-05,
+        "retrieve": 0.02028520032763481,
+        "grade": 1.7606701999902725,
+        "generate": 2.1522926008328795,
+        "verify": 1.600012183189392e-06
+      },
+      "rewrites": 0,
+      "rewrite_failed": false,
+      "pass": true,
+      "wall_sec": 3.94
+    },
+    {
+      "question": "합성 API가 제공하는 세 가지 전송 방식은 무엇인가요?",
+      "type": "enumeration",
+      "timings": {
+        "route_strategy": 1.71000137925148e-05,
+        "retrieve": 0.04355870094150305,
+        "grade": 3.5831295996904373,
+        "rewrite": 0.5853078998625278,
+        "generate": 3.905759399756789,
+        "verify": 1.7993152141571045e-06
+      },
+      "rewrites": 1,
+      "rewrite_failed": false,
+      "pass": false,
+      "wall_sec": 8.12
+    },
+    {
+      "question": "파이썬 SDK는 어느 저장소에 배포하나요?",
+      "type": "fact",
+      "timings": {
+        "route_strategy": 1.0600313544273376e-05,
+        "retrieve": 0.022252299822866917,
+        "grade": 1.8838757006451488,
+        "generate": 2.8189008999615908,
+        "verify": 1.4994293451309204e-06
+      },
+      "rewrites": 0,
+      "rewrite_failed": false,
+      "pass": true,
+      "wall_sec": 4.73
+    },
+    {
+      "question": "SDK의 현재 라이선스 표기는 무엇인가요?",
+      "type": "fact",
+      "timings": {
+        "route_strategy": 1.589953899383545e-05,
+        "retrieve": 0.02112219948321581,
+        "grade": 1.8704853998497128,
+        "generate": 1.9073133999481797,
+        "verify": 2.1997839212417603e-06
+      },
+      "rewrites": 0,
+      "rewrite_failed": false,
+      "pass": true,
+      "wall_sec": 3.8
+    },
+    {
+      "question": "배포 전 테스트에서 롱런은 몇 분으로 도나요?",
+      "type": "fact",
+      "timings": {
+        "route_strategy": 1.3199634850025177e-05,
+        "retrieve": 0.021022100001573563,
+        "grade": 1.8625321993604302,
+        "generate": 2.3499795999377966,
+        "verify": 1.600012183189392e-06
+      },
+      "rewrites": 0,
+      "rewrite_failed": false,
+      "pass": true,
+      "wall_sec": 4.24
+    },
+    {
+      "question": "콜센터 부하 테스트는 상담원 몇 명으로 도나요?",
+      "type": "fact",
+      "timings": {
+        "route_strategy": 1.4699995517730713e-05,
+        "retrieve": 0.054992600344121456,
+        "grade": 2.5799131002277136,
+        "rewrite": 0.5958553999662399,
+        "generate": 2.47857220005244,
+        "verify": 1.9995495676994324e-06
+      },
+      "rewrites": 1,
+      "rewrite_failed": false,
+      "pass": true,
+      "wall_sec": 5.72
+    },
+    {
+      "question": "성능 안정성 판정을 고친 커밋 해시는 무엇인가요?",
+      "type": "fact",
+      "timings": {
+        "route_strategy": 1.2800097465515137e-05,
+        "retrieve": 0.02157319989055395,
+        "grade": 2.2103187004104257,
+        "generate": 1.9458966003730893,
+        "verify": 1.600012183189392e-06
+      },
+      "rewrites": 0,
+      "rewrite_failed": false,
+      "pass": true,
+      "wall_sec": 4.18
+    },
+    {
+      "question": "기존 REGRESSION 판정의 P95 임계는 몇 초였나요?",
+      "type": "fact",
+      "timings": {
+        "route_strategy": 1.1499971151351929e-05,
+        "retrieve": 0.028866800479590893,
+        "grade": 2.0699819000437856,
+        "generate": 2.48639199975878,
+        "verify": 2.50060111284256e-06
+      },
+      "rewrites": 0,
+      "rewrite_failed": false,
+      "pass": true,
+      "wall_sec": 4.59
+    },
+    {
+      "question": "1차 실 트래픽 실측은 몇 건의 요청이었나요?",
+      "type": "aggregation",
+      "timings": {
+        "route_strategy": 8.00006091594696e-06,
+        "retrieve": 0.03000430017709732,
+        "grade": 2.4552851002663374,
+        "generate": 2.641391299664974,
+        "verify": 1.5003606677055359e-06
+      },
+      "rewrites": 0,
+      "rewrite_failed": false,
+      "pass": true,
+      "wall_sec": 5.13
+    },
+    {
+      "question": "1차 실 트래픽 실측의 Poisson 도착 간격은 얼마인가요?",
+      "type": "fact",
+      "timings": {
+        "route_strategy": 9.199604392051697e-06,
+        "retrieve": 0.025514899753034115,
+        "grade": 2.5036410996690392,
+        "generate": 2.6460827998816967,
+        "verify": 1.6996636986732483e-06
+      },
+      "rewrites": 0,
+      "rewrite_failed": false,
+      "pass": true,
+      "wall_sec": 5.18
+    },
+    {
+      "question": "1차 실 트래픽 실측의 warmup은 몇 분인가요?",
+      "type": "temporal",
+      "timings": {
+        "route_strategy": 9.399838745594025e-06,
+        "retrieve": 0.021336100064218044,
+        "grade": 2.2044300008565187,
+        "generate": 2.234553499147296,
+        "verify": 1.6996636986732483e-06
+      },
+      "rewrites": 0,
+      "rewrite_failed": false,
+      "pass": true,
+      "wall_sec": 4.46
+    },
+    {
+      "question": "vLLM과 Supertonic 중 더 많은 언어를 지원하는 엔진은 몇 개 언어를 지원하나요?",
+      "type": "comparison",
+      "timings": {
+        "route_strategy": 6.90016895532608e-06,
+        "retrieve": 0.022657199762761593,
+        "grade": 1.7120650000870228,
+        "generate": 4.0158883994445205,
+        "verify": 1.8998980522155762e-06
+      },
+      "rewrites": 0,
+      "rewrite_failed": false,
+      "pass": true,
+      "wall_sec": 5.75
+    },
+    {
+      "question": "무음 패딩은 앞과 뒤 중 어느 쪽이 더 긴가요? 몇 ms인가요?",
+      "type": "comparison",
+      "timings": {
+        "route_strategy": 6.50063157081604e-06,
+        "retrieve": 0.019566000439226627,
+        "grade": 2.293615600094199,
+        "generate": 4.312157100066543,
+        "verify": 1.8998980522155762e-06
+      },
+      "rewrites": 0,
+      "rewrite_failed": false,
+      "pass": false,
+      "wall_sec": 6.63
+    },
+    {
+      "question": "vLLM 전용 언어와 Supertonic 전용 언어 중 수가 적은 쪽은 몇 개인가요?",
+      "type": "comparison",
+      "timings": {
+        "route_strategy": 1.7999671399593353e-05,
+        "retrieve": 0.0229886993765831,
+        "grade": 1.8123322995379567,
+        "generate": 2.445664900355041,
+        "verify": 1.6996636986732483e-06
+      },
+      "rewrites": 0,
+      "rewrite_failed": false,
+      "pass": true,
+      "wall_sec": 4.29
+    },
+    {
+      "question": "앞쪽 무음 패딩은 단축되기 전에 몇 ms였나요?",
+      "type": "trap",
+      "timings": {
+        "route_strategy": 9.000301361083984e-06,
+        "retrieve": 0.020698100328445435,
+        "grade": 2.477763100527227,
+        "generate": 2.748355000279844,
+        "verify": 1.600012183189392e-06
+      },
+      "rewrites": 0,
+      "rewrite_failed": false,
+      "pass": true,
+      "wall_sec": 5.25
+    },
+    {
+      "question": "뒤쪽 무음 패딩은 단축되기 전에 몇 ms였나요?",
+      "type": "trap",
+      "timings": {
+        "route_strategy": 9.300187230110168e-06,
+        "retrieve": 0.02484830003231764,
+        "grade": 2.1722711995244026,
+        "generate": 2.3746806997805834,
+        "verify": 2.400018274784088e-06
+      },
+      "rewrites": 0,
+      "rewrite_failed": false,
+      "pass": true,
+      "wall_sec": 4.58
+    },
+    {
+      "question": "EOS 콜론을 3개 쓰면 어떤 문제가 생기나요?",
+      "type": "trap",
+      "timings": {
+        "route_strategy": 1.0600313544273376e-05,
+        "retrieve": 0.02423689980059862,
+        "grade": 2.014557500369847,
+        "generate": 2.6951791997998953,
+        "verify": 2.9001384973526e-06
+      },
+      "rewrites": 0,
+      "rewrite_failed": false,
+      "pass": true,
+      "wall_sec": 4.74
+    },
+    {
+      "question": "ITN 골든 회귀 테스트는 몇 개 카테고리인가요?",
+      "type": "aggregation",
+      "timings": {
+        "route_strategy": 1.5799887478351593e-05,
+        "retrieve": 0.027975299395620823,
+        "grade": 2.118976100347936,
+        "generate": 2.033161100000143,
+        "verify": 2.400018274784088e-06
+      },
+      "rewrites": 0,
+      "rewrite_failed": false,
+      "pass": true,
+      "wall_sec": 4.18
+    },
+    {
+      "question": "캐시 히트 시 TTFB는 몇 ms 미만인가요?",
+      "type": "fact",
+      "timings": {
+        "route_strategy": 1.3499520719051361e-05,
+        "retrieve": 0.018263700418174267,
+        "grade": 2.321033500134945,
+        "generate": 2.1221255995333195,
+        "verify": 1.9995495676994324e-06
+      },
+      "rewrites": 0,
+      "rewrite_failed": false,
+      "pass": true,
+      "wall_sec": 4.47
+    },
+    {
+      "question": "관리자 UI 편집이 워커에 반영될 때의 폴백 TTL은 얼마인가요?",
+      "type": "fact",
+      "timings": {
+        "route_strategy": 2.079922705888748e-05,
+        "retrieve": 0.021539799869060516,
+        "grade": 2.1291324999183416,
+        "generate": 3.8178917998448014,
+        "verify": 1.80024653673172e-06
+      },
+      "rewrites": 0,
+      "rewrite_failed": false,
+      "pass": true,
+      "wall_sec": 5.97
+    },
+    {
+      "question": "JWT 토큰의 기본 만료 시간은 얼마인가요?",
+      "type": "fact",
+      "timings": {
+        "route_strategy": 9.600073099136353e-06,
+        "retrieve": 0.019614900462329388,
+        "grade": 2.9511866001412272,
+        "generate": 3.555098899640143,
+        "verify": 1.600012183189392e-06
+      },
+      "rewrites": 0,
+      "rewrite_failed": false,
+      "pass": true,
+      "wall_sec": 6.53
+    },
+    {
+      "question": "Supertonic 내장 남성 프리셋은 몇 종인가요?",
+      "type": "aggregation",
+      "timings": {
+        "route_strategy": 1.0400079190731049e-05,
+        "retrieve": 0.022142600268125534,
+        "grade": 2.548641899600625,
+        "generate": 5.41397610027343,
+        "verify": 1.4994293451309204e-06
+      },
+      "rewrites": 0,
+      "rewrite_failed": false,
+      "pass": true,
+      "wall_sec": 7.99
+    },
+    {
+      "question": "ITN 변환의 최종 단계에서 제거하는 문자는 무엇인가요?",
+      "type": "fact",
+      "timings": {
+        "route_strategy": 9.80030745267868e-06,
+        "retrieve": 0.01923810038715601,
+        "grade": 3.3303449992090464,
+        "generate": 5.547151199541986,
+        "verify": 2.2994354367256165e-06
+      },
+      "rewrites": 0,
+      "rewrite_failed": false,
+      "pass": true,
+      "wall_sec": 8.9
+    },
+    {
+      "question": "성능 안정성 판정 기준은 언제 정리된 문서인가요?",
+      "type": "temporal",
+      "timings": {
+        "route_strategy": 8.500181138515472e-06,
+        "retrieve": 0.01963259931653738,
+        "grade": 3.141529300250113,
+        "generate": 4.154587600380182,
+        "verify": 3.5995617508888245e-06
+      },
+      "rewrites": 0,
+      "rewrite_failed": false,
+      "pass": true,
+      "wall_sec": 7.32
+    },
+    {
+      "question": "전술 포메이션 4-4-2는 어떻게 읽나요?",
+      "type": "fact",
+      "timings": {
+        "route_strategy": 9.80030745267868e-06,
+        "retrieve": 0.021042600274086,
+        "grade": 3.6903368001803756,
+        "generate": 6.087000799365342,
+        "verify": 1.5003606677055359e-06
+      },
+      "rewrites": 0,
+      "rewrite_failed": false,
+      "pass": true,
+      "wall_sec": 9.8
+    },
+    {
+      "question": "TTS 서비스의 SLA 위반 시 보상 규정은 무엇인가요?",
+      "type": "refusal",
+      "timings": {
+        "route_strategy": 8.500181138515472e-06,
+        "retrieve": 0.039788699708878994,
+        "grade": 2.8565522003918886,
+        "rewrite": 0.6772908996790648,
+        "generate": 3.3446538001298904,
+        "verify": 1.600012183189392e-06
+      },
+      "rewrites": 1,
+      "rewrite_failed": false,
+      "pass": true,
+      "wall_sec": 6.92
+    },
+    {
+      "question": "TTS 엔진 라이선스의 연간 갱신 비용은 얼마인가요?",
+      "type": "refusal",
+      "timings": {
+        "route_strategy": 8.7004154920578e-06,
+        "retrieve": 0.0383675005286932,
+        "grade": 4.049376900307834,
+        "rewrite": 0.734531999565661,
+        "generate": 2.6558505995199084,
+        "verify": 1.600012183189392e-06
+      },
+      "rewrites": 1,
+      "rewrite_failed": false,
+      "pass": true,
+      "wall_sec": 7.48
+    },
+    {
+      "question": "TTS 프로젝트에서 TTFB를 얼마나 개선했나요?",
+      "type": "fact",
+      "timings": {
+        "route_strategy": 9.09995287656784e-06,
+        "retrieve": 0.016484000720083714,
+        "grade": 2.725014599971473,
+        "generate": 8.865735999308527,
+        "verify": 1.8998980522155762e-06
+      },
+      "rewrites": 0,
+      "rewrite_failed": false,
+      "pass": false,
+      "wall_sec": 11.61
+    },
+    {
+      "question": "스트리밍 오디오의 팝 노이즈 문제를 어떻게 해결했나요?",
+      "type": "fact",
+      "timings": {
+        "route_strategy": 1.050066202878952e-05,
+        "retrieve": 0.01947310008108616,
+        "grade": 3.4912467002868652,
+        "generate": 5.3911643996834755,
+        "verify": 1.5003606677055359e-06
+      },
+      "rewrites": 0,
+      "rewrite_failed": false,
+      "pass": true,
+      "wall_sec": 8.9
+    },
+    {
+      "question": "이윤선의 제1저자 논문은 몇 편인가요?",
+      "type": "aggregation",
+      "timings": {
+        "route_strategy": 6.400048732757568e-06,
+        "retrieve": 0.019704800099134445,
+        "grade": 3.1159581001847982,
+        "generate": 11.079548300243914,
+        "verify": 1.5003606677055359e-06
+      },
+      "rewrites": 0,
+      "rewrite_failed": false,
+      "pass": true,
+      "wall_sec": 14.22
+    },
+    {
+      "question": "등록된 특허 번호를 알려주세요.",
+      "type": "fact",
+      "timings": {
+        "route_strategy": 1.7399899661540985e-05,
+        "retrieve": 0.01947419997304678,
+        "grade": 1.497676300816238,
+        "generate": 2.101553300395608,
+        "verify": 1.7005950212478638e-06
+      },
+      "rewrites": 0,
+      "rewrite_failed": false,
+      "pass": true,
+      "wall_sec": 3.62
+    },
+    {
+      "question": "Kubernetes 인프라 구축에 어떤 CI/CD 도구를 사용했나요?",
+      "type": "enumeration",
+      "timings": {
+        "route_strategy": 9.499490261077881e-06,
+        "retrieve": 0.0190377002581954,
+        "grade": 1.6180229997262359,
+        "generate": 1.7521572997793555,
+        "verify": 1.7005950212478638e-06
+      },
+      "rewrites": 0,
+      "rewrite_failed": false,
+      "pass": true,
+      "wall_sec": 3.39
+    },
+    {
+      "question": "우수 논문상을 받은 논문 제목은?",
+      "type": "fact",
+      "timings": {
+        "route_strategy": 7.700175046920776e-06,
+        "retrieve": 0.017866200767457485,
+        "grade": 2.941723200492561,
+        "generate": 3.084704900160432,
+        "verify": 2.9997900128364563e-06
+      },
+      "rewrites": 0,
+      "rewrite_failed": false,
+      "pass": true,
+      "wall_sec": 6.05
+    },
+    {
+      "question": "TTS 시스템의 동시 처리 채널은 몇 개로 확장했나요?",
+      "type": "refusal",
+      "timings": {
+        "route_strategy": 1.2599863111972809e-05,
+        "retrieve": 0.020210999995470047,
+        "grade": 2.501835899427533,
+        "generate": 2.360564099624753,
+        "verify": 1.5003606677055359e-06
+      },
+      "rewrites": 0,
+      "rewrite_failed": false,
+      "pass": true,
+      "wall_sec": 4.89
+    },
+    {
+      "question": "화자 분할에는 어떤 모델을 사용했나요?",
+      "type": "fact",
+      "timings": {
+        "route_strategy": 8.7004154920578e-06,
+        "retrieve": 0.019662699662148952,
+        "grade": 2.2379016000777483,
+        "generate": 4.358679700642824,
+        "verify": 1.7993152141571045e-06
+      },
+      "rewrites": 0,
+      "rewrite_failed": false,
+      "pass": true,
+      "wall_sec": 6.62
+    },
+    {
+      "question": "웹소켓 세션 탈취 문제는 어떻게 방어했나요?",
+      "type": "fact",
+      "timings": {
+        "route_strategy": 8.500181138515472e-06,
+        "retrieve": 0.02048459928482771,
+        "grade": 2.0543189998716116,
+        "generate": 4.492432200349867,
+        "verify": 1.80024653673172e-06
+      },
+      "rewrites": 0,
+      "rewrite_failed": false,
+      "pass": true,
+      "wall_sec": 6.57
+    },
+    {
+      "question": "이윤선이 근무한 회사들을 알려주세요.",
+      "type": "enumeration",
+      "timings": {
+        "route_strategy": 1.3499520719051361e-05,
+        "retrieve": 0.02146769966930151,
+        "grade": 3.812423599883914,
+        "generate": 4.320780100300908,
+        "verify": 1.80024653673172e-06
+      },
+      "rewrites": 0,
+      "rewrite_failed": false,
+      "pass": true,
+      "wall_sec": 8.16
+    },
+    {
+      "question": "TTS 시스템의 Throughput은 얼마에서 얼마로 개선됐나요?",
+      "type": "fact",
+      "timings": {
+        "route_strategy": 9.699724614620209e-06,
+        "retrieve": 0.01964810024946928,
+        "grade": 2.136723699979484,
+        "generate": 2.604666500352323,
+        "verify": 1.7005950212478638e-06
+      },
+      "rewrites": 0,
+      "rewrite_failed": false,
+      "pass": true,
+      "wall_sec": 4.76
+    },
+    {
+      "question": "TTS 서비스는 몇 개 언어를 지원하나요?",
+      "type": "fact",
+      "timings": {
+        "route_strategy": 8.800067007541656e-06,
+        "retrieve": 0.0190591998398304,
+        "grade": 1.9001853996887803,
+        "generate": 3.7210417995229363,
+        "verify": 1.3997778296470642e-06
+      },
+      "rewrites": 0,
+      "rewrite_failed": false,
+      "pass": true,
+      "wall_sec": 5.64
+    },
+    {
+      "question": "ITN 정규화 정확도는 몇 퍼센트에서 몇 퍼센트로 올랐나요?",
+      "type": "fact",
+      "timings": {
+        "route_strategy": 9.399838745594025e-06,
+        "retrieve": 0.022807300090789795,
+        "grade": 2.2597211999818683,
+        "generate": 2.577003600075841,
+        "verify": 2.300366759300232e-06
+      },
+      "rewrites": 0,
+      "rewrite_failed": false,
+      "pass": true,
+      "wall_sec": 4.86
+    },
+    {
+      "question": "TTS 추론 엔진은 어떤 모델을 사용하나요?",
+      "type": "fact",
+      "timings": {
+        "route_strategy": 9.09995287656784e-06,
+        "retrieve": 0.019735400564968586,
+        "grade": 2.9161575995385647,
+        "generate": 4.670838300138712,
+        "verify": 2.2994354367256165e-06
+      },
+      "rewrites": 0,
+      "rewrite_failed": false,
+      "pass": true,
+      "wall_sec": 7.61
+    },
+    {
+      "question": "팝 노이즈를 막는 Micro-fade는 몇 ms 구간에 적용되나요?",
+      "type": "fact",
+      "timings": {
+        "route_strategy": 1.0400079190731049e-05,
+        "retrieve": 0.02165719959884882,
+        "grade": 2.0101816998794675,
+        "generate": 2.266759700141847,
+        "verify": 1.7005950212478638e-06
+      },
+      "rewrites": 0,
+      "rewrite_failed": false,
+      "pass": true,
+      "wall_sec": 4.3
+    },
+    {
+      "question": "석사 학위는 어느 대학교에서 받았나요?",
+      "type": "fact",
+      "timings": {
+        "route_strategy": 8.099712431430817e-06,
+        "retrieve": 0.017698400653898716,
+        "grade": 3.800253599882126,
+        "generate": 4.077198199927807,
+        "verify": 1.3997778296470642e-06
+      },
+      "rewrites": 0,
+      "rewrite_failed": false,
+      "pass": true,
+      "wall_sec": 7.9
+    },
+    {
+      "question": "영어 OPIc 등급은 무엇인가요?",
+      "type": "fact",
+      "timings": {
+        "route_strategy": 9.600073099136353e-06,
+        "retrieve": 0.038076900877058506,
+        "grade": 2.81033009942621,
+        "rewrite": 0.83707179967314,
+        "generate": 2.2987738000229,
+        "verify": 1.3997778296470642e-06
+      },
+      "rewrites": 1,
+      "rewrite_failed": false,
+      "pass": true,
+      "wall_sec": 5.99
+    },
+    {
+      "question": "STT 엔진은 어떤 모델을 기반으로 만들었나요?",
+      "type": "fact",
+      "timings": {
+        "route_strategy": 8.999370038509369e-06,
+        "retrieve": 0.019840599969029427,
+        "grade": 3.3703441005200148,
+        "generate": 5.516136600635946,
+        "verify": 1.6996636986732483e-06
+      },
+      "rewrites": 0,
+      "rewrite_failed": false,
+      "pass": true,
+      "wall_sec": 8.91
+    },
+    {
+      "question": "설정 변경을 워커들에게 알리는 Redis Pub/Sub 토픽 이름은 무엇인가요?",
+      "type": "fact",
+      "timings": {
+        "route_strategy": 2.149958163499832e-05,
+        "retrieve": 0.02209350001066923,
+        "grade": 3.919061199761927,
+        "generate": 4.285294099710882,
+        "verify": 3.400258719921112e-06
+      },
+      "rewrites": 0,
+      "rewrite_failed": false,
+      "pass": true,
+      "wall_sec": 8.23
+    },
+    {
+      "question": "문자 오류율(CER)은 몇 퍼센트인가요?",
+      "type": "refusal",
+      "timings": {
+        "route_strategy": 1.6300007700920105e-05,
+        "retrieve": 0.042531900107860565,
+        "grade": 2.678749299608171,
+        "rewrite": 1.2236601999029517,
+        "generate": 5.538157000206411,
+        "verify": 1.9995495676994324e-06
+      },
+      "rewrites": 1,
+      "rewrite_failed": false,
+      "pass": true,
+      "wall_sec": 9.49
+    },
+    {
+      "question": "레퍼런스 음성은 어떤 샘플레이트와 채널로 정규화되나요?",
+      "type": "fact",
+      "timings": {
+        "route_strategy": 9.700655937194824e-06,
+        "retrieve": 0.018705099821090698,
+        "grade": 3.33969649951905,
+        "generate": 4.516180600039661,
+        "verify": 1.6996636986732483e-06
+      },
+      "rewrites": 0,
+      "rewrite_failed": false,
+      "pass": true,
+      "wall_sec": 7.88
+    },
+    {
+      "question": "FastAPI 게이트웨이와 Qwen3 엔진은 어떤 프로토콜로 통신하나요?",
+      "type": "fact",
+      "timings": {
+        "route_strategy": 9.999610483646393e-06,
+        "retrieve": 0.022606799378991127,
+        "grade": 2.239052699878812,
+        "generate": 4.196823500096798,
+        "verify": 1.8998980522155762e-06
+      },
+      "rewrites": 0,
+      "rewrite_failed": false,
+      "pass": true,
+      "wall_sec": 6.46
+    },
+    {
+      "question": "이윤선이 재직한 회사 네 곳을 모두 알려주세요.",
+      "type": "enumeration",
+      "timings": {
+        "route_strategy": 1.3200566172599792e-05,
+        "retrieve": 0.024907699786126614,
+        "grade": 3.9736604001373053,
+        "generate": 5.037372299470007,
+        "verify": 1.5003606677055359e-06
+      },
+      "rewrites": 0,
+      "rewrite_failed": false,
+      "pass": true,
+      "wall_sec": 9.04
+    },
+    {
+      "question": "Kubernetes 배포 자동화는 어떤 도구들을 어떤 순서로 연결했나요?",
+      "type": "enumeration",
+      "timings": {
+        "route_strategy": 9.899958968162537e-06,
+        "retrieve": 0.020193000324070454,
+        "grade": 5.5785282999277115,
+        "generate": 6.337247299961746,
+        "verify": 2.600252628326416e-06
+      },
+      "rewrites": 0,
+      "rewrite_failed": false,
+      "pass": true,
+      "wall_sec": 11.94
+    },
+    {
+      "question": "인프라 모니터링에 사용한 도구들을 알려주세요.",
+      "type": "enumeration",
+      "timings": {
+        "route_strategy": 9.199604392051697e-06,
+        "retrieve": 0.018872300162911415,
+        "grade": 4.747688099741936,
+        "generate": 5.564052199944854,
+        "verify": 1.600012183189392e-06
+      },
+      "rewrites": 0,
+      "rewrite_failed": false,
+      "pass": true,
+      "wall_sec": 10.33
+    },
+    {
+      "question": "3D 시맨틱 세그멘테이션 연구에서 융합한 센서 두 가지는 무엇인가요?",
+      "type": "enumeration",
+      "timings": {
+        "route_strategy": 1.2200325727462769e-05,
+        "retrieve": 0.02330319955945015,
+        "grade": 7.581202300265431,
+        "generate": 12.091089500114322,
+        "verify": 1.9995495676994324e-06
+      },
+      "rewrites": 0,
+      "rewrite_failed": false,
+      "pass": true,
+      "wall_sec": 19.7
+    },
+    {
+      "question": "보유한 자격증을 알려주세요.",
+      "type": "enumeration",
+      "timings": {
+        "route_strategy": 1.0400079190731049e-05,
+        "retrieve": 0.018071799539029598,
+        "grade": 2.4026322001591325,
+        "generate": 2.987364999949932,
+        "verify": 2.600252628326416e-06
+      },
+      "rewrites": 0,
+      "rewrite_failed": false,
+      "pass": true,
+      "wall_sec": 5.41
+    },
+    {
+      "question": "TTS 관리자 대시보드의 프론트엔드 기술 스택은 무엇인가요?",
+      "type": "enumeration",
+      "timings": {
+        "route_strategy": 1.3600103557109833e-05,
+        "retrieve": 0.0257489001378417,
+        "grade": 4.585759400390089,
+        "generate": 5.425556399859488,
+        "verify": 1.600012183189392e-06
+      },
+      "rewrites": 0,
+      "rewrite_failed": false,
+      "pass": true,
+      "wall_sec": 10.04
+    },
+    {
+      "question": "등록된 특허는 총 몇 건인가요?",
+      "type": "aggregation",
+      "timings": {
+        "route_strategy": 1.0400079190731049e-05,
+        "retrieve": 0.020699999295175076,
+        "grade": 5.499005299992859,
+        "generate": 5.534800599329174,
+        "verify": 1.8998980522155762e-06
+      },
+      "rewrites": 0,
+      "rewrite_failed": false,
+      "pass": true,
+      "wall_sec": 11.06
+    },
+    {
+      "question": "제1저자 논문 수와 특허 건수를 합치면 몇 개인가요?",
+      "type": "aggregation",
+      "timings": {
+        "route_strategy": 7.700175046920776e-06,
+        "retrieve": 0.019902899861335754,
+        "grade": 7.251838099211454,
+        "generate": 9.09529499989003,
+        "verify": 1.600012183189392e-06
+      },
+      "rewrites": 0,
+      "rewrite_failed": false,
+      "pass": true,
+      "wall_sec": 16.37
+    },
+    {
+      "question": "2023년에 게재한 논문은 몇 편인가요?",
+      "type": "aggregation",
+      "timings": {
+        "route_strategy": 6.600283086299896e-06,
+        "retrieve": 0.018026099540293217,
+        "grade": 6.832809399813414,
+        "generate": 23.593583799898624,
+        "verify": 1.600012183189392e-06
+      },
+      "rewrites": 0,
+      "rewrite_failed": false,
+      "pass": true,
+      "wall_sec": 30.45
+    },
+    {
+      "question": "한국자동차공학회에 게재한 논문은 몇 편인가요?",
+      "type": "aggregation",
+      "timings": {
+        "route_strategy": 7.299706339836121e-06,
+        "retrieve": 0.019595500081777573,
+        "grade": 6.241375400684774,
+        "generate": 10.153513900004327,
+        "verify": 1.80024653673172e-06
+      },
+      "rewrites": 0,
+      "rewrite_failed": false,
+      "pass": true,
+      "wall_sec": 16.42
+    },
+    {
+      "question": "TTFB는 몇 배 빨라졌나요?",
+      "type": "aggregation",
+      "timings": {
+        "route_strategy": 7.099471986293793e-06,
+        "retrieve": 0.017802800051867962,
+        "grade": 6.904996300116181,
+        "generate": 6.398734599351883,
+        "verify": 1.090019941329956e-05
+      },
+      "rewrites": 0,
+      "rewrite_failed": false,
+      "pass": false,
+      "wall_sec": 13.33
+    },
+    {
+      "question": "TTS 프로젝트와 화자 분할 프로젝트 중 먼저 시작한 쪽의 시작 시점은 언제인가요?",
+      "type": "comparison",
+      "timings": {
+        "route_strategy": 5.3998082876205444e-06,
+        "retrieve": 0.041674098931252956,
+        "grade": 2.51523229945451,
+        "rewrite": 1.0053145997226238,
+        "generate": 4.016684000380337,
+        "verify": 1.4994293451309204e-06
+      },
+      "rewrites": 1,
+      "rewrite_failed": false,
+      "pass": false,
+      "wall_sec": 7.58
+    },
+    {
+      "question": "인피닉과 이든티앤에스 중 더 오래 근무한 회사의 근무 기간은 얼마인가요?",
+      "type": "comparison",
+      "timings": {
+        "route_strategy": 5.3998082876205444e-06,
+        "retrieve": 0.022204500623047352,
+        "grade": 1.778947999700904,
+        "generate": 5.156701300293207,
+        "verify": 2.100132405757904e-06
+      },
+      "rewrites": 0,
+      "rewrite_failed": false,
+      "pass": true,
+      "wall_sec": 6.96
+    },
+    {
+      "question": "AICESS에 입사한 날짜는 언제인가요?",
+      "type": "temporal",
+      "timings": {
+        "route_strategy": 9.600073099136353e-06,
+        "retrieve": 0.019845199771225452,
+        "grade": 2.500220499932766,
+        "generate": 2.8671429995447397,
+        "verify": 1.5003606677055359e-06
+      },
+      "rewrites": 0,
+      "rewrite_failed": false,
+      "pass": false,
+      "wall_sec": 5.39
+    },
+    {
+      "question": "인피닉에서 근무한 기간은 얼마인가요?",
+      "type": "temporal",
+      "timings": {
+        "route_strategy": 9.999610483646393e-06,
+        "retrieve": 0.025945999659597874,
+        "grade": 1.7921898998320103,
+        "generate": 2.1737297996878624,
+        "verify": 1.7993152141571045e-06
+      },
+      "rewrites": 0,
+      "rewrite_failed": false,
+      "pass": true,
+      "wall_sec": 4.0
+    },
+    {
+      "question": "우수 논문상은 언제 수상했나요?",
+      "type": "temporal",
+      "timings": {
+        "route_strategy": 1.0400079190731049e-05,
+        "retrieve": 0.01876780018210411,
+        "grade": 4.474060099571943,
+        "generate": 5.096550799906254,
+        "verify": 2.100132405757904e-06
+      },
+      "rewrites": 0,
+      "rewrite_failed": false,
+      "pass": true,
+      "wall_sec": 9.59
+    },
+    {
+      "question": "특허 두 건은 언제 등록됐나요?",
+      "type": "temporal",
+      "timings": {
+        "route_strategy": 1.1200085282325745e-05,
+        "retrieve": 0.019902300089597702,
+        "grade": 3.83990989997983,
+        "generate": 4.424348800443113,
+        "verify": 1.9995495676994324e-06
+      },
+      "rewrites": 0,
+      "rewrite_failed": false,
+      "pass": true,
+      "wall_sec": 8.29
+    },
+    {
+      "question": "제2저자로 참여한 논문은 몇 편인가요?",
+      "type": "trap",
+      "timings": {
+        "route_strategy": 9.09995287656784e-06,
+        "retrieve": 0.023917600512504578,
+        "grade": 7.374196900054812,
+        "generate": 12.247015899978578,
+        "verify": 1.600012183189392e-06
+      },
+      "rewrites": 0,
+      "rewrite_failed": false,
+      "pass": false,
+      "wall_sec": 19.65
+    },
+    {
+      "question": "ReDoS 방어용 ThreadPoolExecutor에 걸었던 타임아웃은 몇 초였나요?",
+      "type": "trap",
+      "timings": {
+        "route_strategy": 1.0400079190731049e-05,
+        "retrieve": 0.019081800244748592,
+        "grade": 3.390879400074482,
+        "generate": 3.386999700218439,
+        "verify": 1.600012183189392e-06
+      },
+      "rewrites": 0,
+      "rewrite_failed": false,
+      "pass": true,
+      "wall_sec": 6.8
+    },
+    {
+      "question": "이윤선의 혈액형은 무엇인가요?",
+      "type": "refusal",
+      "timings": {
+        "route_strategy": 7.900409400463104e-06,
+        "retrieve": 0.0388733996078372,
+        "grade": 3.375570200383663,
+        "rewrite": 0.5185978999361396,
+        "generate": 2.7611333997920156,
+        "verify": 1.600012183189392e-06
+      },
+      "rewrites": 1,
+      "rewrite_failed": false,
+      "pass": true,
+      "wall_sec": 6.7
+    },
+    {
+      "question": "이윤선이 키우는 반려동물의 이름은 무엇인가요?",
+      "type": "refusal",
+      "timings": {
+        "route_strategy": 9.09995287656784e-06,
+        "retrieve": 0.039163799956440926,
+        "grade": 2.7766617005690932,
+        "rewrite": 0.7698352998122573,
+        "generate": 2.2493590004742146,
+        "verify": 1.600012183189392e-06
+      },
+      "rewrites": 1,
+      "rewrite_failed": false,
+      "pass": true,
+      "wall_sec": 5.84
+    },
+    {
+      "question": "이윤선이 좋아하는 음식은 무엇인가요?",
+      "type": "refusal",
+      "timings": {
+        "route_strategy": 8.599832653999329e-06,
+        "retrieve": 0.037613099440932274,
+        "grade": 3.31609629932791,
+        "rewrite": 0.4806705005466938,
+        "generate": 3.3306095004081726,
+        "verify": 1.5003606677055359e-06
+      },
+      "rewrites": 1,
+      "rewrite_failed": false,
+      "pass": true,
+      "wall_sec": 7.17
+    },
+    {
+      "question": "이윤선의 현재 연봉은 얼마인가요?",
+      "type": "refusal",
+      "timings": {
+        "route_strategy": 8.400529623031616e-06,
+        "retrieve": 0.038505599834024906,
+        "grade": 3.5266933999955654,
+        "rewrite": 0.5793899996206164,
+        "generate": 2.9498536000028253,
+        "verify": 1.9995495676994324e-06
+      },
+      "rewrites": 1,
+      "rewrite_failed": false,
+      "pass": true,
+      "wall_sec": 7.1
+    },
+    {
+      "question": "이윤선의 MBTI는 무엇인가요?",
+      "type": "refusal",
+      "timings": {
+        "route_strategy": 1.950003206729889e-05,
+        "retrieve": 0.038857899606227875,
+        "grade": 3.1223013000562787,
+        "rewrite": 0.6384973004460335,
+        "generate": 2.981928700581193,
+        "verify": 1.6996636986732483e-06
+      },
+      "rewrites": 1,
+      "rewrite_failed": false,
+      "pass": true,
+      "wall_sec": 6.79
+    },
+    {
+      "question": "이윤선의 생년월일은 언제인가요?",
+      "type": "refusal",
+      "timings": {
+        "route_strategy": 8.899718523025513e-06,
+        "retrieve": 0.04577289987355471,
+        "grade": 3.4814734999090433,
+        "rewrite": 0.7868049005046487,
+        "generate": 2.1329781003296375,
+        "verify": 1.4994293451309204e-06
+      },
+      "rewrites": 1,
+      "rewrite_failed": false,
+      "pass": true,
+      "wall_sec": 6.45
+    },
+    {
+      "question": "이윤선의 키는 몇 cm인가요?",
+      "type": "refusal",
+      "timings": {
+        "route_strategy": 9.200535714626312e-06,
+        "retrieve": 0.037352900952100754,
+        "grade": 3.7729470999911427,
+        "rewrite": 0.8168510999530554,
+        "generate": 3.6277701994404197,
+        "verify": 1.600012183189392e-06
+      },
+      "rewrites": 1,
+      "rewrite_failed": false,
+      "pass": true,
+      "wall_sec": 8.26
+    },
+    {
+      "question": "이윤선의 형제자매는 몇 명인가요?",
+      "type": "refusal",
+      "timings": {
+        "route_strategy": 8.399598300457e-06,
+        "retrieve": 0.038525999523699284,
+        "grade": 3.682380300015211,
+        "rewrite": 0.6574836997315288,
+        "generate": 3.076620699837804,
+        "verify": 1.6996636986732483e-06
+      },
+      "rewrites": 1,
+      "rewrite_failed": false,
+      "pass": true,
+      "wall_sec": 7.46
+    },
+    {
+      "question": "이윤선이 사용하는 노트북 기종은 무엇인가요?",
+      "type": "refusal",
+      "timings": {
+        "route_strategy": 8.599832653999329e-06,
+        "retrieve": 0.04396869894117117,
+        "grade": 3.252857499755919,
+        "rewrite": 0.8166703004390001,
+        "generate": 2.601982799358666,
+        "verify": 1.8998980522155762e-06
+      },
+      "rewrites": 1,
+      "rewrite_failed": false,
+      "pass": true,
+      "wall_sec": 6.72
+    },
+    {
+      "question": "이윤선의 결혼 여부를 알려주세요.",
+      "type": "refusal",
+      "timings": {
+        "route_strategy": 9.300187230110168e-06,
+        "retrieve": 0.035518599674105644,
+        "grade": 2.770184099674225,
+        "rewrite": 0.4165695998817682,
+        "generate": 2.4809053000062704,
+        "verify": 1.7005950212478638e-06
+      },
+      "rewrites": 1,
+      "rewrite_failed": false,
+      "pass": true,
+      "wall_sec": 5.71
+    },
+    {
+      "question": "인피닉과 에이아이세스 중 먼저 입사한 회사는 어디인가요?",
+      "type": "comparison",
+      "timings": {
+        "route_strategy": 7.200054824352264e-06,
+        "retrieve": 0.02160239964723587,
+        "grade": 2.2480589002370834,
+        "generate": 5.457644000649452,
+        "verify": 1.600012183189392e-06
+      },
+      "rewrites": 0,
+      "rewrite_failed": false,
+      "pass": true,
+      "wall_sec": 7.73
+    },
+    {
+      "question": "STT 배포와 Kubernetes 기반 AI 인프라 중 나중에 시작한 쪽의 시작 시점은 언제인가요?",
+      "type": "comparison",
+      "timings": {
+        "route_strategy": 5.09992241859436e-06,
+        "retrieve": 0.02107329946011305,
+        "grade": 3.3593949992209673,
+        "generate": 19.891193999908864,
+        "verify": 3.7997961044311523e-06
+      },
+      "rewrites": 0,
+      "rewrite_failed": false,
+      "pass": true,
+      "wall_sec": 23.28
+    },
+    {
+      "question": "석사와 학사 중 나중에 취득한 학위는 어느 대학교에서 받았나요?",
+      "type": "comparison",
+      "timings": {
+        "route_strategy": 1.6099773347377777e-05,
+        "retrieve": 0.02689190022647381,
+        "grade": 44.242828799411654,
+        "generate": 7.7058251006528735,
+        "verify": 1.7005950212478638e-06
+      },
+      "rewrites": 0,
+      "rewrite_failed": false,
+      "pass": true,
+      "wall_sec": 51.98
+    },
+    {
+      "question": "TTS 프로젝트와 STT 배포 중 먼저 시작한 것은 무엇인가요?",
+      "type": "comparison",
+      "timings": {
+        "route_strategy": 7.200054824352264e-06,
+        "retrieve": 0.019914399832487106,
+        "grade": 3.388267700560391,
+        "generate": 7.408125700429082,
+        "verify": 1.4007091522216797e-06
+      },
+      "rewrites": 0,
+      "rewrite_failed": false,
+      "pass": true,
+      "wall_sec": 10.82
+    },
+    {
+      "question": "제1저자 논문 편수와 등록 특허 건수 중 더 많은 쪽은 몇 편인가요?",
+      "type": "comparison",
+      "timings": {
+        "route_strategy": 5.1995739340782166e-06,
+        "retrieve": 0.025366399437189102,
+        "grade": 4.345147100277245,
+        "generate": 6.0533841997385025,
+        "verify": 1.80024653673172e-06
+      },
+      "rewrites": 0,
+      "rewrite_failed": false,
+      "pass": true,
+      "wall_sec": 10.43
+    },
+    {
+      "question": "Generative Model Research와 3D Semantic Segmentation Research 중 더 늦게 시작한 연구의 시작 시점은 언제인가요?",
+      "type": "comparison",
+      "timings": {
+        "route_strategy": 5.700625479221344e-06,
+        "retrieve": 0.04995959997177124,
+        "grade": 4.36778930015862,
+        "rewrite": 2.0762401996180415,
+        "generate": 10.638792300596833,
+        "verify": 1.5003606677055359e-06
+      },
+      "rewrites": 1,
+      "rewrite_failed": false,
+      "pass": false,
+      "wall_sec": 17.14
+    },
+    {
+      "question": "한국항공우주학회에 게재한 논문은 몇 편인가요?",
+      "type": "aggregation",
+      "timings": {
+        "route_strategy": 6.600283086299896e-06,
+        "retrieve": 0.01921669952571392,
+        "grade": 5.424318199977279,
+        "generate": 6.615465899929404,
+        "verify": 2.5993213057518005e-06
+      },
+      "rewrites": 0,
+      "rewrite_failed": false,
+      "pass": true,
+      "wall_sec": 12.06
+    },
+    {
+      "question": "이든티앤에스에서 근무한 기간은 얼마인가요?",
+      "type": "temporal",
+      "timings": {
+        "route_strategy": 1.550000160932541e-05,
+        "retrieve": 0.021712900139391422,
+        "grade": 2.327115399762988,
+        "generate": 2.6054306998848915,
+        "verify": 1.7005950212478638e-06
+      },
+      "rewrites": 0,
+      "rewrite_failed": false,
+      "pass": true,
+      "wall_sec": 4.96
+    },
+    {
+      "question": "STT 배포에 사용한 추론 서버는 무엇인가요?",
+      "type": "fact",
+      "timings": {
+        "route_strategy": 1.1100433766841888e-05,
+        "retrieve": 0.01818109955638647,
+        "grade": 2.2026869002729654,
+        "generate": 2.946854599751532,
+        "verify": 1.7993152141571045e-06
+      },
+      "rewrites": 0,
+      "rewrite_failed": false,
+      "pass": true,
+      "wall_sec": 5.17
+    },
+    {
+      "question": "우수 논문상을 수상한 학회는 어디인가요?",
+      "type": "fact",
+      "timings": {
+        "route_strategy": 9.600073099136353e-06,
+        "retrieve": 0.019840000197291374,
+        "grade": 4.449885600246489,
+        "generate": 4.947629800066352,
+        "verify": 1.7993152141571045e-06
+      },
+      "rewrites": 0,
+      "rewrite_failed": false,
+      "pass": true,
+      "wall_sec": 9.42
+    },
+    {
+      "question": "Throughput은 최적화를 모두 마친 뒤 최종적으로 몇 rps가 됐나요?",
+      "type": "fact",
+      "timings": {
+        "route_strategy": 2.1900050342082977e-05,
+        "retrieve": 0.02575589995831251,
+        "grade": 2.8795408001169562,
+        "generate": 5.776790600270033,
+        "verify": 1.6996636986732483e-06
+      },
+      "rewrites": 0,
+      "rewrite_failed": false,
+      "pass": true,
+      "wall_sec": 8.69
+    },
+    {
+      "question": "KISTI에서 수행한 업무는 무엇인가요?",
+      "type": "fact",
+      "timings": {
+        "route_strategy": 8.899718523025513e-06,
+        "retrieve": 0.018128300085663795,
+        "grade": 3.291615500114858,
+        "generate": 3.787305099889636,
+        "verify": 1.6996636986732483e-06
+      },
+      "rewrites": 0,
+      "rewrite_failed": false,
+      "pass": true,
+      "wall_sec": 7.1
+    },
+    {
+      "question": "TTS 프로젝트 착수 배경에서 언급된 기존 시스템의 응답 시간은 몇 초였나요?",
+      "type": "refusal",
+      "timings": {
+        "route_strategy": 2.5500543415546417e-05,
+        "retrieve": 0.023600599728524685,
+        "grade": 3.3363671004772186,
+        "generate": 3.287122200243175,
+        "verify": 3.700144588947296e-06
+      },
+      "rewrites": 0,
+      "rewrite_failed": false,
+      "pass": true,
+      "wall_sec": 6.65
+    },
+    {
+      "question": "동시 처리 채널은 확장하기 전에 몇 개였나요?",
+      "type": "refusal",
+      "timings": {
+        "route_strategy": 1.5400350093841553e-05,
+        "retrieve": 0.021357799880206585,
+        "grade": 3.8964232997968793,
+        "generate": 8.666826999746263,
+        "verify": 1.80024653673172e-06
+      },
+      "rewrites": 0,
+      "rewrite_failed": false,
+      "pass": false,
+      "wall_sec": 12.59
+    },
+    {
+      "question": "ITN 정규화 정확도는 개선되기 전에 몇 퍼센트였나요?",
+      "type": "trap",
+      "timings": {
+        "route_strategy": 1.0100193321704865e-05,
+        "retrieve": 0.023130799643695354,
+        "grade": 3.835753300227225,
+        "generate": 4.5347702000290155,
+        "verify": 3.200024366378784e-06
+      },
+      "rewrites": 0,
+      "rewrite_failed": false,
+      "pass": true,
+      "wall_sec": 8.4
+    },
+    {
+      "question": "Kubernetes를 도입하기 전에는 어떤 방식으로 배포하고 있었나요?",
+      "type": "trap",
+      "timings": {
+        "route_strategy": 1.0999850928783417e-05,
+        "retrieve": 0.02098819985985756,
+        "grade": 2.8615279998630285,
+        "generate": 4.115391599945724,
+        "verify": 1.7005950212478638e-06
+      },
+      "rewrites": 0,
+      "rewrite_failed": false,
+      "pass": true,
+      "wall_sec": 7.0
+    },
+    {
+      "question": "STT 배포 프로젝트는 단독 개발이었나요, 팀 협업이었나요?",
+      "type": "trap",
+      "timings": {
+        "route_strategy": 9.199604392051697e-06,
+        "retrieve": 0.02086819987744093,
+        "grade": 2.2590228002518415,
+        "generate": 4.12510159984231,
+        "verify": 2.000480890274048e-06
+      },
+      "rewrites": 0,
+      "rewrite_failed": false,
+      "pass": true,
+      "wall_sec": 6.41
+    },
+    {
+      "question": "인피닉에 입사하기 직전에 근무한 회사는 어디인가요?",
+      "type": "trap",
+      "timings": {
+        "route_strategy": 1.12997367978096e-05,
+        "retrieve": 0.02152660023421049,
+        "grade": 2.649445499293506,
+        "generate": 2.607155700214207,
+        "verify": 2.000480890274048e-06
+      },
+      "rewrites": 0,
+      "rewrite_failed": false,
+      "pass": false,
+      "wall_sec": 5.28
+    },
+    {
+      "question": "제1저자 논문 편수와 제2저자 논문 편수 중 더 많은 쪽은 몇 편인가요?",
+      "type": "comparison",
+      "timings": {
+        "route_strategy": 5.3998082876205444e-06,
+        "retrieve": 0.04390140064060688,
+        "grade": 3.9095707004889846,
+        "rewrite": 1.8267391007393599,
+        "generate": 14.913178500719368,
+        "verify": 2.300366759300232e-06
+      },
+      "rewrites": 1,
+      "rewrite_failed": false,
+      "pass": true,
+      "wall_sec": 20.7
+    },
+    {
+      "question": "등록된 특허 건수와 2023년에 게재한 논문 편수 중 더 많은 쪽은 몇 편인가요?",
+      "type": "comparison",
+      "timings": {
+        "route_strategy": 8.800067007541656e-06,
+        "retrieve": 0.02443569991737604,
+        "grade": 4.373627199791372,
+        "generate": 7.088256000541151,
+        "verify": 1.4994293451309204e-06
+      },
+      "rewrites": 0,
+      "rewrite_failed": false,
+      "pass": false,
+      "wall_sec": 11.49
+    },
+    {
+      "question": "세그멘테이션 연구를 지원한 정부 과제 번호는 무엇인가요?",
+      "type": "fact",
+      "timings": {
+        "route_strategy": 9.499490261077881e-06,
+        "retrieve": 0.025927500799298286,
+        "grade": 3.3545236997306347,
+        "generate": 3.0635874001309276,
+        "verify": 2.600252628326416e-06
+      },
+      "rewrites": 0,
+      "rewrite_failed": false,
+      "pass": false,
+      "wall_sec": 6.45
+    },
+    {
+      "question": "3D 시맨틱 세그멘테이션 연구에서 사용한 GPU는 무엇인가요?",
+      "type": "fact",
+      "timings": {
+        "route_strategy": 1.2200325727462769e-05,
+        "retrieve": 0.021135899238288403,
+        "grade": 3.769921200349927,
+        "generate": 3.3551230002194643,
+        "verify": 1.6996636986732483e-06
+      },
+      "rewrites": 0,
+      "rewrite_failed": false,
+      "pass": true,
+      "wall_sec": 7.15
+    },
+    {
+      "question": "센서 퓨전 모델 학습에 사용한 손실 함수는 무엇인가요?",
+      "type": "enumeration",
+      "timings": {
+        "route_strategy": 1.1599622666835785e-05,
+        "retrieve": 0.03220080025494099,
+        "grade": 4.988863900303841,
+        "generate": 11.097010599449277,
+        "verify": 1.5003606677055359e-06
+      },
+      "rewrites": 0,
+      "rewrite_failed": false,
+      "pass": true,
+      "wall_sec": 16.12
+    },
+    {
+      "question": "세그멘테이션 모델 구현에 사용한 딥러닝 프레임워크는 무엇인가요?",
+      "type": "fact",
+      "timings": {
+        "route_strategy": 9.399838745594025e-06,
+        "retrieve": 0.05141979921609163,
+        "grade": 4.377367800101638,
+        "rewrite": 1.1521639004349709,
+        "generate": 6.102194500155747,
+        "verify": 1.3997778296470642e-06
+      },
+      "rewrites": 1,
+      "rewrite_failed": false,
+      "pass": false,
+      "wall_sec": 11.69
+    },
+    {
+      "question": "석사 학위는 언제 취득했나요?",
+      "type": "temporal",
+      "timings": {
+        "route_strategy": 8.099712431430817e-06,
+        "retrieve": 0.01795870065689087,
+        "grade": 3.3107147999107838,
+        "generate": 3.756563600152731,
+        "verify": 1.4994293451309204e-06
+      },
+      "rewrites": 0,
+      "rewrite_failed": false,
+      "pass": true,
+      "wall_sec": 7.09
+    },
+    {
+      "question": "학사 학위는 언제 취득했나요?",
+      "type": "temporal",
+      "timings": {
+        "route_strategy": 1.7700716853141785e-05,
+        "retrieve": 0.02156979963183403,
+        "grade": 3.5587295005097985,
+        "generate": 4.037857800722122,
+        "verify": 1.7993152141571045e-06
+      },
+      "rewrites": 0,
+      "rewrite_failed": false,
+      "pass": true,
+      "wall_sec": 7.62
+    },
+    {
+      "question": "리눅스마스터 자격증은 몇 년도에 취득했나요?",
+      "type": "temporal",
+      "timings": {
+        "route_strategy": 3.090035170316696e-05,
+        "retrieve": 0.026272200047969818,
+        "grade": 2.5909540001302958,
+        "generate": 3.4372071996331215,
+        "verify": 1.8998980522155762e-06
+      },
+      "rewrites": 0,
+      "rewrite_failed": false,
+      "pass": true,
+      "wall_sec": 6.06
+    },
+    {
+      "question": "텍스트 요약 프로젝트는 언제 시작했나요?",
+      "type": "temporal",
+      "timings": {
+        "route_strategy": 8.200295269489288e-06,
+        "retrieve": 0.0193473007529974,
+        "grade": 2.217349000275135,
+        "generate": 1.703596799634397,
+        "verify": 1.7005950212478638e-06
+      },
+      "rewrites": 0,
+      "rewrite_failed": false,
+      "pass": true,
+      "wall_sec": 3.94
+    },
+    {
+      "question": "KISTI에서는 언제부터 언제까지 일했나요?",
+      "type": "temporal",
+      "timings": {
+        "route_strategy": 8.599832653999329e-06,
+        "retrieve": 0.017878099344670773,
+        "grade": 1.8477245001122355,
+        "generate": 3.6963074998930097,
+        "verify": 1.3997778296470642e-06
+      },
+      "rewrites": 0,
+      "rewrite_failed": false,
+      "pass": true,
+      "wall_sec": 5.57
+    },
+    {
+      "question": "Data Analytics Semi-Professional 자격증은 몇 년도에 취득했나요?",
+      "type": "temporal",
+      "timings": {
+        "route_strategy": 1.0699965059757233e-05,
+        "retrieve": 0.019306199625134468,
+        "grade": 2.3994077993556857,
+        "generate": 2.925710500217974,
+        "verify": 2.50060111284256e-06
+      },
+      "rewrites": 0,
+      "rewrite_failed": false,
+      "pass": true,
+      "wall_sec": 5.35
+    },
+    {
+      "question": "한국정보기술학회에 게재한 논문은 몇 편인가요?",
+      "type": "aggregation",
+      "timings": {
+        "route_strategy": 1.3699755072593689e-05,
+        "retrieve": 0.02716290019452572,
+        "grade": 3.6083826003596187,
+        "generate": 4.932124400511384,
+        "verify": 1.4994293451309204e-06
+      },
+      "rewrites": 0,
+      "rewrite_failed": false,
+      "pass": true,
+      "wall_sec": 8.57
+    },
+    {
+      "question": "손실 함수 절제 실험에서 비교한 조합은 몇 가지인가요?",
+      "type": "aggregation",
+      "timings": {
+        "route_strategy": 9.300187230110168e-06,
+        "retrieve": 0.01942209992557764,
+        "grade": 3.6625512996688485,
+        "generate": 5.102079800330102,
+        "verify": 1.3997778296470642e-06
+      },
+      "rewrites": 0,
+      "rewrite_failed": false,
+      "pass": true,
+      "wall_sec": 8.79
+    },
+    {
+      "question": "스마트미디어학회에 게재한 논문은 몇 편인가요?",
+      "type": "aggregation",
+      "timings": {
+        "route_strategy": 7.599592208862305e-06,
+        "retrieve": 0.01858330052345991,
+        "grade": 3.0006548995152116,
+        "generate": 3.9989160001277924,
+        "verify": 1.3997778296470642e-06
+      },
+      "rewrites": 0,
+      "rewrite_failed": false,
+      "pass": true,
+      "wall_sec": 7.02
+    },
+    {
+      "question": "국제 학술대회에 게재한 논문은 몇 편인가요?",
+      "type": "aggregation",
+      "timings": {
+        "route_strategy": 6.4997002482414246e-06,
+        "retrieve": 0.018335099332034588,
+        "grade": 2.709009900689125,
+        "generate": 3.404835899360478,
+        "verify": 1.600012183189392e-06
+      },
+      "rewrites": 0,
+      "rewrite_failed": false,
+      "pass": true,
+      "wall_sec": 6.14
+    },
+    {
+      "question": "우수논문상은 몇 회 수상했나요?",
+      "type": "aggregation",
+      "timings": {
+        "route_strategy": 9.699724614620209e-06,
+        "retrieve": 0.018234899267554283,
+        "grade": 2.4521247996017337,
+        "generate": 3.050364699214697,
+        "verify": 1.4007091522216797e-06
+      },
+      "rewrites": 0,
+      "rewrite_failed": false,
+      "pass": true,
+      "wall_sec": 5.52
+    },
+    {
+      "question": "2022년에 게재한 논문은 몇 편인가요?",
+      "type": "aggregation",
+      "timings": {
+        "route_strategy": 6.600283086299896e-06,
+        "retrieve": 0.019824999384582043,
+        "grade": 3.2982614999637008,
+        "generate": 4.70213139988482,
+        "verify": 1.4994293451309204e-06
+      },
+      "rewrites": 0,
+      "rewrite_failed": false,
+      "pass": true,
+      "wall_sec": 8.02
+    },
+    {
+      "question": "큐헷지와 이든티앤에스 중 더 오래 근무한 회사의 근무 기간은 얼마인가요?",
+      "type": "comparison",
+      "timings": {
+        "route_strategy": 4.800036549568176e-06,
+        "retrieve": 0.019822299480438232,
+        "grade": 1.455298999324441,
+        "generate": 2.8986945999786258,
+        "verify": 1.600012183189392e-06
+      },
+      "rewrites": 0,
+      "rewrite_failed": false,
+      "pass": true,
+      "wall_sec": 4.38
+    },
+    {
+      "question": "석사와 학사 중 먼저 취득한 학위의 취득 시기는 언제인가요?",
+      "type": "comparison",
+      "timings": {
+        "route_strategy": 5.09992241859436e-06,
+        "retrieve": 0.019411900080740452,
+        "grade": 2.0057509997859597,
+        "generate": 3.0972839994356036,
+        "verify": 1.4994293451309204e-06
+      },
+      "rewrites": 0,
+      "rewrite_failed": false,
+      "pass": true,
+      "wall_sec": 5.13
+    },
+    {
+      "question": "첫 회사 입사와 첫 논문 게재 중 먼저 있었던 일의 시점은 언제인가요?",
+      "type": "comparison",
+      "timings": {
+        "route_strategy": 5.000270903110504e-06,
+        "retrieve": 0.045486499555408955,
+        "grade": 2.30162509996444,
+        "rewrite": 0.5496375998482108,
+        "generate": 2.3842105008661747,
+        "verify": 1.5003606677055359e-06
+      },
+      "rewrites": 1,
+      "rewrite_failed": false,
+      "pass": false,
+      "wall_sec": 5.29
+    },
+    {
+      "question": "첫 특허 등록과 우수 논문상 수상 중 먼저 있었던 일의 시점은 언제인가요?",
+      "type": "comparison",
+      "timings": {
+        "route_strategy": 5.000270903110504e-06,
+        "retrieve": 0.020407000556588173,
+        "grade": 2.4927153000608087,
+        "generate": 3.482447000220418,
+        "verify": 1.4007091522216797e-06
+      },
+      "rewrites": 0,
+      "rewrite_failed": false,
+      "pass": true,
+      "wall_sec": 6.0
+    },
+    {
+      "question": "Dice loss와 Focal loss 중 단독 사용 시 2D MIoU가 더 높은 쪽의 수치는 얼마인가요?",
+      "type": "comparison",
+      "timings": {
+        "route_strategy": 2.329982817173004e-05,
+        "retrieve": 0.021359399892389774,
+        "grade": 1.7786753000691533,
+        "generate": 2.016789499670267,
+        "verify": 1.4994293451309204e-06
+      },
+      "rewrites": 0,
+      "rewrite_failed": false,
+      "pass": true,
+      "wall_sec": 3.82
+    },
+    {
+      "question": "텍스트 요약에 사용한 모델들은 무엇인가요?",
+      "type": "enumeration",
+      "timings": {
+        "route_strategy": 9.300187230110168e-06,
+        "retrieve": 0.016872799955308437,
+        "grade": 1.7121061999350786,
+        "generate": 2.244969400577247,
+        "verify": 1.4994293451309204e-06
+      },
+      "rewrites": 0,
+      "rewrite_failed": false,
+      "pass": true,
+      "wall_sec": 3.98
+    },
+    {
+      "question": "센서 퓨전 절제 실험에서 비교한 융합 방식들은 무엇인가요?",
+      "type": "enumeration",
+      "timings": {
+        "route_strategy": 9.699724614620209e-06,
+        "retrieve": 0.01843590009957552,
+        "grade": 1.8916355995461345,
+        "generate": 2.176787099801004,
+        "verify": 4.3995678424835205e-06
+      },
+      "rewrites": 0,
+      "rewrite_failed": false,
+      "pass": true,
+      "wall_sec": 4.09
+    },
+    {
+      "question": "사내 회의록 STT의 처리 방식 두 가지는 무엇인가요?",
+      "type": "enumeration",
+      "timings": {
+        "route_strategy": 1.560058444738388e-05,
+        "retrieve": 0.02082050032913685,
+        "grade": 2.99500900041312,
+        "generate": 2.9118311004713178,
+        "verify": 1.9995495676994324e-06
+      },
+      "rewrites": 0,
+      "rewrite_failed": false,
+      "pass": true,
+      "wall_sec": 5.93
+    },
+    {
+      "question": "TTS 프로젝트의 기능 확장으로 구현한 기능들을 알려주세요.",
+      "type": "enumeration",
+      "timings": {
+        "route_strategy": 1.1799857020378113e-05,
+        "retrieve": 0.018922599963843822,
+        "grade": 2.577834900468588,
+        "generate": 5.812505699694157,
+        "verify": 1.600012183189392e-06
+      },
+      "rewrites": 0,
+      "rewrite_failed": false,
+      "pass": false,
+      "wall_sec": 8.41
+    },
+    {
+      "question": "제2저자로 참여한 논문의 제목은 무엇인가요?",
+      "type": "trap",
+      "timings": {
+        "route_strategy": 9.999610483646393e-06,
+        "retrieve": 0.03512449935078621,
+        "grade": 2.210042799822986,
+        "rewrite": 0.3873755997046828,
+        "generate": 2.805604599416256,
+        "verify": 1.5003606677055359e-06
+      },
+      "rewrites": 1,
+      "rewrite_failed": false,
+      "pass": true,
+      "wall_sec": 5.44
+    },
+    {
+      "question": "스트리밍 API 구버전(deprecated) 엔드포인트의 TTFB는 몇 ms였나요?",
+      "type": "trap",
+      "timings": {
+        "route_strategy": 1.1400319635868073e-05,
+        "retrieve": 0.021105299703776836,
+        "grade": 1.7675544004887342,
+        "generate": 2.109665500000119,
+        "verify": 1.600012183189392e-06
+      },
+      "rewrites": 0,
+      "rewrite_failed": false,
+      "pass": true,
+      "wall_sec": 3.9
+    },
+    {
+      "question": "이윤선의 TOEIC 점수는 몇 점인가요?",
+      "type": "refusal",
+      "timings": {
+        "route_strategy": 1.9200146198272705e-05,
+        "retrieve": 0.03327400051057339,
+        "grade": 1.9018750004470348,
+        "rewrite": 0.3534227004274726,
+        "generate": 1.553383800201118,
+        "verify": 1.80024653673172e-06
+      },
+      "rewrites": 1,
+      "rewrite_failed": false,
+      "pass": true,
+      "wall_sec": 3.85
+    },
+    {
+      "question": "이윤선이 박사 학위를 받은 대학은 어디인가요?",
+      "type": "refusal",
+      "timings": {
+        "route_strategy": 8.599832653999329e-06,
+        "retrieve": 0.018822500482201576,
+        "grade": 2.02720719948411,
+        "generate": 1.9049837002530694,
+        "verify": 1.600012183189392e-06
+      },
+      "rewrites": 0,
+      "rewrite_failed": false,
+      "pass": true,
+      "wall_sec": 3.95
+    },
+    {
+      "question": "Supertonic 엔진은 몇 개 언어를 지원하나요?",
+      "type": "fact",
+      "timings": {
+        "route_strategy": 2.1199695765972137e-05,
+        "retrieve": 0.017567399889230728,
+        "grade": 1.3883619997650385,
+        "generate": 3.321863600052893,
+        "verify": 1.3997778296470642e-06
+      },
+      "rewrites": 0,
+      "rewrite_failed": false,
+      "pass": true,
+      "wall_sec": 4.73
+    },
+    {
+      "question": "API 키 확인 결과는 Redis에 몇 초 동안 캐싱되나요?",
+      "type": "fact",
+      "timings": {
+        "route_strategy": 1.0699965059757233e-05,
+        "retrieve": 0.024829800240695477,
+        "grade": 1.5633979002013803,
+        "generate": 1.673060500063002,
+        "verify": 1.7005950212478638e-06
+      },
+      "rewrites": 0,
+      "rewrite_failed": false,
+      "pass": true,
+      "wall_sec": 3.26
+    },
+    {
+      "question": "WebSocket heartbeat는 몇 초마다 오나요?",
+      "type": "fact",
+      "timings": {
+        "route_strategy": 1.0699965059757233e-05,
+        "retrieve": 0.016896000131964684,
+        "grade": 1.3145236000418663,
+        "generate": 1.598531300202012,
+        "verify": 2.000480890274048e-06
+      },
+      "rewrites": 0,
+      "rewrite_failed": false,
+      "pass": true,
+      "wall_sec": 2.93
+    },
+    {
+      "question": "재생 시작 시 팝음을 막는 앞쪽 무음 패딩은 몇 ms인가요?",
+      "type": "fact",
+      "timings": {
+        "route_strategy": 1.0400079190731049e-05,
+        "retrieve": 0.020036200061440468,
+        "grade": 2.0078779002651572,
+        "generate": 3.2052969001233578,
+        "verify": 1.3997778296470642e-06
+      },
+      "rewrites": 0,
+      "rewrite_failed": false,
+      "pass": true,
+      "wall_sec": 5.24
+    },
+    {
+      "question": "ITN은 몇 개 도메인을 지원하나요?",
+      "type": "aggregation",
+      "timings": {
+        "route_strategy": 8.299946784973145e-06,
+        "retrieve": 0.01812030002474785,
+        "grade": 1.8371362006291747,
+        "generate": 1.8749011000618339,
+        "verify": 1.600012183189392e-06
+      },
+      "rewrites": 0,
+      "rewrite_failed": false,
+      "pass": true,
+      "wall_sec": 3.73
+    },
+    {
+      "question": "ITN 골든 회귀 테스트는 몇 개 케이스인가요?",
+      "type": "aggregation",
+      "timings": {
+        "route_strategy": 1.1200085282325745e-05,
+        "retrieve": 0.019362599588930607,
+        "grade": 1.9756509000435472,
+        "generate": 2.045605800114572,
+        "verify": 1.7005950212478638e-06
+      },
+      "rewrites": 0,
+      "rewrite_failed": false,
+      "pass": true,
+      "wall_sec": 4.04
+    },
+    {
+      "question": "TTS 시스템이 사용하는 두 합성 엔진은 무엇인가요?",
+      "type": "enumeration",
+      "timings": {
+        "route_strategy": 1.0600313544273376e-05,
+        "retrieve": 0.01850799936801195,
+        "grade": 1.4862575996667147,
+        "generate": 1.6118029998615384,
+        "verify": 1.5003606677055359e-06
+      },
+      "rewrites": 0,
+      "rewrite_failed": false,
+      "pass": true,
+      "wall_sec": 3.12
+    },
+    {
+      "question": "ICL 음성 복제에는 몇 초 분량의 샘플이 필요한가요?",
+      "type": "fact",
+      "timings": {
+        "route_strategy": 9.600073099136353e-06,
+        "retrieve": 0.01802129950374365,
+        "grade": 1.633828499354422,
+        "generate": 1.7708362005650997,
+        "verify": 1.5003606677055359e-06
+      },
+      "rewrites": 0,
+      "rewrite_failed": false,
+      "pass": true,
+      "wall_sec": 3.43
+    },
+    {
+      "question": "오류 코드의 의미를 바꿀 때 몇 개월 전에 공지하나요?",
+      "type": "temporal",
+      "timings": {
+        "route_strategy": 9.500421583652496e-06,
+        "retrieve": 0.01821830030530691,
+        "grade": 1.4707393003627658,
+        "generate": 1.6579392002895474,
+        "verify": 1.4994293451309204e-06
+      },
+      "rewrites": 0,
+      "rewrite_failed": false,
+      "pass": true,
+      "wall_sec": 3.15
+    },
+    {
+      "question": "언어 감지에 사용하는 라이브러리는 무엇인가요?",
+      "type": "fact",
+      "timings": {
+        "route_strategy": 8.299946784973145e-06,
+        "retrieve": 0.01799479965120554,
+        "grade": 2.449494999833405,
+        "generate": 2.462927500717342,
+        "verify": 1.600012183189392e-06
+      },
+      "rewrites": 0,
+      "rewrite_failed": false,
+      "pass": true,
+      "wall_sec": 4.93
+    },
+    {
+      "question": "자동 언어 감지의 디바운스 시간은 몇 ms인가요?",
+      "type": "fact",
+      "timings": {
+        "route_strategy": 9.09995287656784e-06,
+        "retrieve": 0.01877210009843111,
+        "grade": 2.356892700307071,
+        "generate": 2.266931500285864,
+        "verify": 1.7993152141571045e-06
+      },
+      "rewrites": 0,
+      "rewrite_failed": false,
+      "pass": true,
+      "wall_sec": 4.65
+    },
+    {
+      "question": "IP별 요청 수 카운터는 Redis에서 얼마 동안 유지되나요?",
+      "type": "fact",
+      "timings": {
+        "route_strategy": 8.899718523025513e-06,
+        "retrieve": 0.022882900200784206,
+        "grade": 1.6065533999353647,
+        "generate": 1.7057010997086763,
+        "verify": 1.600012183189392e-06
+      },
+      "rewrites": 0,
+      "rewrite_failed": false,
+      "pass": true,
+      "wall_sec": 3.34
+    },
+    {
+      "question": "TTS 서비스의 월 구독 요금은 얼마인가요?",
+      "type": "refusal",
+      "timings": {
+        "route_strategy": 8.00006091594696e-06,
+        "retrieve": 0.033718399703502655,
+        "grade": 2.0262276995927095,
+        "rewrite": 0.32664799969643354,
+        "generate": 1.5680395998060703,
+        "verify": 1.5003606677055359e-06
+      },
+      "rewrites": 1,
+      "rewrite_failed": false,
+      "pass": true,
+      "wall_sec": 3.96
+    },
+    {
+      "question": "배치 합성 요청은 어떤 HTTP 엔드포인트로 보내나요?",
+      "type": "fact",
+      "timings": {
+        "route_strategy": 8.999370038509369e-06,
+        "retrieve": 0.018015800043940544,
+        "grade": 1.4641813999041915,
+        "generate": 1.9472072999924421,
+        "verify": 1.6996636986732483e-06
+      },
+      "rewrites": 0,
+      "rewrite_failed": false,
+      "pass": true,
+      "wall_sec": 3.43
+    },
+    {
+      "question": "합성 API가 제공하는 세 가지 전송 방식은 무엇인가요?",
+      "type": "enumeration",
+      "timings": {
+        "route_strategy": 9.09995287656784e-06,
+        "retrieve": 0.0351353008300066,
+        "grade": 2.821558900177479,
+        "rewrite": 0.476651799865067,
+        "generate": 3.3034284999594092,
+        "verify": 1.6996636986732483e-06
+      },
+      "rewrites": 1,
+      "rewrite_failed": false,
+      "pass": false,
+      "wall_sec": 6.64
+    },
+    {
+      "question": "파이썬 SDK는 어느 저장소에 배포하나요?",
+      "type": "fact",
+      "timings": {
+        "route_strategy": 9.399838745594025e-06,
+        "retrieve": 0.01712020020931959,
+        "grade": 1.6276754001155496,
+        "generate": 2.52605289965868,
+        "verify": 1.3997778296470642e-06
+      },
+      "rewrites": 0,
+      "rewrite_failed": false,
+      "pass": true,
+      "wall_sec": 4.17
+    },
+    {
+      "question": "SDK의 현재 라이선스 표기는 무엇인가요?",
+      "type": "fact",
+      "timings": {
+        "route_strategy": 8.100643754005432e-06,
+        "retrieve": 0.01776519976556301,
+        "grade": 1.5450446996837854,
+        "generate": 1.5480662006884813,
+        "verify": 1.600012183189392e-06
+      },
+      "rewrites": 0,
+      "rewrite_failed": false,
+      "pass": true,
+      "wall_sec": 3.11
+    },
+    {
+      "question": "배포 전 테스트에서 롱런은 몇 분으로 도나요?",
+      "type": "fact",
+      "timings": {
+        "route_strategy": 9.299255907535553e-06,
+        "retrieve": 0.018409600481390953,
+        "grade": 1.59504450019449,
+        "generate": 1.8099381001666188,
+        "verify": 1.6996636986732483e-06
+      },
+      "rewrites": 0,
+      "rewrite_failed": false,
+      "pass": true,
+      "wall_sec": 3.43
+    },
+    {
+      "question": "콜센터 부하 테스트는 상담원 몇 명으로 도나요?",
+      "type": "fact",
+      "timings": {
+        "route_strategy": 9.199604392051697e-06,
+        "retrieve": 0.03856400027871132,
+        "grade": 1.970996200107038,
+        "rewrite": 0.4385092994198203,
+        "generate": 2.0762595999985933,
+        "verify": 1.4994293451309204e-06
+      },
+      "rewrites": 1,
+      "rewrite_failed": false,
+      "pass": true,
+      "wall_sec": 4.53
+    },
+    {
+      "question": "성능 안정성 판정을 고친 커밋 해시는 무엇인가요?",
+      "type": "fact",
+      "timings": {
+        "route_strategy": 8.7004154920578e-06,
+        "retrieve": 0.019458499737083912,
+        "grade": 1.974147799424827,
+        "generate": 1.8241149000823498,
+        "verify": 1.3997778296470642e-06
+      },
+      "rewrites": 0,
+      "rewrite_failed": false,
+      "pass": true,
+      "wall_sec": 3.82
+    },
+    {
+      "question": "기존 REGRESSION 판정의 P95 임계는 몇 초였나요?",
+      "type": "fact",
+      "timings": {
+        "route_strategy": 1.200009137392044e-05,
+        "retrieve": 0.019508100114762783,
+        "grade": 1.7749948995187879,
+        "generate": 1.9132614005357027,
+        "verify": 1.600012183189392e-06
+      },
+      "rewrites": 0,
+      "rewrite_failed": false,
+      "pass": true,
+      "wall_sec": 3.71
+    },
+    {
+      "question": "1차 실 트래픽 실측은 몇 건의 요청이었나요?",
+      "type": "aggregation",
+      "timings": {
+        "route_strategy": 6.799586117267609e-06,
+        "retrieve": 0.02002859953790903,
+        "grade": 2.0208672005683184,
+        "generate": 2.126032999716699,
+        "verify": 1.600012183189392e-06
+      },
+      "rewrites": 0,
+      "rewrite_failed": false,
+      "pass": true,
+      "wall_sec": 4.17
+    },
+    {
+      "question": "1차 실 트래픽 실측의 Poisson 도착 간격은 얼마인가요?",
+      "type": "fact",
+      "timings": {
+        "route_strategy": 9.600073099136353e-06,
+        "retrieve": 0.02085569966584444,
+        "grade": 2.002268299460411,
+        "generate": 2.2011722000315785,
+        "verify": 1.4007091522216797e-06
+      },
+      "rewrites": 0,
+      "rewrite_failed": false,
+      "pass": true,
+      "wall_sec": 4.23
+    },
+    {
+      "question": "1차 실 트래픽 실측의 warmup은 몇 분인가요?",
+      "type": "temporal",
+      "timings": {
+        "route_strategy": 8.900649845600128e-06,
+        "retrieve": 0.01818359922617674,
+        "grade": 1.901775799691677,
+        "generate": 1.9252375001087785,
+        "verify": 1.6996636986732483e-06
+      },
+      "rewrites": 0,
+      "rewrite_failed": false,
+      "pass": true,
+      "wall_sec": 3.85
+    },
+    {
+      "question": "vLLM과 Supertonic 중 더 많은 언어를 지원하는 엔진은 몇 개 언어를 지원하나요?",
+      "type": "comparison",
+      "timings": {
+        "route_strategy": 5.899928510189056e-06,
+        "retrieve": 0.02139400038868189,
+        "grade": 1.4571743002161384,
+        "generate": 3.5090036997571588,
+        "verify": 1.4994293451309204e-06
+      },
+      "rewrites": 0,
+      "rewrite_failed": false,
+      "pass": true,
+      "wall_sec": 4.99
+    },
+    {
+      "question": "무음 패딩은 앞과 뒤 중 어느 쪽이 더 긴가요? 몇 ms인가요?",
+      "type": "comparison",
+      "timings": {
+        "route_strategy": 5.1995739340782166e-06,
+        "retrieve": 0.01865010056644678,
+        "grade": 1.9529708996415138,
+        "generate": 3.720431599766016,
+        "verify": 1.8998980522155762e-06
+      },
+      "rewrites": 0,
+      "rewrite_failed": false,
+      "pass": false,
+      "wall_sec": 5.7
+    },
+    {
+      "question": "vLLM 전용 언어와 Supertonic 전용 언어 중 수가 적은 쪽은 몇 개인가요?",
+      "type": "comparison",
+      "timings": {
+        "route_strategy": 1.3399869203567505e-05,
+        "retrieve": 0.0226134005934,
+        "grade": 1.599774300120771,
+        "generate": 2.1574949994683266,
+        "verify": 1.7005950212478638e-06
+      },
+      "rewrites": 0,
+      "rewrite_failed": false,
+      "pass": true,
+      "wall_sec": 3.78
+    },
+    {
+      "question": "앞쪽 무음 패딩은 단축되기 전에 몇 ms였나요?",
+      "type": "trap",
+      "timings": {
+        "route_strategy": 2.8300099074840546e-05,
+        "retrieve": 0.020260900259017944,
+        "grade": 2.135653699748218,
+        "generate": 2.3008019998669624,
+        "verify": 1.3997778296470642e-06
+      },
+      "rewrites": 0,
+      "rewrite_failed": false,
+      "pass": true,
+      "wall_sec": 4.46
+    },
+    {
+      "question": "뒤쪽 무음 패딩은 단축되기 전에 몇 ms였나요?",
+      "type": "trap",
+      "timings": {
+        "route_strategy": 8.599832653999329e-06,
+        "retrieve": 0.021769899874925613,
+        "grade": 1.8076534997671843,
+        "generate": 1.9942196998745203,
+        "verify": 1.4994293451309204e-06
+      },
+      "rewrites": 0,
+      "rewrite_failed": false,
+      "pass": true,
+      "wall_sec": 3.83
+    },
+    {
+      "question": "EOS 콜론을 3개 쓰면 어떤 문제가 생기나요?",
+      "type": "trap",
+      "timings": {
+        "route_strategy": 1.8100254237651825e-05,
+        "retrieve": 0.019735699519515038,
+        "grade": 1.7412237003445625,
+        "generate": 2.2824169006198645,
+        "verify": 1.600012183189392e-06
+      },
+      "rewrites": 0,
+      "rewrite_failed": false,
+      "pass": true,
+      "wall_sec": 4.05
+    },
+    {
+      "question": "ITN 골든 회귀 테스트는 몇 개 카테고리인가요?",
+      "type": "aggregation",
+      "timings": {
+        "route_strategy": 1.0699965059757233e-05,
+        "retrieve": 0.021230600774288177,
+        "grade": 1.9608318004757166,
+        "generate": 2.0108228996396065,
+        "verify": 1.3997778296470642e-06
+      },
+      "rewrites": 0,
+      "rewrite_failed": false,
+      "pass": true,
+      "wall_sec": 4.0
+    },
+    {
+      "question": "캐시 히트 시 TTFB는 몇 ms 미만인가요?",
+      "type": "fact",
+      "timings": {
+        "route_strategy": 9.09995287656784e-06,
+        "retrieve": 0.01836550049483776,
+        "grade": 1.9763293005526066,
+        "generate": 2.0598427997902036,
+        "verify": 1.4994293451309204e-06
+      },
+      "rewrites": 0,
+      "rewrite_failed": false,
+      "pass": true,
+      "wall_sec": 4.06
+    },
+    {
+      "question": "관리자 UI 편집이 워커에 반영될 때의 폴백 TTL은 얼마인가요?",
+      "type": "fact",
+      "timings": {
+        "route_strategy": 9.999610483646393e-06,
+        "retrieve": 0.019638000056147575,
+        "grade": 1.925840700045228,
+        "generate": 3.058903600089252,
+        "verify": 1.7005950212478638e-06
+      },
+      "rewrites": 0,
+      "rewrite_failed": false,
+      "pass": true,
+      "wall_sec": 5.01
+    },
+    {
+      "question": "JWT 토큰의 기본 만료 시간은 얼마인가요?",
+      "type": "fact",
+      "timings": {
+        "route_strategy": 1.4100223779678345e-05,
+        "retrieve": 0.021997399628162384,
+        "grade": 1.6759294997900724,
+        "generate": 1.7810236001387239,
+        "verify": 1.5003606677055359e-06
+      },
+      "rewrites": 0,
+      "rewrite_failed": false,
+      "pass": true,
+      "wall_sec": 3.48
+    },
+    {
+      "question": "Supertonic 내장 남성 프리셋은 몇 종인가요?",
+      "type": "aggregation",
+      "timings": {
+        "route_strategy": 9.999610483646393e-06,
+        "retrieve": 0.01938710082322359,
+        "grade": 1.5834561996161938,
+        "generate": 2.6343588000163436,
+        "verify": 1.5003606677055359e-06
+      },
+      "rewrites": 0,
+      "rewrite_failed": false,
+      "pass": true,
+      "wall_sec": 4.24
+    },
+    {
+      "question": "ITN 변환의 최종 단계에서 제거하는 문자는 무엇인가요?",
+      "type": "fact",
+      "timings": {
+        "route_strategy": 8.599832653999329e-06,
+        "retrieve": 0.019673299975693226,
+        "grade": 2.0858589000999928,
+        "generate": 3.3854552004486322,
+        "verify": 2.4996697902679443e-06
+      },
+      "rewrites": 0,
+      "rewrite_failed": false,
+      "pass": true,
+      "wall_sec": 5.49
+    },
+    {
+      "question": "성능 안정성 판정 기준은 언제 정리된 문서인가요?",
+      "type": "temporal",
+      "timings": {
+        "route_strategy": 8.800067007541656e-06,
+        "retrieve": 0.018589199520647526,
+        "grade": 1.9582151994109154,
+        "generate": 2.3333599995821714,
+        "verify": 1.5003606677055359e-06
+      },
+      "rewrites": 0,
+      "rewrite_failed": false,
+      "pass": true,
+      "wall_sec": 4.31
+    },
+    {
+      "question": "전술 포메이션 4-4-2는 어떻게 읽나요?",
+      "type": "fact",
+      "timings": {
+        "route_strategy": 8.899718523025513e-06,
+        "retrieve": 0.017903300002217293,
+        "grade": 2.2939507998526096,
+        "generate": 3.4920517997816205,
+        "verify": 1.5003606677055359e-06
+      },
+      "rewrites": 0,
+      "rewrite_failed": false,
+      "pass": true,
+      "wall_sec": 5.81
+    },
+    {
+      "question": "TTS 서비스의 SLA 위반 시 보상 규정은 무엇인가요?",
+      "type": "refusal",
+      "timings": {
+        "route_strategy": 1.0099261999130249e-05,
+        "retrieve": 0.04368130024522543,
+        "grade": 1.838369899429381,
+        "rewrite": 0.3833531001582742,
+        "generate": 2.8502763994038105,
+        "verify": 1.8998980522155762e-06
+      },
+      "rewrites": 1,
+      "rewrite_failed": false,
+      "pass": true,
+      "wall_sec": 5.12
+    },
+    {
+      "question": "TTS 엔진 라이선스의 연간 갱신 비용은 얼마인가요?",
+      "type": "refusal",
+      "timings": {
+        "route_strategy": 1.0299496352672577e-05,
+        "retrieve": 0.040545299649238586,
+        "grade": 2.7101787999272346,
+        "rewrite": 0.48452859930694103,
+        "generate": 1.81447449978441,
+        "verify": 1.600012183189392e-06
+      },
+      "rewrites": 1,
+      "rewrite_failed": false,
+      "pass": true,
+      "wall_sec": 5.05
+    },
+    {
+      "question": "TTS 프로젝트에서 TTFB를 얼마나 개선했나요?",
+      "type": "fact",
+      "timings": {
+        "route_strategy": 1.0000541806221008e-05,
+        "retrieve": 0.018358499743044376,
+        "grade": 1.9688865998759866,
+        "generate": 4.120634399354458,
+        "verify": 2.100132405757904e-06
+      },
+      "rewrites": 0,
+      "rewrite_failed": false,
+      "pass": false,
+      "wall_sec": 6.11
+    },
+    {
+      "question": "스트리밍 오디오의 팝 노이즈 문제를 어떻게 해결했나요?",
+      "type": "fact",
+      "timings": {
+        "route_strategy": 1.1099502444267273e-05,
+        "retrieve": 0.02173169981688261,
+        "grade": 2.030525299720466,
+        "generate": 3.8350342996418476,
+        "verify": 1.6996636986732483e-06
+      },
+      "rewrites": 0,
+      "rewrite_failed": false,
+      "pass": true,
+      "wall_sec": 5.89
+    },
+    {
+      "question": "이윤선의 제1저자 논문은 몇 편인가요?",
+      "type": "aggregation",
+      "timings": {
+        "route_strategy": 6.599351763725281e-06,
+        "retrieve": 0.018190800212323666,
+        "grade": 3.3215491008013487,
+        "generate": 10.388758999295533,
+        "verify": 1.6996636986732483e-06
+      },
+      "rewrites": 0,
+      "rewrite_failed": false,
+      "pass": true,
+      "wall_sec": 13.73
+    },
+    {
+      "question": "등록된 특허 번호를 알려주세요.",
+      "type": "fact",
+      "timings": {
+        "route_strategy": 7.700175046920776e-06,
+        "retrieve": 0.017170299775898457,
+        "grade": 1.3915136996656656,
+        "generate": 1.9795697005465627,
+        "verify": 2.9997900128364563e-06
+      },
+      "rewrites": 0,
+      "rewrite_failed": false,
+      "pass": true,
+      "wall_sec": 3.39
+    },
+    {
+      "question": "Kubernetes 인프라 구축에 어떤 CI/CD 도구를 사용했나요?",
+      "type": "enumeration",
+      "timings": {
+        "route_strategy": 1.989956945180893e-05,
+        "retrieve": 0.04433340020477772,
+        "grade": 1.7364544002339244,
+        "generate": 1.8029773002490401,
+        "verify": 1.4994293451309204e-06
+      },
+      "rewrites": 0,
+      "rewrite_failed": false,
+      "pass": true,
+      "wall_sec": 3.59
+    },
+    {
+      "question": "우수 논문상을 받은 논문 제목은?",
+      "type": "fact",
+      "timings": {
+        "route_strategy": 7.899478077888489e-06,
+        "retrieve": 0.020867500454187393,
+        "grade": 2.9795789001509547,
+        "generate": 3.0905093997716904,
+        "verify": 3.2996758818626404e-06
+      },
+      "rewrites": 0,
+      "rewrite_failed": false,
+      "pass": true,
+      "wall_sec": 6.09
+    },
+    {
+      "question": "TTS 시스템의 동시 처리 채널은 몇 개로 확장했나요?",
+      "type": "refusal",
+      "timings": {
+        "route_strategy": 9.399838745594025e-06,
+        "retrieve": 0.020488299429416656,
+        "grade": 2.4724388998001814,
+        "generate": 2.3978620003908873,
+        "verify": 1.5003606677055359e-06
+      },
+      "rewrites": 0,
+      "rewrite_failed": false,
+      "pass": true,
+      "wall_sec": 4.89
+    },
+    {
+      "question": "화자 분할에는 어떤 모델을 사용했나요?",
+      "type": "fact",
+      "timings": {
+        "route_strategy": 7.900409400463104e-06,
+        "retrieve": 0.019084899686276913,
+        "grade": 2.1612021001055837,
+        "generate": 4.398405100218952,
+        "verify": 1.4994293451309204e-06
+      },
+      "rewrites": 0,
+      "rewrite_failed": false,
+      "pass": true,
+      "wall_sec": 6.58
+    },
+    {
+      "question": "웹소켓 세션 탈취 문제는 어떻게 방어했나요?",
+      "type": "fact",
+      "timings": {
+        "route_strategy": 9.09995287656784e-06,
+        "retrieve": 0.018581599928438663,
+        "grade": 2.0643430994823575,
+        "generate": 4.453623100183904,
+        "verify": 1.600012183189392e-06
+      },
+      "rewrites": 0,
+      "rewrite_failed": false,
+      "pass": true,
+      "wall_sec": 6.54
+    },
+    {
+      "question": "이윤선이 근무한 회사들을 알려주세요.",
+      "type": "enumeration",
+      "timings": {
+        "route_strategy": 1.380033791065216e-05,
+        "retrieve": 0.018924299627542496,
+        "grade": 3.738939699716866,
+        "generate": 4.301955900155008,
+        "verify": 1.8998980522155762e-06
+      },
+      "rewrites": 0,
+      "rewrite_failed": false,
+      "pass": true,
+      "wall_sec": 8.06
+    },
+    {
+      "question": "TTS 시스템의 Throughput은 얼마에서 얼마로 개선됐나요?",
+      "type": "fact",
+      "timings": {
+        "route_strategy": 1.0999850928783417e-05,
+        "retrieve": 0.019677399657666683,
+        "grade": 2.0983223002403975,
+        "generate": 2.5858388002961874,
+        "verify": 1.8998980522155762e-06
+      },
+      "rewrites": 0,
+      "rewrite_failed": false,
+      "pass": true,
+      "wall_sec": 4.71
+    },
+    {
+      "question": "TTS 서비스는 몇 개 언어를 지원하나요?",
+      "type": "fact",
+      "timings": {
+        "route_strategy": 1.4100223779678345e-05,
+        "retrieve": 0.019394800066947937,
+        "grade": 1.8704626997932792,
+        "generate": 3.6804253002628684,
+        "verify": 1.5003606677055359e-06
+      },
+      "rewrites": 0,
+      "rewrite_failed": false,
+      "pass": true,
+      "wall_sec": 5.57
+    },
+    {
+      "question": "ITN 정규화 정확도는 몇 퍼센트에서 몇 퍼센트로 올랐나요?",
+      "type": "fact",
+      "timings": {
+        "route_strategy": 1.0400079190731049e-05,
+        "retrieve": 0.022046499885618687,
+        "grade": 2.2864918997511268,
+        "generate": 2.586125399917364,
+        "verify": 1.4994293451309204e-06
+      },
+      "rewrites": 0,
+      "rewrite_failed": false,
+      "pass": true,
+      "wall_sec": 4.9
+    },
+    {
+      "question": "TTS 추론 엔진은 어떤 모델을 사용하나요?",
+      "type": "fact",
+      "timings": {
+        "route_strategy": 8.899718523025513e-06,
+        "retrieve": 0.01767079997807741,
+        "grade": 2.8863503001630306,
+        "generate": 4.575540900230408,
+        "verify": 1.300126314163208e-06
+      },
+      "rewrites": 0,
+      "rewrite_failed": false,
+      "pass": true,
+      "wall_sec": 7.48
+    },
+    {
+      "question": "팝 노이즈를 막는 Micro-fade는 몇 ms 구간에 적용되나요?",
+      "type": "fact",
+      "timings": {
+        "route_strategy": 9.200535714626312e-06,
+        "retrieve": 0.02178149949759245,
+        "grade": 2.063541100360453,
+        "generate": 2.2819296000525355,
+        "verify": 1.5003606677055359e-06
+      },
+      "rewrites": 0,
+      "rewrite_failed": false,
+      "pass": true,
+      "wall_sec": 4.37
+    },
+    {
+      "question": "석사 학위는 어느 대학교에서 받았나요?",
+      "type": "fact",
+      "timings": {
+        "route_strategy": 1.4400109648704529e-05,
+        "retrieve": 0.018538800068199635,
+        "grade": 2.3562038000673056,
+        "generate": 2.5434417007490993,
+        "verify": 1.600012183189392e-06
+      },
+      "rewrites": 0,
+      "rewrite_failed": false,
+      "pass": true,
+      "wall_sec": 4.92
+    },
+    {
+      "question": "영어 OPIc 등급은 무엇인가요?",
+      "type": "fact",
+      "timings": {
+        "route_strategy": 8.00006091594696e-06,
+        "retrieve": 0.03903970122337341,
+        "grade": 1.7818604996427894,
+        "rewrite": 0.4997347993776202,
+        "generate": 1.4018604001030326,
+        "verify": 1.9995495676994324e-06
+      },
+      "rewrites": 1,
+      "rewrite_failed": false,
+      "pass": true,
+      "wall_sec": 3.73
+    },
+    {
+      "question": "STT 엔진은 어떤 모델을 기반으로 만들었나요?",
+      "type": "fact",
+      "timings": {
+        "route_strategy": 2.5199726223945618e-05,
+        "retrieve": 0.01954479981213808,
+        "grade": 1.9687270997092128,
+        "generate": 2.7453779000788927,
+        "verify": 1.600012183189392e-06
+      },
+      "rewrites": 0,
+      "rewrite_failed": false,
+      "pass": true,
+      "wall_sec": 4.74
+    },
+    {
+      "question": "설정 변경을 워커들에게 알리는 Redis Pub/Sub 토픽 이름은 무엇인가요?",
+      "type": "fact",
+      "timings": {
+        "route_strategy": 9.899958968162537e-06,
+        "retrieve": 0.021393099799752235,
+        "grade": 2.0924777993932366,
+        "generate": 2.2449507005512714,
+        "verify": 1.3997778296470642e-06
+      },
+      "rewrites": 0,
+      "rewrite_failed": false,
+      "pass": true,
+      "wall_sec": 4.36
+    },
+    {
+      "question": "문자 오류율(CER)은 몇 퍼센트인가요?",
+      "type": "refusal",
+      "timings": {
+        "route_strategy": 8.800067007541656e-06,
+        "retrieve": 0.04621569998562336,
+        "grade": 1.6128204995766282,
+        "rewrite": 0.6074851993471384,
+        "generate": 1.7887198003008962,
+        "verify": 2.400018274784088e-06
+      },
+      "rewrites": 1,
+      "rewrite_failed": false,
+      "pass": true,
+      "wall_sec": 4.06
+    },
+    {
+      "question": "레퍼런스 음성은 어떤 샘플레이트와 채널로 정규화되나요?",
+      "type": "fact",
+      "timings": {
+        "route_strategy": 1.0600313544273376e-05,
+        "retrieve": 0.018845200538635254,
+        "grade": 1.834510300308466,
+        "generate": 2.111187900416553,
+        "verify": 1.600012183189392e-06
+      },
+      "rewrites": 0,
+      "rewrite_failed": false,
+      "pass": true,
+      "wall_sec": 3.97
+    },
+    {
+      "question": "FastAPI 게이트웨이와 Qwen3 엔진은 어떤 프로토콜로 통신하나요?",
+      "type": "fact",
+      "timings": {
+        "route_strategy": 9.699724614620209e-06,
+        "retrieve": 0.021279599517583847,
+        "grade": 1.310670499689877,
+        "generate": 1.9846693994477391,
+        "verify": 1.4007091522216797e-06
+      },
+      "rewrites": 0,
+      "rewrite_failed": false,
+      "pass": true,
+      "wall_sec": 3.32
+    },
+    {
+      "question": "이윤선이 재직한 회사 네 곳을 모두 알려주세요.",
+      "type": "enumeration",
+      "timings": {
+        "route_strategy": 9.000301361083984e-06,
+        "retrieve": 0.01869329996407032,
+        "grade": 2.1692373994737864,
+        "generate": 2.624937399290502,
+        "verify": 1.5003606677055359e-06
+      },
+      "rewrites": 0,
+      "rewrite_failed": false,
+      "pass": true,
+      "wall_sec": 4.82
+    },
+    {
+      "question": "Kubernetes 배포 자동화는 어떤 도구들을 어떤 순서로 연결했나요?",
+      "type": "enumeration",
+      "timings": {
+        "route_strategy": 1.0300427675247192e-05,
+        "retrieve": 0.018402299843728542,
+        "grade": 2.994682500138879,
+        "generate": 3.364469099789858,
+        "verify": 1.5003606677055359e-06
+      },
+      "rewrites": 0,
+      "rewrite_failed": false,
+      "pass": true,
+      "wall_sec": 6.38
+    },
+    {
+      "question": "인프라 모니터링에 사용한 도구들을 알려주세요.",
+      "type": "enumeration",
+      "timings": {
+        "route_strategy": 9.09995287656784e-06,
+        "retrieve": 0.017761199735105038,
+        "grade": 2.8352428004145622,
+        "generate": 3.052397799678147,
+        "verify": 1.4994293451309204e-06
+      },
+      "rewrites": 0,
+      "rewrite_failed": false,
+      "pass": true,
+      "wall_sec": 5.91
+    },
+    {
+      "question": "3D 시맨틱 세그멘테이션 연구에서 융합한 센서 두 가지는 무엇인가요?",
+      "type": "enumeration",
+      "timings": {
+        "route_strategy": 1.0699965059757233e-05,
+        "retrieve": 0.019706600345671177,
+        "grade": 3.853904400020838,
+        "generate": 5.267813099548221,
+        "verify": 1.3997778296470642e-06
+      },
+      "rewrites": 0,
+      "rewrite_failed": false,
+      "pass": true,
+      "wall_sec": 9.15
+    },
+    {
+      "question": "보유한 자격증을 알려주세요.",
+      "type": "enumeration",
+      "timings": {
+        "route_strategy": 7.899478077888489e-06,
+        "retrieve": 0.017110600136220455,
+        "grade": 1.273786099627614,
+        "generate": 1.4350438006222248,
+        "verify": 1.6996636986732483e-06
+      },
+      "rewrites": 0,
+      "rewrite_failed": false,
+      "pass": true,
+      "wall_sec": 2.73
+    },
+    {
+      "question": "TTS 관리자 대시보드의 프론트엔드 기술 스택은 무엇인가요?",
+      "type": "enumeration",
+      "timings": {
+        "route_strategy": 1.0599382221698761e-05,
+        "retrieve": 0.021975799463689327,
+        "grade": 2.4971348997205496,
+        "generate": 2.819137600250542,
+        "verify": 1.600012183189392e-06
+      },
+      "rewrites": 0,
+      "rewrite_failed": false,
+      "pass": true,
+      "wall_sec": 5.34
+    },
+    {
+      "question": "등록된 특허는 총 몇 건인가요?",
+      "type": "aggregation",
+      "timings": {
+        "route_strategy": 8.800067007541656e-06,
+        "retrieve": 0.019435900263488293,
+        "grade": 3.0371030000969768,
+        "generate": 3.0259870998561382,
+        "verify": 1.6996636986732483e-06
+      },
+      "rewrites": 0,
+      "rewrite_failed": false,
+      "pass": true,
+      "wall_sec": 6.09
+    },
+    {
+      "question": "제1저자 논문 수와 특허 건수를 합치면 몇 개인가요?",
+      "type": "aggregation",
+      "timings": {
+        "route_strategy": 6.600283086299896e-06,
+        "retrieve": 0.020263100042939186,
+        "grade": 3.888378500007093,
+        "generate": 4.373198399320245,
+        "verify": 1.5003606677055359e-06
+      },
+      "rewrites": 0,
+      "rewrite_failed": false,
+      "pass": true,
+      "wall_sec": 8.29
+    },
+    {
+      "question": "2023년에 게재한 논문은 몇 편인가요?",
+      "type": "aggregation",
+      "timings": {
+        "route_strategy": 6.4997002482414246e-06,
+        "retrieve": 0.020518899895250797,
+        "grade": 3.7347390996292233,
+        "generate": 11.862776700407267,
+        "verify": 1.80024653673172e-06
+      },
+      "rewrites": 0,
+      "rewrite_failed": false,
+      "pass": true,
+      "wall_sec": 15.62
+    },
+    {
+      "question": "한국자동차공학회에 게재한 논문은 몇 편인가요?",
+      "type": "aggregation",
+      "timings": {
+        "route_strategy": 8.399598300457e-06,
+        "retrieve": 0.018399099819362164,
+        "grade": 3.2886765003204346,
+        "generate": 5.205690499395132,
+        "verify": 1.300126314163208e-06
+      },
+      "rewrites": 0,
+      "rewrite_failed": false,
+      "pass": true,
+      "wall_sec": 8.52
+    },
+    {
+      "question": "TTFB는 몇 배 빨라졌나요?",
+      "type": "aggregation",
+      "timings": {
+        "route_strategy": 6.100162863731384e-06,
+        "retrieve": 0.01784570049494505,
+        "grade": 3.6111220996826887,
+        "generate": 3.5038988003507257,
+        "verify": 1.600012183189392e-06
+      },
+      "rewrites": 0,
+      "rewrite_failed": false,
+      "pass": false,
+      "wall_sec": 7.14
+    },
+    {
+      "question": "TTS 프로젝트와 화자 분할 프로젝트 중 먼저 시작한 쪽의 시작 시점은 언제인가요?",
+      "type": "comparison",
+      "timings": {
+        "route_strategy": 7.899478077888489e-06,
+        "retrieve": 0.04697800055146217,
+        "grade": 1.4672396993264556,
+        "rewrite": 0.5972796007990837,
+        "generate": 5.355955800041556,
+        "verify": 1.5003606677055359e-06
+      },
+      "rewrites": 1,
+      "rewrite_failed": false,
+      "pass": true,
+      "wall_sec": 7.47
+    },
+    {
+      "question": "인피닉과 이든티앤에스 중 더 오래 근무한 회사의 근무 기간은 얼마인가요?",
+      "type": "comparison",
+      "timings": {
+        "route_strategy": 5.09992241859436e-06,
+        "retrieve": 0.024335000663995743,
+        "grade": 1.115136899985373,
+        "generate": 2.6327657997608185,
+        "verify": 1.5003606677055359e-06
+      },
+      "rewrites": 0,
+      "rewrite_failed": false,
+      "pass": true,
+      "wall_sec": 3.78
+    },
+    {
+      "question": "AICESS에 입사한 날짜는 언제인가요?",
+      "type": "temporal",
+      "timings": {
+        "route_strategy": 1.019984483718872e-05,
+        "retrieve": 0.019500399939715862,
+        "grade": 1.504943199455738,
+        "generate": 1.5113025000318885,
+        "verify": 1.4994293451309204e-06
+      },
+      "rewrites": 0,
+      "rewrite_failed": false,
+      "pass": false,
+      "wall_sec": 3.04
+    },
+    {
+      "question": "인피닉에서 근무한 기간은 얼마인가요?",
+      "type": "temporal",
+      "timings": {
+        "route_strategy": 8.600763976573944e-06,
+        "retrieve": 0.01986320037394762,
+        "grade": 1.122189300134778,
+        "generate": 1.241712000221014,
+        "verify": 1.4994293451309204e-06
+      },
+      "rewrites": 0,
+      "rewrite_failed": false,
+      "pass": true,
+      "wall_sec": 2.39
+    },
+    {
+      "question": "우수 논문상은 언제 수상했나요?",
+      "type": "temporal",
+      "timings": {
+        "route_strategy": 7.599592208862305e-06,
+        "retrieve": 0.01736880000680685,
+        "grade": 2.4288098998367786,
+        "generate": 2.588075799867511,
+        "verify": 1.2900680303573608e-05
+      },
+      "rewrites": 0,
+      "rewrite_failed": false,
+      "pass": true,
+      "wall_sec": 5.04
+    },
+    {
+      "question": "특허 두 건은 언제 등록됐나요?",
+      "type": "temporal",
+      "timings": {
+        "route_strategy": 7.800757884979248e-06,
+        "retrieve": 0.018062399700284004,
+        "grade": 2.146595099940896,
+        "generate": 2.311968500725925,
+        "verify": 1.5003606677055359e-06
+      },
+      "rewrites": 0,
+      "rewrite_failed": false,
+      "pass": true,
+      "wall_sec": 4.48
+    },
+    {
+      "question": "제2저자로 참여한 논문은 몇 편인가요?",
+      "type": "trap",
+      "timings": {
+        "route_strategy": 6.9998204708099365e-06,
+        "retrieve": 0.018910299986600876,
+        "grade": 4.100813400000334,
+        "generate": 5.398737300187349,
+        "verify": 1.600012183189392e-06
+      },
+      "rewrites": 0,
+      "rewrite_failed": false,
+      "pass": false,
+      "wall_sec": 9.52
+    },
+    {
+      "question": "ReDoS 방어용 ThreadPoolExecutor에 걸었던 타임아웃은 몇 초였나요?",
+      "type": "trap",
+      "timings": {
+        "route_strategy": 1.090019941329956e-05,
+        "retrieve": 0.019885700196027756,
+        "grade": 1.9116315999999642,
+        "generate": 1.7314983000978827,
+        "verify": 1.5003606677055359e-06
+      },
+      "rewrites": 0,
+      "rewrite_failed": false,
+      "pass": true,
+      "wall_sec": 3.67
+    },
+    {
+      "question": "이윤선의 혈액형은 무엇인가요?",
+      "type": "refusal",
+      "timings": {
+        "route_strategy": 7.899478077888489e-06,
+        "retrieve": 0.03321460075676441,
+        "grade": 1.9299823008477688,
+        "rewrite": 0.29309740010648966,
+        "generate": 1.6035147001966834,
+        "verify": 1.7005950212478638e-06
+      },
+      "rewrites": 1,
+      "rewrite_failed": false,
+      "pass": true,
+      "wall_sec": 3.86
+    },
+    {
+      "question": "이윤선이 키우는 반려동물의 이름은 무엇인가요?",
+      "type": "refusal",
+      "timings": {
+        "route_strategy": 8.599832653999329e-06,
+        "retrieve": 0.03714339900761843,
+        "grade": 1.7247820999473333,
+        "rewrite": 0.3559049004688859,
+        "generate": 1.6476467000320554,
+        "verify": 1.7005950212478638e-06
+      },
+      "rewrites": 1,
+      "rewrite_failed": false,
+      "pass": true,
+      "wall_sec": 3.77
+    },
+    {
+      "question": "이윤선이 좋아하는 음식은 무엇인가요?",
+      "type": "refusal",
+      "timings": {
+        "route_strategy": 8.899718523025513e-06,
+        "retrieve": 0.03302229940891266,
+        "grade": 1.900708300061524,
+        "rewrite": 0.3337500998750329,
+        "generate": 1.7940675001591444,
+        "verify": 1.4994293451309204e-06
+      },
+      "rewrites": 1,
+      "rewrite_failed": false,
+      "pass": true,
+      "wall_sec": 4.07
+    },
+    {
+      "question": "이윤선의 현재 연봉은 얼마인가요?",
+      "type": "refusal",
+      "timings": {
+        "route_strategy": 1.800060272216797e-05,
+        "retrieve": 0.035929299890995026,
+        "grade": 2.021997000090778,
+        "rewrite": 0.39428129978477955,
+        "generate": 1.6742797000333667,
+        "verify": 1.3997778296470642e-06
+      },
+      "rewrites": 1,
+      "rewrite_failed": false,
+      "pass": true,
+      "wall_sec": 4.13
+    },
+    {
+      "question": "이윤선의 MBTI는 무엇인가요?",
+      "type": "refusal",
+      "timings": {
+        "route_strategy": 8.00006091594696e-06,
+        "retrieve": 0.036860001273453236,
+        "grade": 1.7898783003911376,
+        "rewrite": 0.4452162003144622,
+        "generate": 1.5633079996332526,
+        "verify": 1.80024653673172e-06
+      },
+      "rewrites": 1,
+      "rewrite_failed": false,
+      "pass": true,
+      "wall_sec": 3.84
+    },
+    {
+      "question": "이윤선의 생년월일은 언제인가요?",
+      "type": "refusal",
+      "timings": {
+        "route_strategy": 7.700175046920776e-06,
+        "retrieve": 0.03638429939746857,
+        "grade": 1.8542615994811058,
+        "rewrite": 0.4536148998886347,
+        "generate": 1.2381121004000306,
+        "verify": 1.7993152141571045e-06
+      },
+      "rewrites": 1,
+      "rewrite_failed": false,
+      "pass": true,
+      "wall_sec": 3.59
+    },
+    {
+      "question": "이윤선의 키는 몇 cm인가요?",
+      "type": "refusal",
+      "timings": {
+        "route_strategy": 8.7004154920578e-06,
+        "retrieve": 0.0361442007124424,
+        "grade": 2.042102999985218,
+        "rewrite": 0.38606589939445257,
+        "generate": 1.905574199743569,
+        "verify": 2.400018274784088e-06
+      },
+      "rewrites": 1,
+      "rewrite_failed": false,
+      "pass": true,
+      "wall_sec": 4.37
+    },
+    {
+      "question": "이윤선의 형제자매는 몇 명인가요?",
+      "type": "refusal",
+      "timings": {
+        "route_strategy": 1.3199634850025177e-05,
+        "retrieve": 0.03955020010471344,
+        "grade": 2.011837299913168,
+        "rewrite": 0.4352767998352647,
+        "generate": 1.5704757999628782,
+        "verify": 1.4007091522216797e-06
+      },
+      "rewrites": 1,
+      "rewrite_failed": false,
+      "pass": true,
+      "wall_sec": 4.06
+    },
+    {
+      "question": "이윤선이 사용하는 노트북 기종은 무엇인가요?",
+      "type": "refusal",
+      "timings": {
+        "route_strategy": 8.200295269489288e-06,
+        "retrieve": 0.03364409971982241,
+        "grade": 1.8036949001252651,
+        "rewrite": 0.3696545008569956,
+        "generate": 2.035432199947536,
+        "verify": 1.4994293451309204e-06
+      },
+      "rewrites": 1,
+      "rewrite_failed": false,
+      "pass": true,
+      "wall_sec": 4.25
+    },
+    {
+      "question": "이윤선의 결혼 여부를 알려주세요.",
+      "type": "refusal",
+      "timings": {
+        "route_strategy": 8.00006091594696e-06,
+        "retrieve": 0.040673100389540195,
+        "grade": 1.7619989002123475,
+        "rewrite": 0.3348136004060507,
+        "generate": 1.53506809938699,
+        "verify": 1.9995495676994324e-06
+      },
+      "rewrites": 1,
+      "rewrite_failed": false,
+      "pass": true,
+      "wall_sec": 3.68
+    },
+    {
+      "question": "인피닉과 에이아이세스 중 먼저 입사한 회사는 어디인가요?",
+      "type": "comparison",
+      "timings": {
+        "route_strategy": 5.1995739340782166e-06,
+        "retrieve": 0.019778599962592125,
+        "grade": 1.3704856997355819,
+        "generate": 2.7634701998904347,
+        "verify": 1.8998980522155762e-06
+      },
+      "rewrites": 0,
+      "rewrite_failed": false,
+      "pass": true,
+      "wall_sec": 4.16
+    },
+    {
+      "question": "STT 배포와 Kubernetes 기반 AI 인프라 중 나중에 시작한 쪽의 시작 시점은 언제인가요?",
+      "type": "comparison",
+      "timings": {
+        "route_strategy": 6.1998143792152405e-06,
+        "retrieve": 0.022880999371409416,
+        "grade": 1.9328382005915046,
+        "generate": 1.8721527000889182,
+        "verify": 1.600012183189392e-06
+      },
+      "rewrites": 0,
+      "rewrite_failed": false,
+      "pass": true,
+      "wall_sec": 3.83
+    },
+    {
+      "question": "석사와 학사 중 나중에 취득한 학위는 어느 대학교에서 받았나요?",
+      "type": "comparison",
+      "timings": {
+        "route_strategy": 1.4799647033214569e-05,
+        "retrieve": 0.01969849970191717,
+        "grade": 2.6193545991554856,
+        "generate": 2.8954250002279878,
+        "verify": 1.4994293451309204e-06
+      },
+      "rewrites": 0,
+      "rewrite_failed": false,
+      "pass": true,
+      "wall_sec": 5.54
+    },
+    {
+      "question": "TTS 프로젝트와 STT 배포 중 먼저 시작한 것은 무엇인가요?",
+      "type": "comparison",
+      "timings": {
+        "route_strategy": 5.000270903110504e-06,
+        "retrieve": 0.02084049955010414,
+        "grade": 2.9189205998554826,
+        "generate": 6.666301100514829,
+        "verify": 1.9995495676994324e-06
+      },
+      "rewrites": 0,
+      "rewrite_failed": false,
+      "pass": true,
+      "wall_sec": 9.61
+    },
+    {
+      "question": "제1저자 논문 편수와 등록 특허 건수 중 더 많은 쪽은 몇 편인가요?",
+      "type": "comparison",
+      "timings": {
+        "route_strategy": 1.950003206729889e-05,
+        "retrieve": 0.024273999966681004,
+        "grade": 3.17671940010041,
+        "generate": 2.6623948998749256,
+        "verify": 2.400018274784088e-06
+      },
+      "rewrites": 0,
+      "rewrite_failed": false,
+      "pass": true,
+      "wall_sec": 5.87
+    },
+    {
+      "question": "Generative Model Research와 3D Semantic Segmentation Research 중 더 늦게 시작한 연구의 시작 시점은 언제인가요?",
+      "type": "comparison",
+      "timings": {
+        "route_strategy": 8.7004154920578e-06,
+        "retrieve": 0.04326329939067364,
+        "grade": 2.2540909005329013,
+        "rewrite": 0.5618289997801185,
+        "generate": 6.2870796006172895,
+        "verify": 1.5003606677055359e-06
+      },
+      "rewrites": 1,
+      "rewrite_failed": false,
+      "pass": false,
+      "wall_sec": 9.15
+    },
+    {
+      "question": "한국항공우주학회에 게재한 논문은 몇 편인가요?",
+      "type": "aggregation",
+      "timings": {
+        "route_strategy": 6.9998204708099365e-06,
+        "retrieve": 0.020601199939846992,
+        "grade": 3.0450516995042562,
+        "generate": 3.715142099186778,
+        "verify": 1.600012183189392e-06
+      },
+      "rewrites": 0,
+      "rewrite_failed": false,
+      "pass": true,
+      "wall_sec": 6.78
+    },
+    {
+      "question": "이든티앤에스에서 근무한 기간은 얼마인가요?",
+      "type": "temporal",
+      "timings": {
+        "route_strategy": 9.300187230110168e-06,
+        "retrieve": 0.019272100180387497,
+        "grade": 1.4380761999636889,
+        "generate": 1.7854566993191838,
+        "verify": 2.400018274784088e-06
+      },
+      "rewrites": 0,
+      "rewrite_failed": false,
+      "pass": true,
+      "wall_sec": 3.25
+    },
+    {
+      "question": "STT 배포에 사용한 추론 서버는 무엇인가요?",
+      "type": "fact",
+      "timings": {
+        "route_strategy": 1.4599412679672241e-05,
+        "retrieve": 0.02351210080087185,
+        "grade": 1.5833014994859695,
+        "generate": 1.8066896004602313,
+        "verify": 2.6999041438102722e-06
+      },
+      "rewrites": 0,
+      "rewrite_failed": false,
+      "pass": true,
+      "wall_sec": 3.42
+    },
+    {
+      "question": "우수 논문상을 수상한 학회는 어디인가요?",
+      "type": "fact",
+      "timings": {
+        "route_strategy": 1.9099563360214233e-05,
+        "retrieve": 0.037522600032389164,
+        "grade": 2.9946731003001332,
+        "generate": 2.931156799197197,
+        "verify": 1.7005950212478638e-06
+      },
+      "rewrites": 0,
+      "rewrite_failed": false,
+      "pass": true,
+      "wall_sec": 5.97
+    },
+    {
+      "question": "Throughput은 최적화를 모두 마친 뒤 최종적으로 몇 rps가 됐나요?",
+      "type": "fact",
+      "timings": {
+        "route_strategy": 1.1599622666835785e-05,
+        "retrieve": 0.020910699851810932,
+        "grade": 3.300868099555373,
+        "generate": 5.0424510994926095,
+        "verify": 1.8998980522155762e-06
+      },
+      "rewrites": 0,
+      "rewrite_failed": false,
+      "pass": true,
+      "wall_sec": 8.37
+    },
+    {
+      "question": "KISTI에서 수행한 업무는 무엇인가요?",
+      "type": "fact",
+      "timings": {
+        "route_strategy": 1.1200085282325745e-05,
+        "retrieve": 0.020878099836409092,
+        "grade": 3.241054099984467,
+        "generate": 3.538635400123894,
+        "verify": 1.600012183189392e-06
+      },
+      "rewrites": 0,
+      "rewrite_failed": false,
+      "pass": true,
+      "wall_sec": 6.8
+    },
+    {
+      "question": "TTS 프로젝트 착수 배경에서 언급된 기존 시스템의 응답 시간은 몇 초였나요?",
+      "type": "refusal",
+      "timings": {
+        "route_strategy": 1.050066202878952e-05,
+        "retrieve": 0.02582750003784895,
+        "grade": 3.077874199487269,
+        "generate": 2.827547000721097,
+        "verify": 2.800486981868744e-06
+      },
+      "rewrites": 0,
+      "rewrite_failed": false,
+      "pass": true,
+      "wall_sec": 5.94
+    },
+    {
+      "question": "동시 처리 채널은 확장하기 전에 몇 개였나요?",
+      "type": "refusal",
+      "timings": {
+        "route_strategy": 1.380033791065216e-05,
+        "retrieve": 0.023640300147235394,
+        "grade": 2.1593706998974085,
+        "generate": 4.399604800157249,
+        "verify": 1.7005950212478638e-06
+      },
+      "rewrites": 0,
+      "rewrite_failed": false,
+      "pass": false,
+      "wall_sec": 6.59
+    },
+    {
+      "question": "ITN 정규화 정확도는 개선되기 전에 몇 퍼센트였나요?",
+      "type": "trap",
+      "timings": {
+        "route_strategy": 1.2400560081005096e-05,
+        "retrieve": 0.019879800267517567,
+        "grade": 2.136569599620998,
+        "generate": 2.279671000316739,
+        "verify": 1.80024653673172e-06
+      },
+      "rewrites": 0,
+      "rewrite_failed": false,
+      "pass": true,
+      "wall_sec": 4.44
+    },
+    {
+      "question": "Kubernetes를 도입하기 전에는 어떤 방식으로 배포하고 있었나요?",
+      "type": "trap",
+      "timings": {
+        "route_strategy": 9.000301361083984e-06,
+        "retrieve": 0.01837769988924265,
+        "grade": 1.7312770998105407,
+        "generate": 1.9257621001452208,
+        "verify": 1.6996636986732483e-06
+      },
+      "rewrites": 0,
+      "rewrite_failed": false,
+      "pass": true,
+      "wall_sec": 3.68
+    },
+    {
+      "question": "STT 배포 프로젝트는 단독 개발이었나요, 팀 협업이었나요?",
+      "type": "trap",
+      "timings": {
+        "route_strategy": 9.09995287656784e-06,
+        "retrieve": 0.02097310032695532,
+        "grade": 1.3677068995311856,
+        "generate": 2.1654679998755455,
+        "verify": 1.600012183189392e-06
+      },
+      "rewrites": 0,
+      "rewrite_failed": false,
+      "pass": true,
+      "wall_sec": 3.56
+    },
+    {
+      "question": "인피닉에 입사하기 직전에 근무한 회사는 어디인가요?",
+      "type": "trap",
+      "timings": {
+        "route_strategy": 8.600763976573944e-06,
+        "retrieve": 0.0181122999638319,
+        "grade": 1.5740553000941873,
+        "generate": 1.4130361005663872,
+        "verify": 1.6996636986732483e-06
+      },
+      "rewrites": 0,
+      "rewrite_failed": false,
+      "pass": false,
+      "wall_sec": 3.01
+    },
+    {
+      "question": "제1저자 논문 편수와 제2저자 논문 편수 중 더 많은 쪽은 몇 편인가요?",
+      "type": "comparison",
+      "timings": {
+        "route_strategy": 6.90016895532608e-06,
+        "retrieve": 0.052229699678719044,
+        "grade": 2.205335699953139,
+        "rewrite": 0.8009435003623366,
+        "generate": 3.1729541001841426,
+        "verify": 2.1997839212417603e-06
+      },
+      "rewrites": 1,
+      "rewrite_failed": false,
+      "pass": true,
+      "wall_sec": 6.24
+    },
+    {
+      "question": "등록된 특허 건수와 2023년에 게재한 논문 편수 중 더 많은 쪽은 몇 편인가요?",
+      "type": "comparison",
+      "timings": {
+        "route_strategy": 7.000751793384552e-06,
+        "retrieve": 0.023242699913680553,
+        "grade": 2.6067133005708456,
+        "generate": 3.1951310001313686,
+        "verify": 1.9008293747901917e-06
+      },
+      "rewrites": 0,
+      "rewrite_failed": false,
+      "pass": false,
+      "wall_sec": 5.83
+    },
+    {
+      "question": "세그멘테이션 연구를 지원한 정부 과제 번호는 무엇인가요?",
+      "type": "fact",
+      "timings": {
+        "route_strategy": 1.1499971151351929e-05,
+        "retrieve": 0.02016660012304783,
+        "grade": 1.902641100808978,
+        "generate": 1.887482799589634,
+        "verify": 1.4007091522216797e-06
+      },
+      "rewrites": 0,
+      "rewrite_failed": false,
+      "pass": false,
+      "wall_sec": 3.81
+    },
+    {
+      "question": "3D 시맨틱 세그멘테이션 연구에서 사용한 GPU는 무엇인가요?",
+      "type": "fact",
+      "timings": {
+        "route_strategy": 1.1799857020378113e-05,
+        "retrieve": 0.020336000248789787,
+        "grade": 2.4657742008566856,
+        "generate": 2.104975899681449,
+        "verify": 1.5003606677055359e-06
+      },
+      "rewrites": 0,
+      "rewrite_failed": false,
+      "pass": true,
+      "wall_sec": 4.59
+    },
+    {
+      "question": "센서 퓨전 모델 학습에 사용한 손실 함수는 무엇인가요?",
+      "type": "enumeration",
+      "timings": {
+        "route_strategy": 9.799376130104065e-06,
+        "retrieve": 0.024155800230801105,
+        "grade": 2.9427314000204206,
+        "generate": 6.4557241993024945,
+        "verify": 1.7005950212478638e-06
+      },
+      "rewrites": 0,
+      "rewrite_failed": false,
+      "pass": true,
+      "wall_sec": 9.43
+    },
+    {
+      "question": "세그멘테이션 모델 구현에 사용한 딥러닝 프레임워크는 무엇인가요?",
+      "type": "fact",
+      "timings": {
+        "route_strategy": 1.0299496352672577e-05,
+        "retrieve": 0.044459800235927105,
+        "grade": 2.8026430001482368,
+        "rewrite": 0.7049962002784014,
+        "generate": 3.3358805999159813,
+        "verify": 1.5003606677055359e-06
+      },
+      "rewrites": 1,
+      "rewrite_failed": false,
+      "pass": false,
+      "wall_sec": 6.89
+    },
+    {
+      "question": "석사 학위는 언제 취득했나요?",
+      "type": "temporal",
+      "timings": {
+        "route_strategy": 8.299946784973145e-06,
+        "retrieve": 0.0186064001172781,
+        "grade": 1.9602425005286932,
+        "generate": 2.226506699807942,
+        "verify": 1.600012183189392e-06
+      },
+      "rewrites": 0,
+      "rewrite_failed": false,
+      "pass": true,
+      "wall_sec": 4.21
+    },
+    {
+      "question": "학사 학위는 언제 취득했나요?",
+      "type": "temporal",
+      "timings": {
+        "route_strategy": 1.749955117702484e-05,
+        "retrieve": 0.02161520067602396,
+        "grade": 2.1737027000635862,
+        "generate": 2.4024849999696016,
+        "verify": 1.600012183189392e-06
+      },
+      "rewrites": 0,
+      "rewrite_failed": false,
+      "pass": true,
+      "wall_sec": 4.6
+    },
+    {
+      "question": "리눅스마스터 자격증은 몇 년도에 취득했나요?",
+      "type": "temporal",
+      "timings": {
+        "route_strategy": 1.0499730706214905e-05,
+        "retrieve": 0.019273399375379086,
+        "grade": 1.6553271003067493,
+        "generate": 1.9775582998991013,
+        "verify": 1.5003606677055359e-06
+      },
+      "rewrites": 0,
+      "rewrite_failed": false,
+      "pass": true,
+      "wall_sec": 3.66
+    },
+    {
+      "question": "텍스트 요약 프로젝트는 언제 시작했나요?",
+      "type": "temporal",
+      "timings": {
+        "route_strategy": 8.200295269489288e-06,
+        "retrieve": 0.01776440069079399,
+        "grade": 1.8999085007235408,
+        "generate": 1.9868360003456473,
+        "verify": 2.0992010831832886e-06
+      },
+      "rewrites": 0,
+      "rewrite_failed": false,
+      "pass": true,
+      "wall_sec": 3.91
+    },
+    {
+      "question": "KISTI에서는 언제부터 언제까지 일했나요?",
+      "type": "temporal",
+      "timings": {
+        "route_strategy": 9.899958968162537e-06,
+        "retrieve": 0.018836800009012222,
+        "grade": 1.7612197995185852,
+        "generate": 2.1807508999481797,
+        "verify": 2.1997839212417603e-06
+      },
+      "rewrites": 0,
+      "rewrite_failed": false,
+      "pass": true,
+      "wall_sec": 3.96
+    },
+    {
+      "question": "Data Analytics Semi-Professional 자격증은 몇 년도에 취득했나요?",
+      "type": "temporal",
+      "timings": {
+        "route_strategy": 1.3300217688083649e-05,
+        "retrieve": 0.02522829920053482,
+        "grade": 1.5267115999013186,
+        "generate": 1.6706538004800677,
+        "verify": 1.5003606677055359e-06
+      },
+      "rewrites": 0,
+      "rewrite_failed": false,
+      "pass": true,
+      "wall_sec": 3.23
+    },
+    {
+      "question": "한국정보기술학회에 게재한 논문은 몇 편인가요?",
+      "type": "aggregation",
+      "timings": {
+        "route_strategy": 6.4997002482414246e-06,
+        "retrieve": 0.024365399964153767,
+        "grade": 4.34408860001713,
+        "generate": 5.959239900112152,
+        "verify": 1.4007091522216797e-06
+      },
+      "rewrites": 0,
+      "rewrite_failed": false,
+      "pass": true,
+      "wall_sec": 10.33
+    },
+    {
+      "question": "손실 함수 절제 실험에서 비교한 조합은 몇 가지인가요?",
+      "type": "aggregation",
+      "timings": {
+        "route_strategy": 9.399838745594025e-06,
+        "retrieve": 0.022087600082159042,
+        "grade": 4.439510700292885,
+        "generate": 6.111658399924636,
+        "verify": 1.1699274182319641e-05
+      },
+      "rewrites": 0,
+      "rewrite_failed": false,
+      "pass": true,
+      "wall_sec": 10.58
+    },
+    {
+      "question": "스마트미디어학회에 게재한 논문은 몇 편인가요?",
+      "type": "aggregation",
+      "timings": {
+        "route_strategy": 8.399598300457e-06,
+        "retrieve": 0.021261099725961685,
+        "grade": 3.5362790999934077,
+        "generate": 5.7692293003201485,
+        "verify": 1.5003606677055359e-06
+      },
+      "rewrites": 0,
+      "rewrite_failed": false,
+      "pass": true,
+      "wall_sec": 9.33
+    },
+    {
+      "question": "국제 학술대회에 게재한 논문은 몇 편인가요?",
+      "type": "aggregation",
+      "timings": {
+        "route_strategy": 9.199604392051697e-06,
+        "retrieve": 0.022277300246059895,
+        "grade": 5.668854599818587,
+        "generate": 5.329440499655902,
+        "verify": 1.7005950212478638e-06
+      },
+      "rewrites": 0,
+      "rewrite_failed": false,
+      "pass": true,
+      "wall_sec": 11.02
+    },
+    {
+      "question": "우수논문상은 몇 회 수상했나요?",
+      "type": "aggregation",
+      "timings": {
+        "route_strategy": 8.499249815940857e-06,
+        "retrieve": 0.01853420026600361,
+        "grade": 2.535523399710655,
+        "generate": 3.6035470999777317,
+        "verify": 1.600012183189392e-06
+      },
+      "rewrites": 0,
+      "rewrite_failed": false,
+      "pass": true,
+      "wall_sec": 6.16
+    },
+    {
+      "question": "2022년에 게재한 논문은 몇 편인가요?",
+      "type": "aggregation",
+      "timings": {
+        "route_strategy": 1.5099532902240753e-05,
+        "retrieve": 0.019682500511407852,
+        "grade": 3.841183199547231,
+        "generate": 5.712428899481893,
+        "verify": 1.600012183189392e-06
+      },
+      "rewrites": 0,
+      "rewrite_failed": false,
+      "pass": true,
+      "wall_sec": 9.58
+    },
+    {
+      "question": "큐헷지와 이든티앤에스 중 더 오래 근무한 회사의 근무 기간은 얼마인가요?",
+      "type": "comparison",
+      "timings": {
+        "route_strategy": 4.999339580535889e-06,
+        "retrieve": 0.02519650012254715,
+        "grade": 1.7198147997260094,
+        "generate": 3.3002117006108165,
+        "verify": 1.8998980522155762e-06
+      },
+      "rewrites": 0,
+      "rewrite_failed": false,
+      "pass": true,
+      "wall_sec": 5.05
+    },
+    {
+      "question": "석사와 학사 중 먼저 취득한 학위의 취득 시기는 언제인가요?",
+      "type": "comparison",
+      "timings": {
+        "route_strategy": 6.4997002482414246e-06,
+        "retrieve": 0.02269900031387806,
+        "grade": 2.285441500134766,
+        "generate": 3.560857200063765,
+        "verify": 1.5003606677055359e-06
+      },
+      "rewrites": 0,
+      "rewrite_failed": false,
+      "pass": true,
+      "wall_sec": 5.87
+    },
+    {
+      "question": "첫 회사 입사와 첫 논문 게재 중 먼저 있었던 일의 시점은 언제인가요?",
+      "type": "comparison",
+      "timings": {
+        "route_strategy": 6.4997002482414246e-06,
+        "retrieve": 0.045651799999177456,
+        "grade": 2.5738840997219086,
+        "rewrite": 0.5743156997486949,
+        "generate": 2.5995138995349407,
+        "verify": 1.3997778296470642e-06
+      },
+      "rewrites": 1,
+      "rewrite_failed": false,
+      "pass": false,
+      "wall_sec": 5.8
+    },
+    {
+      "question": "첫 특허 등록과 우수 논문상 수상 중 먼저 있었던 일의 시점은 언제인가요?",
+      "type": "comparison",
+      "timings": {
+        "route_strategy": 5.300156772136688e-06,
+        "retrieve": 0.023276000283658504,
+        "grade": 2.930564600042999,
+        "generate": 4.013667800463736,
+        "verify": 2.100132405757904e-06
+      },
+      "rewrites": 0,
+      "rewrite_failed": false,
+      "pass": true,
+      "wall_sec": 6.97
+    },
+    {
+      "question": "Dice loss와 Focal loss 중 단독 사용 시 2D MIoU가 더 높은 쪽의 수치는 얼마인가요?",
+      "type": "comparison",
+      "timings": {
+        "route_strategy": 1.5200115740299225e-05,
+        "retrieve": 0.024957300163805485,
+        "grade": 1.7798110991716385,
+        "generate": 2.361905099824071,
+        "verify": 1.6996636986732483e-06
+      },
+      "rewrites": 0,
+      "rewrite_failed": false,
+      "pass": true,
+      "wall_sec": 4.17
+    },
+    {
+      "question": "텍스트 요약에 사용한 모델들은 무엇인가요?",
+      "type": "enumeration",
+      "timings": {
+        "route_strategy": 1.9200146198272705e-05,
+        "retrieve": 0.02000110037624836,
+        "grade": 2.0542585998773575,
+        "generate": 2.6396180000156164,
+        "verify": 1.5003606677055359e-06
+      },
+      "rewrites": 0,
+      "rewrite_failed": false,
+      "pass": true,
+      "wall_sec": 4.72
+    },
+    {
+      "question": "센서 퓨전 절제 실험에서 비교한 융합 방식들은 무엇인가요?",
+      "type": "enumeration",
+      "timings": {
+        "route_strategy": 1.0100193321704865e-05,
+        "retrieve": 0.023879299871623516,
+        "grade": 2.0698775993660092,
+        "generate": 2.328529099933803,
+        "verify": 1.5003606677055359e-06
+      },
+      "rewrites": 0,
+      "rewrite_failed": false,
+      "pass": true,
+      "wall_sec": 4.43
+    },
+    {
+      "question": "사내 회의록 STT의 처리 방식 두 가지는 무엇인가요?",
+      "type": "enumeration",
+      "timings": {
+        "route_strategy": 9.300187230110168e-06,
+        "retrieve": 0.020085100084543228,
+        "grade": 3.5666188998147845,
+        "generate": 3.5578598994761705,
+        "verify": 1.600012183189392e-06
+      },
+      "rewrites": 0,
+      "rewrite_failed": false,
+      "pass": true,
+      "wall_sec": 7.15
+    },
+    {
+      "question": "TTS 프로젝트의 기능 확장으로 구현한 기능들을 알려주세요.",
+      "type": "enumeration",
+      "timings": {
+        "route_strategy": 9.899958968162537e-06,
+        "retrieve": 0.02099910005927086,
+        "grade": 3.05436799954623,
+        "generate": 6.576421699486673,
+        "verify": 2.1997839212417603e-06
+      },
+      "rewrites": 0,
+      "rewrite_failed": false,
+      "pass": false,
+      "wall_sec": 9.66
+    },
+    {
+      "question": "제2저자로 참여한 논문의 제목은 무엇인가요?",
+      "type": "trap",
+      "timings": {
+        "route_strategy": 1.3499520719051361e-05,
+        "retrieve": 0.042238499969244,
+        "grade": 2.596853700466454,
+        "rewrite": 0.4015453001484275,
+        "generate": 2.891404199413955,
+        "verify": 1.4994293451309204e-06
+      },
+      "rewrites": 1,
+      "rewrite_failed": false,
+      "pass": true,
+      "wall_sec": 5.94
+    },
+    {
+      "question": "스트리밍 API 구버전(deprecated) 엔드포인트의 TTFB는 몇 ms였나요?",
+      "type": "trap",
+      "timings": {
+        "route_strategy": 1.0000541806221008e-05,
+        "retrieve": 0.023995500057935715,
+        "grade": 2.0685563003644347,
+        "generate": 2.2943035000935197,
+        "verify": 1.6996636986732483e-06
+      },
+      "rewrites": 0,
+      "rewrite_failed": false,
+      "pass": true,
+      "wall_sec": 4.39
+    },
+    {
+      "question": "이윤선의 TOEIC 점수는 몇 점인가요?",
+      "type": "refusal",
+      "timings": {
+        "route_strategy": 2.3400411009788513e-05,
+        "retrieve": 0.03540859930217266,
+        "grade": 1.9383044000715017,
+        "rewrite": 0.39981629978865385,
+        "generate": 1.893019700422883,
+        "verify": 1.4994293451309204e-06
+      },
+      "rewrites": 1,
+      "rewrite_failed": false,
+      "pass": true,
+      "wall_sec": 4.27
+    },
+    {
+      "question": "이윤선이 박사 학위를 받은 대학은 어디인가요?",
+      "type": "refusal",
+      "timings": {
+        "route_strategy": 8.199363946914673e-06,
+        "retrieve": 0.022091099992394447,
+        "grade": 2.42257450055331,
+        "generate": 2.3416024995967746,
+        "verify": 1.9995495676994324e-06
+      },
+      "rewrites": 0,
+      "rewrite_failed": false,
+      "pass": true,
+      "wall_sec": 4.79
+    },
+    {
+      "question": "Supertonic 엔진은 몇 개 언어를 지원하나요?",
+      "type": "fact",
+      "timings": {
+        "route_strategy": 2.059992402791977e-05,
+        "retrieve": 0.01895119994878769,
+        "grade": 1.5906432997435331,
+        "generate": 3.975175899453461,
+        "verify": 1.7993152141571045e-06
+      },
+      "rewrites": 0,
+      "rewrite_failed": false,
+      "pass": true,
+      "wall_sec": 5.59
+    },
+    {
+      "question": "API 키 확인 결과는 Redis에 몇 초 동안 캐싱되나요?",
+      "type": "fact",
+      "timings": {
+        "route_strategy": 9.200535714626312e-06,
+        "retrieve": 0.024334699846804142,
+        "grade": 1.8510171994566917,
+        "generate": 1.9874809999018908,
+        "verify": 1.80024653673172e-06
+      },
+      "rewrites": 0,
+      "rewrite_failed": false,
+      "pass": true,
+      "wall_sec": 3.87
+    },
+    {
+      "question": "WebSocket heartbeat는 몇 초마다 오나요?",
+      "type": "fact",
+      "timings": {
+        "route_strategy": 1.1200085282325745e-05,
+        "retrieve": 0.019644799642264843,
+        "grade": 1.4159725001081824,
+        "generate": 1.7630727998912334,
+        "verify": 1.5003606677055359e-06
+      },
+      "rewrites": 0,
+      "rewrite_failed": false,
+      "pass": true,
+      "wall_sec": 3.2
+    },
+    {
+      "question": "재생 시작 시 팝음을 막는 앞쪽 무음 패딩은 몇 ms인가요?",
+      "type": "fact",
+      "timings": {
+        "route_strategy": 9.799376130104065e-06,
+        "retrieve": 0.0259595001116395,
+        "grade": 2.224342099390924,
+        "generate": 3.5932385995984077,
+        "verify": 1.600012183189392e-06
+      },
+      "rewrites": 0,
+      "rewrite_failed": false,
+      "pass": true,
+      "wall_sec": 5.85
+    },
+    {
+      "question": "ITN은 몇 개 도메인을 지원하나요?",
+      "type": "aggregation",
+      "timings": {
+        "route_strategy": 1.1100433766841888e-05,
+        "retrieve": 0.021778300404548645,
+        "grade": 1.9438904002308846,
+        "generate": 1.9741619005799294,
+        "verify": 1.5003606677055359e-06
+      },
+      "rewrites": 0,
+      "rewrite_failed": false,
+      "pass": true,
+      "wall_sec": 3.94
+    },
+    {
+      "question": "ITN 골든 회귀 테스트는 몇 개 케이스인가요?",
+      "type": "aggregation",
+      "timings": {
+        "route_strategy": 8.899718523025513e-06,
+        "retrieve": 0.022414599545300007,
+        "grade": 2.2928776992484927,
+        "generate": 2.414052000269294,
+        "verify": 1.8998980522155762e-06
+      },
+      "rewrites": 0,
+      "rewrite_failed": false,
+      "pass": true,
+      "wall_sec": 4.73
+    },
+    {
+      "question": "TTS 시스템이 사용하는 두 합성 엔진은 무엇인가요?",
+      "type": "enumeration",
+      "timings": {
+        "route_strategy": 9.199604392051697e-06,
+        "retrieve": 0.02023989986628294,
+        "grade": 1.6873370995745063,
+        "generate": 1.8714165007695556,
+        "verify": 1.5003606677055359e-06
+      },
+      "rewrites": 0,
+      "rewrite_failed": false,
+      "pass": true,
+      "wall_sec": 3.58
+    },
+    {
+      "question": "ICL 음성 복제에는 몇 초 분량의 샘플이 필요한가요?",
+      "type": "fact",
+      "timings": {
+        "route_strategy": 1.0000541806221008e-05,
+        "retrieve": 0.025275499559938908,
+        "grade": 1.9232911998406053,
+        "generate": 2.101463799364865,
+        "verify": 1.80024653673172e-06
+      },
+      "rewrites": 0,
+      "rewrite_failed": false,
+      "pass": true,
+      "wall_sec": 4.05
+    },
+    {
+      "question": "오류 코드의 의미를 바꿀 때 몇 개월 전에 공지하나요?",
+      "type": "temporal",
+      "timings": {
+        "route_strategy": 9.499490261077881e-06,
+        "retrieve": 0.022645600140094757,
+        "grade": 1.7165734004229307,
+        "generate": 1.9231476997956634,
+        "verify": 2.1997839212417603e-06
+      },
+      "rewrites": 0,
+      "rewrite_failed": false,
+      "pass": true,
+      "wall_sec": 3.67
+    },
+    {
+      "question": "언어 감지에 사용하는 라이브러리는 무엇인가요?",
+      "type": "fact",
+      "timings": {
+        "route_strategy": 1.529976725578308e-05,
+        "retrieve": 0.022476499900221825,
+        "grade": 2.8580440999940038,
+        "generate": 2.7811291003599763,
+        "verify": 1.600012183189392e-06
+      },
+      "rewrites": 0,
+      "rewrite_failed": false,
+      "pass": true,
+      "wall_sec": 5.67
+    },
+    {
+      "question": "자동 언어 감지의 디바운스 시간은 몇 ms인가요?",
+      "type": "fact",
+      "timings": {
+        "route_strategy": 9.600073099136353e-06,
+        "retrieve": 0.019804599694907665,
+        "grade": 2.676105599850416,
+        "generate": 2.3718729000538588,
+        "verify": 1.600012183189392e-06
+      },
+      "rewrites": 0,
+      "rewrite_failed": false,
+      "pass": true,
+      "wall_sec": 5.07
+    },
+    {
+      "question": "IP별 요청 수 카운터는 Redis에서 얼마 동안 유지되나요?",
+      "type": "fact",
+      "timings": {
+        "route_strategy": 9.399838745594025e-06,
+        "retrieve": 0.019499000161886215,
+        "grade": 1.7397975996136665,
+        "generate": 1.907336600124836,
+        "verify": 1.7993152141571045e-06
+      },
+      "rewrites": 0,
+      "rewrite_failed": false,
+      "pass": true,
+      "wall_sec": 3.67
+    },
+    {
+      "question": "TTS 서비스의 월 구독 요금은 얼마인가요?",
+      "type": "refusal",
+      "timings": {
+        "route_strategy": 9.700655937194824e-06,
+        "retrieve": 0.03666830062866211,
+        "grade": 2.2772045005112886,
+        "rewrite": 0.3823546003550291,
+        "generate": 1.7442733999341726,
+        "verify": 1.600012183189392e-06
+      },
+      "rewrites": 1,
+      "rewrite_failed": false,
+      "pass": true,
+      "wall_sec": 4.45
+    },
+    {
+      "question": "배치 합성 요청은 어떤 HTTP 엔드포인트로 보내나요?",
+      "type": "fact",
+      "timings": {
+        "route_strategy": 8.899718523025513e-06,
+        "retrieve": 0.02073139976710081,
+        "grade": 1.6367227006703615,
+        "generate": 2.2073188005015254,
+        "verify": 1.3997778296470642e-06
+      },
+      "rewrites": 0,
+      "rewrite_failed": false,
+      "pass": true,
+      "wall_sec": 3.87
+    },
+    {
+      "question": "합성 API가 제공하는 세 가지 전송 방식은 무엇인가요?",
+      "type": "enumeration",
+      "timings": {
+        "route_strategy": 8.900649845600128e-06,
+        "retrieve": 0.039540600031614304,
+        "grade": 3.211490299552679,
+        "rewrite": 0.5545122995972633,
+        "generate": 3.845529400743544,
+        "verify": 1.600012183189392e-06
+      },
+      "rewrites": 1,
+      "rewrite_failed": false,
+      "pass": false,
+      "wall_sec": 7.66
+    },
+    {
+      "question": "파이썬 SDK는 어느 저장소에 배포하나요?",
+      "type": "fact",
+      "timings": {
+        "route_strategy": 1.5700235962867737e-05,
+        "retrieve": 0.01922599971294403,
+        "grade": 1.9587798994034529,
+        "generate": 2.8749932991340756,
+        "verify": 1.3997778296470642e-06
+      },
+      "rewrites": 0,
+      "rewrite_failed": false,
+      "pass": true,
+      "wall_sec": 4.86
+    },
+    {
+      "question": "SDK의 현재 라이선스 표기는 무엇인가요?",
+      "type": "fact",
+      "timings": {
+        "route_strategy": 7.800757884979248e-06,
+        "retrieve": 0.019634800031781197,
+        "grade": 1.7060678005218506,
+        "generate": 1.7383516998961568,
+        "verify": 1.7993152141571045e-06
+      },
+      "rewrites": 0,
+      "rewrite_failed": false,
+      "pass": true,
+      "wall_sec": 3.47
+    },
+    {
+      "question": "배포 전 테스트에서 롱런은 몇 분으로 도나요?",
+      "type": "fact",
+      "timings": {
+        "route_strategy": 1.0499730706214905e-05,
+        "retrieve": 0.0251522995531559,
+        "grade": 1.8567801993340254,
+        "generate": 2.096160899847746,
+        "verify": 1.6996636986732483e-06
+      },
+      "rewrites": 0,
+      "rewrite_failed": false,
+      "pass": true,
+      "wall_sec": 3.98
+    },
+    {
+      "question": "콜센터 부하 테스트는 상담원 몇 명으로 도나요?",
+      "type": "fact",
+      "timings": {
+        "route_strategy": 8.7004154920578e-06,
+        "retrieve": 0.042217499576509,
+        "grade": 2.1714864997193217,
+        "rewrite": 0.4655603002756834,
+        "generate": 2.3745254995301366,
+        "verify": 2.0992010831832886e-06
+      },
+      "rewrites": 1,
+      "rewrite_failed": false,
+      "pass": true,
+      "wall_sec": 5.06
+    },
+    {
+      "question": "성능 안정성 판정을 고친 커밋 해시는 무엇인가요?",
+      "type": "fact",
+      "timings": {
+        "route_strategy": 8.200295269489288e-06,
+        "retrieve": 0.019208100624382496,
+        "grade": 2.2512120995670557,
+        "generate": 2.137761600315571,
+        "verify": 1.7993152141571045e-06
+      },
+      "rewrites": 0,
+      "rewrite_failed": false,
+      "pass": true,
+      "wall_sec": 4.41
+    },
+    {
+      "question": "기존 REGRESSION 판정의 P95 임계는 몇 초였나요?",
+      "type": "fact",
+      "timings": {
+        "route_strategy": 1.3500452041625977e-05,
+        "retrieve": 0.02118880022317171,
+        "grade": 2.052696700207889,
+        "generate": 2.148105099797249,
+        "verify": 1.600012183189392e-06
+      },
+      "rewrites": 0,
+      "rewrite_failed": false,
+      "pass": true,
+      "wall_sec": 4.23
+    },
+    {
+      "question": "1차 실 트래픽 실측은 몇 건의 요청이었나요?",
+      "type": "aggregation",
+      "timings": {
+        "route_strategy": 6.90016895532608e-06,
+        "retrieve": 0.021495500579476357,
+        "grade": 2.2484240997582674,
+        "generate": 2.37916690018028,
+        "verify": 1.5003606677055359e-06
+      },
+      "rewrites": 0,
+      "rewrite_failed": false,
+      "pass": true,
+      "wall_sec": 4.65
+    },
+    {
+      "question": "1차 실 트래픽 실측의 Poisson 도착 간격은 얼마인가요?",
+      "type": "fact",
+      "timings": {
+        "route_strategy": 9.199604392051697e-06,
+        "retrieve": 0.020238199271261692,
+        "grade": 2.2556015998125076,
+        "generate": 2.459392299875617,
+        "verify": 1.6996636986732483e-06
+      },
+      "rewrites": 0,
+      "rewrite_failed": false,
+      "pass": true,
+      "wall_sec": 4.74
+    },
+    {
+      "question": "1차 실 트래픽 실측의 warmup은 몇 분인가요?",
+      "type": "temporal",
+      "timings": {
+        "route_strategy": 8.7004154920578e-06,
+        "retrieve": 0.02151240035891533,
+        "grade": 2.1648420998826623,
+        "generate": 2.302641499787569,
+        "verify": 1.0599382221698761e-05
+      },
+      "rewrites": 0,
+      "rewrite_failed": false,
+      "pass": true,
+      "wall_sec": 4.49
+    },
+    {
+      "question": "vLLM과 Supertonic 중 더 많은 언어를 지원하는 엔진은 몇 개 언어를 지원하나요?",
+      "type": "comparison",
+      "timings": {
+        "route_strategy": 5.000270903110504e-06,
+        "retrieve": 0.022880099713802338,
+        "grade": 1.7256227992475033,
+        "generate": 4.126714499667287,
+        "verify": 2.100132405757904e-06
+      },
+      "rewrites": 0,
+      "rewrite_failed": false,
+      "pass": true,
+      "wall_sec": 5.88
+    },
+    {
+      "question": "무음 패딩은 앞과 뒤 중 어느 쪽이 더 긴가요? 몇 ms인가요?",
+      "type": "comparison",
+      "timings": {
+        "route_strategy": 6.300397217273712e-06,
+        "retrieve": 0.021547799929976463,
+        "grade": 2.254144700244069,
+        "generate": 4.375160300172865,
+        "verify": 2.000480890274048e-06
+      },
+      "rewrites": 0,
+      "rewrite_failed": false,
+      "pass": false,
+      "wall_sec": 6.65
+    },
+    {
+      "question": "vLLM 전용 언어와 Supertonic 전용 언어 중 수가 적은 쪽은 몇 개인가요?",
+      "type": "comparison",
+      "timings": {
+        "route_strategy": 1.7700716853141785e-05,
+        "retrieve": 0.027894499711692333,
+        "grade": 1.8226473005488515,
+        "generate": 2.5067969001829624,
+        "verify": 1.5003606677055359e-06
+      },
+      "rewrites": 0,
+      "rewrite_failed": false,
+      "pass": true,
+      "wall_sec": 4.36
+    },
+    {
+      "question": "앞쪽 무음 패딩은 단축되기 전에 몇 ms였나요?",
+      "type": "trap",
+      "timings": {
+        "route_strategy": 9.200535714626312e-06,
+        "retrieve": 0.018930000253021717,
+        "grade": 2.5044140992686152,
+        "generate": 2.6880197999998927,
+        "verify": 1.3997778296470642e-06
+      },
+      "rewrites": 0,
+      "rewrite_failed": false,
+      "pass": true,
+      "wall_sec": 5.22
+    },
+    {
+      "question": "뒤쪽 무음 패딩은 단축되기 전에 몇 ms였나요?",
+      "type": "trap",
+      "timings": {
+        "route_strategy": 1.9399449229240417e-05,
+        "retrieve": 0.022466099821031094,
+        "grade": 2.072507900185883,
+        "generate": 2.3235785998404026,
+        "verify": 2.6999041438102722e-06
+      },
+      "rewrites": 0,
+      "rewrite_failed": false,
+      "pass": true,
+      "wall_sec": 4.42
+    },
+    {
+      "question": "EOS 콜론을 3개 쓰면 어떤 문제가 생기나요?",
+      "type": "trap",
+      "timings": {
+        "route_strategy": 9.899958968162537e-06,
+        "retrieve": 0.019073999486863613,
+        "grade": 2.0141273997724056,
+        "generate": 2.6712868995964527,
+        "verify": 1.5003606677055359e-06
+      },
+      "rewrites": 0,
+      "rewrite_failed": false,
+      "pass": true,
+      "wall_sec": 4.71
+    },
+    {
+      "question": "ITN 골든 회귀 테스트는 몇 개 카테고리인가요?",
+      "type": "aggregation",
+      "timings": {
+        "route_strategy": 9.699724614620209e-06,
+        "retrieve": 0.021374200470745564,
+        "grade": 2.287233400158584,
+        "generate": 2.2209310000762343,
+        "verify": 1.4007091522216797e-06
+      },
+      "rewrites": 0,
+      "rewrite_failed": false,
+      "pass": true,
+      "wall_sec": 4.53
+    },
+    {
+      "question": "캐시 히트 시 TTFB는 몇 ms 미만인가요?",
+      "type": "fact",
+      "timings": {
+        "route_strategy": 8.899718523025513e-06,
+        "retrieve": 0.019294199533760548,
+        "grade": 2.2949045998975635,
+        "generate": 2.3829184994101524,
+        "verify": 2.000480890274048e-06
+      },
+      "rewrites": 0,
+      "rewrite_failed": false,
+      "pass": true,
+      "wall_sec": 4.7
+    },
+    {
+      "question": "관리자 UI 편집이 워커에 반영될 때의 폴백 TTL은 얼마인가요?",
+      "type": "fact",
+      "timings": {
+        "route_strategy": 8.999370038509369e-06,
+        "retrieve": 0.019439500756561756,
+        "grade": 2.100812300108373,
+        "generate": 3.3752091005444527,
+        "verify": 2.1997839212417603e-06
+      },
+      "rewrites": 0,
+      "rewrite_failed": false,
+      "pass": true,
+      "wall_sec": 5.5
+    },
+    {
+      "question": "JWT 토큰의 기본 만료 시간은 얼마인가요?",
+      "type": "fact",
+      "timings": {
+        "route_strategy": 9.200535714626312e-06,
+        "retrieve": 0.018605699762701988,
+        "grade": 1.8418704997748137,
+        "generate": 2.0447017000988126,
+        "verify": 1.2899748980998993e-05
+      },
+      "rewrites": 0,
+      "rewrite_failed": false,
+      "pass": true,
+      "wall_sec": 3.91
+    },
+    {
+      "question": "Supertonic 내장 남성 프리셋은 몇 종인가요?",
+      "type": "aggregation",
+      "timings": {
+        "route_strategy": 1.0499730706214905e-05,
+        "retrieve": 0.018698900006711483,
+        "grade": 1.7211045008152723,
+        "generate": 2.7982903998345137,
+        "verify": 2.1997839212417603e-06
+      },
+      "rewrites": 0,
+      "rewrite_failed": false,
+      "pass": true,
+      "wall_sec": 4.54
+    },
+    {
+      "question": "ITN 변환의 최종 단계에서 제거하는 문자는 무엇인가요?",
+      "type": "fact",
+      "timings": {
+        "route_strategy": 1.5999190509319305e-05,
+        "retrieve": 0.05897710006684065,
+        "grade": 2.0999259995296597,
+        "generate": 3.2905623000115156,
+        "verify": 1.5003606677055359e-06
+      },
+      "rewrites": 0,
+      "rewrite_failed": false,
+      "pass": true,
+      "wall_sec": 5.45
+    },
+    {
+      "question": "성능 안정성 판정 기준은 언제 정리된 문서인가요?",
+      "type": "temporal",
+      "timings": {
+        "route_strategy": 2.0499341189861298e-05,
+        "retrieve": 0.01931999996304512,
+        "grade": 1.9322737995535135,
+        "generate": 2.2976251002401114,
+        "verify": 1.4994293451309204e-06
+      },
+      "rewrites": 0,
+      "rewrite_failed": false,
+      "pass": true,
+      "wall_sec": 4.25
+    },
+    {
+      "question": "전술 포메이션 4-4-2는 어떻게 읽나요?",
+      "type": "fact",
+      "timings": {
+        "route_strategy": 8.800067007541656e-06,
+        "retrieve": 0.019112300127744675,
+        "grade": 2.2823987994343042,
+        "generate": 3.5362972002476454,
+        "verify": 2.1997839212417603e-06
+      },
+      "rewrites": 0,
+      "rewrite_failed": false,
+      "pass": true,
+      "wall_sec": 5.84
+    },
+    {
+      "question": "TTS 서비스의 SLA 위반 시 보상 규정은 무엇인가요?",
+      "type": "refusal",
+      "timings": {
+        "route_strategy": 1.1499971151351929e-05,
+        "retrieve": 0.04094869922846556,
+        "grade": 1.8944727992638946,
+        "rewrite": 0.4468794008716941,
+        "generate": 2.4702607998624444,
+        "verify": 1.80024653673172e-06
+      },
+      "rewrites": 1,
+      "rewrite_failed": false,
+      "pass": true,
+      "wall_sec": 4.86
+    },
+    {
+      "question": "TTS 엔진 라이선스의 연간 갱신 비용은 얼마인가요?",
+      "type": "refusal",
+      "timings": {
+        "route_strategy": 1.0499730706214905e-05,
+        "retrieve": 0.039793599396944046,
+        "grade": 2.835803799331188,
+        "rewrite": 0.5040323007851839,
+        "generate": 1.90269669983536,
+        "verify": 1.5003606677055359e-06
+      },
+      "rewrites": 1,
+      "rewrite_failed": false,
+      "pass": true,
+      "wall_sec": 5.29
+    }
+  ]
+}
