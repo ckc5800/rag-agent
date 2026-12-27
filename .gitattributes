@@ -1,0 +1,6 @@
+# data/chunks.jsonl 은 **지문(chunks_md5)의 대상**이다. 줄바꿈을 변환하면
+# 같은 코퍼스가 플랫폼마다 다른 md5 를 내고, 결과 파일의 env.index_chunks_md5
+# 와의 대조가 윈도우에서만 통과한다(2026-12-27 CI 실패로 드러남 —
+# 작업본 CRLF db8b5ae0 vs 커밋본 LF fd4967c3).
+# ingest 가 쓴 바이트를 그대로 보관해 어디서든 같은 지문이 나오게 한다.
+data/chunks.jsonl -text

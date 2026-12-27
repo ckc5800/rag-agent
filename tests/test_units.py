@@ -2224,6 +2224,10 @@ def test_published_accuracy_comes_from_the_current_corpus():
     root = Path(__file__).resolve().parent.parent
     # index_manifest.json 은 gitignore 라 CI 에 없다. 지문은 추적되는
     # chunks.jsonl 에서 직접 계산한다 (ingest 가 쓰는 것과 같은 함수).
+    # 이 지문은 **줄바꿈을 포함한 바이트 해시**다. 그래서 .gitattributes 에
+    # `data/chunks.jsonl -text` 를 두어 CRLF↔LF 변환을 막는다. 없으면 같은
+    # 코퍼스가 윈도우(CRLF)와 CI(LF)에서 다른 md5 를 내고 이 게이트가
+    # 리눅스에서만 터진다 (2026-12-27 실제로 겪음).
     live_md5 = chunk_fingerprint(config.CHUNKS_PATH)
     n_chunks = sum(1 for _ in Path(config.CHUNKS_PATH).open(encoding="utf-8"))
 
