@@ -2219,14 +2219,16 @@ def test_published_accuracy_comes_from_the_current_corpus():
     from pathlib import Path
 
     import config
+    from ingest import chunk_fingerprint
 
     root = Path(__file__).resolve().parent.parent
-    manifest = json.loads(
-        Path(config.INDEX_MANIFEST).read_text(encoding="utf-8"))
-    live_md5 = manifest["chunks_md5"]
+    # index_manifest.json 은 gitignore 라 CI 에 없다. 지문은 추적되는
+    # chunks.jsonl 에서 직접 계산한다 (ingest 가 쓰는 것과 같은 함수).
+    live_md5 = chunk_fingerprint(config.CHUNKS_PATH)
+    n_chunks = sum(1 for _ in Path(config.CHUNKS_PATH).open(encoding="utf-8"))
 
-    runs = ["eval/results_140q_9b_top6_adopted.json",
-            "eval/results_140q_9b_top6_adopted_run2.json"]
+    runs = ["eval/results_140q_9b_corpus_db8b5ae0_run1.json",
+            "eval/results_140q_9b_corpus_db8b5ae0_run2.json"]
     accs = []
     for rel in runs:
         data = json.loads((root / rel).read_text(encoding="utf-8"))
@@ -2234,7 +2236,7 @@ def test_published_accuracy_comes_from_the_current_corpus():
         assert env["index_chunks_md5"] == live_md5, (
             f"{rel} 은 다른 코퍼스의 측정이다 — 공개 수치의 근거로 쓸 수 없다\n"
             f"  결과 파일: {env['index_chunks_md5']} ({env['n_chunks']} 청크)\n"
-            f"  현재 인덱스: {live_md5} ({manifest['n_chunks']} 청크)\n"
+            f"  현재 코퍼스: {live_md5} ({n_chunks} 청크)\n"
             f"  → 채택 설정을 현재 코퍼스에서 2 회 다시 재고 README 와 함께 갱신할 것")
         assert env["params"]["GENERATE_TOP_N"] == config.GENERATE_TOP_N
         assert env["params"]["TYPE_ROUTING"] is True
@@ -2247,3 +2249,35 @@ def test_published_accuracy_comes_from_the_current_corpus():
         assert f"{acc:.1f}%" in readme, (
             f"근거 파일의 정답률 {acc:.1f}% 가 README 에 없다 — "
             f"측정만 하고 문서를 갱신하지 않았거나 그 반대다")
+
+
+def test_corpus_does_not_state_its_own_accuracy():
+    """색인 대상 코퍼스가 **이 시스템의 정답률**을 담지 않는지 (§25).
+
+    `data/docs/resume.md` 는 코퍼스이자 이력서 사본이라, 그 안에
+    "140문항 88.6·89.3%" 가 적혀 있었다. 숫자를 고치면 코퍼스가 바뀌고 →
+    색인 md5 가 바뀌고 → 그 숫자를 만든 측정이 무효가 되고 → 다시 재면
+    숫자가 또 달라진다. 고정점이 보장되지 않는 자기참조라 갱신이
+    종결되지 않는다. 종결되는 형태는 코퍼스에서 숫자를 빼는 것뿐이므로,
+    되돌아오지 않도록 게이트로 막는다.
+
+    다른 프로젝트의 수치(rag-preprocess-bench 85.3% 등)는 자기참조가
+    아니므로 건드리지 않는다 — "140문항"(이 저장소의 평가셋 크기)과
+    백분율이 같은 괄호 안에 함께 있는 경우만 잡는다.
+    """
+    import re
+    from pathlib import Path
+
+    import config
+
+    pat = re.compile(r"140\s*문항[^)\n]*?\d+(?:\.\d+)?\s*%")
+    offenders = []
+    for md in sorted(Path(config.DOCS_DIR).rglob("*.md")):
+        for n, line in enumerate(md.read_text(encoding="utf-8").splitlines(), 1):
+            if pat.search(line):
+                offenders.append(f"{md.name}:{n}  {line.strip()[:120]}")
+
+    assert not offenders, (
+        "코퍼스가 자기 정답률을 담고 있다 — 갱신이 수렴하지 않는다\n  "
+        + "\n  ".join(offenders)
+        + "\n  → 숫자를 빼고 README 를 가리킬 것 (§25)")
