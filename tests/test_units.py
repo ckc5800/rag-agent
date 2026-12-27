@@ -2201,3 +2201,49 @@ def test_aggregation_route_no_longer_narrows_top_n():
     assert not narrowed, (
         f"전역 {config.GENERATE_TOP_N} 보다 좁은 라우트 오버라이드가 있다: "
         f"{narrowed} — §25 측정을 다시 하지 않았다면 되돌릴 근거가 없다")
+
+
+def test_published_accuracy_comes_from_the_current_corpus():
+    """공개 수치의 근거 파일이 **현재 코퍼스**의 것인지 (§25).
+
+    이력서·포트폴리오에 올려 둔 수치가 872 청크 시절 (§21 표) 것인 채로
+    남아 있었다. 코퍼스가 878 청크로 바뀐 뒤에도 그 절대값을 "현재
+    시스템의 정확도" 로 들고 다닌 것이다. 코퍼스가 또 바뀌면 같은 일이
+    조용히 반복되므로, 근거 파일의 지문을 인덱스 매니페스트와 대조한다.
+
+    README 와 결과 파일을 함께 보는 이유: 둘 중 하나만 갱신하는 것이
+    이 저장소에서 실제로 일어난 사고다.
+    """
+    import json
+    import re
+    from pathlib import Path
+
+    import config
+
+    root = Path(__file__).resolve().parent.parent
+    manifest = json.loads(
+        Path(config.INDEX_MANIFEST).read_text(encoding="utf-8"))
+    live_md5 = manifest["chunks_md5"]
+
+    runs = ["eval/results_140q_9b_top6_adopted.json",
+            "eval/results_140q_9b_top6_adopted_run2.json"]
+    accs = []
+    for rel in runs:
+        data = json.loads((root / rel).read_text(encoding="utf-8"))
+        env = data["env"]
+        assert env["index_chunks_md5"] == live_md5, (
+            f"{rel} 은 다른 코퍼스의 측정이다 — 공개 수치의 근거로 쓸 수 없다\n"
+            f"  결과 파일: {env['index_chunks_md5']} ({env['n_chunks']} 청크)\n"
+            f"  현재 인덱스: {live_md5} ({manifest['n_chunks']} 청크)\n"
+            f"  → 채택 설정을 현재 코퍼스에서 2 회 다시 재고 README 와 함께 갱신할 것")
+        assert env["params"]["GENERATE_TOP_N"] == config.GENERATE_TOP_N
+        assert env["params"]["TYPE_ROUTING"] is True
+        accs.append(round(data["accuracy"], 1))
+
+    readme = (root / "README.md").read_text(encoding="utf-8")
+    published = re.search(r"공개 수치는 그쪽을 씀", readme)
+    assert published, "§21 표의 코퍼스 단서가 사라졌다"
+    for acc in accs:
+        assert f"{acc:.1f}%" in readme, (
+            f"근거 파일의 정답률 {acc:.1f}% 가 README 에 없다 — "
+            f"측정만 하고 문서를 갱신하지 않았거나 그 반대다")
