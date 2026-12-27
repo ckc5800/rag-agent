@@ -1038,11 +1038,13 @@ def test_route_strategy_node_returns_overrides(monkeypatch):
         == {"strategy": {}}                       # 꺼져 있으면 전략 없음
 
     monkeypatch.setattr(config, "TYPE_ROUTING", True)
-    # aggregation → 이웃 확장 + 개선이 측정된 top-3로 함께 이동.
-    # W=1을 top-5 위에 얹으면 컨텍스트 7.7k자(미측정 조합)가 되어 base가
-    # 맞히던 질문을 깨뜨렸다 — route.py ROUTES 주석 참고.
+    # aggregation → 이웃 확장만. 예전에는 top-3 으로 함께 좁혔다 — "W=1 을
+    # top-5 위에 얹으면 컨텍스트 7.7k자(미측정 조합)가 되어 base 가 맞히던
+    # 질문을 깨뜨린다"가 근거였다. 2026-12-27 재측정에서 그 근거가 9b 에서는
+    # 성립하지 않았다(오버라이드만 격리: 집계 16/18 → 17/18, 대조군
+    # enumeration 13/15 고정). 전역이 6 으로 오른 것과 함께 제거했다 — §25.
     out = route_strategy({"question": "이윤선의 제1저자 논문은 몇 편인가요?"})
-    assert out["strategy"] == {"NEIGHBOR_WINDOW": 1, "GENERATE_TOP_N": 3}
+    assert out["strategy"] == {"NEIGHBOR_WINDOW": 1}
 
     out = route_strategy({"question": "TTS 프로젝트에서 TTFB를 얼마나 개선했나요?"})
     assert out["strategy"] == {}                  # fact는 오버라이드 없음
@@ -2066,7 +2068,11 @@ def test_num_ctx_covers_the_longest_measured_prompt():
     """
     import config
 
-    MEASURED_MAX_TOKENS = 4345          # 2026-12-26, 878청크, 140문항 실측
+    # 2026-12-27 재측정: GENERATE_TOP_N 을 6 으로 올리고 aggregation 라우트의
+    # top-3 오버라이드를 빼자(§25) 최장 프롬프트가 4,345 → 4,696 토큰이 됐다
+    # (8,949자, "제2저자로 참여한 논문은 몇 편인가요?"). Ollama 의
+    # prompt_eval_count 로 실측한 값이지 추정이 아니다. 여유 1,448토큰(24%).
+    MEASURED_MAX_TOKENS = 4696          # 2026-12-27, 878청크, top-6 실측
     assert config.NUM_CTX >= MEASURED_MAX_TOKENS, (
         f"NUM_CTX={config.NUM_CTX} 가 실측 최대 프롬프트 "
         f"{MEASURED_MAX_TOKENS}토큰보다 작다 — 긴 문항이 400 으로 죽는다")
@@ -2157,3 +2163,41 @@ def test_permissive_variant_only_swaps_the_refusal_clause():
         f"달라진 줄이 {len(differing)}개 — 거부 조항 한 줄만 바뀌어야 한다")
     assert "찾을 수 없습니다" in perm_lines[differing[0]], (
         "바뀐 줄이 거부 조항이 아니다")
+
+
+def test_route_variants_current_matches_live_routes():
+    """ab_route_variants 의 "current" 조합이 실제 route.ROUTES 와 같은가.
+
+    2026-12-27 에 어긋나 있었다 — 하네스는 enumeration 에
+    `CONTEXT_ORDER=sandwich` 를 주는데 route.ROUTES 는 그 사이
+    `NEIGHBOR_WINDOW=1` 로 바뀌어 있었다. "현행" 이라고 적힌 기준선이
+    현행이 아니면, 그 기준선과의 모든 비교가 조용히 다른 것을 잰다.
+    §12 가 기록한 수작업 목록 드리프트와 같은 가족이라 같은 처방을 쓴다:
+    규칙(주석) 대신 게이트.
+    """
+    import route
+    from ab_route_variants import VARIANTS
+
+    assert VARIANTS["current"] == route.ROUTES, (
+        f"하네스의 기준선이 현행 코드와 다르다\n"
+        f"  ab_route_variants.VARIANTS['current'] = {VARIANTS['current']}\n"
+        f"  route.ROUTES                          = {route.ROUTES}")
+
+
+def test_aggregation_route_no_longer_narrows_top_n():
+    """집계 라우트가 GENERATE_TOP_N 을 **좁히지** 않는지 (§25).
+
+    옛 모델에서 aggregation 에 top-3 을 주던 것을 2026-12-27 제거했다.
+    9b 전역 스윕에서 top-3 이 전 구간 최악(113/140)이었고, 오버라이드만
+    격리해 재니 집계가 16/18 → 17/18 로 올랐기 때문이다. 되돌리려면
+    그 측정을 다시 해야 한다는 뜻으로 게이트를 둔다.
+    """
+    import config
+    import route
+
+    narrowed = {t: r["GENERATE_TOP_N"] for t, r in route.ROUTES.items()
+                if "GENERATE_TOP_N" in r
+                and r["GENERATE_TOP_N"] < config.GENERATE_TOP_N}
+    assert not narrowed, (
+        f"전역 {config.GENERATE_TOP_N} 보다 좁은 라우트 오버라이드가 있다: "
+        f"{narrowed} — §25 측정을 다시 하지 않았다면 되돌릴 근거가 없다")

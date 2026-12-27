@@ -116,8 +116,15 @@ def classify_question_type(question: str) -> str:
 #
 # 즉 enumeration에는 **sandwich보다 이웃 확장이 낫다**. sandwich를 빼고
 # W=1만 준다(배치는 전역 기본값인 역순을 그대로 쓴다).
+# aggregation 의 GENERATE_TOP_N=3 은 2026-12-27 제거했다. 옛 모델에서
+# "집계는 컨텍스트가 좁아야 센다"로 정한 값인데, qwen3.5:9b 전역 스윕에서
+# **top-3 이 전 구간 최악**이었고(113/140, top-6 은 125/140), 오버라이드만
+# 격리해 재니 집계가 16/18 → 17/18 로 올랐다. 구제된 문항은 전역을 6으로
+# 올렸을 때 거꾸로 내려갔던 바로 그 집계 문항이다 — 전역을 올리고 이
+# 오버라이드를 빼면 양쪽 손해가 동시에 사라진다(README §25).
+# 같은 실험에서 enumeration(설정 동일, 대조군)은 13/15 로 고정이었다.
 ROUTES: dict[str, dict[str, object]] = {
-    "aggregation": {"NEIGHBOR_WINDOW": 1, "GENERATE_TOP_N": 3},
+    "aggregation": {"NEIGHBOR_WINDOW": 1},
     "enumeration": {"NEIGHBOR_WINDOW": 1},
 }
 

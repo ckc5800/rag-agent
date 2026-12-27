@@ -28,14 +28,20 @@ from evaluate import is_pass  # noqa: E402
 from runmeta import run_metadata  # noqa: E402
 
 EVAL_SET = Path(__file__).parent / "eval_set.json"
-RESULTS = Path(__file__).parent / "results_ab_route_variants.json"
+DEFAULT_RESULTS = Path(__file__).parent / "results_ab_route_variants.json"
 TARGET_TYPES = ("aggregation", "enumeration")
 
 # 겨룰 ROUTES 조합들. "current"가 현재 코드값이다.
 VARIANTS: dict[str, dict[str, dict]] = {
+    # **드리프트했던 자리다.** 이 "current" 는 enumeration 에
+    # CONTEXT_ORDER=sandwich 를 주고 있었는데, route.ROUTES 는 그 사이
+    # NEIGHBOR_WINDOW=1 로 바뀌어 있었다(2026-12-27 발견). 즉 "현행"
+    # 이라고 적힌 조합이 현행이 아니었다 — §12 가 기록한 수작업 목록
+    # 드리프트의 네 번째 사례. 이제 테스트가 route.ROUTES 와 같은지
+    # 검사한다(test_route_variants_current_matches_live_routes).
     "current": {
-        "aggregation": {"NEIGHBOR_WINDOW": 1, "GENERATE_TOP_N": 3},
-        "enumeration": {"CONTEXT_ORDER": "sandwich"},
+        "aggregation": {"NEIGHBOR_WINDOW": 1},
+        "enumeration": {"NEIGHBOR_WINDOW": 1},
     },
     # enumeration에도 이웃 확장을 준다(sandwich 유지) — 미측정 조합.
     "enum_w1": {
@@ -62,6 +68,25 @@ VARIANTS: dict[str, dict[str, dict]] = {
                         "GENERATE_PROMPT_VARIANT": "targeted"},
         "enumeration": {"NEIGHBOR_WINDOW": 1},
     },
+    # ── 2026-12-27, qwen3.5:9b 재스윕에서 나온 질문 ──
+    # 전역 GENERATE_TOP_N 스윕에서 **top-3 이 전 구간 최악**이었다
+    # (113/140, top-6 은 125/140). 그런데 ROUTES 는 aggregation 에
+    # GENERATE_TOP_N=3 을 강제한다 — 그 값은 옛 모델에서 "집계는 컨텍스트가
+    # 좁아야 센다"로 정한 것이다. 전역을 6으로 올릴 거라면 이 오버라이드가
+    # 여전히 제 몫을 하는지, 3이 맞는 값인지 따로 확인해야 한다.
+    #
+    # 세 조합은 enumeration 설정이 동일하다 — **대조군으로 쓴다.**
+    # aggregation 만 달라졌는데 enumeration 이 같이 흔들리면 그 차이는
+    # 오버라이드가 아니라 잡음이다(§9 targeted 에서 쓴 바로 그 판별법).
+    "agg_top5": {
+        "aggregation": {"NEIGHBOR_WINDOW": 1, "GENERATE_TOP_N": 5},
+        "enumeration": {"CONTEXT_ORDER": "sandwich"},
+    },
+    # 오버라이드를 아예 빼서 전역값(실행 시 GENERATE_TOP_N)을 그대로 쓴다.
+    "agg_global_topn": {
+        "aggregation": {"NEIGHBOR_WINDOW": 1},
+        "enumeration": {"CONTEXT_ORDER": "sandwich"},
+    },
 }
 
 
@@ -85,9 +110,15 @@ def run_condition(cases: list[dict], variant: str, repeat: int) -> dict:
 
 
 def main() -> int:
+    # 윈도우에서 stdout 을 파일로 넘기면 cp949 가 된다 — parse_args 앞에 둔다.
+    if hasattr(sys.stdout, "reconfigure"):
+        sys.stdout.reconfigure(encoding="utf-8", errors="backslashreplace")
+
     ap = argparse.ArgumentParser(description="route.ROUTES 조합 A/B")
     ap.add_argument("--variants", nargs="+", default=list(VARIANTS))
     ap.add_argument("--repeat", type=int, default=2)
+    # 기본 경로는 옛 측정의 커밋된 기록이다.
+    ap.add_argument("--out", type=Path, default=DEFAULT_RESULTS)
     args = ap.parse_args()
 
     cases = [c for c in json.loads(EVAL_SET.read_text(encoding="utf-8"))
@@ -98,10 +129,21 @@ def main() -> int:
     print(f"{len(cases)}문항(aggregation·enumeration) × {len(args.variants)}조합 "
           f"× {args.repeat}회 (model={env['llm_model']})\n")
 
+    def snapshot(done: dict) -> None:
+        args.out.write_text(json.dumps(
+            {"env": env, "repeat": args.repeat, "complete": list(done),
+             # 전역 GENERATE_TOP_N 은 조합 비교의 전제다 — 같이 적어 둔다.
+             "global_generate_top_n": config.GENERATE_TOP_N,
+             "variants": {v: VARIANTS[v] for v in done},
+             "results": {v: {"accuracy": round(sum(done[v].values()) / n * 100, 1),
+                             "per_question": dict(done[v])} for v in done}},
+            ensure_ascii=False, indent=2), encoding="utf-8")
+
     out = {}
     for v in args.variants:
         print(f"── ROUTES = {v} ──")
         out[v] = run_condition(cases, v, args.repeat)
+        snapshot(out)
 
     print(f"\n{'유형':<12} " + "".join(f"{v:<20}" for v in args.variants))
     for t in TARGET_TYPES:
@@ -132,13 +174,7 @@ def main() -> int:
         if not flipped:
             print("  (없음)")
 
-    RESULTS.write_text(json.dumps(
-        {"env": env, "repeat": args.repeat,
-         "variants": {v: VARIANTS[v] for v in args.variants},
-         "results": {v: {"accuracy": round(sum(out[v].values()) / n * 100, 1),
-                         "per_question": dict(out[v])} for v in args.variants}},
-        ensure_ascii=False, indent=2), encoding="utf-8")
-    print(f"\n저장: {RESULTS}")
+    print(f"\n저장: {args.out}")
     return 0
 
 
