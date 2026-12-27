@@ -2613,3 +2613,58 @@ def test_the_two_stress_runs_agree_on_every_rewrite_decision():
     assert noise <= effect, (
         f"실행 간 흔들림({noise}판정)이 조건 간 차이({effect}판정) 이상이다 "
         "— 이 표본으로는 결론을 낼 수 없다")
+def test_small_judge_model_is_compared_on_the_identical_case_set():
+    """소형 판정기 비교가 **같은 케이스** 위에서 이뤄졌는지 (§27).
+
+    케이스 구성은 검색만으로 하므로(LLM 불필요) 판정 모델을 바꿔도 같은
+    262케이스가 나와야 한다. 하나라도 어긋나면 모델 차이가 아니라 **셋
+    차이**를 재고 있는 것이고, 이 저장소는 그 사고를 이미 겪었다(§26 —
+    비용은 현재 코퍼스, 편익은 옛 코퍼스).
+    """
+    import json
+    from pathlib import Path
+
+    root = Path(__file__).resolve().parent.parent
+    big = json.loads((root / "eval/results_grade_hard.json")
+                     .read_text(encoding="utf-8"))
+    small = json.loads((root / "eval/results_grade_hard_3b.json")
+                       .read_text(encoding="utf-8"))
+
+    assert big["env"]["index_chunks_md5"] == small["env"]["index_chunks_md5"]
+    assert small["env"]["params"]["GRADE_MODEL"], (
+        "판정 모델이 기록돼 있지 않다 — 어느 모델의 숫자인지 사라지면 "
+        "비교가 무의미해진다")
+    assert small["env"]["llm_model"] == big["env"]["llm_model"], (
+        "생성 모델까지 바뀌었다 — 그러면 판정 모델의 효과가 아니다")
+
+    key = lambda d: [(c["kind"], c["question"]) for c in d["cases"]]
+    assert key(big) == key(small), "두 실행의 케이스가 다르다"
+
+
+def test_small_judge_default_stays_off_while_it_loses_to_the_constant():
+    """상수 판정기에 진 설정이 기본값으로 올라가지 않는지 (§27).
+
+    3b 는 `answerable` 에서 미탐 0.7% 를 내는데, 그것은 **전부 거부**하기
+    때문이다 — 정확도 55.7% 로 "항상 부족" 상수 판정기(56.1%)보다 낮다.
+    미탐만 보면 소형 모델이 이긴 것처럼 보이는 자리라, 기준선과의 대소를
+    기본값에 묶어 둔다.
+    """
+    import json
+    from pathlib import Path
+
+    import config
+
+    root = Path(__file__).resolve().parent.parent
+    s = json.loads((root / "eval/results_grade_hard_3b.json")
+                   .read_text(encoding="utf-8"))["summary"]
+
+    const = s["answerable"]["always_insufficient_baseline"]
+    if s["answerable"]["accuracy"] <= const or \
+            s["base"]["false_positive_rate"] > 20.0:
+        assert not config.GRADE_MODEL, (
+            f"판정 전용 모델이 상수 판정기({const}%)를 못 넘거나 오탐이 "
+            f"20%를 넘는데 기본값이 {config.GRADE_MODEL!r} 이다 (§27)")
+
+    # 미탐만 낮은 것이 능력의 증거가 아니라는 것 — 거부 편향의 부작용이다
+    assert s["answerable"]["false_negative_rate"] < 5.0
+    assert s["answerable"]["false_positive_rate"] > 90.0

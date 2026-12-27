@@ -39,8 +39,20 @@ from runmeta import run_metadata  # noqa: E402
 RESULTS = Path(__file__).parent / "results_ab_grade_prompt.json"
 
 
-def run_condition(cases: list[dict], variant: str, repeat: int) -> list[dict]:
-    """GRADE_PROMPT_VARIANT 를 바꿔 평가셋을 repeat회 돌린다.
+def parse_condition(value: str) -> tuple[str, str]:
+    """조건 이름을 (판정 프롬프트 변형, 판정 모델)로 가른다.
+
+    `base` 는 본 모델로 판정, `base@qwen2.5:3b` 는 **판정 노드만** 그 모델로
+    돌린다. 조건 이름에 모델을 적어 두면 결과 파일만 봐도 무엇과 무엇을
+    비교했는지 남는다 — 이 저장소에서 "어느 모델의 숫자인지" 가 사라져
+    결론이 틀렸던 적이 있다(§26).
+    """
+    variant, _, model = value.partition("@")
+    return variant, model
+
+
+def run_condition(cases: list[dict], value: str, repeat: int) -> list[dict]:
+    """판정 조건을 바꿔 평가셋을 repeat회 돌린다.
 
     graph.invoke 가 아니라 run() 을 쓴다 — 유형별 라우팅까지 포함한
     프로덕션 경로라야 "실사용에서 값을 하는가"에 답이 된다. ab_rewrite 는
@@ -48,7 +60,9 @@ def run_condition(cases: list[dict], variant: str, repeat: int) -> list[dict]:
     """
     from graph import build_graph, run
 
+    variant, model = parse_condition(value)
     config.GRADE_PROMPT_VARIANT = variant    # judge_relevance 가 호출 시점에 읽는다
+    config.GRADE_MODEL = model               # 빈 문자열이면 본 모델
     config.MAX_REWRITES = 1                  # 루프는 양쪽 다 켜 둔다
     graph = build_graph()
 
@@ -83,7 +97,9 @@ def main() -> int:
     ap = argparse.ArgumentParser(description="GRADE_PROMPT_VARIANT A/B")
     ap.add_argument("--repeat", type=int, default=3)
     ap.add_argument("--limit", type=int, default=None, help="앞 N문항만")
-    ap.add_argument("--values", nargs="+", default=["base", "answerable"])
+    ap.add_argument("--values", nargs="+", default=["base", "answerable"],
+                    help="조건 목록. `변형` 또는 `변형@판정모델` "
+                         "(예: base@qwen2.5:3b — 판정 노드만 3b로)")
     ap.add_argument("--set", dest="eval_set", default=str(EVAL_SET))
     ap.add_argument("--out", default=str(RESULTS))
     args = ap.parse_args()
@@ -105,7 +121,7 @@ def main() -> int:
 
     out = {}
     for v in args.values:
-        print(f"── GRADE_PROMPT_VARIANT = {v} ──")
+        print(f"── 판정 조건 = {v} ──")
         out[v] = run_condition(cases, v, args.repeat)
 
     a, b = out[lo], out[hi]

@@ -336,16 +336,21 @@ _llm_cache: dict[tuple[str, float, bool, int], ChatOllama] = {}
 
 # 판정(grade)·생성(generate)은 재현성이 중요하므로 temperature 0으로 고정.
 # 질문 재작성(rewrite)만 다양성이 필요해 0.3을 사용한다.
-def get_llm(temperature: float = 0.0) -> ChatOllama:
+def get_llm(temperature: float = 0.0,
+            model: str | None = None) -> ChatOllama:
     # 캐시 키에 모델명을 포함한다. eval_tool_chain.py처럼 런타임에
     # config.LLM_MODEL을 바꿔 모델 간 비교를 하는 스크립트가 있어서,
     # temperature만 키로 쓰면 3b용 인스턴스가 7b 실행에 재사용된다.
     # LLM_REASONING도 키에 넣는다 — 같은 모델을 사고 모드만 바꿔 A/B 하므로.
-    key = (config.LLM_MODEL, temperature, config.LLM_REASONING,
-           config.NUM_CTX)
+    #
+    # model 인자는 판정 전용 모델(GRADE_MODEL)용이다. 같은 실행 안에서
+    # 생성은 9b, 판정은 3b 처럼 **두 모델이 동시에** 쓰일 수 있으므로
+    # 키에 들어가야 한다.
+    model = model or config.LLM_MODEL
+    key = (model, temperature, config.LLM_REASONING, config.NUM_CTX)
     if key not in _llm_cache:
         _llm_cache[key] = ChatOllama(
-            model=config.LLM_MODEL, temperature=temperature,
+            model=model, temperature=temperature,
             reasoning=config.LLM_REASONING,
             num_ctx=config.NUM_CTX,
         )
@@ -603,6 +608,16 @@ _GRADE_SCHEMAS = {"base": GradeVerdict, "answerable": AnswerableVerdict}
 GRADE_VARIANTS = ("base", "answerable", "two_stage")
 
 
+def grade_model() -> str:
+    """판정 노드가 쓸 모델. 비어 있으면 본 모델을 그대로 쓴다.
+
+    판정은 yes/no 한 값을 내는 분류라, 생성보다 작은 모델로도 되는지가
+    §26 ③("판정을 싸게 만든다")의 남은 후보다. 다만 **다른 모델을 쓰면
+    같은 GPU에 모델 둘이 올라가야 한다** — 그 비용은 README §27 참고.
+    """
+    return config.GRADE_MODEL or config.LLM_MODEL
+
+
 def grade_prompt() -> ChatPromptTemplate:
     """config.GRADE_PROMPT_VARIANT 에 따라 판정 프롬프트를 고른다.
 
@@ -628,9 +643,10 @@ def _structured_grade_llm(variant: str | None = None):
     variant = variant or config.GRADE_PROMPT_VARIANT
     if variant == "two_stage":
         variant = "base"
-    key = (config.LLM_MODEL, variant)
+    key = (grade_model(), variant)
     if key not in _structured_grade_cache:
-        _structured_grade_cache[key] = get_llm().with_structured_output(
+        _structured_grade_cache[key] = get_llm(
+            model=key[0]).with_structured_output(
             _GRADE_SCHEMAS[variant], include_raw=True)
     return _structured_grade_cache[key]
 

@@ -383,7 +383,8 @@ def main() -> int:
     warmup()
     print(f"케이스 구성 중 (검색만, LLM 없음) …")
     cases, stats = build_cases(args.limit)
-    print(f"모델 {config.LLM_MODEL} · 변형 {variants} · 케이스 {len(cases)}개 "
+    from graph import grade_model
+    print(f"판정 모델 {grade_model()} · 변형 {variants} · 케이스 {len(cases)}개 "
           f"× {args.repeat}회\n")
     print(f"  버린 케이스: 오라클 충돌 {stats['conflict']} · "
           f"음성 6개 못 채움 {stats['short_negative']} · "
