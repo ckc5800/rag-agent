@@ -782,13 +782,18 @@ def test_chunk_fingerprint_detects_drift(tmp_path):
     import config
     import ingest
 
-    src = Path(config.CHUNKS_PATH).read_text(encoding="utf-8")
+    # **바이트 그대로** 복사한다. read_text/write_text 로 왕복하면 줄바꿈이
+    # 번역돼(윈도우는 \n → \r\n, 리눅스는 그대로) 같은 내용인데 지문이
+    # 달라진다. chunks.jsonl 을 .gitattributes 로 CRLF 고정한 뒤 이 테스트가
+    # 리눅스 CI 에서만 깨지며 드러났다(2026-12-27). 지문은 바이트 해시이므로
+    # 그것을 검증하는 테스트도 바이트로 다뤄야 한다.
+    src = Path(config.CHUNKS_PATH).read_bytes()
     same = tmp_path / "same.jsonl"
-    same.write_text(src, encoding="utf-8")
+    same.write_bytes(src)
     assert ingest.chunk_fingerprint(same) == ingest.chunk_fingerprint(config.CHUNKS_PATH)
 
     drifted = tmp_path / "drifted.jsonl"
-    drifted.write_text(src.replace("page_content", "page_content ", 1), encoding="utf-8")
+    drifted.write_bytes(src.replace(b"page_content", b"page_content ", 1))
     assert ingest.chunk_fingerprint(drifted) != ingest.chunk_fingerprint(config.CHUNKS_PATH)
 
 
