@@ -597,16 +597,26 @@ _GRADE_PROMPTS = {
 }
 _GRADE_SCHEMAS = {"base": GradeVerdict, "answerable": AnswerableVerdict}
 
+# 손잡이가 받는 값 전부. two_stage 는 프롬프트가 아니라 **정책**이다 —
+# base 로 거르고 통과한 것만 answerable 로 한 번 더 묻는 캐스케이드라
+# _GRADE_PROMPTS 에는 없다.
+GRADE_VARIANTS = ("base", "answerable", "two_stage")
+
 
 def grade_prompt() -> ChatPromptTemplate:
-    """config.GRADE_PROMPT_VARIANT 에 따라 판정 프롬프트를 고른다."""
-    return _GRADE_PROMPTS[config.GRADE_PROMPT_VARIANT]
+    """config.GRADE_PROMPT_VARIANT 에 따라 판정 프롬프트를 고른다.
+
+    two_stage 는 1차(base)의 프롬프트를 돌려준다 — 캐스케이드의 첫 호출이
+    그것이고, 2차는 judge_relevance 가 직접 고른다.
+    """
+    variant = config.GRADE_PROMPT_VARIANT
+    return _GRADE_PROMPTS["base" if variant == "two_stage" else variant]
 
 
 _structured_grade_cache: dict[tuple[str, str], object] = {}
 
 
-def _structured_grade_llm():
+def _structured_grade_llm(variant: str | None = None):
     # get_llm()의 일반 캐시와 별도 — with_structured_output()으로 감싼
     # 버전을 모델별로 재사용한다. include_raw=True라야 파싱 실패 시에도
     # 예외 대신 parsed=None으로 받아 grade의 fail-open 정책을 그대로 쓸 수 있다.
@@ -615,16 +625,19 @@ def _structured_grade_llm():
     # GRADE_PROMPT_VARIANT를 런타임에 바꿔도 **먼저 만든 스키마가 그대로
     # 재사용돼** 두 조건이 같은 판정을 내렸다 — config를 갈아끼우는 이
     # 저장소의 A/B 방식에서는 증상 없이 효과만 0으로 나오는 종류다.
-    key = (config.LLM_MODEL, config.GRADE_PROMPT_VARIANT)
+    variant = variant or config.GRADE_PROMPT_VARIANT
+    if variant == "two_stage":
+        variant = "base"
+    key = (config.LLM_MODEL, variant)
     if key not in _structured_grade_cache:
         _structured_grade_cache[key] = get_llm().with_structured_output(
-            _GRADE_SCHEMAS[config.GRADE_PROMPT_VARIANT], include_raw=True)
+            _GRADE_SCHEMAS[variant], include_raw=True)
     return _structured_grade_cache[key]
 
 
-def judge_relevance(question: str, docs: list[Document]) -> tuple[str, str]:
-    """(3값 판정, 모델 원문). 평가 스크립트가 파싱 실패까지 세도록 분리해 둔다."""
-    chain = grade_prompt() | _structured_grade_llm()
+def _judge_once(variant: str, question: str,
+                docs: list[Document]) -> tuple[str, str]:
+    chain = _GRADE_PROMPTS[variant] | _structured_grade_llm(variant)
     result = chain.invoke({"question": question, "context": context_text(docs)})
     raw_msg = result.get("raw")
     raw = raw_msg.content if raw_msg is not None else ""
@@ -633,6 +646,24 @@ def judge_relevance(question: str, docs: list[Document]) -> tuple[str, str]:
         err = result.get("parsing_error")
         return GRADE_UNPARSED, raw or (str(err) if err else "")
     return (GRADE_YES if parsed.relevant else GRADE_NO), raw
+
+
+def judge_relevance(question: str, docs: list[Document]) -> tuple[str, str]:
+    """(3값 판정, 모델 원문). 평가 스크립트가 파싱 실패까지 세도록 분리해 둔다.
+
+    two_stage 는 base 가 통과시킨 것만 answerable 에 다시 묻는다. 1차가
+    `no` 면 2차를 부르지 않으므로 호출 수는 1 + (1차 통과율) 배다.
+    파싱 실패는 fail-open 정책대로 통과로 보아 **2차까지 간다** — 애매한
+    것을 거르는 게 2차의 역할이라 거기서 멈추면 정책이 뒤집힌다.
+    """
+    variant = config.GRADE_PROMPT_VARIANT
+    if variant != "two_stage":
+        return _judge_once(variant, question, docs)
+
+    verdict, raw = _judge_once("base", question, docs)
+    if verdict == GRADE_NO:
+        return verdict, raw
+    return _judge_once("answerable", question, docs)
 
 
 def grade(state: AgentState) -> dict:

@@ -277,6 +277,50 @@ def summarize(rows: list[dict], variant: str, repeat: int) -> dict:
     }
 
 
+def two_stage_from_recorded(rows: list[dict], repeat: int) -> dict | None:
+    """2단 판정(base → answerable 캐스케이드)을 **기록된 판정의 합성**으로 낸다.
+
+    새 호출이 필요 없다. 두 변형이 같은 케이스·같은 문맥에서 이미 판정했고
+    temperature 0 에 흔들림 0/262 이므로, "1차가 통과시킨 것만 2차에 묻는다"
+    는 정책의 결과는 두 판정 열의 AND 로 **정확히** 결정된다(추정이 아니다).
+    1차 `no` 면 2차를 부르지 않으므로 호출 수도 같이 센다.
+
+    fail-open 과 맞춰 `unparsed` 는 통과로 본다 — 그래야 2차까지 간다.
+    """
+    if not all(f"verdicts_{v}" in rows[0] for v in ("base", "answerable")):
+        return None
+
+    def eff(v: str) -> str:
+        return GRADE_NO if v == GRADE_NO else GRADE_YES
+
+    second_calls = total = 0
+    for r in rows:
+        r["verdicts_two_stage"] = []
+        for b, a in zip(r["verdicts_base"], r["verdicts_answerable"]):
+            total += 1
+            if eff(b) == GRADE_NO:
+                r["verdicts_two_stage"].append(b)
+            else:
+                second_calls += 1
+                r["verdicts_two_stage"].append(a)
+        effective = [eff(v) for v in r["verdicts_two_stage"]]
+        r["passed_two_stage"] = sum(e == r["expected"] for e in effective)
+        r["flipped_two_stage"] = len(set(r["verdicts_two_stage"])) > 1
+
+    out = summarize(rows, "two_stage", repeat)
+    out["derived_from"] = "base·answerable 의 기록된 판정 합성 (새 LLM 호출 없음)"
+    out["second_call_rate_pct"] = round(second_calls / total * 100, 1)
+    out["judge_calls_per_query"] = round(1 + second_calls / total, 2)
+    # answerable 단독과 판정이 갈리는 경우 = 1차만 no 라고 한 자리.
+    # 이 수가 작으면 2단은 answerable 에 비용만 얹은 것이다.
+    out["differs_from_answerable_judgements"] = sum(
+        1 for r in rows
+        for b, a in zip(r["verdicts_base"], r["verdicts_answerable"])
+        if eff(b) == GRADE_NO and eff(a) == GRADE_YES)
+    out["total_judgements"] = total
+    return out
+
+
 def overlap_baseline(rows: list[dict]) -> dict:
     """어휘 겹침 임계값을 쓸어 본다 — LLM 없는 판정기의 최선.
 
@@ -308,8 +352,33 @@ def main() -> int:
     ap.add_argument("--limit", type=int, default=None,
                     help="문항 수 제한 (연기 시험용)")
     ap.add_argument("--out", default=str(RESULTS))
+    # 50분짜리 측정을 다시 돌리지 않고 집계만 다시 낸다. 2단 판정처럼
+    # **기록된 판정의 합성으로 정확히 결정되는** 지표를 나중에 추가할 때 쓴다.
+    ap.add_argument("--recompute", metavar="PATH",
+                    help="기존 결과 파일의 요약만 재계산 (LLM 호출 없음)")
     args = ap.parse_args()
     variants = [v.strip() for v in args.variants.split(",") if v.strip()]
+
+    if args.recompute:
+        path = Path(args.recompute)
+        data = json.loads(path.read_text(encoding="utf-8"))
+        rows, repeat = data["cases"], data["repeat"]
+        data["summary"] = {v: summarize(rows, v, repeat) for v in variants}
+        data["lexical_baseline"] = overlap_baseline(rows)
+        ts = two_stage_from_recorded(rows, repeat)
+        if ts is not None:
+            data["summary"]["two_stage"] = ts
+        path.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n",
+                        encoding="utf-8")
+        s = data["summary"]
+        print(f"재계산: {path}")
+        for v in sorted(s):
+            print(f"  {v:12} 정확도 {s[v]['accuracy']}% · "
+                  f"미탐 {s[v]['false_negative_rate']}% · "
+                  f"오탐 {s[v]['false_positive_rate']}%"
+                  + (f" · 판정 호출 {s[v]['judge_calls_per_query']}배"
+                     if "judge_calls_per_query" in s[v] else ""))
+        return 0
 
     warmup()
     print(f"케이스 구성 중 (검색만, LLM 없음) …")
@@ -362,6 +431,13 @@ def main() -> int:
            "summary": {v: summarize(rows, v, args.repeat) for v in variants},
            "lexical_baseline": overlap_baseline(rows),
            "cases": rows}
+
+    # 2단 판정은 기록된 판정의 합성이라 새 호출이 필요 없다 — 저장 전에
+    # 붙여 둔다(LLM을 안 쓰므로 여기서 죽을 위험도 없다).
+    ts = two_stage_from_recorded(rows, args.repeat)
+    if ts is not None:
+        out["summary"]["two_stage"] = ts
+        variants = variants + ["two_stage"]
 
     # **요약을 찍기 전에 저장한다.** print 한 줄이 인코딩으로 터져 560회
     # 측정을 통째로 날린 적이 있다(ab_prompt_variant.py 주석). 50분짜리

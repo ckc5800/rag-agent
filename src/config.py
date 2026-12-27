@@ -311,7 +311,7 @@ MIN_CHUNK_CHARS = 30
 # 실패하는 코퍼스에서 다시 재는 것이 이 손잡이의 다음 순서다.
 MAX_REWRITES = _env("MAX_REWRITES", "1", int)
 
-# grade 판정 프롬프트 — base | answerable (src/graph.py의 _GRADE_PROMPTS).
+# grade 판정 프롬프트 — base | answerable | two_stage (src/graph.py).
 #
 # base는 "문서에 질문과 관련된 정보가 **일부라도** 포함되어 있는지"를 묻고,
 # 구조화 출력 스키마도 "전혀 관련 없는 내용뿐이면 false"라고 적어 둔다.
@@ -331,6 +331,17 @@ MAX_REWRITES = _env("MAX_REWRITES", "1", int)
 # **미채택, 기본값 base 유지.** 겨냥한 자리에서는 벌지만 이 코퍼스는
 # "근거 멀쩡함"이 압도적 다수라 합계가 음수다. 미탐을 프롬프트 문구로
 # 내리면 오탐이 그만큼 올라오므로, 둘을 동시에 내리는 수단이 필요하다.
+#
+# two_stage(base로 거르고 통과한 것만 answerable로 한 번 더)도 **미채택**:
+#
+#     판정기 단독  미탐 21.8% · 오탐 18.3%  → answerable과 오탐이 동일
+#       1차의 no가 2차의 no에 거의 포함돼(261판정 중 3건만 예외, 전부 음성)
+#       합집합을 해도 양성 문맥에서 새로 막히는 것이 없다. 얻는 것은
+#       786판정 중 3건(미탐 22.4% → 21.8%)뿐.
+#     종단  정답률 61.1%(answerable 62.5% / base 66.7%), 재작성 45/72로 동일
+#       판정 호출 1.88배 → 1회차 지연 중앙값 4.03s → 5.38s (+33%)
+#
+# 즉 answerable의 이득과 손해를 그대로 가져오면서 지연만 더 쓴다.
 GRADE_PROMPT_VARIANT = _env("GRADE_PROMPT_VARIANT", "base")
 
 # 질문 유형별로 NEIGHBOR_WINDOW·CONTEXT_ORDER를 다르게 적용할지(src/route.py).

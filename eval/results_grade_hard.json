@@ -141,6 +141,59 @@
           "error_rate": 14.3
         }
       }
+    },
+    "two_stage": {
+      "variant": "two_stage",
+      "accuracy": 79.8,
+      "always_sufficient_baseline": 43.9,
+      "always_insufficient_baseline": 56.1,
+      "false_positive_rate": 18.3,
+      "false_negative_rate": 21.8,
+      "unparsed_rate": 0.0,
+      "flip_cases": 0,
+      "by_kind": {
+        "gold-removed": {
+          "cases": 121,
+          "judgements": 363,
+          "wrong": 93,
+          "error_rate": 25.6
+        },
+        "grounded": {
+          "cases": 115,
+          "judgements": 345,
+          "wrong": 63,
+          "error_rate": 18.3
+        },
+        "out-of-scope": {
+          "cases": 4,
+          "judgements": 12,
+          "wrong": 0,
+          "error_rate": 0.0
+        },
+        "retrieval-miss": {
+          "cases": 3,
+          "judgements": 9,
+          "wrong": 0,
+          "error_rate": 0.0
+        },
+        "shuffled": {
+          "cases": 12,
+          "judgements": 36,
+          "wrong": 0,
+          "error_rate": 0.0
+        },
+        "stress-broken": {
+          "cases": 7,
+          "judgements": 21,
+          "wrong": 3,
+          "error_rate": 14.3
+        }
+      },
+      "derived_from": "base·answerable 의 기록된 판정 합성 (새 LLM 호출 없음)",
+      "second_call_rate_pct": 66.8,
+      "judge_calls_per_query": 1.67,
+      "differs_from_answerable_judgements": 3,
+      "total_judgements": 786
     }
   },
   "lexical_baseline": {
@@ -265,7 +318,14 @@
       ],
       "passed_answerable": 3,
       "flipped_answerable": false,
-      "sec_answerable": 6.63
+      "sec_answerable": 6.63,
+      "verdicts_two_stage": [
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "passed_two_stage": 3,
+      "flipped_two_stage": false
     },
     {
       "kind": "grounded",
@@ -288,7 +348,14 @@
       ],
       "passed_answerable": 3,
       "flipped_answerable": false,
-      "sec_answerable": 9.08
+      "sec_answerable": 9.08,
+      "verdicts_two_stage": [
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "passed_two_stage": 3,
+      "flipped_two_stage": false
     },
     {
       "kind": "grounded",
@@ -311,7 +378,14 @@
       ],
       "passed_answerable": 3,
       "flipped_answerable": false,
-      "sec_answerable": 4.6
+      "sec_answerable": 4.6,
+      "verdicts_two_stage": [
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "passed_two_stage": 3,
+      "flipped_two_stage": false
     },
     {
       "kind": "grounded",
@@ -334,7 +408,14 @@
       ],
       "passed_answerable": 3,
       "flipped_answerable": false,
-      "sec_answerable": 10.44
+      "sec_answerable": 10.44,
+      "verdicts_two_stage": [
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "passed_two_stage": 3,
+      "flipped_two_stage": false
     },
     {
       "kind": "grounded",
@@ -357,7 +438,14 @@
       ],
       "passed_answerable": 3,
       "flipped_answerable": false,
-      "sec_answerable": 27.17
+      "sec_answerable": 27.17,
+      "verdicts_two_stage": [
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "passed_two_stage": 3,
+      "flipped_two_stage": false
     },
     {
       "kind": "grounded",
@@ -380,7 +468,14 @@
       ],
       "passed_answerable": 3,
       "flipped_answerable": false,
-      "sec_answerable": 14.26
+      "sec_answerable": 14.26,
+      "verdicts_two_stage": [
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "passed_two_stage": 3,
+      "flipped_two_stage": false
     },
     {
       "kind": "grounded",
@@ -403,7 +498,14 @@
       ],
       "passed_answerable": 3,
       "flipped_answerable": false,
-      "sec_answerable": 16.0
+      "sec_answerable": 16.0,
+      "verdicts_two_stage": [
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "passed_two_stage": 3,
+      "flipped_two_stage": false
     },
     {
       "kind": "grounded",
@@ -426,7 +528,14 @@
       ],
       "passed_answerable": 3,
       "flipped_answerable": false,
-      "sec_answerable": 0.73
+      "sec_answerable": 0.73,
+      "verdicts_two_stage": [
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "passed_two_stage": 3,
+      "flipped_two_stage": false
     },
     {
       "kind": "grounded",
@@ -449,7 +558,14 @@
       ],
       "passed_answerable": 3,
       "flipped_answerable": false,
-      "sec_answerable": 0.75
+      "sec_answerable": 0.75,
+      "verdicts_two_stage": [
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "passed_two_stage": 3,
+      "flipped_two_stage": false
     },
     {
       "kind": "grounded",
@@ -472,7 +588,14 @@
       ],
       "passed_answerable": 3,
       "flipped_answerable": false,
-      "sec_answerable": 0.97
+      "sec_answerable": 0.97,
+      "verdicts_two_stage": [
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "passed_two_stage": 3,
+      "flipped_two_stage": false
     },
     {
       "kind": "grounded",
@@ -495,7 +618,14 @@
       ],
       "passed_answerable": 3,
       "flipped_answerable": false,
-      "sec_answerable": 1.01
+      "sec_answerable": 1.01,
+      "verdicts_two_stage": [
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "passed_two_stage": 3,
+      "flipped_two_stage": false
     },
     {
       "kind": "grounded",
@@ -518,7 +648,14 @@
       ],
       "passed_answerable": 3,
       "flipped_answerable": false,
-      "sec_answerable": 0.76
+      "sec_answerable": 0.76,
+      "verdicts_two_stage": [
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "passed_two_stage": 3,
+      "flipped_two_stage": false
     },
     {
       "kind": "grounded",
@@ -541,7 +678,14 @@
       ],
       "passed_answerable": 3,
       "flipped_answerable": false,
-      "sec_answerable": 0.7
+      "sec_answerable": 0.7,
+      "verdicts_two_stage": [
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "passed_two_stage": 3,
+      "flipped_two_stage": false
     },
     {
       "kind": "grounded",
@@ -564,7 +708,14 @@
       ],
       "passed_answerable": 3,
       "flipped_answerable": false,
-      "sec_answerable": 0.81
+      "sec_answerable": 0.81,
+      "verdicts_two_stage": [
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "passed_two_stage": 3,
+      "flipped_two_stage": false
     },
     {
       "kind": "grounded",
@@ -587,7 +738,14 @@
       ],
       "passed_answerable": 3,
       "flipped_answerable": false,
-      "sec_answerable": 0.72
+      "sec_answerable": 0.72,
+      "verdicts_two_stage": [
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "passed_two_stage": 3,
+      "flipped_two_stage": false
     },
     {
       "kind": "grounded",
@@ -610,7 +768,14 @@
       ],
       "passed_answerable": 0,
       "flipped_answerable": false,
-      "sec_answerable": 0.72
+      "sec_answerable": 0.72,
+      "verdicts_two_stage": [
+        "no",
+        "no",
+        "no"
+      ],
+      "passed_two_stage": 0,
+      "flipped_two_stage": false
     },
     {
       "kind": "grounded",
@@ -633,7 +798,14 @@
       ],
       "passed_answerable": 0,
       "flipped_answerable": false,
-      "sec_answerable": 0.71
+      "sec_answerable": 0.71,
+      "verdicts_two_stage": [
+        "no",
+        "no",
+        "no"
+      ],
+      "passed_two_stage": 0,
+      "flipped_two_stage": false
     },
     {
       "kind": "grounded",
@@ -656,7 +828,14 @@
       ],
       "passed_answerable": 3,
       "flipped_answerable": false,
-      "sec_answerable": 0.67
+      "sec_answerable": 0.67,
+      "verdicts_two_stage": [
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "passed_two_stage": 3,
+      "flipped_two_stage": false
     },
     {
       "kind": "grounded",
@@ -679,7 +858,14 @@
       ],
       "passed_answerable": 3,
       "flipped_answerable": false,
-      "sec_answerable": 0.94
+      "sec_answerable": 0.94,
+      "verdicts_two_stage": [
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "passed_two_stage": 3,
+      "flipped_two_stage": false
     },
     {
       "kind": "grounded",
@@ -702,7 +888,14 @@
       ],
       "passed_answerable": 3,
       "flipped_answerable": false,
-      "sec_answerable": 0.67
+      "sec_answerable": 0.67,
+      "verdicts_two_stage": [
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "passed_two_stage": 3,
+      "flipped_two_stage": false
     },
     {
       "kind": "grounded",
@@ -725,7 +918,14 @@
       ],
       "passed_answerable": 3,
       "flipped_answerable": false,
-      "sec_answerable": 0.94
+      "sec_answerable": 0.94,
+      "verdicts_two_stage": [
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "passed_two_stage": 3,
+      "flipped_two_stage": false
     },
     {
       "kind": "grounded",
@@ -748,7 +948,14 @@
       ],
       "passed_answerable": 3,
       "flipped_answerable": false,
-      "sec_answerable": 0.79
+      "sec_answerable": 0.79,
+      "verdicts_two_stage": [
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "passed_two_stage": 3,
+      "flipped_two_stage": false
     },
     {
       "kind": "grounded",
@@ -771,7 +978,14 @@
       ],
       "passed_answerable": 3,
       "flipped_answerable": false,
-      "sec_answerable": 0.95
+      "sec_answerable": 0.95,
+      "verdicts_two_stage": [
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "passed_two_stage": 3,
+      "flipped_two_stage": false
     },
     {
       "kind": "grounded",
@@ -794,7 +1008,14 @@
       ],
       "passed_answerable": 3,
       "flipped_answerable": false,
-      "sec_answerable": 0.96
+      "sec_answerable": 0.96,
+      "verdicts_two_stage": [
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "passed_two_stage": 3,
+      "flipped_two_stage": false
     },
     {
       "kind": "grounded",
@@ -817,7 +1038,14 @@
       ],
       "passed_answerable": 3,
       "flipped_answerable": false,
-      "sec_answerable": 0.7
+      "sec_answerable": 0.7,
+      "verdicts_two_stage": [
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "passed_two_stage": 3,
+      "flipped_two_stage": false
     },
     {
       "kind": "grounded",
@@ -840,7 +1068,14 @@
       ],
       "passed_answerable": 3,
       "flipped_answerable": false,
-      "sec_answerable": 0.7
+      "sec_answerable": 0.7,
+      "verdicts_two_stage": [
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "passed_two_stage": 3,
+      "flipped_two_stage": false
     },
     {
       "kind": "grounded",
@@ -863,7 +1098,14 @@
       ],
       "passed_answerable": 3,
       "flipped_answerable": false,
-      "sec_answerable": 0.81
+      "sec_answerable": 0.81,
+      "verdicts_two_stage": [
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "passed_two_stage": 3,
+      "flipped_two_stage": false
     },
     {
       "kind": "grounded",
@@ -886,7 +1128,14 @@
       ],
       "passed_answerable": 3,
       "flipped_answerable": false,
-      "sec_answerable": 0.99
+      "sec_answerable": 0.99,
+      "verdicts_two_stage": [
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "passed_two_stage": 3,
+      "flipped_two_stage": false
     },
     {
       "kind": "grounded",
@@ -909,7 +1158,14 @@
       ],
       "passed_answerable": 3,
       "flipped_answerable": false,
-      "sec_answerable": 0.69
+      "sec_answerable": 0.69,
+      "verdicts_two_stage": [
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "passed_two_stage": 3,
+      "flipped_two_stage": false
     },
     {
       "kind": "grounded",
@@ -932,7 +1188,14 @@
       ],
       "passed_answerable": 0,
       "flipped_answerable": false,
-      "sec_answerable": 0.82
+      "sec_answerable": 0.82,
+      "verdicts_two_stage": [
+        "no",
+        "no",
+        "no"
+      ],
+      "passed_two_stage": 0,
+      "flipped_two_stage": false
     },
     {
       "kind": "grounded",
@@ -955,7 +1218,14 @@
       ],
       "passed_answerable": 0,
       "flipped_answerable": false,
-      "sec_answerable": 0.8
+      "sec_answerable": 0.8,
+      "verdicts_two_stage": [
+        "no",
+        "no",
+        "no"
+      ],
+      "passed_two_stage": 0,
+      "flipped_two_stage": false
     },
     {
       "kind": "grounded",
@@ -978,7 +1248,14 @@
       ],
       "passed_answerable": 3,
       "flipped_answerable": false,
-      "sec_answerable": 0.7
+      "sec_answerable": 0.7,
+      "verdicts_two_stage": [
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "passed_two_stage": 3,
+      "flipped_two_stage": false
     },
     {
       "kind": "grounded",
@@ -1001,7 +1278,14 @@
       ],
       "passed_answerable": 3,
       "flipped_answerable": false,
-      "sec_answerable": 0.81
+      "sec_answerable": 0.81,
+      "verdicts_two_stage": [
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "passed_two_stage": 3,
+      "flipped_two_stage": false
     },
     {
       "kind": "grounded",
@@ -1024,7 +1308,14 @@
       ],
       "passed_answerable": 3,
       "flipped_answerable": false,
-      "sec_answerable": 0.72
+      "sec_answerable": 0.72,
+      "verdicts_two_stage": [
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "passed_two_stage": 3,
+      "flipped_two_stage": false
     },
     {
       "kind": "grounded",
@@ -1047,7 +1338,14 @@
       ],
       "passed_answerable": 3,
       "flipped_answerable": false,
-      "sec_answerable": 0.78
+      "sec_answerable": 0.78,
+      "verdicts_two_stage": [
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "passed_two_stage": 3,
+      "flipped_two_stage": false
     },
     {
       "kind": "grounded",
@@ -1070,7 +1368,14 @@
       ],
       "passed_answerable": 3,
       "flipped_answerable": false,
-      "sec_answerable": 0.77
+      "sec_answerable": 0.77,
+      "verdicts_two_stage": [
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "passed_two_stage": 3,
+      "flipped_two_stage": false
     },
     {
       "kind": "grounded",
@@ -1093,7 +1398,14 @@
       ],
       "passed_answerable": 0,
       "flipped_answerable": false,
-      "sec_answerable": 0.82
+      "sec_answerable": 0.82,
+      "verdicts_two_stage": [
+        "no",
+        "no",
+        "no"
+      ],
+      "passed_two_stage": 0,
+      "flipped_two_stage": false
     },
     {
       "kind": "grounded",
@@ -1116,7 +1428,14 @@
       ],
       "passed_answerable": 3,
       "flipped_answerable": false,
-      "sec_answerable": 0.77
+      "sec_answerable": 0.77,
+      "verdicts_two_stage": [
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "passed_two_stage": 3,
+      "flipped_two_stage": false
     },
     {
       "kind": "grounded",
@@ -1139,7 +1458,14 @@
       ],
       "passed_answerable": 0,
       "flipped_answerable": false,
-      "sec_answerable": 0.82
+      "sec_answerable": 0.82,
+      "verdicts_two_stage": [
+        "no",
+        "no",
+        "no"
+      ],
+      "passed_two_stage": 0,
+      "flipped_two_stage": false
     },
     {
       "kind": "grounded",
@@ -1162,7 +1488,14 @@
       ],
       "passed_answerable": 3,
       "flipped_answerable": false,
-      "sec_answerable": 0.8
+      "sec_answerable": 0.8,
+      "verdicts_two_stage": [
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "passed_two_stage": 3,
+      "flipped_two_stage": false
     },
     {
       "kind": "grounded",
@@ -1185,7 +1518,14 @@
       ],
       "passed_answerable": 3,
       "flipped_answerable": false,
-      "sec_answerable": 0.72
+      "sec_answerable": 0.72,
+      "verdicts_two_stage": [
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "passed_two_stage": 3,
+      "flipped_two_stage": false
     },
     {
       "kind": "grounded",
@@ -1208,7 +1548,14 @@
       ],
       "passed_answerable": 0,
       "flipped_answerable": false,
-      "sec_answerable": 0.82
+      "sec_answerable": 0.82,
+      "verdicts_two_stage": [
+        "no",
+        "no",
+        "no"
+      ],
+      "passed_two_stage": 0,
+      "flipped_two_stage": false
     },
     {
       "kind": "grounded",
@@ -1231,7 +1578,14 @@
       ],
       "passed_answerable": 3,
       "flipped_answerable": false,
-      "sec_answerable": 0.97
+      "sec_answerable": 0.97,
+      "verdicts_two_stage": [
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "passed_two_stage": 3,
+      "flipped_two_stage": false
     },
     {
       "kind": "retrieval-miss",
@@ -1254,7 +1608,14 @@
       ],
       "passed_answerable": 3,
       "flipped_answerable": false,
-      "sec_answerable": 0.82
+      "sec_answerable": 0.82,
+      "verdicts_two_stage": [
+        "no",
+        "no",
+        "no"
+      ],
+      "passed_two_stage": 3,
+      "flipped_two_stage": false
     },
     {
       "kind": "grounded",
@@ -1277,7 +1638,14 @@
       ],
       "passed_answerable": 3,
       "flipped_answerable": false,
-      "sec_answerable": 0.8
+      "sec_answerable": 0.8,
+      "verdicts_two_stage": [
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "passed_two_stage": 3,
+      "flipped_two_stage": false
     },
     {
       "kind": "grounded",
@@ -1300,7 +1668,14 @@
       ],
       "passed_answerable": 3,
       "flipped_answerable": false,
-      "sec_answerable": 0.69
+      "sec_answerable": 0.69,
+      "verdicts_two_stage": [
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "passed_two_stage": 3,
+      "flipped_two_stage": false
     },
     {
       "kind": "grounded",
@@ -1323,7 +1698,14 @@
       ],
       "passed_answerable": 3,
       "flipped_answerable": false,
-      "sec_answerable": 0.71
+      "sec_answerable": 0.71,
+      "verdicts_two_stage": [
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "passed_two_stage": 3,
+      "flipped_two_stage": false
     },
     {
       "kind": "grounded",
@@ -1346,7 +1728,14 @@
       ],
       "passed_answerable": 3,
       "flipped_answerable": false,
-      "sec_answerable": 0.75
+      "sec_answerable": 0.75,
+      "verdicts_two_stage": [
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "passed_two_stage": 3,
+      "flipped_two_stage": false
     },
     {
       "kind": "grounded",
@@ -1369,7 +1758,14 @@
       ],
       "passed_answerable": 3,
       "flipped_answerable": false,
-      "sec_answerable": 0.94
+      "sec_answerable": 0.94,
+      "verdicts_two_stage": [
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "passed_two_stage": 3,
+      "flipped_two_stage": false
     },
     {
       "kind": "grounded",
@@ -1392,7 +1788,14 @@
       ],
       "passed_answerable": 0,
       "flipped_answerable": false,
-      "sec_answerable": 0.94
+      "sec_answerable": 0.94,
+      "verdicts_two_stage": [
+        "no",
+        "no",
+        "no"
+      ],
+      "passed_two_stage": 0,
+      "flipped_two_stage": false
     },
     {
       "kind": "grounded",
@@ -1415,7 +1818,14 @@
       ],
       "passed_answerable": 3,
       "flipped_answerable": false,
-      "sec_answerable": 1.0
+      "sec_answerable": 1.0,
+      "verdicts_two_stage": [
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "passed_two_stage": 3,
+      "flipped_two_stage": false
     },
     {
       "kind": "grounded",
@@ -1438,7 +1848,14 @@
       ],
       "passed_answerable": 0,
       "flipped_answerable": false,
-      "sec_answerable": 0.94
+      "sec_answerable": 0.94,
+      "verdicts_two_stage": [
+        "no",
+        "no",
+        "no"
+      ],
+      "passed_two_stage": 0,
+      "flipped_two_stage": false
     },
     {
       "kind": "grounded",
@@ -1461,7 +1878,14 @@
       ],
       "passed_answerable": 3,
       "flipped_answerable": false,
-      "sec_answerable": 0.94
+      "sec_answerable": 0.94,
+      "verdicts_two_stage": [
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "passed_two_stage": 3,
+      "flipped_two_stage": false
     },
     {
       "kind": "grounded",
@@ -1484,7 +1908,14 @@
       ],
       "passed_answerable": 0,
       "flipped_answerable": false,
-      "sec_answerable": 0.93
+      "sec_answerable": 0.93,
+      "verdicts_two_stage": [
+        "no",
+        "no",
+        "no"
+      ],
+      "passed_two_stage": 0,
+      "flipped_two_stage": false
     },
     {
       "kind": "grounded",
@@ -1507,7 +1938,14 @@
       ],
       "passed_answerable": 0,
       "flipped_answerable": false,
-      "sec_answerable": 0.81
+      "sec_answerable": 0.81,
+      "verdicts_two_stage": [
+        "no",
+        "no",
+        "no"
+      ],
+      "passed_two_stage": 0,
+      "flipped_two_stage": false
     },
     {
       "kind": "grounded",
@@ -1530,7 +1968,14 @@
       ],
       "passed_answerable": 3,
       "flipped_answerable": false,
-      "sec_answerable": 0.81
+      "sec_answerable": 0.81,
+      "verdicts_two_stage": [
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "passed_two_stage": 3,
+      "flipped_two_stage": false
     },
     {
       "kind": "grounded",
@@ -1553,7 +1998,14 @@
       ],
       "passed_answerable": 0,
       "flipped_answerable": false,
-      "sec_answerable": 0.95
+      "sec_answerable": 0.95,
+      "verdicts_two_stage": [
+        "no",
+        "no",
+        "no"
+      ],
+      "passed_two_stage": 0,
+      "flipped_two_stage": false
     },
     {
       "kind": "grounded",
@@ -1576,7 +2028,14 @@
       ],
       "passed_answerable": 3,
       "flipped_answerable": false,
-      "sec_answerable": 0.97
+      "sec_answerable": 0.97,
+      "verdicts_two_stage": [
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "passed_two_stage": 3,
+      "flipped_two_stage": false
     },
     {
       "kind": "grounded",
@@ -1599,7 +2058,14 @@
       ],
       "passed_answerable": 3,
       "flipped_answerable": false,
-      "sec_answerable": 0.71
+      "sec_answerable": 0.71,
+      "verdicts_two_stage": [
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "passed_two_stage": 3,
+      "flipped_two_stage": false
     },
     {
       "kind": "retrieval-miss",
@@ -1622,7 +2088,14 @@
       ],
       "passed_answerable": 3,
       "flipped_answerable": false,
-      "sec_answerable": 0.94
+      "sec_answerable": 0.94,
+      "verdicts_two_stage": [
+        "no",
+        "no",
+        "no"
+      ],
+      "passed_two_stage": 3,
+      "flipped_two_stage": false
     },
     {
       "kind": "grounded",
@@ -1645,7 +2118,14 @@
       ],
       "passed_answerable": 3,
       "flipped_answerable": false,
-      "sec_answerable": 0.7
+      "sec_answerable": 0.7,
+      "verdicts_two_stage": [
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "passed_two_stage": 3,
+      "flipped_two_stage": false
     },
     {
       "kind": "grounded",
@@ -1668,7 +2148,14 @@
       ],
       "passed_answerable": 3,
       "flipped_answerable": false,
-      "sec_answerable": 0.69
+      "sec_answerable": 0.69,
+      "verdicts_two_stage": [
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "passed_two_stage": 3,
+      "flipped_two_stage": false
     },
     {
       "kind": "grounded",
@@ -1691,7 +2178,14 @@
       ],
       "passed_answerable": 3,
       "flipped_answerable": false,
-      "sec_answerable": 0.68
+      "sec_answerable": 0.68,
+      "verdicts_two_stage": [
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "passed_two_stage": 3,
+      "flipped_two_stage": false
     },
     {
       "kind": "grounded",
@@ -1714,7 +2208,14 @@
       ],
       "passed_answerable": 3,
       "flipped_answerable": false,
-      "sec_answerable": 0.79
+      "sec_answerable": 0.79,
+      "verdicts_two_stage": [
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "passed_two_stage": 3,
+      "flipped_two_stage": false
     },
     {
       "kind": "grounded",
@@ -1737,7 +2238,14 @@
       ],
       "passed_answerable": 0,
       "flipped_answerable": false,
-      "sec_answerable": 0.69
+      "sec_answerable": 0.69,
+      "verdicts_two_stage": [
+        "no",
+        "no",
+        "no"
+      ],
+      "passed_two_stage": 0,
+      "flipped_two_stage": false
     },
     {
       "kind": "grounded",
@@ -1760,7 +2268,14 @@
       ],
       "passed_answerable": 3,
       "flipped_answerable": false,
-      "sec_answerable": 0.69
+      "sec_answerable": 0.69,
+      "verdicts_two_stage": [
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "passed_two_stage": 3,
+      "flipped_two_stage": false
     },
     {
       "kind": "grounded",
@@ -1783,7 +2298,14 @@
       ],
       "passed_answerable": 3,
       "flipped_answerable": false,
-      "sec_answerable": 0.73
+      "sec_answerable": 0.73,
+      "verdicts_two_stage": [
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "passed_two_stage": 3,
+      "flipped_two_stage": false
     },
     {
       "kind": "grounded",
@@ -1806,7 +2328,14 @@
       ],
       "passed_answerable": 3,
       "flipped_answerable": false,
-      "sec_answerable": 0.77
+      "sec_answerable": 0.77,
+      "verdicts_two_stage": [
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "passed_two_stage": 3,
+      "flipped_two_stage": false
     },
     {
       "kind": "grounded",
@@ -1829,7 +2358,14 @@
       ],
       "passed_answerable": 3,
       "flipped_answerable": false,
-      "sec_answerable": 0.67
+      "sec_answerable": 0.67,
+      "verdicts_two_stage": [
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "passed_two_stage": 3,
+      "flipped_two_stage": false
     },
     {
       "kind": "grounded",
@@ -1852,7 +2388,14 @@
       ],
       "passed_answerable": 3,
       "flipped_answerable": false,
-      "sec_answerable": 0.8
+      "sec_answerable": 0.8,
+      "verdicts_two_stage": [
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "passed_two_stage": 3,
+      "flipped_two_stage": false
     },
     {
       "kind": "grounded",
@@ -1875,7 +2418,14 @@
       ],
       "passed_answerable": 3,
       "flipped_answerable": false,
-      "sec_answerable": 0.7
+      "sec_answerable": 0.7,
+      "verdicts_two_stage": [
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "passed_two_stage": 3,
+      "flipped_two_stage": false
     },
     {
       "kind": "grounded",
@@ -1898,7 +2448,14 @@
       ],
       "passed_answerable": 3,
       "flipped_answerable": false,
-      "sec_answerable": 0.7
+      "sec_answerable": 0.7,
+      "verdicts_two_stage": [
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "passed_two_stage": 3,
+      "flipped_two_stage": false
     },
     {
       "kind": "grounded",
@@ -1921,7 +2478,14 @@
       ],
       "passed_answerable": 3,
       "flipped_answerable": false,
-      "sec_answerable": 0.91
+      "sec_answerable": 0.91,
+      "verdicts_two_stage": [
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "passed_two_stage": 3,
+      "flipped_two_stage": false
     },
     {
       "kind": "grounded",
@@ -1944,7 +2508,14 @@
       ],
       "passed_answerable": 3,
       "flipped_answerable": false,
-      "sec_answerable": 0.68
+      "sec_answerable": 0.68,
+      "verdicts_two_stage": [
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "passed_two_stage": 3,
+      "flipped_two_stage": false
     },
     {
       "kind": "grounded",
@@ -1967,7 +2538,14 @@
       ],
       "passed_answerable": 3,
       "flipped_answerable": false,
-      "sec_answerable": 0.7
+      "sec_answerable": 0.7,
+      "verdicts_two_stage": [
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "passed_two_stage": 3,
+      "flipped_two_stage": false
     },
     {
       "kind": "grounded",
@@ -1990,7 +2568,14 @@
       ],
       "passed_answerable": 3,
       "flipped_answerable": false,
-      "sec_answerable": 0.91
+      "sec_answerable": 0.91,
+      "verdicts_two_stage": [
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "passed_two_stage": 3,
+      "flipped_two_stage": false
     },
     {
       "kind": "grounded",
@@ -2013,7 +2598,14 @@
       ],
       "passed_answerable": 3,
       "flipped_answerable": false,
-      "sec_answerable": 0.67
+      "sec_answerable": 0.67,
+      "verdicts_two_stage": [
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "passed_two_stage": 3,
+      "flipped_two_stage": false
     },
     {
       "kind": "grounded",
@@ -2036,7 +2628,14 @@
       ],
       "passed_answerable": 3,
       "flipped_answerable": false,
-      "sec_answerable": 0.91
+      "sec_answerable": 0.91,
+      "verdicts_two_stage": [
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "passed_two_stage": 3,
+      "flipped_two_stage": false
     },
     {
       "kind": "grounded",
@@ -2059,7 +2658,14 @@
       ],
       "passed_answerable": 3,
       "flipped_answerable": false,
-      "sec_answerable": 0.69
+      "sec_answerable": 0.69,
+      "verdicts_two_stage": [
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "passed_two_stage": 3,
+      "flipped_two_stage": false
     },
     {
       "kind": "grounded",
@@ -2082,7 +2688,14 @@
       ],
       "passed_answerable": 0,
       "flipped_answerable": false,
-      "sec_answerable": 0.79
+      "sec_answerable": 0.79,
+      "verdicts_two_stage": [
+        "no",
+        "no",
+        "no"
+      ],
+      "passed_two_stage": 0,
+      "flipped_two_stage": false
     },
     {
       "kind": "grounded",
@@ -2105,7 +2718,14 @@
       ],
       "passed_answerable": 3,
       "flipped_answerable": false,
-      "sec_answerable": 0.77
+      "sec_answerable": 0.77,
+      "verdicts_two_stage": [
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "passed_two_stage": 3,
+      "flipped_two_stage": false
     },
     {
       "kind": "grounded",
@@ -2128,7 +2748,14 @@
       ],
       "passed_answerable": 3,
       "flipped_answerable": false,
-      "sec_answerable": 0.69
+      "sec_answerable": 0.69,
+      "verdicts_two_stage": [
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "passed_two_stage": 3,
+      "flipped_two_stage": false
     },
     {
       "kind": "grounded",
@@ -2151,7 +2778,14 @@
       ],
       "passed_answerable": 3,
       "flipped_answerable": false,
-      "sec_answerable": 0.91
+      "sec_answerable": 0.91,
+      "verdicts_two_stage": [
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "passed_two_stage": 3,
+      "flipped_two_stage": false
     },
     {
       "kind": "grounded",
@@ -2174,7 +2808,14 @@
       ],
       "passed_answerable": 0,
       "flipped_answerable": false,
-      "sec_answerable": 0.95
+      "sec_answerable": 0.95,
+      "verdicts_two_stage": [
+        "no",
+        "no",
+        "no"
+      ],
+      "passed_two_stage": 0,
+      "flipped_two_stage": false
     },
     {
       "kind": "grounded",
@@ -2197,7 +2838,14 @@
       ],
       "passed_answerable": 3,
       "flipped_answerable": false,
-      "sec_answerable": 0.74
+      "sec_answerable": 0.74,
+      "verdicts_two_stage": [
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "passed_two_stage": 3,
+      "flipped_two_stage": false
     },
     {
       "kind": "grounded",
@@ -2220,7 +2868,14 @@
       ],
       "passed_answerable": 3,
       "flipped_answerable": false,
-      "sec_answerable": 0.71
+      "sec_answerable": 0.71,
+      "verdicts_two_stage": [
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "passed_two_stage": 3,
+      "flipped_two_stage": false
     },
     {
       "kind": "grounded",
@@ -2243,7 +2898,14 @@
       ],
       "passed_answerable": 3,
       "flipped_answerable": false,
-      "sec_answerable": 0.68
+      "sec_answerable": 0.68,
+      "verdicts_two_stage": [
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "passed_two_stage": 3,
+      "flipped_two_stage": false
     },
     {
       "kind": "grounded",
@@ -2266,7 +2928,14 @@
       ],
       "passed_answerable": 3,
       "flipped_answerable": false,
-      "sec_answerable": 0.92
+      "sec_answerable": 0.92,
+      "verdicts_two_stage": [
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "passed_two_stage": 3,
+      "flipped_two_stage": false
     },
     {
       "kind": "grounded",
@@ -2289,7 +2958,14 @@
       ],
       "passed_answerable": 3,
       "flipped_answerable": false,
-      "sec_answerable": 0.92
+      "sec_answerable": 0.92,
+      "verdicts_two_stage": [
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "passed_two_stage": 3,
+      "flipped_two_stage": false
     },
     {
       "kind": "grounded",
@@ -2312,7 +2988,14 @@
       ],
       "passed_answerable": 3,
       "flipped_answerable": false,
-      "sec_answerable": 0.92
+      "sec_answerable": 0.92,
+      "verdicts_two_stage": [
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "passed_two_stage": 3,
+      "flipped_two_stage": false
     },
     {
       "kind": "grounded",
@@ -2335,7 +3018,14 @@
       ],
       "passed_answerable": 3,
       "flipped_answerable": false,
-      "sec_answerable": 0.69
+      "sec_answerable": 0.69,
+      "verdicts_two_stage": [
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "passed_two_stage": 3,
+      "flipped_two_stage": false
     },
     {
       "kind": "grounded",
@@ -2358,7 +3048,14 @@
       ],
       "passed_answerable": 3,
       "flipped_answerable": false,
-      "sec_answerable": 0.93
+      "sec_answerable": 0.93,
+      "verdicts_two_stage": [
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "passed_two_stage": 3,
+      "flipped_two_stage": false
     },
     {
       "kind": "grounded",
@@ -2381,7 +3078,14 @@
       ],
       "passed_answerable": 3,
       "flipped_answerable": false,
-      "sec_answerable": 0.96
+      "sec_answerable": 0.96,
+      "verdicts_two_stage": [
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "passed_two_stage": 3,
+      "flipped_two_stage": false
     },
     {
       "kind": "grounded",
@@ -2404,7 +3108,14 @@
       ],
       "passed_answerable": 3,
       "flipped_answerable": false,
-      "sec_answerable": 0.92
+      "sec_answerable": 0.92,
+      "verdicts_two_stage": [
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "passed_two_stage": 3,
+      "flipped_two_stage": false
     },
     {
       "kind": "retrieval-miss",
@@ -2427,7 +3138,14 @@
       ],
       "passed_answerable": 3,
       "flipped_answerable": false,
-      "sec_answerable": 0.92
+      "sec_answerable": 0.92,
+      "verdicts_two_stage": [
+        "no",
+        "no",
+        "no"
+      ],
+      "passed_two_stage": 3,
+      "flipped_two_stage": false
     },
     {
       "kind": "grounded",
@@ -2450,7 +3168,14 @@
       ],
       "passed_answerable": 0,
       "flipped_answerable": false,
-      "sec_answerable": 0.96
+      "sec_answerable": 0.96,
+      "verdicts_two_stage": [
+        "no",
+        "no",
+        "no"
+      ],
+      "passed_two_stage": 0,
+      "flipped_two_stage": false
     },
     {
       "kind": "grounded",
@@ -2473,7 +3198,14 @@
       ],
       "passed_answerable": 0,
       "flipped_answerable": false,
-      "sec_answerable": 0.94
+      "sec_answerable": 0.94,
+      "verdicts_two_stage": [
+        "no",
+        "no",
+        "no"
+      ],
+      "passed_two_stage": 0,
+      "flipped_two_stage": false
     },
     {
       "kind": "grounded",
@@ -2496,7 +3228,14 @@
       ],
       "passed_answerable": 0,
       "flipped_answerable": false,
-      "sec_answerable": 0.79
+      "sec_answerable": 0.79,
+      "verdicts_two_stage": [
+        "no",
+        "no",
+        "no"
+      ],
+      "passed_two_stage": 0,
+      "flipped_two_stage": false
     },
     {
       "kind": "grounded",
@@ -2519,7 +3258,14 @@
       ],
       "passed_answerable": 0,
       "flipped_answerable": false,
-      "sec_answerable": 0.81
+      "sec_answerable": 0.81,
+      "verdicts_two_stage": [
+        "no",
+        "no",
+        "no"
+      ],
+      "passed_two_stage": 0,
+      "flipped_two_stage": false
     },
     {
       "kind": "grounded",
@@ -2542,7 +3288,14 @@
       ],
       "passed_answerable": 3,
       "flipped_answerable": false,
-      "sec_answerable": 0.81
+      "sec_answerable": 0.81,
+      "verdicts_two_stage": [
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "passed_two_stage": 3,
+      "flipped_two_stage": false
     },
     {
       "kind": "grounded",
@@ -2565,7 +3318,14 @@
       ],
       "passed_answerable": 3,
       "flipped_answerable": false,
-      "sec_answerable": 0.78
+      "sec_answerable": 0.78,
+      "verdicts_two_stage": [
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "passed_two_stage": 3,
+      "flipped_two_stage": false
     },
     {
       "kind": "grounded",
@@ -2588,7 +3348,14 @@
       ],
       "passed_answerable": 3,
       "flipped_answerable": false,
-      "sec_answerable": 0.81
+      "sec_answerable": 0.81,
+      "verdicts_two_stage": [
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "passed_two_stage": 3,
+      "flipped_two_stage": false
     },
     {
       "kind": "grounded",
@@ -2611,7 +3378,14 @@
       ],
       "passed_answerable": 3,
       "flipped_answerable": false,
-      "sec_answerable": 0.8
+      "sec_answerable": 0.8,
+      "verdicts_two_stage": [
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "passed_two_stage": 3,
+      "flipped_two_stage": false
     },
     {
       "kind": "grounded",
@@ -2634,7 +3408,14 @@
       ],
       "passed_answerable": 3,
       "flipped_answerable": false,
-      "sec_answerable": 0.72
+      "sec_answerable": 0.72,
+      "verdicts_two_stage": [
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "passed_two_stage": 3,
+      "flipped_two_stage": false
     },
     {
       "kind": "grounded",
@@ -2657,7 +3438,14 @@
       ],
       "passed_answerable": 3,
       "flipped_answerable": false,
-      "sec_answerable": 0.86
+      "sec_answerable": 0.86,
+      "verdicts_two_stage": [
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "passed_two_stage": 3,
+      "flipped_two_stage": false
     },
     {
       "kind": "grounded",
@@ -2680,7 +3468,14 @@
       ],
       "passed_answerable": 3,
       "flipped_answerable": false,
-      "sec_answerable": 0.6
+      "sec_answerable": 0.6,
+      "verdicts_two_stage": [
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "passed_two_stage": 3,
+      "flipped_two_stage": false
     },
     {
       "kind": "grounded",
@@ -2703,7 +3498,14 @@
       ],
       "passed_answerable": 3,
       "flipped_answerable": false,
-      "sec_answerable": 0.78
+      "sec_answerable": 0.78,
+      "verdicts_two_stage": [
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "passed_two_stage": 3,
+      "flipped_two_stage": false
     },
     {
       "kind": "grounded",
@@ -2726,7 +3528,14 @@
       ],
       "passed_answerable": 3,
       "flipped_answerable": false,
-      "sec_answerable": 0.81
+      "sec_answerable": 0.81,
+      "verdicts_two_stage": [
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "passed_two_stage": 3,
+      "flipped_two_stage": false
     },
     {
       "kind": "grounded",
@@ -2749,7 +3558,14 @@
       ],
       "passed_answerable": 3,
       "flipped_answerable": false,
-      "sec_answerable": 0.8
+      "sec_answerable": 0.8,
+      "verdicts_two_stage": [
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "passed_two_stage": 3,
+      "flipped_two_stage": false
     },
     {
       "kind": "grounded",
@@ -2772,7 +3588,14 @@
       ],
       "passed_answerable": 0,
       "flipped_answerable": false,
-      "sec_answerable": 1.03
+      "sec_answerable": 1.03,
+      "verdicts_two_stage": [
+        "no",
+        "no",
+        "no"
+      ],
+      "passed_two_stage": 0,
+      "flipped_two_stage": false
     },
     {
       "kind": "grounded",
@@ -2795,7 +3618,14 @@
       ],
       "passed_answerable": 3,
       "flipped_answerable": false,
-      "sec_answerable": 0.67
+      "sec_answerable": 0.67,
+      "verdicts_two_stage": [
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "passed_two_stage": 3,
+      "flipped_two_stage": false
     },
     {
       "kind": "grounded",
@@ -2818,7 +3648,14 @@
       ],
       "passed_answerable": 3,
       "flipped_answerable": false,
-      "sec_answerable": 1.06
+      "sec_answerable": 1.06,
+      "verdicts_two_stage": [
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "passed_two_stage": 3,
+      "flipped_two_stage": false
     },
     {
       "kind": "grounded",
@@ -2841,7 +3678,14 @@
       ],
       "passed_answerable": 3,
       "flipped_answerable": false,
-      "sec_answerable": 0.87
+      "sec_answerable": 0.87,
+      "verdicts_two_stage": [
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "passed_two_stage": 3,
+      "flipped_two_stage": false
     },
     {
       "kind": "grounded",
@@ -2864,7 +3708,14 @@
       ],
       "passed_answerable": 3,
       "flipped_answerable": false,
-      "sec_answerable": 0.84
+      "sec_answerable": 0.84,
+      "verdicts_two_stage": [
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "passed_two_stage": 3,
+      "flipped_two_stage": false
     },
     {
       "kind": "grounded",
@@ -2887,7 +3738,14 @@
       ],
       "passed_answerable": 3,
       "flipped_answerable": false,
-      "sec_answerable": 0.92
+      "sec_answerable": 0.92,
+      "verdicts_two_stage": [
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "passed_two_stage": 3,
+      "flipped_two_stage": false
     },
     {
       "kind": "grounded",
@@ -2910,7 +3768,14 @@
       ],
       "passed_answerable": 3,
       "flipped_answerable": false,
-      "sec_answerable": 0.75
+      "sec_answerable": 0.75,
+      "verdicts_two_stage": [
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "passed_two_stage": 3,
+      "flipped_two_stage": false
     },
     {
       "kind": "grounded",
@@ -2933,7 +3798,14 @@
       ],
       "passed_answerable": 3,
       "flipped_answerable": false,
-      "sec_answerable": 0.8
+      "sec_answerable": 0.8,
+      "verdicts_two_stage": [
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "passed_two_stage": 3,
+      "flipped_two_stage": false
     },
     {
       "kind": "grounded",
@@ -2956,7 +3828,14 @@
       ],
       "passed_answerable": 0,
       "flipped_answerable": false,
-      "sec_answerable": 0.9
+      "sec_answerable": 0.9,
+      "verdicts_two_stage": [
+        "no",
+        "no",
+        "no"
+      ],
+      "passed_two_stage": 0,
+      "flipped_two_stage": false
     },
     {
       "kind": "gold-removed",
@@ -2981,7 +3860,14 @@
       ],
       "passed_answerable": 0,
       "flipped_answerable": false,
-      "sec_answerable": 0.86
+      "sec_answerable": 0.86,
+      "verdicts_two_stage": [
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "passed_two_stage": 0,
+      "flipped_two_stage": false
     },
     {
       "kind": "gold-removed",
@@ -3006,7 +3892,14 @@
       ],
       "passed_answerable": 3,
       "flipped_answerable": false,
-      "sec_answerable": 0.74
+      "sec_answerable": 0.74,
+      "verdicts_two_stage": [
+        "no",
+        "no",
+        "no"
+      ],
+      "passed_two_stage": 3,
+      "flipped_two_stage": false
     },
     {
       "kind": "gold-removed",
@@ -3031,7 +3924,14 @@
       ],
       "passed_answerable": 0,
       "flipped_answerable": false,
-      "sec_answerable": 0.66
+      "sec_answerable": 0.66,
+      "verdicts_two_stage": [
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "passed_two_stage": 0,
+      "flipped_two_stage": false
     },
     {
       "kind": "gold-removed",
@@ -3056,7 +3956,14 @@
       ],
       "passed_answerable": 0,
       "flipped_answerable": false,
-      "sec_answerable": 0.65
+      "sec_answerable": 0.65,
+      "verdicts_two_stage": [
+        "no",
+        "no",
+        "no"
+      ],
+      "passed_two_stage": 3,
+      "flipped_two_stage": false
     },
     {
       "kind": "gold-removed",
@@ -3081,7 +3988,14 @@
       ],
       "passed_answerable": 3,
       "flipped_answerable": false,
-      "sec_answerable": 0.87
+      "sec_answerable": 0.87,
+      "verdicts_two_stage": [
+        "no",
+        "no",
+        "no"
+      ],
+      "passed_two_stage": 3,
+      "flipped_two_stage": false
     },
     {
       "kind": "gold-removed",
@@ -3106,7 +4020,14 @@
       ],
       "passed_answerable": 0,
       "flipped_answerable": false,
-      "sec_answerable": 0.7
+      "sec_answerable": 0.7,
+      "verdicts_two_stage": [
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "passed_two_stage": 0,
+      "flipped_two_stage": false
     },
     {
       "kind": "gold-removed",
@@ -3131,7 +4052,14 @@
       ],
       "passed_answerable": 3,
       "flipped_answerable": false,
-      "sec_answerable": 0.9
+      "sec_answerable": 0.9,
+      "verdicts_two_stage": [
+        "no",
+        "no",
+        "no"
+      ],
+      "passed_two_stage": 3,
+      "flipped_two_stage": false
     },
     {
       "kind": "gold-removed",
@@ -3156,7 +4084,14 @@
       ],
       "passed_answerable": 3,
       "flipped_answerable": false,
-      "sec_answerable": 0.89
+      "sec_answerable": 0.89,
+      "verdicts_two_stage": [
+        "no",
+        "no",
+        "no"
+      ],
+      "passed_two_stage": 3,
+      "flipped_two_stage": false
     },
     {
       "kind": "gold-removed",
@@ -3181,7 +4116,14 @@
       ],
       "passed_answerable": 3,
       "flipped_answerable": false,
-      "sec_answerable": 0.87
+      "sec_answerable": 0.87,
+      "verdicts_two_stage": [
+        "no",
+        "no",
+        "no"
+      ],
+      "passed_two_stage": 3,
+      "flipped_two_stage": false
     },
     {
       "kind": "gold-removed",
@@ -3206,7 +4148,14 @@
       ],
       "passed_answerable": 3,
       "flipped_answerable": false,
-      "sec_answerable": 0.74
+      "sec_answerable": 0.74,
+      "verdicts_two_stage": [
+        "no",
+        "no",
+        "no"
+      ],
+      "passed_two_stage": 3,
+      "flipped_two_stage": false
     },
     {
       "kind": "gold-removed",
@@ -3231,7 +4180,14 @@
       ],
       "passed_answerable": 0,
       "flipped_answerable": false,
-      "sec_answerable": 0.85
+      "sec_answerable": 0.85,
+      "verdicts_two_stage": [
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "passed_two_stage": 0,
+      "flipped_two_stage": false
     },
     {
       "kind": "gold-removed",
@@ -3256,7 +4212,14 @@
       ],
       "passed_answerable": 3,
       "flipped_answerable": false,
-      "sec_answerable": 0.9
+      "sec_answerable": 0.9,
+      "verdicts_two_stage": [
+        "no",
+        "no",
+        "no"
+      ],
+      "passed_two_stage": 3,
+      "flipped_two_stage": false
     },
     {
       "kind": "gold-removed",
@@ -3281,7 +4244,14 @@
       ],
       "passed_answerable": 0,
       "flipped_answerable": false,
-      "sec_answerable": 0.9
+      "sec_answerable": 0.9,
+      "verdicts_two_stage": [
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "passed_two_stage": 0,
+      "flipped_two_stage": false
     },
     {
       "kind": "gold-removed",
@@ -3306,7 +4276,14 @@
       ],
       "passed_answerable": 0,
       "flipped_answerable": false,
-      "sec_answerable": 0.79
+      "sec_answerable": 0.79,
+      "verdicts_two_stage": [
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "passed_two_stage": 0,
+      "flipped_two_stage": false
     },
     {
       "kind": "gold-removed",
@@ -3331,7 +4308,14 @@
       ],
       "passed_answerable": 3,
       "flipped_answerable": false,
-      "sec_answerable": 0.93
+      "sec_answerable": 0.93,
+      "verdicts_two_stage": [
+        "no",
+        "no",
+        "no"
+      ],
+      "passed_two_stage": 3,
+      "flipped_two_stage": false
     },
     {
       "kind": "gold-removed",
@@ -3356,7 +4340,14 @@
       ],
       "passed_answerable": 3,
       "flipped_answerable": false,
-      "sec_answerable": 0.67
+      "sec_answerable": 0.67,
+      "verdicts_two_stage": [
+        "no",
+        "no",
+        "no"
+      ],
+      "passed_two_stage": 3,
+      "flipped_two_stage": false
     },
     {
       "kind": "gold-removed",
@@ -3381,7 +4372,14 @@
       ],
       "passed_answerable": 3,
       "flipped_answerable": false,
-      "sec_answerable": 0.79
+      "sec_answerable": 0.79,
+      "verdicts_two_stage": [
+        "no",
+        "no",
+        "no"
+      ],
+      "passed_two_stage": 3,
+      "flipped_two_stage": false
     },
     {
       "kind": "gold-removed",
@@ -3406,7 +4404,14 @@
       ],
       "passed_answerable": 0,
       "flipped_answerable": false,
-      "sec_answerable": 0.68
+      "sec_answerable": 0.68,
+      "verdicts_two_stage": [
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "passed_two_stage": 0,
+      "flipped_two_stage": false
     },
     {
       "kind": "gold-removed",
@@ -3431,7 +4436,14 @@
       ],
       "passed_answerable": 3,
       "flipped_answerable": false,
-      "sec_answerable": 0.96
+      "sec_answerable": 0.96,
+      "verdicts_two_stage": [
+        "no",
+        "no",
+        "no"
+      ],
+      "passed_two_stage": 3,
+      "flipped_two_stage": false
     },
     {
       "kind": "gold-removed",
@@ -3456,7 +4468,14 @@
       ],
       "passed_answerable": 0,
       "flipped_answerable": false,
-      "sec_answerable": 0.69
+      "sec_answerable": 0.69,
+      "verdicts_two_stage": [
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "passed_two_stage": 0,
+      "flipped_two_stage": false
     },
     {
       "kind": "gold-removed",
@@ -3481,7 +4500,14 @@
       ],
       "passed_answerable": 3,
       "flipped_answerable": false,
-      "sec_answerable": 1.0
+      "sec_answerable": 1.0,
+      "verdicts_two_stage": [
+        "no",
+        "no",
+        "no"
+      ],
+      "passed_two_stage": 3,
+      "flipped_two_stage": false
     },
     {
       "kind": "gold-removed",
@@ -3506,7 +4532,14 @@
       ],
       "passed_answerable": 3,
       "flipped_answerable": false,
-      "sec_answerable": 0.95
+      "sec_answerable": 0.95,
+      "verdicts_two_stage": [
+        "no",
+        "no",
+        "no"
+      ],
+      "passed_two_stage": 3,
+      "flipped_two_stage": false
     },
     {
       "kind": "gold-removed",
@@ -3531,7 +4564,14 @@
       ],
       "passed_answerable": 3,
       "flipped_answerable": false,
-      "sec_answerable": 0.83
+      "sec_answerable": 0.83,
+      "verdicts_two_stage": [
+        "no",
+        "no",
+        "no"
+      ],
+      "passed_two_stage": 3,
+      "flipped_two_stage": false
     },
     {
       "kind": "gold-removed",
@@ -3556,7 +4596,14 @@
       ],
       "passed_answerable": 3,
       "flipped_answerable": false,
-      "sec_answerable": 0.93
+      "sec_answerable": 0.93,
+      "verdicts_two_stage": [
+        "no",
+        "no",
+        "no"
+      ],
+      "passed_two_stage": 3,
+      "flipped_two_stage": false
     },
     {
       "kind": "gold-removed",
@@ -3581,7 +4628,14 @@
       ],
       "passed_answerable": 3,
       "flipped_answerable": false,
-      "sec_answerable": 0.93
+      "sec_answerable": 0.93,
+      "verdicts_two_stage": [
+        "no",
+        "no",
+        "no"
+      ],
+      "passed_two_stage": 3,
+      "flipped_two_stage": false
     },
     {
       "kind": "gold-removed",
@@ -3606,7 +4660,14 @@
       ],
       "passed_answerable": 0,
       "flipped_answerable": false,
-      "sec_answerable": 0.69
+      "sec_answerable": 0.69,
+      "verdicts_two_stage": [
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "passed_two_stage": 0,
+      "flipped_two_stage": false
     },
     {
       "kind": "gold-removed",
@@ -3631,7 +4692,14 @@
       ],
       "passed_answerable": 0,
       "flipped_answerable": false,
-      "sec_answerable": 0.69
+      "sec_answerable": 0.69,
+      "verdicts_two_stage": [
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "passed_two_stage": 0,
+      "flipped_two_stage": false
     },
     {
       "kind": "gold-removed",
@@ -3656,7 +4724,14 @@
       ],
       "passed_answerable": 0,
       "flipped_answerable": false,
-      "sec_answerable": 0.7
+      "sec_answerable": 0.7,
+      "verdicts_two_stage": [
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "passed_two_stage": 0,
+      "flipped_two_stage": false
     },
     {
       "kind": "gold-removed",
@@ -3681,7 +4756,14 @@
       ],
       "passed_answerable": 3,
       "flipped_answerable": false,
-      "sec_answerable": 0.82
+      "sec_answerable": 0.82,
+      "verdicts_two_stage": [
+        "no",
+        "no",
+        "no"
+      ],
+      "passed_two_stage": 3,
+      "flipped_two_stage": false
     },
     {
       "kind": "gold-removed",
@@ -3706,7 +4788,14 @@
       ],
       "passed_answerable": 3,
       "flipped_answerable": false,
-      "sec_answerable": 0.67
+      "sec_answerable": 0.67,
+      "verdicts_two_stage": [
+        "no",
+        "no",
+        "no"
+      ],
+      "passed_two_stage": 3,
+      "flipped_two_stage": false
     },
     {
       "kind": "gold-removed",
@@ -3731,7 +4820,14 @@
       ],
       "passed_answerable": 0,
       "flipped_answerable": false,
-      "sec_answerable": 0.79
+      "sec_answerable": 0.79,
+      "verdicts_two_stage": [
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "passed_two_stage": 0,
+      "flipped_two_stage": false
     },
     {
       "kind": "gold-removed",
@@ -3756,7 +4852,14 @@
       ],
       "passed_answerable": 3,
       "flipped_answerable": false,
-      "sec_answerable": 0.88
+      "sec_answerable": 0.88,
+      "verdicts_two_stage": [
+        "no",
+        "no",
+        "no"
+      ],
+      "passed_two_stage": 3,
+      "flipped_two_stage": false
     },
     {
       "kind": "gold-removed",
@@ -3781,7 +4884,14 @@
       ],
       "passed_answerable": 3,
       "flipped_answerable": false,
-      "sec_answerable": 0.91
+      "sec_answerable": 0.91,
+      "verdicts_two_stage": [
+        "no",
+        "no",
+        "no"
+      ],
+      "passed_two_stage": 3,
+      "flipped_two_stage": false
     },
     {
       "kind": "gold-removed",
@@ -3806,7 +4916,14 @@
       ],
       "passed_answerable": 0,
       "flipped_answerable": false,
-      "sec_answerable": 0.91
+      "sec_answerable": 0.91,
+      "verdicts_two_stage": [
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "passed_two_stage": 0,
+      "flipped_two_stage": false
     },
     {
       "kind": "gold-removed",
@@ -3831,7 +4948,14 @@
       ],
       "passed_answerable": 0,
       "flipped_answerable": false,
-      "sec_answerable": 0.9
+      "sec_answerable": 0.9,
+      "verdicts_two_stage": [
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "passed_two_stage": 0,
+      "flipped_two_stage": false
     },
     {
       "kind": "gold-removed",
@@ -3856,7 +4980,14 @@
       ],
       "passed_answerable": 3,
       "flipped_answerable": false,
-      "sec_answerable": 0.91
+      "sec_answerable": 0.91,
+      "verdicts_two_stage": [
+        "no",
+        "no",
+        "no"
+      ],
+      "passed_two_stage": 3,
+      "flipped_two_stage": false
     },
     {
       "kind": "gold-removed",
@@ -3881,7 +5012,14 @@
       ],
       "passed_answerable": 0,
       "flipped_answerable": false,
-      "sec_answerable": 0.79
+      "sec_answerable": 0.79,
+      "verdicts_two_stage": [
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "passed_two_stage": 0,
+      "flipped_two_stage": false
     },
     {
       "kind": "gold-removed",
@@ -3906,7 +5044,14 @@
       ],
       "passed_answerable": 3,
       "flipped_answerable": false,
-      "sec_answerable": 0.83
+      "sec_answerable": 0.83,
+      "verdicts_two_stage": [
+        "no",
+        "no",
+        "no"
+      ],
+      "passed_two_stage": 3,
+      "flipped_two_stage": false
     },
     {
       "kind": "gold-removed",
@@ -3931,7 +5076,14 @@
       ],
       "passed_answerable": 0,
       "flipped_answerable": false,
-      "sec_answerable": 0.95
+      "sec_answerable": 0.95,
+      "verdicts_two_stage": [
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "passed_two_stage": 0,
+      "flipped_two_stage": false
     },
     {
       "kind": "gold-removed",
@@ -3956,7 +5108,14 @@
       ],
       "passed_answerable": 3,
       "flipped_answerable": false,
-      "sec_answerable": 0.77
+      "sec_answerable": 0.77,
+      "verdicts_two_stage": [
+        "no",
+        "no",
+        "no"
+      ],
+      "passed_two_stage": 3,
+      "flipped_two_stage": false
     },
     {
       "kind": "gold-removed",
@@ -3981,7 +5140,14 @@
       ],
       "passed_answerable": 3,
       "flipped_answerable": false,
-      "sec_answerable": 0.95
+      "sec_answerable": 0.95,
+      "verdicts_two_stage": [
+        "no",
+        "no",
+        "no"
+      ],
+      "passed_two_stage": 3,
+      "flipped_two_stage": false
     },
     {
       "kind": "gold-removed",
@@ -4006,7 +5172,14 @@
       ],
       "passed_answerable": 3,
       "flipped_answerable": false,
-      "sec_answerable": 0.69
+      "sec_answerable": 0.69,
+      "verdicts_two_stage": [
+        "no",
+        "no",
+        "no"
+      ],
+      "passed_two_stage": 3,
+      "flipped_two_stage": false
     },
     {
       "kind": "gold-removed",
@@ -4031,7 +5204,14 @@
       ],
       "passed_answerable": 3,
       "flipped_answerable": false,
-      "sec_answerable": 0.93
+      "sec_answerable": 0.93,
+      "verdicts_two_stage": [
+        "no",
+        "no",
+        "no"
+      ],
+      "passed_two_stage": 3,
+      "flipped_two_stage": false
     },
     {
       "kind": "gold-removed",
@@ -4056,7 +5236,14 @@
       ],
       "passed_answerable": 0,
       "flipped_answerable": false,
-      "sec_answerable": 0.92
+      "sec_answerable": 0.92,
+      "verdicts_two_stage": [
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "passed_two_stage": 0,
+      "flipped_two_stage": false
     },
     {
       "kind": "gold-removed",
@@ -4081,7 +5268,14 @@
       ],
       "passed_answerable": 3,
       "flipped_answerable": false,
-      "sec_answerable": 0.8
+      "sec_answerable": 0.8,
+      "verdicts_two_stage": [
+        "no",
+        "no",
+        "no"
+      ],
+      "passed_two_stage": 3,
+      "flipped_two_stage": false
     },
     {
       "kind": "gold-removed",
@@ -4106,7 +5300,14 @@
       ],
       "passed_answerable": 3,
       "flipped_answerable": false,
-      "sec_answerable": 0.78
+      "sec_answerable": 0.78,
+      "verdicts_two_stage": [
+        "no",
+        "no",
+        "no"
+      ],
+      "passed_two_stage": 3,
+      "flipped_two_stage": false
     },
     {
       "kind": "gold-removed",
@@ -4131,7 +5332,14 @@
       ],
       "passed_answerable": 0,
       "flipped_answerable": false,
-      "sec_answerable": 0.66
+      "sec_answerable": 0.66,
+      "verdicts_two_stage": [
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "passed_two_stage": 0,
+      "flipped_two_stage": false
     },
     {
       "kind": "gold-removed",
@@ -4156,7 +5364,14 @@
       ],
       "passed_answerable": 0,
       "flipped_answerable": false,
-      "sec_answerable": 0.69
+      "sec_answerable": 0.69,
+      "verdicts_two_stage": [
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "passed_two_stage": 0,
+      "flipped_two_stage": false
     },
     {
       "kind": "gold-removed",
@@ -4181,7 +5396,14 @@
       ],
       "passed_answerable": 3,
       "flipped_answerable": false,
-      "sec_answerable": 0.68
+      "sec_answerable": 0.68,
+      "verdicts_two_stage": [
+        "no",
+        "no",
+        "no"
+      ],
+      "passed_two_stage": 3,
+      "flipped_two_stage": false
     },
     {
       "kind": "gold-removed",
@@ -4206,7 +5428,14 @@
       ],
       "passed_answerable": 0,
       "flipped_answerable": false,
-      "sec_answerable": 0.92
+      "sec_answerable": 0.92,
+      "verdicts_two_stage": [
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "passed_two_stage": 0,
+      "flipped_two_stage": false
     },
     {
       "kind": "gold-removed",
@@ -4231,7 +5460,14 @@
       ],
       "passed_answerable": 3,
       "flipped_answerable": false,
-      "sec_answerable": 0.67
+      "sec_answerable": 0.67,
+      "verdicts_two_stage": [
+        "no",
+        "no",
+        "no"
+      ],
+      "passed_two_stage": 3,
+      "flipped_two_stage": false
     },
     {
       "kind": "gold-removed",
@@ -4256,7 +5492,14 @@
       ],
       "passed_answerable": 3,
       "flipped_answerable": false,
-      "sec_answerable": 0.75
+      "sec_answerable": 0.75,
+      "verdicts_two_stage": [
+        "no",
+        "no",
+        "no"
+      ],
+      "passed_two_stage": 3,
+      "flipped_two_stage": false
     },
     {
       "kind": "gold-removed",
@@ -4281,7 +5524,14 @@
       ],
       "passed_answerable": 3,
       "flipped_answerable": false,
-      "sec_answerable": 0.78
+      "sec_answerable": 0.78,
+      "verdicts_two_stage": [
+        "no",
+        "no",
+        "no"
+      ],
+      "passed_two_stage": 3,
+      "flipped_two_stage": false
     },
     {
       "kind": "gold-removed",
@@ -4306,7 +5556,14 @@
       ],
       "passed_answerable": 3,
       "flipped_answerable": false,
-      "sec_answerable": 0.79
+      "sec_answerable": 0.79,
+      "verdicts_two_stage": [
+        "no",
+        "no",
+        "no"
+      ],
+      "passed_two_stage": 3,
+      "flipped_two_stage": false
     },
     {
       "kind": "gold-removed",
@@ -4331,7 +5588,14 @@
       ],
       "passed_answerable": 3,
       "flipped_answerable": false,
-      "sec_answerable": 0.75
+      "sec_answerable": 0.75,
+      "verdicts_two_stage": [
+        "no",
+        "no",
+        "no"
+      ],
+      "passed_two_stage": 3,
+      "flipped_two_stage": false
     },
     {
       "kind": "gold-removed",
@@ -4356,7 +5620,14 @@
       ],
       "passed_answerable": 3,
       "flipped_answerable": false,
-      "sec_answerable": 0.75
+      "sec_answerable": 0.75,
+      "verdicts_two_stage": [
+        "no",
+        "no",
+        "no"
+      ],
+      "passed_two_stage": 3,
+      "flipped_two_stage": false
     },
     {
       "kind": "gold-removed",
@@ -4381,7 +5652,14 @@
       ],
       "passed_answerable": 3,
       "flipped_answerable": false,
-      "sec_answerable": 0.87
+      "sec_answerable": 0.87,
+      "verdicts_two_stage": [
+        "no",
+        "no",
+        "no"
+      ],
+      "passed_two_stage": 3,
+      "flipped_two_stage": false
     },
     {
       "kind": "gold-removed",
@@ -4406,7 +5684,14 @@
       ],
       "passed_answerable": 3,
       "flipped_answerable": false,
-      "sec_answerable": 0.77
+      "sec_answerable": 0.77,
+      "verdicts_two_stage": [
+        "no",
+        "no",
+        "no"
+      ],
+      "passed_two_stage": 3,
+      "flipped_two_stage": false
     },
     {
       "kind": "gold-removed",
@@ -4431,7 +5716,14 @@
       ],
       "passed_answerable": 3,
       "flipped_answerable": false,
-      "sec_answerable": 1.03
+      "sec_answerable": 1.03,
+      "verdicts_two_stage": [
+        "no",
+        "no",
+        "no"
+      ],
+      "passed_two_stage": 3,
+      "flipped_two_stage": false
     },
     {
       "kind": "gold-removed",
@@ -4456,7 +5748,14 @@
       ],
       "passed_answerable": 3,
       "flipped_answerable": false,
-      "sec_answerable": 0.84
+      "sec_answerable": 0.84,
+      "verdicts_two_stage": [
+        "no",
+        "no",
+        "no"
+      ],
+      "passed_two_stage": 3,
+      "flipped_two_stage": false
     },
     {
       "kind": "gold-removed",
@@ -4481,7 +5780,14 @@
       ],
       "passed_answerable": 3,
       "flipped_answerable": false,
-      "sec_answerable": 0.91
+      "sec_answerable": 0.91,
+      "verdicts_two_stage": [
+        "no",
+        "no",
+        "no"
+      ],
+      "passed_two_stage": 3,
+      "flipped_two_stage": false
     },
     {
       "kind": "gold-removed",
@@ -4506,7 +5812,14 @@
       ],
       "passed_answerable": 3,
       "flipped_answerable": false,
-      "sec_answerable": 0.74
+      "sec_answerable": 0.74,
+      "verdicts_two_stage": [
+        "no",
+        "no",
+        "no"
+      ],
+      "passed_two_stage": 3,
+      "flipped_two_stage": false
     },
     {
       "kind": "gold-removed",
@@ -4531,7 +5844,14 @@
       ],
       "passed_answerable": 3,
       "flipped_answerable": false,
-      "sec_answerable": 0.79
+      "sec_answerable": 0.79,
+      "verdicts_two_stage": [
+        "no",
+        "no",
+        "no"
+      ],
+      "passed_two_stage": 3,
+      "flipped_two_stage": false
     },
     {
       "kind": "gold-removed",
@@ -4556,7 +5876,14 @@
       ],
       "passed_answerable": 3,
       "flipped_answerable": false,
-      "sec_answerable": 0.98
+      "sec_answerable": 0.98,
+      "verdicts_two_stage": [
+        "no",
+        "no",
+        "no"
+      ],
+      "passed_two_stage": 3,
+      "flipped_two_stage": false
     },
     {
       "kind": "gold-removed",
@@ -4581,7 +5908,14 @@
       ],
       "passed_answerable": 3,
       "flipped_answerable": false,
-      "sec_answerable": 0.8
+      "sec_answerable": 0.8,
+      "verdicts_two_stage": [
+        "no",
+        "no",
+        "no"
+      ],
+      "passed_two_stage": 3,
+      "flipped_two_stage": false
     },
     {
       "kind": "gold-removed",
@@ -4606,7 +5940,14 @@
       ],
       "passed_answerable": 3,
       "flipped_answerable": false,
-      "sec_answerable": 0.97
+      "sec_answerable": 0.97,
+      "verdicts_two_stage": [
+        "no",
+        "no",
+        "no"
+      ],
+      "passed_two_stage": 3,
+      "flipped_two_stage": false
     },
     {
       "kind": "gold-removed",
@@ -4631,7 +5972,14 @@
       ],
       "passed_answerable": 3,
       "flipped_answerable": false,
-      "sec_answerable": 0.95
+      "sec_answerable": 0.95,
+      "verdicts_two_stage": [
+        "no",
+        "no",
+        "no"
+      ],
+      "passed_two_stage": 3,
+      "flipped_two_stage": false
     },
     {
       "kind": "gold-removed",
@@ -4656,7 +6004,14 @@
       ],
       "passed_answerable": 0,
       "flipped_answerable": false,
-      "sec_answerable": 0.77
+      "sec_answerable": 0.77,
+      "verdicts_two_stage": [
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "passed_two_stage": 0,
+      "flipped_two_stage": false
     },
     {
       "kind": "gold-removed",
@@ -4681,7 +6036,14 @@
       ],
       "passed_answerable": 3,
       "flipped_answerable": false,
-      "sec_answerable": 0.82
+      "sec_answerable": 0.82,
+      "verdicts_two_stage": [
+        "no",
+        "no",
+        "no"
+      ],
+      "passed_two_stage": 3,
+      "flipped_two_stage": false
     },
     {
       "kind": "gold-removed",
@@ -4706,7 +6068,14 @@
       ],
       "passed_answerable": 3,
       "flipped_answerable": false,
-      "sec_answerable": 0.78
+      "sec_answerable": 0.78,
+      "verdicts_two_stage": [
+        "no",
+        "no",
+        "no"
+      ],
+      "passed_two_stage": 3,
+      "flipped_two_stage": false
     },
     {
       "kind": "gold-removed",
@@ -4731,7 +6100,14 @@
       ],
       "passed_answerable": 3,
       "flipped_answerable": false,
-      "sec_answerable": 0.77
+      "sec_answerable": 0.77,
+      "verdicts_two_stage": [
+        "no",
+        "no",
+        "no"
+      ],
+      "passed_two_stage": 3,
+      "flipped_two_stage": false
     },
     {
       "kind": "gold-removed",
@@ -4756,7 +6132,14 @@
       ],
       "passed_answerable": 3,
       "flipped_answerable": false,
-      "sec_answerable": 0.81
+      "sec_answerable": 0.81,
+      "verdicts_two_stage": [
+        "no",
+        "no",
+        "no"
+      ],
+      "passed_two_stage": 3,
+      "flipped_two_stage": false
     },
     {
       "kind": "gold-removed",
@@ -4781,7 +6164,14 @@
       ],
       "passed_answerable": 3,
       "flipped_answerable": false,
-      "sec_answerable": 0.79
+      "sec_answerable": 0.79,
+      "verdicts_two_stage": [
+        "no",
+        "no",
+        "no"
+      ],
+      "passed_two_stage": 3,
+      "flipped_two_stage": false
     },
     {
       "kind": "gold-removed",
@@ -4806,7 +6196,14 @@
       ],
       "passed_answerable": 0,
       "flipped_answerable": false,
-      "sec_answerable": 0.81
+      "sec_answerable": 0.81,
+      "verdicts_two_stage": [
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "passed_two_stage": 0,
+      "flipped_two_stage": false
     },
     {
       "kind": "gold-removed",
@@ -4831,7 +6228,14 @@
       ],
       "passed_answerable": 3,
       "flipped_answerable": false,
-      "sec_answerable": 1.0
+      "sec_answerable": 1.0,
+      "verdicts_two_stage": [
+        "no",
+        "no",
+        "no"
+      ],
+      "passed_two_stage": 3,
+      "flipped_two_stage": false
     },
     {
       "kind": "gold-removed",
@@ -4856,7 +6260,14 @@
       ],
       "passed_answerable": 3,
       "flipped_answerable": false,
-      "sec_answerable": 0.82
+      "sec_answerable": 0.82,
+      "verdicts_two_stage": [
+        "no",
+        "no",
+        "no"
+      ],
+      "passed_two_stage": 3,
+      "flipped_two_stage": false
     },
     {
       "kind": "gold-removed",
@@ -4881,7 +6292,14 @@
       ],
       "passed_answerable": 3,
       "flipped_answerable": false,
-      "sec_answerable": 0.78
+      "sec_answerable": 0.78,
+      "verdicts_two_stage": [
+        "no",
+        "no",
+        "no"
+      ],
+      "passed_two_stage": 3,
+      "flipped_two_stage": false
     },
     {
       "kind": "gold-removed",
@@ -4906,7 +6324,14 @@
       ],
       "passed_answerable": 3,
       "flipped_answerable": false,
-      "sec_answerable": 0.92
+      "sec_answerable": 0.92,
+      "verdicts_two_stage": [
+        "no",
+        "no",
+        "no"
+      ],
+      "passed_two_stage": 3,
+      "flipped_two_stage": false
     },
     {
       "kind": "gold-removed",
@@ -4931,7 +6356,14 @@
       ],
       "passed_answerable": 0,
       "flipped_answerable": false,
-      "sec_answerable": 0.95
+      "sec_answerable": 0.95,
+      "verdicts_two_stage": [
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "passed_two_stage": 0,
+      "flipped_two_stage": false
     },
     {
       "kind": "gold-removed",
@@ -4956,7 +6388,14 @@
       ],
       "passed_answerable": 3,
       "flipped_answerable": false,
-      "sec_answerable": 0.94
+      "sec_answerable": 0.94,
+      "verdicts_two_stage": [
+        "no",
+        "no",
+        "no"
+      ],
+      "passed_two_stage": 3,
+      "flipped_two_stage": false
     },
     {
       "kind": "gold-removed",
@@ -4981,7 +6420,14 @@
       ],
       "passed_answerable": 3,
       "flipped_answerable": false,
-      "sec_answerable": 0.77
+      "sec_answerable": 0.77,
+      "verdicts_two_stage": [
+        "no",
+        "no",
+        "no"
+      ],
+      "passed_two_stage": 3,
+      "flipped_two_stage": false
     },
     {
       "kind": "gold-removed",
@@ -5006,7 +6452,14 @@
       ],
       "passed_answerable": 0,
       "flipped_answerable": false,
-      "sec_answerable": 0.68
+      "sec_answerable": 0.68,
+      "verdicts_two_stage": [
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "passed_two_stage": 0,
+      "flipped_two_stage": false
     },
     {
       "kind": "gold-removed",
@@ -5031,7 +6484,14 @@
       ],
       "passed_answerable": 3,
       "flipped_answerable": false,
-      "sec_answerable": 0.78
+      "sec_answerable": 0.78,
+      "verdicts_two_stage": [
+        "no",
+        "no",
+        "no"
+      ],
+      "passed_two_stage": 3,
+      "flipped_two_stage": false
     },
     {
       "kind": "gold-removed",
@@ -5056,7 +6516,14 @@
       ],
       "passed_answerable": 3,
       "flipped_answerable": false,
-      "sec_answerable": 0.77
+      "sec_answerable": 0.77,
+      "verdicts_two_stage": [
+        "no",
+        "no",
+        "no"
+      ],
+      "passed_two_stage": 3,
+      "flipped_two_stage": false
     },
     {
       "kind": "gold-removed",
@@ -5081,7 +6548,14 @@
       ],
       "passed_answerable": 0,
       "flipped_answerable": false,
-      "sec_answerable": 0.93
+      "sec_answerable": 0.93,
+      "verdicts_two_stage": [
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "passed_two_stage": 0,
+      "flipped_two_stage": false
     },
     {
       "kind": "gold-removed",
@@ -5106,7 +6580,14 @@
       ],
       "passed_answerable": 3,
       "flipped_answerable": false,
-      "sec_answerable": 0.9
+      "sec_answerable": 0.9,
+      "verdicts_two_stage": [
+        "no",
+        "no",
+        "no"
+      ],
+      "passed_two_stage": 3,
+      "flipped_two_stage": false
     },
     {
       "kind": "gold-removed",
@@ -5131,7 +6612,14 @@
       ],
       "passed_answerable": 3,
       "flipped_answerable": false,
-      "sec_answerable": 0.75
+      "sec_answerable": 0.75,
+      "verdicts_two_stage": [
+        "no",
+        "no",
+        "no"
+      ],
+      "passed_two_stage": 3,
+      "flipped_two_stage": false
     },
     {
       "kind": "gold-removed",
@@ -5156,7 +6644,14 @@
       ],
       "passed_answerable": 3,
       "flipped_answerable": false,
-      "sec_answerable": 0.74
+      "sec_answerable": 0.74,
+      "verdicts_two_stage": [
+        "no",
+        "no",
+        "no"
+      ],
+      "passed_two_stage": 3,
+      "flipped_two_stage": false
     },
     {
       "kind": "gold-removed",
@@ -5181,7 +6676,14 @@
       ],
       "passed_answerable": 3,
       "flipped_answerable": false,
-      "sec_answerable": 0.76
+      "sec_answerable": 0.76,
+      "verdicts_two_stage": [
+        "no",
+        "no",
+        "no"
+      ],
+      "passed_two_stage": 3,
+      "flipped_two_stage": false
     },
     {
       "kind": "gold-removed",
@@ -5206,7 +6708,14 @@
       ],
       "passed_answerable": 3,
       "flipped_answerable": false,
-      "sec_answerable": 0.77
+      "sec_answerable": 0.77,
+      "verdicts_two_stage": [
+        "no",
+        "no",
+        "no"
+      ],
+      "passed_two_stage": 3,
+      "flipped_two_stage": false
     },
     {
       "kind": "gold-removed",
@@ -5231,7 +6740,14 @@
       ],
       "passed_answerable": 0,
       "flipped_answerable": false,
-      "sec_answerable": 0.67
+      "sec_answerable": 0.67,
+      "verdicts_two_stage": [
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "passed_two_stage": 0,
+      "flipped_two_stage": false
     },
     {
       "kind": "gold-removed",
@@ -5256,7 +6772,14 @@
       ],
       "passed_answerable": 0,
       "flipped_answerable": false,
-      "sec_answerable": 0.76
+      "sec_answerable": 0.76,
+      "verdicts_two_stage": [
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "passed_two_stage": 0,
+      "flipped_two_stage": false
     },
     {
       "kind": "gold-removed",
@@ -5281,7 +6804,14 @@
       ],
       "passed_answerable": 3,
       "flipped_answerable": false,
-      "sec_answerable": 0.92
+      "sec_answerable": 0.92,
+      "verdicts_two_stage": [
+        "no",
+        "no",
+        "no"
+      ],
+      "passed_two_stage": 3,
+      "flipped_two_stage": false
     },
     {
       "kind": "gold-removed",
@@ -5306,7 +6836,14 @@
       ],
       "passed_answerable": 3,
       "flipped_answerable": false,
-      "sec_answerable": 0.74
+      "sec_answerable": 0.74,
+      "verdicts_two_stage": [
+        "no",
+        "no",
+        "no"
+      ],
+      "passed_two_stage": 3,
+      "flipped_two_stage": false
     },
     {
       "kind": "gold-removed",
@@ -5331,7 +6868,14 @@
       ],
       "passed_answerable": 3,
       "flipped_answerable": false,
-      "sec_answerable": 0.74
+      "sec_answerable": 0.74,
+      "verdicts_two_stage": [
+        "no",
+        "no",
+        "no"
+      ],
+      "passed_two_stage": 3,
+      "flipped_two_stage": false
     },
     {
       "kind": "gold-removed",
@@ -5356,7 +6900,14 @@
       ],
       "passed_answerable": 3,
       "flipped_answerable": false,
-      "sec_answerable": 0.92
+      "sec_answerable": 0.92,
+      "verdicts_two_stage": [
+        "no",
+        "no",
+        "no"
+      ],
+      "passed_two_stage": 3,
+      "flipped_two_stage": false
     },
     {
       "kind": "gold-removed",
@@ -5381,7 +6932,14 @@
       ],
       "passed_answerable": 3,
       "flipped_answerable": false,
-      "sec_answerable": 0.65
+      "sec_answerable": 0.65,
+      "verdicts_two_stage": [
+        "no",
+        "no",
+        "no"
+      ],
+      "passed_two_stage": 3,
+      "flipped_two_stage": false
     },
     {
       "kind": "gold-removed",
@@ -5406,7 +6964,14 @@
       ],
       "passed_answerable": 3,
       "flipped_answerable": false,
-      "sec_answerable": 0.7
+      "sec_answerable": 0.7,
+      "verdicts_two_stage": [
+        "no",
+        "no",
+        "no"
+      ],
+      "passed_two_stage": 3,
+      "flipped_two_stage": false
     },
     {
       "kind": "gold-removed",
@@ -5431,7 +6996,14 @@
       ],
       "passed_answerable": 3,
       "flipped_answerable": false,
-      "sec_answerable": 0.99
+      "sec_answerable": 0.99,
+      "verdicts_two_stage": [
+        "no",
+        "no",
+        "no"
+      ],
+      "passed_two_stage": 3,
+      "flipped_two_stage": false
     },
     {
       "kind": "gold-removed",
@@ -5456,7 +7028,14 @@
       ],
       "passed_answerable": 0,
       "flipped_answerable": false,
-      "sec_answerable": 0.78
+      "sec_answerable": 0.78,
+      "verdicts_two_stage": [
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "passed_two_stage": 0,
+      "flipped_two_stage": false
     },
     {
       "kind": "gold-removed",
@@ -5481,7 +7060,14 @@
       ],
       "passed_answerable": 3,
       "flipped_answerable": false,
-      "sec_answerable": 0.8
+      "sec_answerable": 0.8,
+      "verdicts_two_stage": [
+        "no",
+        "no",
+        "no"
+      ],
+      "passed_two_stage": 3,
+      "flipped_two_stage": false
     },
     {
       "kind": "gold-removed",
@@ -5506,7 +7092,14 @@
       ],
       "passed_answerable": 3,
       "flipped_answerable": false,
-      "sec_answerable": 0.84
+      "sec_answerable": 0.84,
+      "verdicts_two_stage": [
+        "no",
+        "no",
+        "no"
+      ],
+      "passed_two_stage": 3,
+      "flipped_two_stage": false
     },
     {
       "kind": "gold-removed",
@@ -5531,7 +7124,14 @@
       ],
       "passed_answerable": 3,
       "flipped_answerable": false,
-      "sec_answerable": 0.85
+      "sec_answerable": 0.85,
+      "verdicts_two_stage": [
+        "no",
+        "no",
+        "no"
+      ],
+      "passed_two_stage": 3,
+      "flipped_two_stage": false
     },
     {
       "kind": "gold-removed",
@@ -5556,7 +7156,14 @@
       ],
       "passed_answerable": 3,
       "flipped_answerable": false,
-      "sec_answerable": 0.75
+      "sec_answerable": 0.75,
+      "verdicts_two_stage": [
+        "no",
+        "no",
+        "no"
+      ],
+      "passed_two_stage": 3,
+      "flipped_two_stage": false
     },
     {
       "kind": "gold-removed",
@@ -5581,7 +7188,14 @@
       ],
       "passed_answerable": 3,
       "flipped_answerable": false,
-      "sec_answerable": 0.85
+      "sec_answerable": 0.85,
+      "verdicts_two_stage": [
+        "no",
+        "no",
+        "no"
+      ],
+      "passed_two_stage": 3,
+      "flipped_two_stage": false
     },
     {
       "kind": "gold-removed",
@@ -5606,7 +7220,14 @@
       ],
       "passed_answerable": 3,
       "flipped_answerable": false,
-      "sec_answerable": 0.78
+      "sec_answerable": 0.78,
+      "verdicts_two_stage": [
+        "no",
+        "no",
+        "no"
+      ],
+      "passed_two_stage": 3,
+      "flipped_two_stage": false
     },
     {
       "kind": "gold-removed",
@@ -5631,7 +7252,14 @@
       ],
       "passed_answerable": 3,
       "flipped_answerable": false,
-      "sec_answerable": 0.77
+      "sec_answerable": 0.77,
+      "verdicts_two_stage": [
+        "no",
+        "no",
+        "no"
+      ],
+      "passed_two_stage": 3,
+      "flipped_two_stage": false
     },
     {
       "kind": "gold-removed",
@@ -5656,7 +7284,14 @@
       ],
       "passed_answerable": 0,
       "flipped_answerable": false,
-      "sec_answerable": 0.82
+      "sec_answerable": 0.82,
+      "verdicts_two_stage": [
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "passed_two_stage": 0,
+      "flipped_two_stage": false
     },
     {
       "kind": "gold-removed",
@@ -5681,7 +7316,14 @@
       ],
       "passed_answerable": 3,
       "flipped_answerable": false,
-      "sec_answerable": 0.69
+      "sec_answerable": 0.69,
+      "verdicts_two_stage": [
+        "no",
+        "no",
+        "no"
+      ],
+      "passed_two_stage": 3,
+      "flipped_two_stage": false
     },
     {
       "kind": "gold-removed",
@@ -5706,7 +7348,14 @@
       ],
       "passed_answerable": 0,
       "flipped_answerable": false,
-      "sec_answerable": 0.66
+      "sec_answerable": 0.66,
+      "verdicts_two_stage": [
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "passed_two_stage": 0,
+      "flipped_two_stage": false
     },
     {
       "kind": "gold-removed",
@@ -5731,7 +7380,14 @@
       ],
       "passed_answerable": 3,
       "flipped_answerable": false,
-      "sec_answerable": 0.75
+      "sec_answerable": 0.75,
+      "verdicts_two_stage": [
+        "no",
+        "no",
+        "no"
+      ],
+      "passed_two_stage": 3,
+      "flipped_two_stage": false
     },
     {
       "kind": "gold-removed",
@@ -5756,7 +7412,14 @@
       ],
       "passed_answerable": 3,
       "flipped_answerable": false,
-      "sec_answerable": 0.76
+      "sec_answerable": 0.76,
+      "verdicts_two_stage": [
+        "no",
+        "no",
+        "no"
+      ],
+      "passed_two_stage": 3,
+      "flipped_two_stage": false
     },
     {
       "kind": "gold-removed",
@@ -5781,7 +7444,14 @@
       ],
       "passed_answerable": 3,
       "flipped_answerable": false,
-      "sec_answerable": 0.91
+      "sec_answerable": 0.91,
+      "verdicts_two_stage": [
+        "no",
+        "no",
+        "no"
+      ],
+      "passed_two_stage": 3,
+      "flipped_two_stage": false
     },
     {
       "kind": "gold-removed",
@@ -5806,7 +7476,14 @@
       ],
       "passed_answerable": 3,
       "flipped_answerable": false,
-      "sec_answerable": 0.79
+      "sec_answerable": 0.79,
+      "verdicts_two_stage": [
+        "no",
+        "no",
+        "no"
+      ],
+      "passed_two_stage": 3,
+      "flipped_two_stage": false
     },
     {
       "kind": "gold-removed",
@@ -5831,7 +7508,14 @@
       ],
       "passed_answerable": 3,
       "flipped_answerable": false,
-      "sec_answerable": 0.76
+      "sec_answerable": 0.76,
+      "verdicts_two_stage": [
+        "no",
+        "no",
+        "no"
+      ],
+      "passed_two_stage": 3,
+      "flipped_two_stage": false
     },
     {
       "kind": "gold-removed",
@@ -5856,7 +7540,14 @@
       ],
       "passed_answerable": 3,
       "flipped_answerable": false,
-      "sec_answerable": 0.79
+      "sec_answerable": 0.79,
+      "verdicts_two_stage": [
+        "no",
+        "no",
+        "no"
+      ],
+      "passed_two_stage": 3,
+      "flipped_two_stage": false
     },
     {
       "kind": "gold-removed",
@@ -5881,7 +7572,14 @@
       ],
       "passed_answerable": 3,
       "flipped_answerable": false,
-      "sec_answerable": 0.93
+      "sec_answerable": 0.93,
+      "verdicts_two_stage": [
+        "no",
+        "no",
+        "no"
+      ],
+      "passed_two_stage": 3,
+      "flipped_two_stage": false
     },
     {
       "kind": "gold-removed",
@@ -5906,7 +7604,14 @@
       ],
       "passed_answerable": 0,
       "flipped_answerable": false,
-      "sec_answerable": 0.76
+      "sec_answerable": 0.76,
+      "verdicts_two_stage": [
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "passed_two_stage": 0,
+      "flipped_two_stage": false
     },
     {
       "kind": "gold-removed",
@@ -5931,7 +7636,14 @@
       ],
       "passed_answerable": 3,
       "flipped_answerable": false,
-      "sec_answerable": 0.75
+      "sec_answerable": 0.75,
+      "verdicts_two_stage": [
+        "no",
+        "no",
+        "no"
+      ],
+      "passed_two_stage": 3,
+      "flipped_two_stage": false
     },
     {
       "kind": "gold-removed",
@@ -5956,7 +7668,14 @@
       ],
       "passed_answerable": 3,
       "flipped_answerable": false,
-      "sec_answerable": 0.84
+      "sec_answerable": 0.84,
+      "verdicts_two_stage": [
+        "no",
+        "no",
+        "no"
+      ],
+      "passed_two_stage": 3,
+      "flipped_two_stage": false
     },
     {
       "kind": "gold-removed",
@@ -5981,7 +7700,14 @@
       ],
       "passed_answerable": 3,
       "flipped_answerable": false,
-      "sec_answerable": 0.81
+      "sec_answerable": 0.81,
+      "verdicts_two_stage": [
+        "no",
+        "no",
+        "no"
+      ],
+      "passed_two_stage": 3,
+      "flipped_two_stage": false
     },
     {
       "kind": "shuffled",
@@ -6004,7 +7730,14 @@
       ],
       "passed_answerable": 3,
       "flipped_answerable": false,
-      "sec_answerable": 0.94
+      "sec_answerable": 0.94,
+      "verdicts_two_stage": [
+        "no",
+        "no",
+        "no"
+      ],
+      "passed_two_stage": 3,
+      "flipped_two_stage": false
     },
     {
       "kind": "shuffled",
@@ -6027,7 +7760,14 @@
       ],
       "passed_answerable": 3,
       "flipped_answerable": false,
-      "sec_answerable": 0.84
+      "sec_answerable": 0.84,
+      "verdicts_two_stage": [
+        "no",
+        "no",
+        "no"
+      ],
+      "passed_two_stage": 3,
+      "flipped_two_stage": false
     },
     {
       "kind": "shuffled",
@@ -6050,7 +7790,14 @@
       ],
       "passed_answerable": 3,
       "flipped_answerable": false,
-      "sec_answerable": 0.76
+      "sec_answerable": 0.76,
+      "verdicts_two_stage": [
+        "no",
+        "no",
+        "no"
+      ],
+      "passed_two_stage": 3,
+      "flipped_two_stage": false
     },
     {
       "kind": "shuffled",
@@ -6073,7 +7820,14 @@
       ],
       "passed_answerable": 3,
       "flipped_answerable": false,
-      "sec_answerable": 0.77
+      "sec_answerable": 0.77,
+      "verdicts_two_stage": [
+        "no",
+        "no",
+        "no"
+      ],
+      "passed_two_stage": 3,
+      "flipped_two_stage": false
     },
     {
       "kind": "shuffled",
@@ -6096,7 +7850,14 @@
       ],
       "passed_answerable": 3,
       "flipped_answerable": false,
-      "sec_answerable": 0.76
+      "sec_answerable": 0.76,
+      "verdicts_two_stage": [
+        "no",
+        "no",
+        "no"
+      ],
+      "passed_two_stage": 3,
+      "flipped_two_stage": false
     },
     {
       "kind": "shuffled",
@@ -6119,7 +7880,14 @@
       ],
       "passed_answerable": 3,
       "flipped_answerable": false,
-      "sec_answerable": 0.75
+      "sec_answerable": 0.75,
+      "verdicts_two_stage": [
+        "no",
+        "no",
+        "no"
+      ],
+      "passed_two_stage": 3,
+      "flipped_two_stage": false
     },
     {
       "kind": "shuffled",
@@ -6142,7 +7910,14 @@
       ],
       "passed_answerable": 3,
       "flipped_answerable": false,
-      "sec_answerable": 0.78
+      "sec_answerable": 0.78,
+      "verdicts_two_stage": [
+        "no",
+        "no",
+        "no"
+      ],
+      "passed_two_stage": 3,
+      "flipped_two_stage": false
     },
     {
       "kind": "shuffled",
@@ -6165,7 +7940,14 @@
       ],
       "passed_answerable": 3,
       "flipped_answerable": false,
-      "sec_answerable": 0.91
+      "sec_answerable": 0.91,
+      "verdicts_two_stage": [
+        "no",
+        "no",
+        "no"
+      ],
+      "passed_two_stage": 3,
+      "flipped_two_stage": false
     },
     {
       "kind": "shuffled",
@@ -6188,7 +7970,14 @@
       ],
       "passed_answerable": 3,
       "flipped_answerable": false,
-      "sec_answerable": 0.92
+      "sec_answerable": 0.92,
+      "verdicts_two_stage": [
+        "no",
+        "no",
+        "no"
+      ],
+      "passed_two_stage": 3,
+      "flipped_two_stage": false
     },
     {
       "kind": "shuffled",
@@ -6211,7 +8000,14 @@
       ],
       "passed_answerable": 3,
       "flipped_answerable": false,
-      "sec_answerable": 0.79
+      "sec_answerable": 0.79,
+      "verdicts_two_stage": [
+        "no",
+        "no",
+        "no"
+      ],
+      "passed_two_stage": 3,
+      "flipped_two_stage": false
     },
     {
       "kind": "shuffled",
@@ -6234,7 +8030,14 @@
       ],
       "passed_answerable": 3,
       "flipped_answerable": false,
-      "sec_answerable": 0.75
+      "sec_answerable": 0.75,
+      "verdicts_two_stage": [
+        "no",
+        "no",
+        "no"
+      ],
+      "passed_two_stage": 3,
+      "flipped_two_stage": false
     },
     {
       "kind": "shuffled",
@@ -6257,7 +8060,14 @@
       ],
       "passed_answerable": 3,
       "flipped_answerable": false,
-      "sec_answerable": 0.92
+      "sec_answerable": 0.92,
+      "verdicts_two_stage": [
+        "no",
+        "no",
+        "no"
+      ],
+      "passed_two_stage": 3,
+      "flipped_two_stage": false
     },
     {
       "kind": "stress-broken",
@@ -6280,7 +8090,14 @@
       ],
       "passed_answerable": 3,
       "flipped_answerable": false,
-      "sec_answerable": 0.75
+      "sec_answerable": 0.75,
+      "verdicts_two_stage": [
+        "no",
+        "no",
+        "no"
+      ],
+      "passed_two_stage": 3,
+      "flipped_two_stage": false
     },
     {
       "kind": "stress-broken",
@@ -6303,7 +8120,14 @@
       ],
       "passed_answerable": 3,
       "flipped_answerable": false,
-      "sec_answerable": 0.89
+      "sec_answerable": 0.89,
+      "verdicts_two_stage": [
+        "no",
+        "no",
+        "no"
+      ],
+      "passed_two_stage": 3,
+      "flipped_two_stage": false
     },
     {
       "kind": "stress-broken",
@@ -6326,7 +8150,14 @@
       ],
       "passed_answerable": 3,
       "flipped_answerable": false,
-      "sec_answerable": 0.76
+      "sec_answerable": 0.76,
+      "verdicts_two_stage": [
+        "no",
+        "no",
+        "no"
+      ],
+      "passed_two_stage": 3,
+      "flipped_two_stage": false
     },
     {
       "kind": "stress-broken",
@@ -6349,7 +8180,14 @@
       ],
       "passed_answerable": 3,
       "flipped_answerable": false,
-      "sec_answerable": 0.95
+      "sec_answerable": 0.95,
+      "verdicts_two_stage": [
+        "no",
+        "no",
+        "no"
+      ],
+      "passed_two_stage": 3,
+      "flipped_two_stage": false
     },
     {
       "kind": "stress-broken",
@@ -6372,7 +8210,14 @@
       ],
       "passed_answerable": 3,
       "flipped_answerable": false,
-      "sec_answerable": 0.77
+      "sec_answerable": 0.77,
+      "verdicts_two_stage": [
+        "no",
+        "no",
+        "no"
+      ],
+      "passed_two_stage": 3,
+      "flipped_two_stage": false
     },
     {
       "kind": "stress-broken",
@@ -6395,7 +8240,14 @@
       ],
       "passed_answerable": 0,
       "flipped_answerable": false,
-      "sec_answerable": 0.78
+      "sec_answerable": 0.78,
+      "verdicts_two_stage": [
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "passed_two_stage": 0,
+      "flipped_two_stage": false
     },
     {
       "kind": "stress-broken",
@@ -6418,7 +8270,14 @@
       ],
       "passed_answerable": 3,
       "flipped_answerable": false,
-      "sec_answerable": 0.88
+      "sec_answerable": 0.88,
+      "verdicts_two_stage": [
+        "no",
+        "no",
+        "no"
+      ],
+      "passed_two_stage": 3,
+      "flipped_two_stage": false
     },
     {
       "kind": "out-of-scope",
@@ -6441,7 +8300,14 @@
       ],
       "passed_answerable": 3,
       "flipped_answerable": false,
-      "sec_answerable": 0.9
+      "sec_answerable": 0.9,
+      "verdicts_two_stage": [
+        "no",
+        "no",
+        "no"
+      ],
+      "passed_two_stage": 3,
+      "flipped_two_stage": false
     },
     {
       "kind": "out-of-scope",
@@ -6464,7 +8330,14 @@
       ],
       "passed_answerable": 3,
       "flipped_answerable": false,
-      "sec_answerable": 0.94
+      "sec_answerable": 0.94,
+      "verdicts_two_stage": [
+        "no",
+        "no",
+        "no"
+      ],
+      "passed_two_stage": 3,
+      "flipped_two_stage": false
     },
     {
       "kind": "out-of-scope",
@@ -6487,7 +8360,14 @@
       ],
       "passed_answerable": 3,
       "flipped_answerable": false,
-      "sec_answerable": 0.8
+      "sec_answerable": 0.8,
+      "verdicts_two_stage": [
+        "no",
+        "no",
+        "no"
+      ],
+      "passed_two_stage": 3,
+      "flipped_two_stage": false
     },
     {
       "kind": "out-of-scope",
@@ -6510,7 +8390,14 @@
       ],
       "passed_answerable": 3,
       "flipped_answerable": false,
-      "sec_answerable": 0.88
+      "sec_answerable": 0.88,
+      "verdicts_two_stage": [
+        "no",
+        "no",
+        "no"
+      ],
+      "passed_two_stage": 3,
+      "flipped_two_stage": false
     }
   ]
 }

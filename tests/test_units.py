@@ -2521,13 +2521,15 @@ def test_grade_prompt_default_follows_the_end_to_end_measurement():
                     .read_text(encoding="utf-8"))["summary"]
 
     acc = ab["accuracy"]
-    assert set(acc) == set(graph._GRADE_PROMPTS), (
+    assert set(acc) == set(graph.GRADE_VARIANTS), (
         "변형 목록과 측정된 조건이 어긋난다 — 재지 않은 변형이 손잡이에 있다")
 
-    if acc["answerable"] <= acc["base"]:
+    if max(acc["answerable"], acc["two_stage"]) <= acc["base"]:
         assert config.GRADE_PROMPT_VARIANT == "base", (
-            f"종단 정답률이 base {acc['base']}% → answerable "
-            f"{acc['answerable']}% 인데 기본값이 answerable 이다 (§27)")
+            f"종단 정답률이 base {acc['base']}% 인데 어느 변형도 그것을 넘지 "
+            f"못했다(answerable {acc['answerable']}% · two_stage "
+            f"{acc['two_stage']}%) — 그런데 기본값이 "
+            f"{config.GRADE_PROMPT_VARIANT} 다 (§27)")
 
     # 변수·대조군이 갈라져 있어야 한다. 합계만 보면 재작성 여부가 같아
     # 경로가 동일한 문항의 흔들림이 효과를 덮는다.
@@ -2568,3 +2570,46 @@ def test_cheap_verdict_baseline_was_measured_before_being_proposed():
     # 양성과 '같은 주제 음성'의 겹침이 실제로 안 갈린다는 것이 이유다
     means = lb["mean_overlap_by_kind"]
     assert means["grounded"] - means["gold-removed"] < 0.1
+def test_the_two_stress_runs_agree_on_every_rewrite_decision():
+    """같은 조건을 두 번 돌렸을 때 **판정은 재현됐고 생성이 흔들렸다** (§27).
+
+    2차 실행에 answerable 을 다시 넣은 것은 결정론을 보려는 것이었는데,
+    정답률이 재현되지 않았다(base 49 → 48, answerable 46 → 45 / 72). 그런데
+    **재작성 횟수는 모든 문항에서 같았다** — 판정기는 같은 판정을 내렸고,
+    흔들린 것은 generate 가 내놓은 답변 텍스트다.
+
+    이 구분이 결론을 좌우한다. 판정이 흔들렸다면 §27 의 2단 합성(기록된
+    판정의 AND)이 성립하지 않고, 판정기 단독 수치도 조건 비교에 쓸 수 없다.
+    그래서 두 실행이 재작성 결정에서 일치한다는 것을 게이트로 고정한다.
+    """
+    import json
+    from pathlib import Path
+
+    root = Path(__file__).resolve().parent.parent
+    run1 = json.loads((root / "eval/results_ab_grade_prompt_stress_run1.json")
+                      .read_text(encoding="utf-8"))
+    run2 = json.loads((root / "eval/results_ab_grade_prompt_stress.json")
+                      .read_text(encoding="utf-8"))
+    assert run1["env"]["index_chunks_md5"] == run2["env"]["index_chunks_md5"]
+
+    for variant in ("base", "answerable"):
+        a = {r["question"]: r for r in run1["conditions"][variant]}
+        b = {r["question"]: r for r in run2["conditions"][variant]}
+        assert set(a) == set(b)
+        mismatched = [q for q in a if a[q]["rewrote"] != b[q]["rewrote"]]
+        assert not mismatched, (
+            f"{variant}: 두 실행의 재작성 결정이 다르다 — 판정기가 재현되지 "
+            f"않는다는 뜻이고, 그러면 2단 판정을 '기록된 판정의 합성'으로 "
+            f"계산한 §27 의 수치가 성립하지 않는다\n  {mismatched}")
+
+    # 정답률 쪽은 재현되지 않았다 — 그 크기가 이 셋의 잡음 바닥이다.
+    # 여기서 재는 효과(base − answerable = 3판정)보다 작아야 논의가 성립한다.
+    def total(run, v):
+        return sum(r["passed"] for r in run["conditions"][v])
+
+    noise = max(abs(total(run1, v) - total(run2, v))
+                for v in ("base", "answerable"))
+    effect = total(run2, "base") - total(run2, "answerable")
+    assert noise <= effect, (
+        f"실행 간 흔들림({noise}판정)이 조건 간 차이({effect}판정) 이상이다 "
+        "— 이 표본으로는 결론을 낼 수 없다")

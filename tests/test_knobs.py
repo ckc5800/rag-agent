@@ -394,3 +394,121 @@ def test_grade_hard_summary_splits_error_by_negative_difficulty():
     # 미탐만 줄이고 정확도가 올랐다고 쓰게 된다
     assert s["always_insufficient_baseline"] == 66.7
     assert s["always_sufficient_baseline"] == 33.3
+def test_two_stage_asks_the_second_question_only_when_the_first_passes(monkeypatch):
+    """2단 판정이 캐스케이드로 동작하는가 — 1차가 거르면 2차를 부르지 않는다.
+
+    비용이 요점이다. 2차를 항상 부르면 판정 호출이 2배가 되는데, §26 이 잰
+    대로 판정은 이미 지연의 42%다. 1차 `no` 에서 멈춰야 1 + (1차 통과율) 배로
+    끝난다.
+    """
+    import config
+    import graph
+
+    calls = []
+    verdicts = {}
+
+    def fake(variant, question, docs):
+        calls.append(variant)
+        return verdicts[variant], ""
+
+    monkeypatch.setattr(graph, "_judge_once", fake)
+    monkeypatch.setattr(config, "GRADE_PROMPT_VARIANT", "two_stage")
+
+    # 1차가 no → 2차는 부르지 않고 그대로 no
+    verdicts.update(base=graph.GRADE_NO, answerable=graph.GRADE_YES)
+    assert graph.judge_relevance("q", [])[0] == graph.GRADE_NO
+    assert calls == ["base"]
+
+    # 1차가 통과시키면 2차의 판정이 최종 판정이 된다
+    calls.clear()
+    verdicts.update(base=graph.GRADE_YES, answerable=graph.GRADE_NO)
+    assert graph.judge_relevance("q", [])[0] == graph.GRADE_NO
+    assert calls == ["base", "answerable"]
+
+
+def test_two_stage_passes_unparsed_to_the_second_stage(monkeypatch):
+    """1차 파싱 실패는 fail-open 이므로 2차까지 간다.
+
+    거기서 멈추고 통과시키면 **애매한 것을 거르는 2차의 역할이 사라진다** —
+    파싱 실패율이 0%인 지금은 보이지 않지만, 모델을 바꾸면 되살아나는
+    종류의 결함이라 정책을 테스트로 고정해 둔다.
+    """
+    import config
+    import graph
+
+    seen = []
+
+    def fake(variant, question, docs):
+        seen.append(variant)
+        return ({"base": graph.GRADE_UNPARSED,
+                 "answerable": graph.GRADE_NO}[variant], "raw")
+
+    monkeypatch.setattr(graph, "_judge_once", fake)
+    monkeypatch.setattr(config, "GRADE_PROMPT_VARIANT", "two_stage")
+
+    assert graph.judge_relevance("q", [])[0] == graph.GRADE_NO
+    assert seen == ["base", "answerable"]
+
+
+def test_two_stage_summary_is_composed_not_re_measured():
+    """2단 지표가 **기록된 판정의 합성**으로 계산되는가 (§27).
+
+    두 변형이 같은 케이스·같은 문맥에서 이미 판정했고 temperature 0 이라,
+    캐스케이드의 결과는 AND 로 정확히 결정된다 — 새로 돌릴 필요가 없다.
+    여기서 고정하는 것은 그 합성 규칙이다: 1차 no 면 그대로 no, 1차가
+    통과시키면 2차의 판정을 따르고, 2차를 부른 횟수를 센다.
+    """
+    sys.path.insert(0, str(ROOT / "eval"))
+    from eval_grade_hard import two_stage_from_recorded
+
+    rows = [
+        # 1차가 거른다 → 2차 호출 없음, 음성 정답
+        {"kind": "gold-removed", "expected": "no", "overlap": 0.5,
+         "verdicts_base": ["no", "no"], "verdicts_answerable": ["yes", "yes"],
+         "passed_base": 2, "flipped_base": False,
+         "passed_answerable": 0, "flipped_answerable": False},
+        # 1차가 통과시킨다 → 2차가 잡는다 (미탐 구제)
+        {"kind": "gold-removed", "expected": "no", "overlap": 0.5,
+         "verdicts_base": ["yes", "yes"], "verdicts_answerable": ["no", "no"],
+         "passed_base": 0, "flipped_base": False,
+         "passed_answerable": 2, "flipped_answerable": False},
+        # 양성인데 2차가 막는다 → 오탐은 2차를 따라 올라간다
+        {"kind": "grounded", "expected": "yes", "overlap": 0.9,
+         "verdicts_base": ["yes", "yes"], "verdicts_answerable": ["no", "no"],
+         "passed_base": 2, "flipped_base": False,
+         "passed_answerable": 0, "flipped_answerable": False},
+    ]
+    ts = two_stage_from_recorded(rows, 2)
+
+    assert [r["verdicts_two_stage"] for r in rows] == [
+        ["no", "no"], ["no", "no"], ["no", "no"]]
+    assert ts["false_negative_rate"] == 0.0        # 음성 둘 다 잡았다
+    assert ts["false_positive_rate"] == 100.0      # 양성은 2차가 막았다
+    # 2차는 1차가 통과시킨 4판정에서만 돌았다 → 6판정 중 4회
+    assert ts["second_call_rate_pct"] == round(4 / 6 * 100, 1)
+    assert ts["judge_calls_per_query"] == round(1 + 4 / 6, 2)
+    # answerable 단독과 갈리는 자리는 '1차만 no' 뿐이다
+    assert ts["differs_from_answerable_judgements"] == 2
+
+
+def test_two_stage_cannot_have_fewer_false_positives_than_the_second_stage():
+    """구조적 상한을 실측 파일에 걸어 둔다 (§27).
+
+    캐스케이드는 **둘 중 하나라도 no 면 no** 이므로 오탐은 두 변형의
+    합집합이다 — 2차 단독보다 적을 수 없다. 미탐은 교집합이라 2차 단독보다
+    많을 수 없다. 이 부등식이 깨지면 합성 규칙이 잘못된 것이다(혹은 판정이
+    흔들려 두 열이 같은 조건의 기록이 아니게 된 것).
+    """
+    import json
+    from pathlib import Path
+
+    root = Path(__file__).resolve().parent.parent
+    s = json.loads((root / "eval/results_grade_hard.json")
+                   .read_text(encoding="utf-8"))["summary"]
+
+    assert s["two_stage"]["false_positive_rate"] >= \
+        s["answerable"]["false_positive_rate"]
+    assert s["two_stage"]["false_negative_rate"] <= \
+        s["answerable"]["false_negative_rate"]
+    assert s["two_stage"]["judge_calls_per_query"] > 1.0, (
+        "2차가 한 번도 안 돌았다면 캐스케이드가 연결되지 않은 것이다")
