@@ -19,10 +19,11 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "src"))
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 import config  # noqa: E402
-from evaluate import EVAL_SET, is_pass  # noqa: E402
+from evaluate import (EVAL_SET, REFUSAL, is_pass,  # noqa: E402
+                      normalize_punctuation)
 from runmeta import run_metadata  # noqa: E402
 
-RESULTS = Path(__file__).parent / "results_ab_context_order.json"
+DEFAULT_RESULTS = Path(__file__).parent / "results_ab_context_order.json"
 
 
 def run_condition(cases: list[dict], order: str, repeat: int) -> dict:
@@ -36,23 +37,39 @@ def run_condition(cases: list[dict], order: str, repeat: int) -> dict:
     config.CONTEXT_ORDER = order
     graph = build_graph()
 
-    tally, secs = Counter(), []
+    tally, refused, answers, secs = Counter(), Counter(), {}, []
     for i in range(repeat):
         for case in cases:
             q = case["question"]
             t0 = time.time()
             out = graph.invoke({"question": q, "query": q, "rewrites": 0})
             secs.append(time.time() - t0)
-            tally[q] += is_pass(out["answer"], case)
+            answer = out["answer"]
+            tally[q] += is_pass(answer, case)
+            # 이 손잡이의 기록된 부작용이 "refusal 20/20 → 18/20" 이었다 —
+            # 정답률만 세면 거부와 환각을 맞바꾼 것이 안 보인다.
+            refused[q] += bool(REFUSAL.search(normalize_punctuation(answer)))
+            answers.setdefault(q, answer)
         print(f"    order={order} {i + 1}/{repeat} 완료", flush=True)
-    return {"tally": tally, "median_sec": sorted(secs)[len(secs) // 2]}
+    return {"tally": tally, "refused": refused, "answers": answers,
+            "median_sec": sorted(secs)[len(secs) // 2]}
 
 
 def main() -> int:
+    # 윈도우에서 stdout 을 파일로 넘기면 cp949 가 된다. 한국어 요약표를
+    # 찍으므로 재설정하지 않으면 멀쩡한 측정이 출력 단계에서 죽는다.
+    # **parse_args 앞**에 둔다 — argparse 는 --help 를 그 안에서 바로
+    # 찍으므로, 뒤에 두면 도움말의 한국어가 그대로 터진다.
+    if hasattr(sys.stdout, "reconfigure"):
+        sys.stdout.reconfigure(encoding="utf-8", errors="backslashreplace")
+
     ap = argparse.ArgumentParser(description="CONTEXT_ORDER A/B")
     ap.add_argument("--values", nargs="+", default=["reversed", "sandwich"])
     ap.add_argument("--repeat", type=int, default=2)
+    # 기본 경로는 옛 모델 시절의 커밋된 기록이다 — 덮어쓰지 않게 따로 받는다.
+    ap.add_argument("--out", type=Path, default=DEFAULT_RESULTS)
     args = ap.parse_args()
+
 
     cases = json.loads(EVAL_SET.read_text(encoding="utf-8"))
     n = len(cases) * args.repeat
@@ -61,10 +78,27 @@ def main() -> int:
     print(f"{len(cases)}문항 × {len(args.values)}조건 × {args.repeat}회 "
           f"(model={env['llm_model']})\n")
 
+    # **조건이 끝날 때마다 저장한다** — 마지막 조건에서 죽으면 앞의 조건들도
+    # 같이 날아간다(ab_prompt_variant 가 560회를 다 돌고 요약 print 의
+    # 인코딩에서 터져 전량을 잃은 사례).
+    def snapshot(done: dict) -> None:
+        args.out.write_text(json.dumps(
+            {"env": env, "repeat": args.repeat, "complete": list(done),
+             "conditions": {str(v): {
+                 "accuracy": round(
+                     sum(done[v]["tally"].values()) / n * 100, 1),
+                 "median_sec": round(done[v]["median_sec"], 2),
+                 "per_question": dict(done[v]["tally"]),
+                 "refused_per_question": dict(done[v]["refused"]),
+                 "first_answers": done[v]["answers"]} for v in done}},
+            ensure_ascii=False, indent=2), encoding="utf-8")
+
     out = {}
     for v in args.values:
         print(f"── CONTEXT_ORDER = {v} ──")
         out[v] = run_condition(cases, v, args.repeat)
+        snapshot(out)
+        print(f"    중간 저장 ({len(out)}/{len(args.values)} 조건)", flush=True)
 
     print(f"\n{'유형':<12} " + "".join(f"{v:<12}" for v in args.values))
     types = sorted({c.get("type", "fact") for c in cases})
@@ -77,10 +111,18 @@ def main() -> int:
         print(row)
 
     print()
+    # 거부가 정답인 문항에서의 거부는 성공, 나머지에서는 전부 실패 — 합쳐
+    # 세면 이 손잡이가 어느 쪽을 깎았는지 안 보인다.
+    want = [c for c in cases if c.get("expect_refusal")]
+    dont = [c for c in cases if not c.get("expect_refusal")]
     for v in args.values:
         total = sum(out[v]["tally"].values())
+        r_want = sum(out[v]["refused"][c["question"]] for c in want)
+        r_dont = sum(out[v]["refused"][c["question"]] for c in dont)
         print(f"{v}: 정답률 {total / n * 100:.0f}% ({total}/{n}) · "
-              f"지연 중앙값 {out[v]['median_sec']:.1f}s")
+              f"지연 중앙값 {out[v]['median_sec']:.1f}s · "
+              f"거부: 거부가정답 {r_want}/{len(want) * args.repeat}, "
+              f"나머지 {r_dont}/{len(dont) * args.repeat}")
 
     if len(args.values) == 2:
         a, b = args.values
@@ -93,14 +135,7 @@ def main() -> int:
                       f"{out[a]['tally'][q]}/{args.repeat} → "
                       f"{out[b]['tally'][q]}/{args.repeat}  {q[:44]}")
 
-    RESULTS.write_text(json.dumps(
-        {"env": env, "repeat": args.repeat,
-         "conditions": {v: {"accuracy": round(
-             sum(out[v]["tally"].values()) / n * 100, 1),
-             "median_sec": round(out[v]["median_sec"], 2),
-             "per_question": dict(out[v]["tally"])} for v in args.values}},
-        ensure_ascii=False, indent=2), encoding="utf-8")
-    print(f"\n저장: {RESULTS}")
+    print(f"\n저장: {args.out}")
     return 0
 
 

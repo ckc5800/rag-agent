@@ -67,11 +67,15 @@ def run_condition(cases: list[dict], variant: str, repeat: int) -> dict:
 
 
 def main() -> int:
-    # 윈도우에서 stdout을 파일로 넘기면 cp949가 된다. 한국어 요약표를 찍는
-    # 스크립트라 재설정하지 않으면 멀쩡한 측정이 출력 단계에서 죽는다.
+    # 윈도우에서 stdout 을 파일로 넘기면 cp949 가 된다. 한국어 요약표를
+    # 찍으므로 재설정하지 않으면 멀쩡한 측정이 출력 단계에서 죽는다.
+    # **parse_args 앞**에 둔다 — argparse 는 --help 를 그 안에서 바로
+    # 찍으므로, 뒤에 두면 도움말의 한국어가 그대로 터진다.
     if hasattr(sys.stdout, "reconfigure"):
         sys.stdout.reconfigure(encoding="utf-8", errors="backslashreplace")
 
+    # 윈도우에서 stdout을 파일로 넘기면 cp949가 된다. 한국어 요약표를 찍는
+    # 스크립트라 재설정하지 않으면 멀쩡한 측정이 출력 단계에서 죽는다.
     ap = argparse.ArgumentParser(description="GENERATE_PROMPT_VARIANT A/B")
     ap.add_argument("--values", nargs="+", default=["base", "targeted"])
     ap.add_argument("--repeat", type=int, default=2)
