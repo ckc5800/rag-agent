@@ -2453,3 +2453,118 @@ def test_stress_ab_has_a_retrieval_failure_precondition():
     assert v["on"] > v["off"], (
         f"재작성된 문항에서 ON 이 OFF 보다 낫지 않다: {v} — "
         f"§26 의 '루프는 값을 함' 이 무너졌다")
+
+
+def test_grade_false_negative_is_measured_on_same_topic_negatives():
+    """미탐 수치가 **어려운 음성** 위에서 나왔는지 (§27).
+
+    같은 노드·같은 모델인데 6.7%(§6)와 57%(§26)가 갈렸다. 갈린 것은 음성
+    케이스의 난이도였다 — 기존 셋의 음성은 대부분 다른 질문의 문서를 통째로
+    붙인 것이고, 프로덕션의 실패("같은 주제인데 묻는 값만 없음")는 1케이스
+    뿐이었다. 쉬운 음성만 모으면 미탐은 얼마든지 낮게 나온다.
+
+    그래서 이 게이트는 세 가지를 건다.
+      (1) 같은 주제 음성(gold-removed)이 충분히 있는가
+      (2) **쉬운 음성 대조군**(shuffled)이 같은 파일에 남아 있는가 —
+          없으면 "어려운 음성에서 재고 있다"를 증명할 수 없다
+      (3) 양성이 섞여 있는가 — 음성만 모으면 "항상 차단" 상수 판정기가
+          100% 를 받아 지표 자체가 무의미해진다
+    """
+    import json
+    from pathlib import Path
+
+    import config
+    from ingest import chunk_fingerprint
+
+    root = Path(__file__).resolve().parent.parent
+    data = json.loads((root / "eval/results_grade_hard.json")
+                      .read_text(encoding="utf-8"))
+
+    assert data["env"]["index_chunks_md5"] == chunk_fingerprint(
+        config.CHUNKS_PATH), "다른 코퍼스의 측정이다 (§27)"
+    assert data["env"]["llm_model"] == config.LLM_MODEL
+
+    kinds = data["summary"]["base"]["by_kind"]
+    assert kinds["gold-removed"]["cases"] >= 100, (
+        "같은 주제 음성이 너무 적다 — 그 조건을 1케이스로 재던 것이 "
+        "6.7% 와 57% 가 갈린 원인이다 (§27)")
+    assert kinds["shuffled"]["cases"] > 0, (
+        "쉬운 음성 대조군이 사라졌다 — 두 난이도의 차이가 이 측정의 결론이다")
+    assert kinds["grounded"]["cases"] > 0, (
+        "양성이 없으면 '항상 차단' 상수 판정기가 100% 를 받는다")
+
+    # 결론: 쉬운 음성은 멀쩡히 거르고, 같은 주제 음성에서 과반을 놓친다.
+    assert kinds["shuffled"]["error_rate"] == 0.0
+    assert kinds["gold-removed"]["error_rate"] > 40.0
+    assert data["summary"]["base"]["always_insufficient_baseline"] > 0
+
+
+def test_grade_prompt_default_follows_the_end_to_end_measurement():
+    """판정기만 좋아진 변형을 기본값으로 올리지 않았는지 (§27).
+
+    answerable 은 판정기 단독으로는 미탐을 절반으로 줄인다. 거기서 멈추고
+    채택했으면 **정답률이 내려간 설정을 기본으로 올리는 것**이었다 — 잘못
+    건 재작성이 답을 깎는 것은 3b 시절에 이미 실측된 실패다(§6).
+
+    그래서 기본값을 종단 측정에 묶는다. 종단에서 이기지 못하는 한 기본값은
+    base 여야 하고, 이기는 측정이 생기면 이 게이트가 터져서 기본값을 같이
+    옮기게 한다.
+    """
+    import json
+    from pathlib import Path
+
+    import config
+    import graph
+
+    root = Path(__file__).resolve().parent.parent
+    ab = json.loads((root / "eval/results_ab_grade_prompt_stress.json")
+                    .read_text(encoding="utf-8"))["summary"]
+
+    acc = ab["accuracy"]
+    assert set(acc) == set(graph._GRADE_PROMPTS), (
+        "변형 목록과 측정된 조건이 어긋난다 — 재지 않은 변형이 손잡이에 있다")
+
+    if acc["answerable"] <= acc["base"]:
+        assert config.GRADE_PROMPT_VARIANT == "base", (
+            f"종단 정답률이 base {acc['base']}% → answerable "
+            f"{acc['answerable']}% 인데 기본값이 answerable 이다 (§27)")
+
+    # 변수·대조군이 갈라져 있어야 한다. 합계만 보면 재작성 여부가 같아
+    # 경로가 동일한 문항의 흔들림이 효과를 덮는다.
+    assert ab["verdict_changed"]["questions"] > 0
+    assert ab["control_same_verdict"]["questions"] > 0
+    assert ab["rewrite_rate_pct"]["answerable"] > ab["rewrite_rate_pct"]["base"], (
+        "미탐을 줄였다면 재작성이 늘어야 한다 — 안 늘었으면 조건이 실제로 "
+        "바뀌지 않은 것이다(스키마 설명문을 안 바꾸면 그렇게 된다)")
+
+
+def test_cheap_verdict_baseline_was_measured_before_being_proposed():
+    """§26 ③("판정을 싸게 만든다")에 공짜 대조군을 붙였는지.
+
+    LLM 없는 어휘 겹침 판정기를 같은 케이스에 돌려 봤다. 임계를 데이터에
+    맞춰 고른 **상한**조차 상수 판정기를 거의 못 넘는다 — 같은 질의로 검색해
+    올라온 청크라 질문의 어휘는 이미 다 들어 있고, 빠진 것은 답이지 어휘가
+    아니기 때문이다. 이 숫자가 없으면 "검색 점수로 대체하면 된다"가 측정
+    없이 계속 후보로 남는다.
+    """
+    import json
+    from pathlib import Path
+
+    root = Path(__file__).resolve().parent.parent
+    data = json.loads((root / "eval/results_grade_hard.json")
+                      .read_text(encoding="utf-8"))
+
+    lb = data["lexical_baseline"]
+    const = data["summary"]["base"]["always_insufficient_baseline"]
+    llm = data["summary"]["base"]["accuracy"]
+
+    assert lb["best"]["accuracy"] < llm, (
+        "어휘 겹침이 LLM 판정기를 이겼다면 §27 의 결론이 뒤집힌다 — "
+        "그때는 판정 노드를 들어내는 것이 맞다")
+    assert lb["best"]["accuracy"] - const < 10.0, (
+        f"어휘 겹침 {lb['best']['accuracy']}% 가 상수 판정기 {const}% 를 "
+        "10%p 넘게 이겼다 — 싼 사전 필터의 근거가 생겼다는 뜻이므로 "
+        "§27 의 '닫혔다'를 고쳐야 한다")
+    # 양성과 '같은 주제 음성'의 겹침이 실제로 안 갈린다는 것이 이유다
+    means = lb["mean_overlap_by_kind"]
+    assert means["grounded"] - means["gold-removed"] < 0.1

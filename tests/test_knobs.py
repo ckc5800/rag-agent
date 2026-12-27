@@ -272,3 +272,125 @@ def test_version_filter_hides_archives_unless_asked(monkeypatch):
     # 보관본이 없는 코퍼스에서는 필터 경로 자체를 안 탄다 (예전과 동일 동작)
     monkeypatch.setattr(graph, "_has_superseded", False)
     assert any(d.metadata["superseded"] for d in graph.hybrid_search("몇 편?"))
+
+
+def test_grade_prompt_variant_switches_prompt_and_schema(monkeypatch):
+    """판정 프롬프트 손잡이가 프롬프트와 **스키마를 함께** 바꾸는가.
+
+    구조화 출력에서는 필드 설명문도 프롬프트의 일부다. 템플릿만 바꾸고
+    설명문("관련된 정보가 일부라도 포함되어 있으면 true")을 그대로 두면
+    모델은 설명문 쪽을 따라 같은 판정을 내린다 — 조건을 바꿨는데 효과가
+    0으로 나오는, 증상 없는 종류의 A/B 사고다.
+    """
+    import config
+    import graph
+
+    assert set(graph._GRADE_PROMPTS) == set(graph._GRADE_SCHEMAS)
+
+    monkeypatch.setattr(config, "GRADE_PROMPT_VARIANT", "base")
+    base = graph.grade_prompt().format(question="Q", context="C")
+    monkeypatch.setattr(config, "GRADE_PROMPT_VARIANT", "answerable")
+    answ = graph.grade_prompt().format(question="Q", context="C")
+    assert base != answ
+    assert "답할 수 있는지" in answ and "답할 수 있는지" not in base
+
+    def desc(model):
+        return model.model_fields["relevant"].description
+
+    assert desc(graph.GradeVerdict) != desc(graph.AnswerableVerdict)
+    assert "관련" in desc(graph.GradeVerdict)
+    assert "답할 수" in desc(graph.AnswerableVerdict)
+
+
+def test_structured_grade_llm_is_cached_per_variant(monkeypatch):
+    """변형별로 다른 스키마를 쥐는가 — 모델 이름만 키로 쓰면 안 된다.
+
+    A/B 스크립트는 config를 런타임에 갈아끼운다. 캐시 키가 모델 이름뿐이면
+    먼저 만든 조건의 스키마가 양쪽 조건에 그대로 쓰인다.
+    """
+    import config
+    import graph
+
+    graph._structured_grade_cache.clear()
+    monkeypatch.setattr(config, "GRADE_PROMPT_VARIANT", "base")
+    first = graph._structured_grade_llm()
+    monkeypatch.setattr(config, "GRADE_PROMPT_VARIANT", "answerable")
+    second = graph._structured_grade_llm()
+
+    assert first is not second
+    assert set(graph._structured_grade_cache) == {
+        (config.LLM_MODEL, "base"), (config.LLM_MODEL, "answerable")}
+    graph._structured_grade_cache.clear()
+
+
+def _doc(text):
+    from langchain_core.documents import Document
+    return Document(page_content=text, metadata={})
+
+
+def test_hard_negative_skips_docs_that_carry_the_grounds():
+    """근거를 완성시키는 문서는 빼고 **같은 질의의 다음 순위**로 채우는가.
+
+    이 셋의 음성 라벨은 "근거가 없다"는 주장이다. 근거를 하나라도 들고 있는
+    문서가 섞이면 라벨이 거짓이 되고, 미탐이 과대평가된다.
+    """
+    sys.path.insert(0, str(ROOT / "eval"))
+    from eval_grade_hard import build_negative
+
+    ranked = [_doc("TTFB 2292ms에서 334ms로"), _doc("TTS 아키텍처 개요"),
+              _doc("스트리밍 버퍼 구조"), _doc("배포 파이프라인")]
+    neg, skipped = build_negative(ranked, [["2292"]], ["2292", "334"], 2)
+
+    assert skipped == 1
+    assert [d.page_content for d in neg] == ["TTS 아키텍처 개요", "스트리밍 버퍼 구조"]
+
+
+def test_hard_negative_requires_both_oracles():
+    """앵커가 비어도 정답 패턴이 걸리면 음성으로 쓰지 않는다.
+
+    앵커는 사람이 적은 라벨이라 '다른 표현으로 적힌 같은 사실'을 놓친다.
+    오라클 하나만 믿으면 그 놓침이 그대로 미탐 수치가 된다.
+    """
+    sys.path.insert(0, str(ROOT / "eval"))
+    from eval_grade_hard import build_negative
+
+    # 앵커('잉여 버퍼')는 없지만 패턴은 'Residual Buffer'도 인정한다
+    ranked = [_doc("Residual Buffer 로 해결"), _doc("무관한 문단")]
+    neg, skipped = build_negative(
+        ranked, [["잉여 버퍼"]], [r"[Rr]esidual\s*[Bb]uffer|잉여\s*버퍼"], 1)
+
+    assert skipped == 1
+    assert [d.page_content for d in neg] == ["무관한 문단"]
+
+
+def test_grade_hard_summary_splits_error_by_negative_difficulty():
+    """쉬운 음성과 어려운 음성을 **섞지 않고** 따로 내는가.
+
+    전체 미탐률 하나로 합치면 shuffled(다른 주제) 같은 쉬운 음성이
+    gold-removed(같은 주제, 답만 없음)의 실패를 가린다 — 6.7%와 57%가
+    갈렸던 원인이 정확히 그 혼합이다.
+    """
+    sys.path.insert(0, str(ROOT / "eval"))
+    from eval_grade_hard import summarize
+
+    rows = [
+        {"kind": "grounded", "expected": "yes",
+         "verdicts_base": ["yes", "yes"], "passed_base": 2,
+         "flipped_base": False},
+        {"kind": "shuffled", "expected": "no",
+         "verdicts_base": ["no", "no"], "passed_base": 2,
+         "flipped_base": False},
+        {"kind": "gold-removed", "expected": "no",
+         "verdicts_base": ["yes", "yes"], "passed_base": 0,
+         "flipped_base": False},
+    ]
+    s = summarize(rows, "base", 2)
+
+    assert s["by_kind"]["shuffled"]["error_rate"] == 0.0
+    assert s["by_kind"]["gold-removed"]["error_rate"] == 100.0
+    assert s["false_negative_rate"] == 50.0        # 어려운 음성만 틀렸다
+    assert s["false_positive_rate"] == 0.0
+    # 음성이 다수인 셋이므로 '항상 차단' 기준선이 더 높다 — 이걸 안 적으면
+    # 미탐만 줄이고 정확도가 올랐다고 쓰게 된다
+    assert s["always_insufficient_baseline"] == 66.7
+    assert s["always_sufficient_baseline"] == 33.3

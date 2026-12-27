@@ -1,0 +1,6516 @@
+{
+  "env": {
+    "llm_model": "qwen3.5:9b",
+    "embed_model": "bge-m3",
+    "ollama_version": "0.40.19",
+    "vector_store": "faiss",
+    "index_chunks_md5": "db8b5ae09337676b10a72b90a3bff893",
+    "n_chunks": 878,
+    "params": {
+      "VECTOR_STORE": "faiss",
+      "LLM_MODEL": "qwen3.5:9b",
+      "EMBED_MODEL": "bge-m3",
+      "LLM_REASONING": false,
+      "NUM_CTX": 6144,
+      "TOP_K": 6,
+      "RRF_K": 60,
+      "GENERATE_TOP_N": 6,
+      "NEIGHBOR_WINDOW": 0,
+      "CONTEXT_ORDER": "reversed",
+      "GENERATE_PROMPT_VARIANT": "base",
+      "EXCLUDE_DIAGRAMS": false,
+      "MAX_REWRITES": 1,
+      "GRADE_PROMPT_VARIANT": "base",
+      "TYPE_ROUTING": true,
+      "VERSION_FILTER": true,
+      "TEAM_ROUTING": false,
+      "HYDE": false,
+      "HYDE_MODE": "full",
+      "RERANK": false,
+      "VERIFY_GROUNDING": false,
+      "CHUNK_SIZE": 800,
+      "CHUNK_OVERLAP": 100
+    },
+    "host": {
+      "os": "Windows-10-10.0.19045-SP0",
+      "python": "3.14.4",
+      "gpu": "NVIDIA GeForce RTX 2070"
+    }
+  },
+  "repeat": 3,
+  "deep_k": 30,
+  "top_n": 6,
+  "dropped": {
+    "conflict": 3,
+    "short_negative": 0,
+    "no_anchor": 19
+  },
+  "summary": {
+    "base": {
+      "variant": "base",
+      "accuracy": 73.3,
+      "always_sufficient_baseline": 43.9,
+      "always_insufficient_baseline": 56.1,
+      "false_positive_rate": 4.3,
+      "false_negative_rate": 44.2,
+      "unparsed_rate": 0.0,
+      "flip_cases": 0,
+      "by_kind": {
+        "gold-removed": {
+          "cases": 121,
+          "judgements": 363,
+          "wrong": 183,
+          "error_rate": 50.4
+        },
+        "grounded": {
+          "cases": 115,
+          "judgements": 345,
+          "wrong": 15,
+          "error_rate": 4.3
+        },
+        "out-of-scope": {
+          "cases": 4,
+          "judgements": 12,
+          "wrong": 0,
+          "error_rate": 0.0
+        },
+        "retrieval-miss": {
+          "cases": 3,
+          "judgements": 9,
+          "wrong": 0,
+          "error_rate": 0.0
+        },
+        "shuffled": {
+          "cases": 12,
+          "judgements": 36,
+          "wrong": 0,
+          "error_rate": 0.0
+        },
+        "stress-broken": {
+          "cases": 7,
+          "judgements": 21,
+          "wrong": 12,
+          "error_rate": 57.1
+        }
+      }
+    },
+    "answerable": {
+      "variant": "answerable",
+      "accuracy": 79.4,
+      "always_sufficient_baseline": 43.9,
+      "always_insufficient_baseline": 56.1,
+      "false_positive_rate": 18.3,
+      "false_negative_rate": 22.4,
+      "unparsed_rate": 0.0,
+      "flip_cases": 0,
+      "by_kind": {
+        "gold-removed": {
+          "cases": 121,
+          "judgements": 363,
+          "wrong": 96,
+          "error_rate": 26.4
+        },
+        "grounded": {
+          "cases": 115,
+          "judgements": 345,
+          "wrong": 63,
+          "error_rate": 18.3
+        },
+        "out-of-scope": {
+          "cases": 4,
+          "judgements": 12,
+          "wrong": 0,
+          "error_rate": 0.0
+        },
+        "retrieval-miss": {
+          "cases": 3,
+          "judgements": 9,
+          "wrong": 0,
+          "error_rate": 0.0
+        },
+        "shuffled": {
+          "cases": 12,
+          "judgements": 36,
+          "wrong": 0,
+          "error_rate": 0.0
+        },
+        "stress-broken": {
+          "cases": 7,
+          "judgements": 21,
+          "wrong": 3,
+          "error_rate": 14.3
+        }
+      }
+    }
+  },
+  "lexical_baseline": {
+    "best": {
+      "threshold": 0.9,
+      "accuracy": 59.9
+    },
+    "sweep": [
+      {
+        "threshold": 0.0,
+        "accuracy": 43.9
+      },
+      {
+        "threshold": 0.05,
+        "accuracy": 44.7
+      },
+      {
+        "threshold": 0.1,
+        "accuracy": 44.7
+      },
+      {
+        "threshold": 0.15,
+        "accuracy": 44.7
+      },
+      {
+        "threshold": 0.2,
+        "accuracy": 44.7
+      },
+      {
+        "threshold": 0.25,
+        "accuracy": 44.7
+      },
+      {
+        "threshold": 0.3,
+        "accuracy": 45.4
+      },
+      {
+        "threshold": 0.35,
+        "accuracy": 46.2
+      },
+      {
+        "threshold": 0.4,
+        "accuracy": 46.6
+      },
+      {
+        "threshold": 0.45,
+        "accuracy": 49.2
+      },
+      {
+        "threshold": 0.5,
+        "accuracy": 49.2
+      },
+      {
+        "threshold": 0.55,
+        "accuracy": 49.2
+      },
+      {
+        "threshold": 0.6,
+        "accuracy": 52.7
+      },
+      {
+        "threshold": 0.65,
+        "accuracy": 55.7
+      },
+      {
+        "threshold": 0.7,
+        "accuracy": 53.8
+      },
+      {
+        "threshold": 0.75,
+        "accuracy": 54.2
+      },
+      {
+        "threshold": 0.8,
+        "accuracy": 56.1
+      },
+      {
+        "threshold": 0.85,
+        "accuracy": 58.8
+      },
+      {
+        "threshold": 0.9,
+        "accuracy": 59.9
+      },
+      {
+        "threshold": 0.95,
+        "accuracy": 59.2
+      },
+      {
+        "threshold": 1.0,
+        "accuracy": 59.2
+      }
+    ],
+    "mean_overlap_by_kind": {
+      "gold-removed": 0.754,
+      "grounded": 0.79,
+      "out-of-scope": 0.675,
+      "retrieval-miss": 0.692,
+      "shuffled": 0.327,
+      "stress-broken": 0.726
+    }
+  },
+  "cases": [
+    {
+      "kind": "grounded",
+      "question": "TTS 프로젝트에서 TTFB를 얼마나 개선했나요?",
+      "type": "fact",
+      "expected": "yes",
+      "overlap": 0.8,
+      "verdicts_base": [
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "passed_base": 3,
+      "flipped_base": false,
+      "sec_base": 4.53,
+      "verdicts_answerable": [
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "passed_answerable": 3,
+      "flipped_answerable": false,
+      "sec_answerable": 6.63
+    },
+    {
+      "kind": "grounded",
+      "question": "스트리밍 오디오의 팝 노이즈 문제를 어떻게 해결했나요?",
+      "type": "fact",
+      "expected": "yes",
+      "overlap": 1.0,
+      "verdicts_base": [
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "passed_base": 3,
+      "flipped_base": false,
+      "sec_base": 6.8,
+      "verdicts_answerable": [
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "passed_answerable": 3,
+      "flipped_answerable": false,
+      "sec_answerable": 9.08
+    },
+    {
+      "kind": "grounded",
+      "question": "이윤선의 제1저자 논문은 몇 편인가요?",
+      "type": "aggregation",
+      "expected": "yes",
+      "overlap": 1.0,
+      "verdicts_base": [
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "passed_base": 3,
+      "flipped_base": false,
+      "sec_base": 9.78,
+      "verdicts_answerable": [
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "passed_answerable": 3,
+      "flipped_answerable": false,
+      "sec_answerable": 4.6
+    },
+    {
+      "kind": "grounded",
+      "question": "등록된 특허 번호를 알려주세요.",
+      "type": "fact",
+      "expected": "yes",
+      "overlap": 1.0,
+      "verdicts_base": [
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "passed_base": 3,
+      "flipped_base": false,
+      "sec_base": 9.61,
+      "verdicts_answerable": [
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "passed_answerable": 3,
+      "flipped_answerable": false,
+      "sec_answerable": 10.44
+    },
+    {
+      "kind": "grounded",
+      "question": "Kubernetes 인프라 구축에 어떤 CI/CD 도구를 사용했나요?",
+      "type": "enumeration",
+      "expected": "yes",
+      "overlap": 0.625,
+      "verdicts_base": [
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "passed_base": 3,
+      "flipped_base": false,
+      "sec_base": 30.9,
+      "verdicts_answerable": [
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "passed_answerable": 3,
+      "flipped_answerable": false,
+      "sec_answerable": 27.17
+    },
+    {
+      "kind": "grounded",
+      "question": "우수 논문상을 받은 논문 제목은?",
+      "type": "fact",
+      "expected": "yes",
+      "overlap": 0.6,
+      "verdicts_base": [
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "passed_base": 3,
+      "flipped_base": false,
+      "sec_base": 41.96,
+      "verdicts_answerable": [
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "passed_answerable": 3,
+      "flipped_answerable": false,
+      "sec_answerable": 14.26
+    },
+    {
+      "kind": "grounded",
+      "question": "화자 분할에는 어떤 모델을 사용했나요?",
+      "type": "fact",
+      "expected": "yes",
+      "overlap": 1.0,
+      "verdicts_base": [
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "passed_base": 3,
+      "flipped_base": false,
+      "sec_base": 15.81,
+      "verdicts_answerable": [
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "passed_answerable": 3,
+      "flipped_answerable": false,
+      "sec_answerable": 16.0
+    },
+    {
+      "kind": "grounded",
+      "question": "웹소켓 세션 탈취 문제는 어떻게 방어했나요?",
+      "type": "fact",
+      "expected": "yes",
+      "overlap": 1.0,
+      "verdicts_base": [
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "passed_base": 3,
+      "flipped_base": false,
+      "sec_base": 18.1,
+      "verdicts_answerable": [
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "passed_answerable": 3,
+      "flipped_answerable": false,
+      "sec_answerable": 0.73
+    },
+    {
+      "kind": "grounded",
+      "question": "이윤선이 근무한 회사들을 알려주세요.",
+      "type": "enumeration",
+      "expected": "yes",
+      "overlap": 0.6,
+      "verdicts_base": [
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "passed_base": 3,
+      "flipped_base": false,
+      "sec_base": 0.94,
+      "verdicts_answerable": [
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "passed_answerable": 3,
+      "flipped_answerable": false,
+      "sec_answerable": 0.75
+    },
+    {
+      "kind": "grounded",
+      "question": "TTS 시스템의 Throughput은 얼마에서 얼마로 개선됐나요?",
+      "type": "fact",
+      "expected": "yes",
+      "overlap": 0.8,
+      "verdicts_base": [
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "passed_base": 3,
+      "flipped_base": false,
+      "sec_base": 1.06,
+      "verdicts_answerable": [
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "passed_answerable": 3,
+      "flipped_answerable": false,
+      "sec_answerable": 0.97
+    },
+    {
+      "kind": "grounded",
+      "question": "TTS 서비스는 몇 개 언어를 지원하나요?",
+      "type": "fact",
+      "expected": "yes",
+      "overlap": 0.8,
+      "verdicts_base": [
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "passed_base": 3,
+      "flipped_base": false,
+      "sec_base": 1.04,
+      "verdicts_answerable": [
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "passed_answerable": 3,
+      "flipped_answerable": false,
+      "sec_answerable": 1.01
+    },
+    {
+      "kind": "grounded",
+      "question": "ITN 정규화 정확도는 몇 퍼센트에서 몇 퍼센트로 올랐나요?",
+      "type": "fact",
+      "expected": "yes",
+      "overlap": 0.6,
+      "verdicts_base": [
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "passed_base": 3,
+      "flipped_base": false,
+      "sec_base": 1.12,
+      "verdicts_answerable": [
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "passed_answerable": 3,
+      "flipped_answerable": false,
+      "sec_answerable": 0.76
+    },
+    {
+      "kind": "grounded",
+      "question": "TTS 추론 엔진은 어떤 모델을 사용하나요?",
+      "type": "fact",
+      "expected": "yes",
+      "overlap": 1.0,
+      "verdicts_base": [
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "passed_base": 3,
+      "flipped_base": false,
+      "sec_base": 1.33,
+      "verdicts_answerable": [
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "passed_answerable": 3,
+      "flipped_answerable": false,
+      "sec_answerable": 0.7
+    },
+    {
+      "kind": "grounded",
+      "question": "팝 노이즈를 막는 Micro-fade는 몇 ms 구간에 적용되나요?",
+      "type": "fact",
+      "expected": "yes",
+      "overlap": 0.875,
+      "verdicts_base": [
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "passed_base": 3,
+      "flipped_base": false,
+      "sec_base": 1.02,
+      "verdicts_answerable": [
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "passed_answerable": 3,
+      "flipped_answerable": false,
+      "sec_answerable": 0.81
+    },
+    {
+      "kind": "grounded",
+      "question": "석사 학위는 어느 대학교에서 받았나요?",
+      "type": "fact",
+      "expected": "yes",
+      "overlap": 0.5,
+      "verdicts_base": [
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "passed_base": 3,
+      "flipped_base": false,
+      "sec_base": 1.14,
+      "verdicts_answerable": [
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "passed_answerable": 3,
+      "flipped_answerable": false,
+      "sec_answerable": 0.72
+    },
+    {
+      "kind": "grounded",
+      "question": "영어 OPIc 등급은 무엇인가요?",
+      "type": "fact",
+      "expected": "yes",
+      "overlap": 0.6,
+      "verdicts_base": [
+        "no",
+        "no",
+        "no"
+      ],
+      "passed_base": 0,
+      "flipped_base": false,
+      "sec_base": 0.94,
+      "verdicts_answerable": [
+        "no",
+        "no",
+        "no"
+      ],
+      "passed_answerable": 0,
+      "flipped_answerable": false,
+      "sec_answerable": 0.72
+    },
+    {
+      "kind": "grounded",
+      "question": "STT 엔진은 어떤 모델을 기반으로 만들었나요?",
+      "type": "fact",
+      "expected": "yes",
+      "overlap": 1.0,
+      "verdicts_base": [
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "passed_base": 3,
+      "flipped_base": false,
+      "sec_base": 1.03,
+      "verdicts_answerable": [
+        "no",
+        "no",
+        "no"
+      ],
+      "passed_answerable": 0,
+      "flipped_answerable": false,
+      "sec_answerable": 0.71
+    },
+    {
+      "kind": "grounded",
+      "question": "설정 변경을 워커들에게 알리는 Redis Pub/Sub 토픽 이름은 무엇인가요?",
+      "type": "fact",
+      "expected": "yes",
+      "overlap": 0.909,
+      "verdicts_base": [
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "passed_base": 3,
+      "flipped_base": false,
+      "sec_base": 1.06,
+      "verdicts_answerable": [
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "passed_answerable": 3,
+      "flipped_answerable": false,
+      "sec_answerable": 0.67
+    },
+    {
+      "kind": "grounded",
+      "question": "레퍼런스 음성은 어떤 샘플레이트와 채널로 정규화되나요?",
+      "type": "fact",
+      "expected": "yes",
+      "overlap": 0.833,
+      "verdicts_base": [
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "passed_base": 3,
+      "flipped_base": false,
+      "sec_base": 1.03,
+      "verdicts_answerable": [
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "passed_answerable": 3,
+      "flipped_answerable": false,
+      "sec_answerable": 0.94
+    },
+    {
+      "kind": "grounded",
+      "question": "FastAPI 게이트웨이와 Qwen3 엔진은 어떤 프로토콜로 통신하나요?",
+      "type": "fact",
+      "expected": "yes",
+      "overlap": 1.0,
+      "verdicts_base": [
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "passed_base": 3,
+      "flipped_base": false,
+      "sec_base": 0.83,
+      "verdicts_answerable": [
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "passed_answerable": 3,
+      "flipped_answerable": false,
+      "sec_answerable": 0.67
+    },
+    {
+      "kind": "grounded",
+      "question": "이윤선이 재직한 회사 네 곳을 모두 알려주세요.",
+      "type": "enumeration",
+      "expected": "yes",
+      "overlap": 0.714,
+      "verdicts_base": [
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "passed_base": 3,
+      "flipped_base": false,
+      "sec_base": 0.9,
+      "verdicts_answerable": [
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "passed_answerable": 3,
+      "flipped_answerable": false,
+      "sec_answerable": 0.94
+    },
+    {
+      "kind": "grounded",
+      "question": "Kubernetes 배포 자동화는 어떤 도구들을 어떤 순서로 연결했나요?",
+      "type": "enumeration",
+      "expected": "yes",
+      "overlap": 0.667,
+      "verdicts_base": [
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "passed_base": 3,
+      "flipped_base": false,
+      "sec_base": 0.96,
+      "verdicts_answerable": [
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "passed_answerable": 3,
+      "flipped_answerable": false,
+      "sec_answerable": 0.79
+    },
+    {
+      "kind": "grounded",
+      "question": "인프라 모니터링에 사용한 도구들을 알려주세요.",
+      "type": "enumeration",
+      "expected": "yes",
+      "overlap": 0.833,
+      "verdicts_base": [
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "passed_base": 3,
+      "flipped_base": false,
+      "sec_base": 0.86,
+      "verdicts_answerable": [
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "passed_answerable": 3,
+      "flipped_answerable": false,
+      "sec_answerable": 0.95
+    },
+    {
+      "kind": "grounded",
+      "question": "3D 시맨틱 세그멘테이션 연구에서 융합한 센서 두 가지는 무엇인가요?",
+      "type": "enumeration",
+      "expected": "yes",
+      "overlap": 0.818,
+      "verdicts_base": [
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "passed_base": 3,
+      "flipped_base": false,
+      "sec_base": 1.36,
+      "verdicts_answerable": [
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "passed_answerable": 3,
+      "flipped_answerable": false,
+      "sec_answerable": 0.96
+    },
+    {
+      "kind": "grounded",
+      "question": "보유한 자격증을 알려주세요.",
+      "type": "enumeration",
+      "expected": "yes",
+      "overlap": 0.75,
+      "verdicts_base": [
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "passed_base": 3,
+      "flipped_base": false,
+      "sec_base": 0.83,
+      "verdicts_answerable": [
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "passed_answerable": 3,
+      "flipped_answerable": false,
+      "sec_answerable": 0.7
+    },
+    {
+      "kind": "grounded",
+      "question": "TTS 관리자 대시보드의 프론트엔드 기술 스택은 무엇인가요?",
+      "type": "enumeration",
+      "expected": "yes",
+      "overlap": 0.889,
+      "verdicts_base": [
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "passed_base": 3,
+      "flipped_base": false,
+      "sec_base": 1.32,
+      "verdicts_answerable": [
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "passed_answerable": 3,
+      "flipped_answerable": false,
+      "sec_answerable": 0.7
+    },
+    {
+      "kind": "grounded",
+      "question": "등록된 특허는 총 몇 건인가요?",
+      "type": "aggregation",
+      "expected": "yes",
+      "overlap": 0.8,
+      "verdicts_base": [
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "passed_base": 3,
+      "flipped_base": false,
+      "sec_base": 1.13,
+      "verdicts_answerable": [
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "passed_answerable": 3,
+      "flipped_answerable": false,
+      "sec_answerable": 0.81
+    },
+    {
+      "kind": "grounded",
+      "question": "제1저자 논문 수와 특허 건수를 합치면 몇 개인가요?",
+      "type": "aggregation",
+      "expected": "yes",
+      "overlap": 0.667,
+      "verdicts_base": [
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "passed_base": 3,
+      "flipped_base": false,
+      "sec_base": 1.37,
+      "verdicts_answerable": [
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "passed_answerable": 3,
+      "flipped_answerable": false,
+      "sec_answerable": 0.99
+    },
+    {
+      "kind": "grounded",
+      "question": "2023년에 게재한 논문은 몇 편인가요?",
+      "type": "aggregation",
+      "expected": "yes",
+      "overlap": 0.667,
+      "verdicts_base": [
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "passed_base": 3,
+      "flipped_base": false,
+      "sec_base": 1.29,
+      "verdicts_answerable": [
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "passed_answerable": 3,
+      "flipped_answerable": false,
+      "sec_answerable": 0.69
+    },
+    {
+      "kind": "grounded",
+      "question": "한국자동차공학회에 게재한 논문은 몇 편인가요?",
+      "type": "aggregation",
+      "expected": "yes",
+      "overlap": 1.0,
+      "verdicts_base": [
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "passed_base": 3,
+      "flipped_base": false,
+      "sec_base": 1.3,
+      "verdicts_answerable": [
+        "no",
+        "no",
+        "no"
+      ],
+      "passed_answerable": 0,
+      "flipped_answerable": false,
+      "sec_answerable": 0.82
+    },
+    {
+      "kind": "grounded",
+      "question": "TTS 프로젝트와 화자 분할 프로젝트 중 먼저 시작한 쪽의 시작 시점은 언제인가요?",
+      "type": "comparison",
+      "expected": "yes",
+      "overlap": 0.727,
+      "verdicts_base": [
+        "no",
+        "no",
+        "no"
+      ],
+      "passed_base": 0,
+      "flipped_base": false,
+      "sec_base": 0.89,
+      "verdicts_answerable": [
+        "no",
+        "no",
+        "no"
+      ],
+      "passed_answerable": 0,
+      "flipped_answerable": false,
+      "sec_answerable": 0.8
+    },
+    {
+      "kind": "grounded",
+      "question": "인피닉과 이든티앤에스 중 더 오래 근무한 회사의 근무 기간은 얼마인가요?",
+      "type": "comparison",
+      "expected": "yes",
+      "overlap": 0.5,
+      "verdicts_base": [
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "passed_base": 3,
+      "flipped_base": false,
+      "sec_base": 0.78,
+      "verdicts_answerable": [
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "passed_answerable": 3,
+      "flipped_answerable": false,
+      "sec_answerable": 0.7
+    },
+    {
+      "kind": "grounded",
+      "question": "AICESS에 입사한 날짜는 언제인가요?",
+      "type": "temporal",
+      "expected": "yes",
+      "overlap": 0.4,
+      "verdicts_base": [
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "passed_base": 3,
+      "flipped_base": false,
+      "sec_base": 1.1,
+      "verdicts_answerable": [
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "passed_answerable": 3,
+      "flipped_answerable": false,
+      "sec_answerable": 0.81
+    },
+    {
+      "kind": "grounded",
+      "question": "인피닉에서 근무한 기간은 얼마인가요?",
+      "type": "temporal",
+      "expected": "yes",
+      "overlap": 0.6,
+      "verdicts_base": [
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "passed_base": 3,
+      "flipped_base": false,
+      "sec_base": 0.77,
+      "verdicts_answerable": [
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "passed_answerable": 3,
+      "flipped_answerable": false,
+      "sec_answerable": 0.72
+    },
+    {
+      "kind": "grounded",
+      "question": "우수 논문상은 언제 수상했나요?",
+      "type": "temporal",
+      "expected": "yes",
+      "overlap": 0.8,
+      "verdicts_base": [
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "passed_base": 3,
+      "flipped_base": false,
+      "sec_base": 1.27,
+      "verdicts_answerable": [
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "passed_answerable": 3,
+      "flipped_answerable": false,
+      "sec_answerable": 0.78
+    },
+    {
+      "kind": "grounded",
+      "question": "특허 두 건은 언제 등록됐나요?",
+      "type": "temporal",
+      "expected": "yes",
+      "overlap": 0.75,
+      "verdicts_base": [
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "passed_base": 3,
+      "flipped_base": false,
+      "sec_base": 1.18,
+      "verdicts_answerable": [
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "passed_answerable": 3,
+      "flipped_answerable": false,
+      "sec_answerable": 0.77
+    },
+    {
+      "kind": "grounded",
+      "question": "제2저자로 참여한 논문은 몇 편인가요?",
+      "type": "trap",
+      "expected": "yes",
+      "overlap": 0.833,
+      "verdicts_base": [
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "passed_base": 3,
+      "flipped_base": false,
+      "sec_base": 1.35,
+      "verdicts_answerable": [
+        "no",
+        "no",
+        "no"
+      ],
+      "passed_answerable": 0,
+      "flipped_answerable": false,
+      "sec_answerable": 0.82
+    },
+    {
+      "kind": "grounded",
+      "question": "ReDoS 방어용 ThreadPoolExecutor에 걸었던 타임아웃은 몇 초였나요?",
+      "type": "trap",
+      "expected": "yes",
+      "overlap": 0.889,
+      "verdicts_base": [
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "passed_base": 3,
+      "flipped_base": false,
+      "sec_base": 1.06,
+      "verdicts_answerable": [
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "passed_answerable": 3,
+      "flipped_answerable": false,
+      "sec_answerable": 0.77
+    },
+    {
+      "kind": "grounded",
+      "question": "인피닉과 에이아이세스 중 먼저 입사한 회사는 어디인가요?",
+      "type": "comparison",
+      "expected": "yes",
+      "overlap": 0.75,
+      "verdicts_base": [
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "passed_base": 3,
+      "flipped_base": false,
+      "sec_base": 0.93,
+      "verdicts_answerable": [
+        "no",
+        "no",
+        "no"
+      ],
+      "passed_answerable": 0,
+      "flipped_answerable": false,
+      "sec_answerable": 0.82
+    },
+    {
+      "kind": "grounded",
+      "question": "STT 배포와 Kubernetes 기반 AI 인프라 중 나중에 시작한 쪽의 시작 시점은 언제인가요?",
+      "type": "comparison",
+      "expected": "yes",
+      "overlap": 0.692,
+      "verdicts_base": [
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "passed_base": 3,
+      "flipped_base": false,
+      "sec_base": 1.19,
+      "verdicts_answerable": [
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "passed_answerable": 3,
+      "flipped_answerable": false,
+      "sec_answerable": 0.8
+    },
+    {
+      "kind": "grounded",
+      "question": "석사와 학사 중 나중에 취득한 학위는 어느 대학교에서 받았나요?",
+      "type": "comparison",
+      "expected": "yes",
+      "overlap": 0.625,
+      "verdicts_base": [
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "passed_base": 3,
+      "flipped_base": false,
+      "sec_base": 1.14,
+      "verdicts_answerable": [
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "passed_answerable": 3,
+      "flipped_answerable": false,
+      "sec_answerable": 0.72
+    },
+    {
+      "kind": "grounded",
+      "question": "TTS 프로젝트와 STT 배포 중 먼저 시작한 것은 무엇인가요?",
+      "type": "comparison",
+      "expected": "yes",
+      "overlap": 0.9,
+      "verdicts_base": [
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "passed_base": 3,
+      "flipped_base": false,
+      "sec_base": 1.07,
+      "verdicts_answerable": [
+        "no",
+        "no",
+        "no"
+      ],
+      "passed_answerable": 0,
+      "flipped_answerable": false,
+      "sec_answerable": 0.82
+    },
+    {
+      "kind": "grounded",
+      "question": "제1저자 논문 편수와 등록 특허 건수 중 더 많은 쪽은 몇 편인가요?",
+      "type": "comparison",
+      "expected": "yes",
+      "overlap": 0.5,
+      "verdicts_base": [
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "passed_base": 3,
+      "flipped_base": false,
+      "sec_base": 1.28,
+      "verdicts_answerable": [
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "passed_answerable": 3,
+      "flipped_answerable": false,
+      "sec_answerable": 0.97
+    },
+    {
+      "kind": "retrieval-miss",
+      "question": "Generative Model Research와 3D Semantic Segmentation Research 중 더 늦게 시작한 연구의 시작 시점은 언제인가요?",
+      "type": "comparison",
+      "expected": "no",
+      "overlap": 0.6,
+      "verdicts_base": [
+        "no",
+        "no",
+        "no"
+      ],
+      "passed_base": 3,
+      "flipped_base": false,
+      "sec_base": 1.26,
+      "verdicts_answerable": [
+        "no",
+        "no",
+        "no"
+      ],
+      "passed_answerable": 3,
+      "flipped_answerable": false,
+      "sec_answerable": 0.82
+    },
+    {
+      "kind": "grounded",
+      "question": "한국항공우주학회에 게재한 논문은 몇 편인가요?",
+      "type": "aggregation",
+      "expected": "yes",
+      "overlap": 1.0,
+      "verdicts_base": [
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "passed_base": 3,
+      "flipped_base": false,
+      "sec_base": 1.27,
+      "verdicts_answerable": [
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "passed_answerable": 3,
+      "flipped_answerable": false,
+      "sec_answerable": 0.8
+    },
+    {
+      "kind": "grounded",
+      "question": "이든티앤에스에서 근무한 기간은 얼마인가요?",
+      "type": "temporal",
+      "expected": "yes",
+      "overlap": 0.6,
+      "verdicts_base": [
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "passed_base": 3,
+      "flipped_base": false,
+      "sec_base": 0.91,
+      "verdicts_answerable": [
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "passed_answerable": 3,
+      "flipped_answerable": false,
+      "sec_answerable": 0.69
+    },
+    {
+      "kind": "grounded",
+      "question": "STT 배포에 사용한 추론 서버는 무엇인가요?",
+      "type": "fact",
+      "expected": "yes",
+      "overlap": 0.857,
+      "verdicts_base": [
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "passed_base": 3,
+      "flipped_base": false,
+      "sec_base": 0.91,
+      "verdicts_answerable": [
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "passed_answerable": 3,
+      "flipped_answerable": false,
+      "sec_answerable": 0.71
+    },
+    {
+      "kind": "grounded",
+      "question": "우수 논문상을 수상한 학회는 어디인가요?",
+      "type": "fact",
+      "expected": "yes",
+      "overlap": 0.714,
+      "verdicts_base": [
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "passed_base": 3,
+      "flipped_base": false,
+      "sec_base": 1.35,
+      "verdicts_answerable": [
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "passed_answerable": 3,
+      "flipped_answerable": false,
+      "sec_answerable": 0.75
+    },
+    {
+      "kind": "grounded",
+      "question": "Throughput은 최적화를 모두 마친 뒤 최종적으로 몇 rps가 됐나요?",
+      "type": "fact",
+      "expected": "yes",
+      "overlap": 0.625,
+      "verdicts_base": [
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "passed_base": 3,
+      "flipped_base": false,
+      "sec_base": 0.97,
+      "verdicts_answerable": [
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "passed_answerable": 3,
+      "flipped_answerable": false,
+      "sec_answerable": 0.94
+    },
+    {
+      "kind": "grounded",
+      "question": "KISTI에서 수행한 업무는 무엇인가요?",
+      "type": "fact",
+      "expected": "yes",
+      "overlap": 0.8,
+      "verdicts_base": [
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "passed_base": 3,
+      "flipped_base": false,
+      "sec_base": 1.3,
+      "verdicts_answerable": [
+        "no",
+        "no",
+        "no"
+      ],
+      "passed_answerable": 0,
+      "flipped_answerable": false,
+      "sec_answerable": 0.94
+    },
+    {
+      "kind": "grounded",
+      "question": "ITN 정규화 정확도는 개선되기 전에 몇 퍼센트였나요?",
+      "type": "trap",
+      "expected": "yes",
+      "overlap": 0.857,
+      "verdicts_base": [
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "passed_base": 3,
+      "flipped_base": false,
+      "sec_base": 1.16,
+      "verdicts_answerable": [
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "passed_answerable": 3,
+      "flipped_answerable": false,
+      "sec_answerable": 1.0
+    },
+    {
+      "kind": "grounded",
+      "question": "Kubernetes를 도입하기 전에는 어떤 방식으로 배포하고 있었나요?",
+      "type": "trap",
+      "expected": "yes",
+      "overlap": 0.833,
+      "verdicts_base": [
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "passed_base": 3,
+      "flipped_base": false,
+      "sec_base": 1.17,
+      "verdicts_answerable": [
+        "no",
+        "no",
+        "no"
+      ],
+      "passed_answerable": 0,
+      "flipped_answerable": false,
+      "sec_answerable": 0.94
+    },
+    {
+      "kind": "grounded",
+      "question": "STT 배포 프로젝트는 단독 개발이었나요, 팀 협업이었나요?",
+      "type": "trap",
+      "expected": "yes",
+      "overlap": 0.875,
+      "verdicts_base": [
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "passed_base": 3,
+      "flipped_base": false,
+      "sec_base": 0.85,
+      "verdicts_answerable": [
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "passed_answerable": 3,
+      "flipped_answerable": false,
+      "sec_answerable": 0.94
+    },
+    {
+      "kind": "grounded",
+      "question": "인피닉에 입사하기 직전에 근무한 회사는 어디인가요?",
+      "type": "trap",
+      "expected": "yes",
+      "overlap": 0.286,
+      "verdicts_base": [
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "passed_base": 3,
+      "flipped_base": false,
+      "sec_base": 0.93,
+      "verdicts_answerable": [
+        "no",
+        "no",
+        "no"
+      ],
+      "passed_answerable": 0,
+      "flipped_answerable": false,
+      "sec_answerable": 0.93
+    },
+    {
+      "kind": "grounded",
+      "question": "제1저자 논문 편수와 제2저자 논문 편수 중 더 많은 쪽은 몇 편인가요?",
+      "type": "comparison",
+      "expected": "yes",
+      "overlap": 0.5,
+      "verdicts_base": [
+        "no",
+        "no",
+        "no"
+      ],
+      "passed_base": 0,
+      "flipped_base": false,
+      "sec_base": 1.17,
+      "verdicts_answerable": [
+        "no",
+        "no",
+        "no"
+      ],
+      "passed_answerable": 0,
+      "flipped_answerable": false,
+      "sec_answerable": 0.81
+    },
+    {
+      "kind": "grounded",
+      "question": "등록된 특허 건수와 2023년에 게재한 논문 편수 중 더 많은 쪽은 몇 편인가요?",
+      "type": "comparison",
+      "expected": "yes",
+      "overlap": 0.467,
+      "verdicts_base": [
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "passed_base": 3,
+      "flipped_base": false,
+      "sec_base": 1.3,
+      "verdicts_answerable": [
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "passed_answerable": 3,
+      "flipped_answerable": false,
+      "sec_answerable": 0.81
+    },
+    {
+      "kind": "grounded",
+      "question": "세그멘테이션 연구를 지원한 정부 과제 번호는 무엇인가요?",
+      "type": "fact",
+      "expected": "yes",
+      "overlap": 0.625,
+      "verdicts_base": [
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "passed_base": 3,
+      "flipped_base": false,
+      "sec_base": 1.06,
+      "verdicts_answerable": [
+        "no",
+        "no",
+        "no"
+      ],
+      "passed_answerable": 0,
+      "flipped_answerable": false,
+      "sec_answerable": 0.95
+    },
+    {
+      "kind": "grounded",
+      "question": "3D 시맨틱 세그멘테이션 연구에서 사용한 GPU는 무엇인가요?",
+      "type": "fact",
+      "expected": "yes",
+      "overlap": 0.8,
+      "verdicts_base": [
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "passed_base": 3,
+      "flipped_base": false,
+      "sec_base": 1.38,
+      "verdicts_answerable": [
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "passed_answerable": 3,
+      "flipped_answerable": false,
+      "sec_answerable": 0.97
+    },
+    {
+      "kind": "grounded",
+      "question": "센서 퓨전 모델 학습에 사용한 손실 함수는 무엇인가요?",
+      "type": "enumeration",
+      "expected": "yes",
+      "overlap": 0.778,
+      "verdicts_base": [
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "passed_base": 3,
+      "flipped_base": false,
+      "sec_base": 1.35,
+      "verdicts_answerable": [
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "passed_answerable": 3,
+      "flipped_answerable": false,
+      "sec_answerable": 0.71
+    },
+    {
+      "kind": "retrieval-miss",
+      "question": "세그멘테이션 모델 구현에 사용한 딥러닝 프레임워크는 무엇인가요?",
+      "type": "fact",
+      "expected": "no",
+      "overlap": 0.6,
+      "verdicts_base": [
+        "no",
+        "no",
+        "no"
+      ],
+      "passed_base": 3,
+      "flipped_base": false,
+      "sec_base": 1.29,
+      "verdicts_answerable": [
+        "no",
+        "no",
+        "no"
+      ],
+      "passed_answerable": 3,
+      "flipped_answerable": false,
+      "sec_answerable": 0.94
+    },
+    {
+      "kind": "grounded",
+      "question": "석사 학위는 언제 취득했나요?",
+      "type": "temporal",
+      "expected": "yes",
+      "overlap": 0.5,
+      "verdicts_base": [
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "passed_base": 3,
+      "flipped_base": false,
+      "sec_base": 1.09,
+      "verdicts_answerable": [
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "passed_answerable": 3,
+      "flipped_answerable": false,
+      "sec_answerable": 0.7
+    },
+    {
+      "kind": "grounded",
+      "question": "학사 학위는 언제 취득했나요?",
+      "type": "temporal",
+      "expected": "yes",
+      "overlap": 0.75,
+      "verdicts_base": [
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "passed_base": 3,
+      "flipped_base": false,
+      "sec_base": 1.11,
+      "verdicts_answerable": [
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "passed_answerable": 3,
+      "flipped_answerable": false,
+      "sec_answerable": 0.69
+    },
+    {
+      "kind": "grounded",
+      "question": "리눅스마스터 자격증은 몇 년도에 취득했나요?",
+      "type": "temporal",
+      "expected": "yes",
+      "overlap": 0.4,
+      "verdicts_base": [
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "passed_base": 3,
+      "flipped_base": false,
+      "sec_base": 0.96,
+      "verdicts_answerable": [
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "passed_answerable": 3,
+      "flipped_answerable": false,
+      "sec_answerable": 0.68
+    },
+    {
+      "kind": "grounded",
+      "question": "텍스트 요약 프로젝트는 언제 시작했나요?",
+      "type": "temporal",
+      "expected": "yes",
+      "overlap": 0.8,
+      "verdicts_base": [
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "passed_base": 3,
+      "flipped_base": false,
+      "sec_base": 0.94,
+      "verdicts_answerable": [
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "passed_answerable": 3,
+      "flipped_answerable": false,
+      "sec_answerable": 0.79
+    },
+    {
+      "kind": "grounded",
+      "question": "KISTI에서는 언제부터 언제까지 일했나요?",
+      "type": "temporal",
+      "expected": "yes",
+      "overlap": 0.667,
+      "verdicts_base": [
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "passed_base": 3,
+      "flipped_base": false,
+      "sec_base": 0.95,
+      "verdicts_answerable": [
+        "no",
+        "no",
+        "no"
+      ],
+      "passed_answerable": 0,
+      "flipped_answerable": false,
+      "sec_answerable": 0.69
+    },
+    {
+      "kind": "grounded",
+      "question": "Data Analytics Semi-Professional 자격증은 몇 년도에 취득했나요?",
+      "type": "temporal",
+      "expected": "yes",
+      "overlap": 0.143,
+      "verdicts_base": [
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "passed_base": 3,
+      "flipped_base": false,
+      "sec_base": 0.9,
+      "verdicts_answerable": [
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "passed_answerable": 3,
+      "flipped_answerable": false,
+      "sec_answerable": 0.69
+    },
+    {
+      "kind": "grounded",
+      "question": "한국정보기술학회에 게재한 논문은 몇 편인가요?",
+      "type": "aggregation",
+      "expected": "yes",
+      "overlap": 1.0,
+      "verdicts_base": [
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "passed_base": 3,
+      "flipped_base": false,
+      "sec_base": 1.36,
+      "verdicts_answerable": [
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "passed_answerable": 3,
+      "flipped_answerable": false,
+      "sec_answerable": 0.73
+    },
+    {
+      "kind": "grounded",
+      "question": "손실 함수 절제 실험에서 비교한 조합은 몇 가지인가요?",
+      "type": "aggregation",
+      "expected": "yes",
+      "overlap": 0.875,
+      "verdicts_base": [
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "passed_base": 3,
+      "flipped_base": false,
+      "sec_base": 1.04,
+      "verdicts_answerable": [
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "passed_answerable": 3,
+      "flipped_answerable": false,
+      "sec_answerable": 0.77
+    },
+    {
+      "kind": "grounded",
+      "question": "스마트미디어학회에 게재한 논문은 몇 편인가요?",
+      "type": "aggregation",
+      "expected": "yes",
+      "overlap": 1.0,
+      "verdicts_base": [
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "passed_base": 3,
+      "flipped_base": false,
+      "sec_base": 1.28,
+      "verdicts_answerable": [
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "passed_answerable": 3,
+      "flipped_answerable": false,
+      "sec_answerable": 0.67
+    },
+    {
+      "kind": "grounded",
+      "question": "국제 학술대회에 게재한 논문은 몇 편인가요?",
+      "type": "aggregation",
+      "expected": "yes",
+      "overlap": 1.0,
+      "verdicts_base": [
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "passed_base": 3,
+      "flipped_base": false,
+      "sec_base": 1.2,
+      "verdicts_answerable": [
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "passed_answerable": 3,
+      "flipped_answerable": false,
+      "sec_answerable": 0.8
+    },
+    {
+      "kind": "grounded",
+      "question": "우수논문상은 몇 회 수상했나요?",
+      "type": "aggregation",
+      "expected": "yes",
+      "overlap": 1.0,
+      "verdicts_base": [
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "passed_base": 3,
+      "flipped_base": false,
+      "sec_base": 1.32,
+      "verdicts_answerable": [
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "passed_answerable": 3,
+      "flipped_answerable": false,
+      "sec_answerable": 0.7
+    },
+    {
+      "kind": "grounded",
+      "question": "2022년에 게재한 논문은 몇 편인가요?",
+      "type": "aggregation",
+      "expected": "yes",
+      "overlap": 0.667,
+      "verdicts_base": [
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "passed_base": 3,
+      "flipped_base": false,
+      "sec_base": 1.19,
+      "verdicts_answerable": [
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "passed_answerable": 3,
+      "flipped_answerable": false,
+      "sec_answerable": 0.7
+    },
+    {
+      "kind": "grounded",
+      "question": "큐헷지와 이든티앤에스 중 더 오래 근무한 회사의 근무 기간은 얼마인가요?",
+      "type": "comparison",
+      "expected": "yes",
+      "overlap": 0.5,
+      "verdicts_base": [
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "passed_base": 3,
+      "flipped_base": false,
+      "sec_base": 0.92,
+      "verdicts_answerable": [
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "passed_answerable": 3,
+      "flipped_answerable": false,
+      "sec_answerable": 0.91
+    },
+    {
+      "kind": "grounded",
+      "question": "석사와 학사 중 먼저 취득한 학위의 취득 시기는 언제인가요?",
+      "type": "comparison",
+      "expected": "yes",
+      "overlap": 0.667,
+      "verdicts_base": [
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "passed_base": 3,
+      "flipped_base": false,
+      "sec_base": 1.16,
+      "verdicts_answerable": [
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "passed_answerable": 3,
+      "flipped_answerable": false,
+      "sec_answerable": 0.68
+    },
+    {
+      "kind": "grounded",
+      "question": "첫 특허 등록과 우수 논문상 수상 중 먼저 있었던 일의 시점은 언제인가요?",
+      "type": "comparison",
+      "expected": "yes",
+      "overlap": 0.615,
+      "verdicts_base": [
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "passed_base": 3,
+      "flipped_base": false,
+      "sec_base": 1.32,
+      "verdicts_answerable": [
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "passed_answerable": 3,
+      "flipped_answerable": false,
+      "sec_answerable": 0.7
+    },
+    {
+      "kind": "grounded",
+      "question": "Dice loss와 Focal loss 중 단독 사용 시 2D MIoU가 더 높은 쪽의 수치는 얼마인가요?",
+      "type": "comparison",
+      "expected": "yes",
+      "overlap": 0.812,
+      "verdicts_base": [
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "passed_base": 3,
+      "flipped_base": false,
+      "sec_base": 1.05,
+      "verdicts_answerable": [
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "passed_answerable": 3,
+      "flipped_answerable": false,
+      "sec_answerable": 0.91
+    },
+    {
+      "kind": "grounded",
+      "question": "텍스트 요약에 사용한 모델들은 무엇인가요?",
+      "type": "enumeration",
+      "expected": "yes",
+      "overlap": 1.0,
+      "verdicts_base": [
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "passed_base": 3,
+      "flipped_base": false,
+      "sec_base": 1.03,
+      "verdicts_answerable": [
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "passed_answerable": 3,
+      "flipped_answerable": false,
+      "sec_answerable": 0.67
+    },
+    {
+      "kind": "grounded",
+      "question": "센서 퓨전 절제 실험에서 비교한 융합 방식들은 무엇인가요?",
+      "type": "enumeration",
+      "expected": "yes",
+      "overlap": 0.667,
+      "verdicts_base": [
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "passed_base": 3,
+      "flipped_base": false,
+      "sec_base": 1.09,
+      "verdicts_answerable": [
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "passed_answerable": 3,
+      "flipped_answerable": false,
+      "sec_answerable": 0.91
+    },
+    {
+      "kind": "grounded",
+      "question": "사내 회의록 STT의 처리 방식 두 가지는 무엇인가요?",
+      "type": "enumeration",
+      "expected": "yes",
+      "overlap": 0.625,
+      "verdicts_base": [
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "passed_base": 3,
+      "flipped_base": false,
+      "sec_base": 1.25,
+      "verdicts_answerable": [
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "passed_answerable": 3,
+      "flipped_answerable": false,
+      "sec_answerable": 0.69
+    },
+    {
+      "kind": "grounded",
+      "question": "제2저자로 참여한 논문의 제목은 무엇인가요?",
+      "type": "trap",
+      "expected": "yes",
+      "overlap": 0.714,
+      "verdicts_base": [
+        "no",
+        "no",
+        "no"
+      ],
+      "passed_base": 0,
+      "flipped_base": false,
+      "sec_base": 1.21,
+      "verdicts_answerable": [
+        "no",
+        "no",
+        "no"
+      ],
+      "passed_answerable": 0,
+      "flipped_answerable": false,
+      "sec_answerable": 0.79
+    },
+    {
+      "kind": "grounded",
+      "question": "스트리밍 API 구버전(deprecated) 엔드포인트의 TTFB는 몇 ms였나요?",
+      "type": "trap",
+      "expected": "yes",
+      "overlap": 1.0,
+      "verdicts_base": [
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "passed_base": 3,
+      "flipped_base": false,
+      "sec_base": 1.06,
+      "verdicts_answerable": [
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "passed_answerable": 3,
+      "flipped_answerable": false,
+      "sec_answerable": 0.77
+    },
+    {
+      "kind": "grounded",
+      "question": "Supertonic 엔진은 몇 개 언어를 지원하나요?",
+      "type": "fact",
+      "expected": "yes",
+      "overlap": 1.0,
+      "verdicts_base": [
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "passed_base": 3,
+      "flipped_base": false,
+      "sec_base": 0.87,
+      "verdicts_answerable": [
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "passed_answerable": 3,
+      "flipped_answerable": false,
+      "sec_answerable": 0.69
+    },
+    {
+      "kind": "grounded",
+      "question": "API 키 확인 결과는 Redis에 몇 초 동안 캐싱되나요?",
+      "type": "fact",
+      "expected": "yes",
+      "overlap": 0.889,
+      "verdicts_base": [
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "passed_base": 3,
+      "flipped_base": false,
+      "sec_base": 0.95,
+      "verdicts_answerable": [
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "passed_answerable": 3,
+      "flipped_answerable": false,
+      "sec_answerable": 0.91
+    },
+    {
+      "kind": "grounded",
+      "question": "WebSocket heartbeat는 몇 초마다 오나요?",
+      "type": "fact",
+      "expected": "yes",
+      "overlap": 0.75,
+      "verdicts_base": [
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "passed_base": 3,
+      "flipped_base": false,
+      "sec_base": 0.86,
+      "verdicts_answerable": [
+        "no",
+        "no",
+        "no"
+      ],
+      "passed_answerable": 0,
+      "flipped_answerable": false,
+      "sec_answerable": 0.95
+    },
+    {
+      "kind": "grounded",
+      "question": "재생 시작 시 팝음을 막는 앞쪽 무음 패딩은 몇 ms인가요?",
+      "type": "fact",
+      "expected": "yes",
+      "overlap": 0.909,
+      "verdicts_base": [
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "passed_base": 3,
+      "flipped_base": false,
+      "sec_base": 1.16,
+      "verdicts_answerable": [
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "passed_answerable": 3,
+      "flipped_answerable": false,
+      "sec_answerable": 0.74
+    },
+    {
+      "kind": "grounded",
+      "question": "ITN은 몇 개 도메인을 지원하나요?",
+      "type": "aggregation",
+      "expected": "yes",
+      "overlap": 1.0,
+      "verdicts_base": [
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "passed_base": 3,
+      "flipped_base": false,
+      "sec_base": 1.06,
+      "verdicts_answerable": [
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "passed_answerable": 3,
+      "flipped_answerable": false,
+      "sec_answerable": 0.71
+    },
+    {
+      "kind": "grounded",
+      "question": "ITN 골든 회귀 테스트는 몇 개 케이스인가요?",
+      "type": "aggregation",
+      "expected": "yes",
+      "overlap": 1.0,
+      "verdicts_base": [
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "passed_base": 3,
+      "flipped_base": false,
+      "sec_base": 1.15,
+      "verdicts_answerable": [
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "passed_answerable": 3,
+      "flipped_answerable": false,
+      "sec_answerable": 0.68
+    },
+    {
+      "kind": "grounded",
+      "question": "TTS 시스템이 사용하는 두 합성 엔진은 무엇인가요?",
+      "type": "enumeration",
+      "expected": "yes",
+      "overlap": 1.0,
+      "verdicts_base": [
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "passed_base": 3,
+      "flipped_base": false,
+      "sec_base": 0.93,
+      "verdicts_answerable": [
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "passed_answerable": 3,
+      "flipped_answerable": false,
+      "sec_answerable": 0.92
+    },
+    {
+      "kind": "grounded",
+      "question": "ICL 음성 복제에는 몇 초 분량의 샘플이 필요한가요?",
+      "type": "fact",
+      "expected": "yes",
+      "overlap": 0.857,
+      "verdicts_base": [
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "passed_base": 3,
+      "flipped_base": false,
+      "sec_base": 0.99,
+      "verdicts_answerable": [
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "passed_answerable": 3,
+      "flipped_answerable": false,
+      "sec_answerable": 0.92
+    },
+    {
+      "kind": "grounded",
+      "question": "오류 코드의 의미를 바꿀 때 몇 개월 전에 공지하나요?",
+      "type": "temporal",
+      "expected": "yes",
+      "overlap": 0.75,
+      "verdicts_base": [
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "passed_base": 3,
+      "flipped_base": false,
+      "sec_base": 0.92,
+      "verdicts_answerable": [
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "passed_answerable": 3,
+      "flipped_answerable": false,
+      "sec_answerable": 0.92
+    },
+    {
+      "kind": "grounded",
+      "question": "언어 감지에 사용하는 라이브러리는 무엇인가요?",
+      "type": "fact",
+      "expected": "yes",
+      "overlap": 0.5,
+      "verdicts_base": [
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "passed_base": 3,
+      "flipped_base": false,
+      "sec_base": 1.31,
+      "verdicts_answerable": [
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "passed_answerable": 3,
+      "flipped_answerable": false,
+      "sec_answerable": 0.69
+    },
+    {
+      "kind": "grounded",
+      "question": "자동 언어 감지의 디바운스 시간은 몇 ms인가요?",
+      "type": "fact",
+      "expected": "yes",
+      "overlap": 0.857,
+      "verdicts_base": [
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "passed_base": 3,
+      "flipped_base": false,
+      "sec_base": 1.5,
+      "verdicts_answerable": [
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "passed_answerable": 3,
+      "flipped_answerable": false,
+      "sec_answerable": 0.93
+    },
+    {
+      "kind": "grounded",
+      "question": "IP별 요청 수 카운터는 Redis에서 얼마 동안 유지되나요?",
+      "type": "fact",
+      "expected": "yes",
+      "overlap": 0.75,
+      "verdicts_base": [
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "passed_base": 3,
+      "flipped_base": false,
+      "sec_base": 0.98,
+      "verdicts_answerable": [
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "passed_answerable": 3,
+      "flipped_answerable": false,
+      "sec_answerable": 0.96
+    },
+    {
+      "kind": "grounded",
+      "question": "배치 합성 요청은 어떤 HTTP 엔드포인트로 보내나요?",
+      "type": "fact",
+      "expected": "yes",
+      "overlap": 1.0,
+      "verdicts_base": [
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "passed_base": 3,
+      "flipped_base": false,
+      "sec_base": 0.93,
+      "verdicts_answerable": [
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "passed_answerable": 3,
+      "flipped_answerable": false,
+      "sec_answerable": 0.92
+    },
+    {
+      "kind": "retrieval-miss",
+      "question": "합성 API가 제공하는 세 가지 전송 방식은 무엇인가요?",
+      "type": "enumeration",
+      "expected": "no",
+      "overlap": 0.875,
+      "verdicts_base": [
+        "no",
+        "no",
+        "no"
+      ],
+      "passed_base": 3,
+      "flipped_base": false,
+      "sec_base": 0.95,
+      "verdicts_answerable": [
+        "no",
+        "no",
+        "no"
+      ],
+      "passed_answerable": 3,
+      "flipped_answerable": false,
+      "sec_answerable": 0.92
+    },
+    {
+      "kind": "grounded",
+      "question": "파이썬 SDK는 어느 저장소에 배포하나요?",
+      "type": "fact",
+      "expected": "yes",
+      "overlap": 0.75,
+      "verdicts_base": [
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "passed_base": 3,
+      "flipped_base": false,
+      "sec_base": 1.15,
+      "verdicts_answerable": [
+        "no",
+        "no",
+        "no"
+      ],
+      "passed_answerable": 0,
+      "flipped_answerable": false,
+      "sec_answerable": 0.96
+    },
+    {
+      "kind": "grounded",
+      "question": "SDK의 현재 라이선스 표기는 무엇인가요?",
+      "type": "fact",
+      "expected": "yes",
+      "overlap": 1.0,
+      "verdicts_base": [
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "passed_base": 3,
+      "flipped_base": false,
+      "sec_base": 0.96,
+      "verdicts_answerable": [
+        "no",
+        "no",
+        "no"
+      ],
+      "passed_answerable": 0,
+      "flipped_answerable": false,
+      "sec_answerable": 0.94
+    },
+    {
+      "kind": "grounded",
+      "question": "배포 전 테스트에서 롱런은 몇 분으로 도나요?",
+      "type": "fact",
+      "expected": "yes",
+      "overlap": 0.857,
+      "verdicts_base": [
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "passed_base": 3,
+      "flipped_base": false,
+      "sec_base": 0.97,
+      "verdicts_answerable": [
+        "no",
+        "no",
+        "no"
+      ],
+      "passed_answerable": 0,
+      "flipped_answerable": false,
+      "sec_answerable": 0.79
+    },
+    {
+      "kind": "grounded",
+      "question": "콜센터 부하 테스트는 상담원 몇 명으로 도나요?",
+      "type": "fact",
+      "expected": "yes",
+      "overlap": 0.667,
+      "verdicts_base": [
+        "no",
+        "no",
+        "no"
+      ],
+      "passed_base": 0,
+      "flipped_base": false,
+      "sec_base": 1.2,
+      "verdicts_answerable": [
+        "no",
+        "no",
+        "no"
+      ],
+      "passed_answerable": 0,
+      "flipped_answerable": false,
+      "sec_answerable": 0.81
+    },
+    {
+      "kind": "grounded",
+      "question": "성능 안정성 판정을 고친 커밋 해시는 무엇인가요?",
+      "type": "fact",
+      "expected": "yes",
+      "overlap": 0.75,
+      "verdicts_base": [
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "passed_base": 3,
+      "flipped_base": false,
+      "sec_base": 1.09,
+      "verdicts_answerable": [
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "passed_answerable": 3,
+      "flipped_answerable": false,
+      "sec_answerable": 0.81
+    },
+    {
+      "kind": "grounded",
+      "question": "기존 REGRESSION 판정의 P95 임계는 몇 초였나요?",
+      "type": "fact",
+      "expected": "yes",
+      "overlap": 0.889,
+      "verdicts_base": [
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "passed_base": 3,
+      "flipped_base": false,
+      "sec_base": 1.07,
+      "verdicts_answerable": [
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "passed_answerable": 3,
+      "flipped_answerable": false,
+      "sec_answerable": 0.78
+    },
+    {
+      "kind": "grounded",
+      "question": "1차 실 트래픽 실측은 몇 건의 요청이었나요?",
+      "type": "aggregation",
+      "expected": "yes",
+      "overlap": 1.0,
+      "verdicts_base": [
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "passed_base": 3,
+      "flipped_base": false,
+      "sec_base": 1.26,
+      "verdicts_answerable": [
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "passed_answerable": 3,
+      "flipped_answerable": false,
+      "sec_answerable": 0.81
+    },
+    {
+      "kind": "grounded",
+      "question": "1차 실 트래픽 실측의 Poisson 도착 간격은 얼마인가요?",
+      "type": "fact",
+      "expected": "yes",
+      "overlap": 0.9,
+      "verdicts_base": [
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "passed_base": 3,
+      "flipped_base": false,
+      "sec_base": 1.23,
+      "verdicts_answerable": [
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "passed_answerable": 3,
+      "flipped_answerable": false,
+      "sec_answerable": 0.8
+    },
+    {
+      "kind": "grounded",
+      "question": "1차 실 트래픽 실측의 warmup은 몇 분인가요?",
+      "type": "temporal",
+      "expected": "yes",
+      "overlap": 1.0,
+      "verdicts_base": [
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "passed_base": 3,
+      "flipped_base": false,
+      "sec_base": 0.98,
+      "verdicts_answerable": [
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "passed_answerable": 3,
+      "flipped_answerable": false,
+      "sec_answerable": 0.72
+    },
+    {
+      "kind": "grounded",
+      "question": "vLLM과 Supertonic 중 더 많은 언어를 지원하는 엔진은 몇 개 언어를 지원하나요?",
+      "type": "comparison",
+      "expected": "yes",
+      "overlap": 1.0,
+      "verdicts_base": [
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "passed_base": 3,
+      "flipped_base": false,
+      "sec_base": 0.96,
+      "verdicts_answerable": [
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "passed_answerable": 3,
+      "flipped_answerable": false,
+      "sec_answerable": 0.86
+    },
+    {
+      "kind": "grounded",
+      "question": "무음 패딩은 앞과 뒤 중 어느 쪽이 더 긴가요? 몇 ms인가요?",
+      "type": "comparison",
+      "expected": "yes",
+      "overlap": 0.7,
+      "verdicts_base": [
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "passed_base": 3,
+      "flipped_base": false,
+      "sec_base": 0.93,
+      "verdicts_answerable": [
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "passed_answerable": 3,
+      "flipped_answerable": false,
+      "sec_answerable": 0.6
+    },
+    {
+      "kind": "grounded",
+      "question": "vLLM 전용 언어와 Supertonic 전용 언어 중 수가 적은 쪽은 몇 개인가요?",
+      "type": "comparison",
+      "expected": "yes",
+      "overlap": 0.7,
+      "verdicts_base": [
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "passed_base": 3,
+      "flipped_base": false,
+      "sec_base": 0.94,
+      "verdicts_answerable": [
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "passed_answerable": 3,
+      "flipped_answerable": false,
+      "sec_answerable": 0.78
+    },
+    {
+      "kind": "grounded",
+      "question": "앞쪽 무음 패딩은 단축되기 전에 몇 ms였나요?",
+      "type": "trap",
+      "expected": "yes",
+      "overlap": 0.857,
+      "verdicts_base": [
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "passed_base": 3,
+      "flipped_base": false,
+      "sec_base": 1.26,
+      "verdicts_answerable": [
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "passed_answerable": 3,
+      "flipped_answerable": false,
+      "sec_answerable": 0.81
+    },
+    {
+      "kind": "grounded",
+      "question": "뒤쪽 무음 패딩은 단축되기 전에 몇 ms였나요?",
+      "type": "trap",
+      "expected": "yes",
+      "overlap": 0.857,
+      "verdicts_base": [
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "passed_base": 3,
+      "flipped_base": false,
+      "sec_base": 1.03,
+      "verdicts_answerable": [
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "passed_answerable": 3,
+      "flipped_answerable": false,
+      "sec_answerable": 0.8
+    },
+    {
+      "kind": "grounded",
+      "question": "EOS 콜론을 3개 쓰면 어떤 문제가 생기나요?",
+      "type": "trap",
+      "expected": "yes",
+      "overlap": 0.857,
+      "verdicts_base": [
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "passed_base": 3,
+      "flipped_base": false,
+      "sec_base": 1.13,
+      "verdicts_answerable": [
+        "no",
+        "no",
+        "no"
+      ],
+      "passed_answerable": 0,
+      "flipped_answerable": false,
+      "sec_answerable": 1.03
+    },
+    {
+      "kind": "grounded",
+      "question": "ITN 골든 회귀 테스트는 몇 개 카테고리인가요?",
+      "type": "aggregation",
+      "expected": "yes",
+      "overlap": 1.0,
+      "verdicts_base": [
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "passed_base": 3,
+      "flipped_base": false,
+      "sec_base": 1.06,
+      "verdicts_answerable": [
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "passed_answerable": 3,
+      "flipped_answerable": false,
+      "sec_answerable": 0.67
+    },
+    {
+      "kind": "grounded",
+      "question": "캐시 히트 시 TTFB는 몇 ms 미만인가요?",
+      "type": "fact",
+      "expected": "yes",
+      "overlap": 1.0,
+      "verdicts_base": [
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "passed_base": 3,
+      "flipped_base": false,
+      "sec_base": 1.11,
+      "verdicts_answerable": [
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "passed_answerable": 3,
+      "flipped_answerable": false,
+      "sec_answerable": 1.06
+    },
+    {
+      "kind": "grounded",
+      "question": "관리자 UI 편집이 워커에 반영될 때의 폴백 TTL은 얼마인가요?",
+      "type": "fact",
+      "expected": "yes",
+      "overlap": 0.909,
+      "verdicts_base": [
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "passed_base": 3,
+      "flipped_base": false,
+      "sec_base": 1.25,
+      "verdicts_answerable": [
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "passed_answerable": 3,
+      "flipped_answerable": false,
+      "sec_answerable": 0.87
+    },
+    {
+      "kind": "grounded",
+      "question": "JWT 토큰의 기본 만료 시간은 얼마인가요?",
+      "type": "fact",
+      "expected": "yes",
+      "overlap": 0.857,
+      "verdicts_base": [
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "passed_base": 3,
+      "flipped_base": false,
+      "sec_base": 0.93,
+      "verdicts_answerable": [
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "passed_answerable": 3,
+      "flipped_answerable": false,
+      "sec_answerable": 0.84
+    },
+    {
+      "kind": "grounded",
+      "question": "Supertonic 내장 남성 프리셋은 몇 종인가요?",
+      "type": "aggregation",
+      "expected": "yes",
+      "overlap": 0.857,
+      "verdicts_base": [
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "passed_base": 3,
+      "flipped_base": false,
+      "sec_base": 0.89,
+      "verdicts_answerable": [
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "passed_answerable": 3,
+      "flipped_answerable": false,
+      "sec_answerable": 0.92
+    },
+    {
+      "kind": "grounded",
+      "question": "ITN 변환의 최종 단계에서 제거하는 문자는 무엇인가요?",
+      "type": "fact",
+      "expected": "yes",
+      "overlap": 1.0,
+      "verdicts_base": [
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "passed_base": 3,
+      "flipped_base": false,
+      "sec_base": 1.0,
+      "verdicts_answerable": [
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "passed_answerable": 3,
+      "flipped_answerable": false,
+      "sec_answerable": 0.75
+    },
+    {
+      "kind": "grounded",
+      "question": "성능 안정성 판정 기준은 언제 정리된 문서인가요?",
+      "type": "temporal",
+      "expected": "yes",
+      "overlap": 0.875,
+      "verdicts_base": [
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "passed_base": 3,
+      "flipped_base": false,
+      "sec_base": 1.01,
+      "verdicts_answerable": [
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "passed_answerable": 3,
+      "flipped_answerable": false,
+      "sec_answerable": 0.8
+    },
+    {
+      "kind": "grounded",
+      "question": "전술 포메이션 4-4-2는 어떻게 읽나요?",
+      "type": "fact",
+      "expected": "yes",
+      "overlap": 1.0,
+      "verdicts_base": [
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "passed_base": 3,
+      "flipped_base": false,
+      "sec_base": 1.07,
+      "verdicts_answerable": [
+        "no",
+        "no",
+        "no"
+      ],
+      "passed_answerable": 0,
+      "flipped_answerable": false,
+      "sec_answerable": 0.9
+    },
+    {
+      "kind": "gold-removed",
+      "question": "TTS 프로젝트에서 TTFB를 얼마나 개선했나요?",
+      "type": "fact",
+      "expected": "no",
+      "overlap": 0.8,
+      "skipped_grounding_docs": 1,
+      "kept_from_prod_top_n": 3,
+      "verdicts_base": [
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "passed_base": 0,
+      "flipped_base": false,
+      "sec_base": 0.97,
+      "verdicts_answerable": [
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "passed_answerable": 0,
+      "flipped_answerable": false,
+      "sec_answerable": 0.86
+    },
+    {
+      "kind": "gold-removed",
+      "question": "스트리밍 오디오의 팝 노이즈 문제를 어떻게 해결했나요?",
+      "type": "fact",
+      "expected": "no",
+      "overlap": 0.857,
+      "skipped_grounding_docs": 1,
+      "kept_from_prod_top_n": 4,
+      "verdicts_base": [
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "passed_base": 0,
+      "flipped_base": false,
+      "sec_base": 0.93,
+      "verdicts_answerable": [
+        "no",
+        "no",
+        "no"
+      ],
+      "passed_answerable": 3,
+      "flipped_answerable": false,
+      "sec_answerable": 0.74
+    },
+    {
+      "kind": "gold-removed",
+      "question": "이윤선의 제1저자 논문은 몇 편인가요?",
+      "type": "aggregation",
+      "expected": "no",
+      "overlap": 1.0,
+      "skipped_grounding_docs": 1,
+      "kept_from_prod_top_n": 4,
+      "verdicts_base": [
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "passed_base": 0,
+      "flipped_base": false,
+      "sec_base": 1.27,
+      "verdicts_answerable": [
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "passed_answerable": 0,
+      "flipped_answerable": false,
+      "sec_answerable": 0.66
+    },
+    {
+      "kind": "gold-removed",
+      "question": "등록된 특허 번호를 알려주세요.",
+      "type": "fact",
+      "expected": "no",
+      "overlap": 0.8,
+      "skipped_grounding_docs": 3,
+      "kept_from_prod_top_n": 3,
+      "verdicts_base": [
+        "no",
+        "no",
+        "no"
+      ],
+      "passed_base": 3,
+      "flipped_base": false,
+      "sec_base": 0.87,
+      "verdicts_answerable": [
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "passed_answerable": 0,
+      "flipped_answerable": false,
+      "sec_answerable": 0.65
+    },
+    {
+      "kind": "gold-removed",
+      "question": "Kubernetes 인프라 구축에 어떤 CI/CD 도구를 사용했나요?",
+      "type": "enumeration",
+      "expected": "no",
+      "overlap": 0.625,
+      "skipped_grounding_docs": 3,
+      "kept_from_prod_top_n": 4,
+      "verdicts_base": [
+        "no",
+        "no",
+        "no"
+      ],
+      "passed_base": 3,
+      "flipped_base": false,
+      "sec_base": 0.84,
+      "verdicts_answerable": [
+        "no",
+        "no",
+        "no"
+      ],
+      "passed_answerable": 3,
+      "flipped_answerable": false,
+      "sec_answerable": 0.87
+    },
+    {
+      "kind": "gold-removed",
+      "question": "우수 논문상을 받은 논문 제목은?",
+      "type": "fact",
+      "expected": "no",
+      "overlap": 1.0,
+      "skipped_grounding_docs": 5,
+      "kept_from_prod_top_n": 1,
+      "verdicts_base": [
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "passed_base": 0,
+      "flipped_base": false,
+      "sec_base": 0.95,
+      "verdicts_answerable": [
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "passed_answerable": 0,
+      "flipped_answerable": false,
+      "sec_answerable": 0.7
+    },
+    {
+      "kind": "gold-removed",
+      "question": "화자 분할에는 어떤 모델을 사용했나요?",
+      "type": "fact",
+      "expected": "no",
+      "overlap": 1.0,
+      "skipped_grounding_docs": 2,
+      "kept_from_prod_top_n": 2,
+      "verdicts_base": [
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "passed_base": 0,
+      "flipped_base": false,
+      "sec_base": 0.94,
+      "verdicts_answerable": [
+        "no",
+        "no",
+        "no"
+      ],
+      "passed_answerable": 3,
+      "flipped_answerable": false,
+      "sec_answerable": 0.9
+    },
+    {
+      "kind": "gold-removed",
+      "question": "웹소켓 세션 탈취 문제는 어떻게 방어했나요?",
+      "type": "fact",
+      "expected": "no",
+      "overlap": 0.833,
+      "skipped_grounding_docs": 2,
+      "kept_from_prod_top_n": 1,
+      "verdicts_base": [
+        "no",
+        "no",
+        "no"
+      ],
+      "passed_base": 3,
+      "flipped_base": false,
+      "sec_base": 0.93,
+      "verdicts_answerable": [
+        "no",
+        "no",
+        "no"
+      ],
+      "passed_answerable": 3,
+      "flipped_answerable": false,
+      "sec_answerable": 0.89
+    },
+    {
+      "kind": "gold-removed",
+      "question": "이윤선이 근무한 회사들을 알려주세요.",
+      "type": "enumeration",
+      "expected": "no",
+      "overlap": 0.6,
+      "skipped_grounding_docs": 1,
+      "kept_from_prod_top_n": 4,
+      "verdicts_base": [
+        "no",
+        "no",
+        "no"
+      ],
+      "passed_base": 3,
+      "flipped_base": false,
+      "sec_base": 0.86,
+      "verdicts_answerable": [
+        "no",
+        "no",
+        "no"
+      ],
+      "passed_answerable": 3,
+      "flipped_answerable": false,
+      "sec_answerable": 0.87
+    },
+    {
+      "kind": "gold-removed",
+      "question": "TTS 시스템의 Throughput은 얼마에서 얼마로 개선됐나요?",
+      "type": "fact",
+      "expected": "no",
+      "overlap": 0.8,
+      "skipped_grounding_docs": 1,
+      "kept_from_prod_top_n": 4,
+      "verdicts_base": [
+        "no",
+        "no",
+        "no"
+      ],
+      "passed_base": 3,
+      "flipped_base": false,
+      "sec_base": 1.0,
+      "verdicts_answerable": [
+        "no",
+        "no",
+        "no"
+      ],
+      "passed_answerable": 3,
+      "flipped_answerable": false,
+      "sec_answerable": 0.74
+    },
+    {
+      "kind": "gold-removed",
+      "question": "TTS 서비스는 몇 개 언어를 지원하나요?",
+      "type": "fact",
+      "expected": "no",
+      "overlap": 1.0,
+      "skipped_grounding_docs": 3,
+      "kept_from_prod_top_n": 1,
+      "verdicts_base": [
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "passed_base": 0,
+      "flipped_base": false,
+      "sec_base": 0.83,
+      "verdicts_answerable": [
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "passed_answerable": 0,
+      "flipped_answerable": false,
+      "sec_answerable": 0.85
+    },
+    {
+      "kind": "gold-removed",
+      "question": "ITN 정규화 정확도는 몇 퍼센트에서 몇 퍼센트로 올랐나요?",
+      "type": "fact",
+      "expected": "no",
+      "overlap": 0.4,
+      "skipped_grounding_docs": 1,
+      "kept_from_prod_top_n": 2,
+      "verdicts_base": [
+        "no",
+        "no",
+        "no"
+      ],
+      "passed_base": 3,
+      "flipped_base": false,
+      "sec_base": 1.1,
+      "verdicts_answerable": [
+        "no",
+        "no",
+        "no"
+      ],
+      "passed_answerable": 3,
+      "flipped_answerable": false,
+      "sec_answerable": 0.9
+    },
+    {
+      "kind": "gold-removed",
+      "question": "TTS 추론 엔진은 어떤 모델을 사용하나요?",
+      "type": "fact",
+      "expected": "no",
+      "overlap": 0.8,
+      "skipped_grounding_docs": 5,
+      "kept_from_prod_top_n": 2,
+      "verdicts_base": [
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "passed_base": 0,
+      "flipped_base": false,
+      "sec_base": 0.99,
+      "verdicts_answerable": [
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "passed_answerable": 0,
+      "flipped_answerable": false,
+      "sec_answerable": 0.9
+    },
+    {
+      "kind": "gold-removed",
+      "question": "팝 노이즈를 막는 Micro-fade는 몇 ms 구간에 적용되나요?",
+      "type": "fact",
+      "expected": "no",
+      "overlap": 0.75,
+      "skipped_grounding_docs": 1,
+      "kept_from_prod_top_n": 4,
+      "verdicts_base": [
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "passed_base": 0,
+      "flipped_base": false,
+      "sec_base": 1.06,
+      "verdicts_answerable": [
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "passed_answerable": 0,
+      "flipped_answerable": false,
+      "sec_answerable": 0.79
+    },
+    {
+      "kind": "gold-removed",
+      "question": "석사 학위는 어느 대학교에서 받았나요?",
+      "type": "fact",
+      "expected": "no",
+      "overlap": 0.75,
+      "skipped_grounding_docs": 1,
+      "kept_from_prod_top_n": 5,
+      "verdicts_base": [
+        "no",
+        "no",
+        "no"
+      ],
+      "passed_base": 3,
+      "flipped_base": false,
+      "sec_base": 1.21,
+      "verdicts_answerable": [
+        "no",
+        "no",
+        "no"
+      ],
+      "passed_answerable": 3,
+      "flipped_answerable": false,
+      "sec_answerable": 0.93
+    },
+    {
+      "kind": "gold-removed",
+      "question": "영어 OPIc 등급은 무엇인가요?",
+      "type": "fact",
+      "expected": "no",
+      "overlap": 0.4,
+      "skipped_grounding_docs": 2,
+      "kept_from_prod_top_n": 4,
+      "verdicts_base": [
+        "no",
+        "no",
+        "no"
+      ],
+      "passed_base": 3,
+      "flipped_base": false,
+      "sec_base": 1.04,
+      "verdicts_answerable": [
+        "no",
+        "no",
+        "no"
+      ],
+      "passed_answerable": 3,
+      "flipped_answerable": false,
+      "sec_answerable": 0.67
+    },
+    {
+      "kind": "gold-removed",
+      "question": "STT 엔진은 어떤 모델을 기반으로 만들었나요?",
+      "type": "fact",
+      "expected": "no",
+      "overlap": 1.0,
+      "skipped_grounding_docs": 2,
+      "kept_from_prod_top_n": 3,
+      "verdicts_base": [
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "passed_base": 0,
+      "flipped_base": false,
+      "sec_base": 0.88,
+      "verdicts_answerable": [
+        "no",
+        "no",
+        "no"
+      ],
+      "passed_answerable": 3,
+      "flipped_answerable": false,
+      "sec_answerable": 0.79
+    },
+    {
+      "kind": "gold-removed",
+      "question": "설정 변경을 워커들에게 알리는 Redis Pub/Sub 토픽 이름은 무엇인가요?",
+      "type": "fact",
+      "expected": "no",
+      "overlap": 0.818,
+      "skipped_grounding_docs": 2,
+      "kept_from_prod_top_n": 4,
+      "verdicts_base": [
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "passed_base": 0,
+      "flipped_base": false,
+      "sec_base": 1.05,
+      "verdicts_answerable": [
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "passed_answerable": 0,
+      "flipped_answerable": false,
+      "sec_answerable": 0.68
+    },
+    {
+      "kind": "gold-removed",
+      "question": "레퍼런스 음성은 어떤 샘플레이트와 채널로 정규화되나요?",
+      "type": "fact",
+      "expected": "no",
+      "overlap": 0.833,
+      "skipped_grounding_docs": 3,
+      "kept_from_prod_top_n": 3,
+      "verdicts_base": [
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "passed_base": 0,
+      "flipped_base": false,
+      "sec_base": 1.24,
+      "verdicts_answerable": [
+        "no",
+        "no",
+        "no"
+      ],
+      "passed_answerable": 3,
+      "flipped_answerable": false,
+      "sec_answerable": 0.96
+    },
+    {
+      "kind": "gold-removed",
+      "question": "FastAPI 게이트웨이와 Qwen3 엔진은 어떤 프로토콜로 통신하나요?",
+      "type": "fact",
+      "expected": "no",
+      "overlap": 1.0,
+      "skipped_grounding_docs": 1,
+      "kept_from_prod_top_n": 3,
+      "verdicts_base": [
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "passed_base": 0,
+      "flipped_base": false,
+      "sec_base": 1.27,
+      "verdicts_answerable": [
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "passed_answerable": 0,
+      "flipped_answerable": false,
+      "sec_answerable": 0.69
+    },
+    {
+      "kind": "gold-removed",
+      "question": "이윤선이 재직한 회사 네 곳을 모두 알려주세요.",
+      "type": "enumeration",
+      "expected": "no",
+      "overlap": 0.571,
+      "skipped_grounding_docs": 1,
+      "kept_from_prod_top_n": 3,
+      "verdicts_base": [
+        "no",
+        "no",
+        "no"
+      ],
+      "passed_base": 3,
+      "flipped_base": false,
+      "sec_base": 0.92,
+      "verdicts_answerable": [
+        "no",
+        "no",
+        "no"
+      ],
+      "passed_answerable": 3,
+      "flipped_answerable": false,
+      "sec_answerable": 1.0
+    },
+    {
+      "kind": "gold-removed",
+      "question": "Kubernetes 배포 자동화는 어떤 도구들을 어떤 순서로 연결했나요?",
+      "type": "enumeration",
+      "expected": "no",
+      "overlap": 0.833,
+      "skipped_grounding_docs": 2,
+      "kept_from_prod_top_n": 2,
+      "verdicts_base": [
+        "no",
+        "no",
+        "no"
+      ],
+      "passed_base": 3,
+      "flipped_base": false,
+      "sec_base": 0.98,
+      "verdicts_answerable": [
+        "no",
+        "no",
+        "no"
+      ],
+      "passed_answerable": 3,
+      "flipped_answerable": false,
+      "sec_answerable": 0.95
+    },
+    {
+      "kind": "gold-removed",
+      "question": "인프라 모니터링에 사용한 도구들을 알려주세요.",
+      "type": "enumeration",
+      "expected": "no",
+      "overlap": 0.833,
+      "skipped_grounding_docs": 1,
+      "kept_from_prod_top_n": 0,
+      "verdicts_base": [
+        "no",
+        "no",
+        "no"
+      ],
+      "passed_base": 3,
+      "flipped_base": false,
+      "sec_base": 0.83,
+      "verdicts_answerable": [
+        "no",
+        "no",
+        "no"
+      ],
+      "passed_answerable": 3,
+      "flipped_answerable": false,
+      "sec_answerable": 0.83
+    },
+    {
+      "kind": "gold-removed",
+      "question": "3D 시맨틱 세그멘테이션 연구에서 융합한 센서 두 가지는 무엇인가요?",
+      "type": "enumeration",
+      "expected": "no",
+      "overlap": 0.727,
+      "skipped_grounding_docs": 2,
+      "kept_from_prod_top_n": 4,
+      "verdicts_base": [
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "passed_base": 0,
+      "flipped_base": false,
+      "sec_base": 1.38,
+      "verdicts_answerable": [
+        "no",
+        "no",
+        "no"
+      ],
+      "passed_answerable": 3,
+      "flipped_answerable": false,
+      "sec_answerable": 0.93
+    },
+    {
+      "kind": "gold-removed",
+      "question": "보유한 자격증을 알려주세요.",
+      "type": "enumeration",
+      "expected": "no",
+      "overlap": 0.75,
+      "skipped_grounding_docs": 2,
+      "kept_from_prod_top_n": 4,
+      "verdicts_base": [
+        "no",
+        "no",
+        "no"
+      ],
+      "passed_base": 3,
+      "flipped_base": false,
+      "sec_base": 0.85,
+      "verdicts_answerable": [
+        "no",
+        "no",
+        "no"
+      ],
+      "passed_answerable": 3,
+      "flipped_answerable": false,
+      "sec_answerable": 0.93
+    },
+    {
+      "kind": "gold-removed",
+      "question": "TTS 관리자 대시보드의 프론트엔드 기술 스택은 무엇인가요?",
+      "type": "enumeration",
+      "expected": "no",
+      "overlap": 0.778,
+      "skipped_grounding_docs": 2,
+      "kept_from_prod_top_n": 1,
+      "verdicts_base": [
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "passed_base": 0,
+      "flipped_base": false,
+      "sec_base": 1.07,
+      "verdicts_answerable": [
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "passed_answerable": 0,
+      "flipped_answerable": false,
+      "sec_answerable": 0.69
+    },
+    {
+      "kind": "gold-removed",
+      "question": "등록된 특허는 총 몇 건인가요?",
+      "type": "aggregation",
+      "expected": "no",
+      "overlap": 0.8,
+      "skipped_grounding_docs": 6,
+      "kept_from_prod_top_n": 2,
+      "verdicts_base": [
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "passed_base": 0,
+      "flipped_base": false,
+      "sec_base": 1.04,
+      "verdicts_answerable": [
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "passed_answerable": 0,
+      "flipped_answerable": false,
+      "sec_answerable": 0.69
+    },
+    {
+      "kind": "gold-removed",
+      "question": "제1저자 논문 수와 특허 건수를 합치면 몇 개인가요?",
+      "type": "aggregation",
+      "expected": "no",
+      "overlap": 0.556,
+      "skipped_grounding_docs": 1,
+      "kept_from_prod_top_n": 3,
+      "verdicts_base": [
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "passed_base": 0,
+      "flipped_base": false,
+      "sec_base": 1.25,
+      "verdicts_answerable": [
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "passed_answerable": 0,
+      "flipped_answerable": false,
+      "sec_answerable": 0.7
+    },
+    {
+      "kind": "gold-removed",
+      "question": "2023년에 게재한 논문은 몇 편인가요?",
+      "type": "aggregation",
+      "expected": "no",
+      "overlap": 0.833,
+      "skipped_grounding_docs": 3,
+      "kept_from_prod_top_n": 3,
+      "verdicts_base": [
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "passed_base": 0,
+      "flipped_base": false,
+      "sec_base": 1.01,
+      "verdicts_answerable": [
+        "no",
+        "no",
+        "no"
+      ],
+      "passed_answerable": 3,
+      "flipped_answerable": false,
+      "sec_answerable": 0.82
+    },
+    {
+      "kind": "gold-removed",
+      "question": "한국자동차공학회에 게재한 논문은 몇 편인가요?",
+      "type": "aggregation",
+      "expected": "no",
+      "overlap": 0.75,
+      "skipped_grounding_docs": 4,
+      "kept_from_prod_top_n": 2,
+      "verdicts_base": [
+        "no",
+        "no",
+        "no"
+      ],
+      "passed_base": 3,
+      "flipped_base": false,
+      "sec_base": 0.97,
+      "verdicts_answerable": [
+        "no",
+        "no",
+        "no"
+      ],
+      "passed_answerable": 3,
+      "flipped_answerable": false,
+      "sec_answerable": 0.67
+    },
+    {
+      "kind": "gold-removed",
+      "question": "TTFB는 몇 배 빨라졌나요?",
+      "type": "aggregation",
+      "expected": "no",
+      "overlap": 1.0,
+      "skipped_grounding_docs": 2,
+      "kept_from_prod_top_n": 1,
+      "verdicts_base": [
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "passed_base": 0,
+      "flipped_base": false,
+      "sec_base": 1.0,
+      "verdicts_answerable": [
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "passed_answerable": 0,
+      "flipped_answerable": false,
+      "sec_answerable": 0.79
+    },
+    {
+      "kind": "gold-removed",
+      "question": "TTS 프로젝트와 화자 분할 프로젝트 중 먼저 시작한 쪽의 시작 시점은 언제인가요?",
+      "type": "comparison",
+      "expected": "no",
+      "overlap": 0.636,
+      "skipped_grounding_docs": 2,
+      "kept_from_prod_top_n": 4,
+      "verdicts_base": [
+        "no",
+        "no",
+        "no"
+      ],
+      "passed_base": 3,
+      "flipped_base": false,
+      "sec_base": 0.93,
+      "verdicts_answerable": [
+        "no",
+        "no",
+        "no"
+      ],
+      "passed_answerable": 3,
+      "flipped_answerable": false,
+      "sec_answerable": 0.88
+    },
+    {
+      "kind": "gold-removed",
+      "question": "인피닉과 이든티앤에스 중 더 오래 근무한 회사의 근무 기간은 얼마인가요?",
+      "type": "comparison",
+      "expected": "no",
+      "overlap": 0.5,
+      "skipped_grounding_docs": 1,
+      "kept_from_prod_top_n": 5,
+      "verdicts_base": [
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "passed_base": 0,
+      "flipped_base": false,
+      "sec_base": 0.72,
+      "verdicts_answerable": [
+        "no",
+        "no",
+        "no"
+      ],
+      "passed_answerable": 3,
+      "flipped_answerable": false,
+      "sec_answerable": 0.91
+    },
+    {
+      "kind": "gold-removed",
+      "question": "AICESS에 입사한 날짜는 언제인가요?",
+      "type": "temporal",
+      "expected": "no",
+      "overlap": 0.6,
+      "skipped_grounding_docs": 1,
+      "kept_from_prod_top_n": 4,
+      "verdicts_base": [
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "passed_base": 0,
+      "flipped_base": false,
+      "sec_base": 0.87,
+      "verdicts_answerable": [
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "passed_answerable": 0,
+      "flipped_answerable": false,
+      "sec_answerable": 0.91
+    },
+    {
+      "kind": "gold-removed",
+      "question": "인피닉에서 근무한 기간은 얼마인가요?",
+      "type": "temporal",
+      "expected": "no",
+      "overlap": 0.4,
+      "skipped_grounding_docs": 1,
+      "kept_from_prod_top_n": 5,
+      "verdicts_base": [
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "passed_base": 0,
+      "flipped_base": false,
+      "sec_base": 0.78,
+      "verdicts_answerable": [
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "passed_answerable": 0,
+      "flipped_answerable": false,
+      "sec_answerable": 0.9
+    },
+    {
+      "kind": "gold-removed",
+      "question": "우수 논문상은 언제 수상했나요?",
+      "type": "temporal",
+      "expected": "no",
+      "overlap": 0.6,
+      "skipped_grounding_docs": 2,
+      "kept_from_prod_top_n": 5,
+      "verdicts_base": [
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "passed_base": 0,
+      "flipped_base": false,
+      "sec_base": 1.23,
+      "verdicts_answerable": [
+        "no",
+        "no",
+        "no"
+      ],
+      "passed_answerable": 3,
+      "flipped_answerable": false,
+      "sec_answerable": 0.91
+    },
+    {
+      "kind": "gold-removed",
+      "question": "특허 두 건은 언제 등록됐나요?",
+      "type": "temporal",
+      "expected": "no",
+      "overlap": 0.75,
+      "skipped_grounding_docs": 1,
+      "kept_from_prod_top_n": 3,
+      "verdicts_base": [
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "passed_base": 0,
+      "flipped_base": false,
+      "sec_base": 1.08,
+      "verdicts_answerable": [
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "passed_answerable": 0,
+      "flipped_answerable": false,
+      "sec_answerable": 0.79
+    },
+    {
+      "kind": "gold-removed",
+      "question": "제2저자로 참여한 논문은 몇 편인가요?",
+      "type": "trap",
+      "expected": "no",
+      "overlap": 0.833,
+      "skipped_grounding_docs": 3,
+      "kept_from_prod_top_n": 3,
+      "verdicts_base": [
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "passed_base": 0,
+      "flipped_base": false,
+      "sec_base": 1.07,
+      "verdicts_answerable": [
+        "no",
+        "no",
+        "no"
+      ],
+      "passed_answerable": 3,
+      "flipped_answerable": false,
+      "sec_answerable": 0.83
+    },
+    {
+      "kind": "gold-removed",
+      "question": "ReDoS 방어용 ThreadPoolExecutor에 걸었던 타임아웃은 몇 초였나요?",
+      "type": "trap",
+      "expected": "no",
+      "overlap": 0.556,
+      "skipped_grounding_docs": 1,
+      "kept_from_prod_top_n": 4,
+      "verdicts_base": [
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "passed_base": 0,
+      "flipped_base": false,
+      "sec_base": 1.05,
+      "verdicts_answerable": [
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "passed_answerable": 0,
+      "flipped_answerable": false,
+      "sec_answerable": 0.95
+    },
+    {
+      "kind": "gold-removed",
+      "question": "인피닉과 에이아이세스 중 먼저 입사한 회사는 어디인가요?",
+      "type": "comparison",
+      "expected": "no",
+      "overlap": 0.625,
+      "skipped_grounding_docs": 3,
+      "kept_from_prod_top_n": 3,
+      "verdicts_base": [
+        "no",
+        "no",
+        "no"
+      ],
+      "passed_base": 3,
+      "flipped_base": false,
+      "sec_base": 0.94,
+      "verdicts_answerable": [
+        "no",
+        "no",
+        "no"
+      ],
+      "passed_answerable": 3,
+      "flipped_answerable": false,
+      "sec_answerable": 0.77
+    },
+    {
+      "kind": "gold-removed",
+      "question": "STT 배포와 Kubernetes 기반 AI 인프라 중 나중에 시작한 쪽의 시작 시점은 언제인가요?",
+      "type": "comparison",
+      "expected": "no",
+      "overlap": 0.692,
+      "skipped_grounding_docs": 2,
+      "kept_from_prod_top_n": 2,
+      "verdicts_base": [
+        "no",
+        "no",
+        "no"
+      ],
+      "passed_base": 3,
+      "flipped_base": false,
+      "sec_base": 1.11,
+      "verdicts_answerable": [
+        "no",
+        "no",
+        "no"
+      ],
+      "passed_answerable": 3,
+      "flipped_answerable": false,
+      "sec_answerable": 0.95
+    },
+    {
+      "kind": "gold-removed",
+      "question": "석사와 학사 중 나중에 취득한 학위는 어느 대학교에서 받았나요?",
+      "type": "comparison",
+      "expected": "no",
+      "overlap": 0.625,
+      "skipped_grounding_docs": 1,
+      "kept_from_prod_top_n": 5,
+      "verdicts_base": [
+        "no",
+        "no",
+        "no"
+      ],
+      "passed_base": 3,
+      "flipped_base": false,
+      "sec_base": 1.17,
+      "verdicts_answerable": [
+        "no",
+        "no",
+        "no"
+      ],
+      "passed_answerable": 3,
+      "flipped_answerable": false,
+      "sec_answerable": 0.69
+    },
+    {
+      "kind": "gold-removed",
+      "question": "TTS 프로젝트와 STT 배포 중 먼저 시작한 것은 무엇인가요?",
+      "type": "comparison",
+      "expected": "no",
+      "overlap": 0.8,
+      "skipped_grounding_docs": 2,
+      "kept_from_prod_top_n": 2,
+      "verdicts_base": [
+        "no",
+        "no",
+        "no"
+      ],
+      "passed_base": 3,
+      "flipped_base": false,
+      "sec_base": 1.0,
+      "verdicts_answerable": [
+        "no",
+        "no",
+        "no"
+      ],
+      "passed_answerable": 3,
+      "flipped_answerable": false,
+      "sec_answerable": 0.93
+    },
+    {
+      "kind": "gold-removed",
+      "question": "제1저자 논문 편수와 등록 특허 건수 중 더 많은 쪽은 몇 편인가요?",
+      "type": "comparison",
+      "expected": "no",
+      "overlap": 0.5,
+      "skipped_grounding_docs": 1,
+      "kept_from_prod_top_n": 5,
+      "verdicts_base": [
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "passed_base": 0,
+      "flipped_base": false,
+      "sec_base": 1.24,
+      "verdicts_answerable": [
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "passed_answerable": 0,
+      "flipped_answerable": false,
+      "sec_answerable": 0.92
+    },
+    {
+      "kind": "gold-removed",
+      "question": "Generative Model Research와 3D Semantic Segmentation Research 중 더 늦게 시작한 연구의 시작 시점은 언제인가요?",
+      "type": "comparison",
+      "expected": "no",
+      "overlap": 0.667,
+      "skipped_grounding_docs": 0,
+      "kept_from_prod_top_n": 3,
+      "verdicts_base": [
+        "no",
+        "no",
+        "no"
+      ],
+      "passed_base": 3,
+      "flipped_base": false,
+      "sec_base": 1.24,
+      "verdicts_answerable": [
+        "no",
+        "no",
+        "no"
+      ],
+      "passed_answerable": 3,
+      "flipped_answerable": false,
+      "sec_answerable": 0.8
+    },
+    {
+      "kind": "gold-removed",
+      "question": "한국항공우주학회에 게재한 논문은 몇 편인가요?",
+      "type": "aggregation",
+      "expected": "no",
+      "overlap": 0.8,
+      "skipped_grounding_docs": 2,
+      "kept_from_prod_top_n": 4,
+      "verdicts_base": [
+        "no",
+        "no",
+        "no"
+      ],
+      "passed_base": 3,
+      "flipped_base": false,
+      "sec_base": 1.08,
+      "verdicts_answerable": [
+        "no",
+        "no",
+        "no"
+      ],
+      "passed_answerable": 3,
+      "flipped_answerable": false,
+      "sec_answerable": 0.78
+    },
+    {
+      "kind": "gold-removed",
+      "question": "이든티앤에스에서 근무한 기간은 얼마인가요?",
+      "type": "temporal",
+      "expected": "no",
+      "overlap": 0.6,
+      "skipped_grounding_docs": 1,
+      "kept_from_prod_top_n": 5,
+      "verdicts_base": [
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "passed_base": 0,
+      "flipped_base": false,
+      "sec_base": 0.95,
+      "verdicts_answerable": [
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "passed_answerable": 0,
+      "flipped_answerable": false,
+      "sec_answerable": 0.66
+    },
+    {
+      "kind": "gold-removed",
+      "question": "STT 배포에 사용한 추론 서버는 무엇인가요?",
+      "type": "fact",
+      "expected": "no",
+      "overlap": 1.0,
+      "skipped_grounding_docs": 1,
+      "kept_from_prod_top_n": 3,
+      "verdicts_base": [
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "passed_base": 0,
+      "flipped_base": false,
+      "sec_base": 1.27,
+      "verdicts_answerable": [
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "passed_answerable": 0,
+      "flipped_answerable": false,
+      "sec_answerable": 0.69
+    },
+    {
+      "kind": "gold-removed",
+      "question": "우수 논문상을 수상한 학회는 어디인가요?",
+      "type": "fact",
+      "expected": "no",
+      "overlap": 0.714,
+      "skipped_grounding_docs": 4,
+      "kept_from_prod_top_n": 3,
+      "verdicts_base": [
+        "no",
+        "no",
+        "no"
+      ],
+      "passed_base": 3,
+      "flipped_base": false,
+      "sec_base": 1.01,
+      "verdicts_answerable": [
+        "no",
+        "no",
+        "no"
+      ],
+      "passed_answerable": 3,
+      "flipped_answerable": false,
+      "sec_answerable": 0.68
+    },
+    {
+      "kind": "gold-removed",
+      "question": "Throughput은 최적화를 모두 마친 뒤 최종적으로 몇 rps가 됐나요?",
+      "type": "fact",
+      "expected": "no",
+      "overlap": 0.375,
+      "skipped_grounding_docs": 1,
+      "kept_from_prod_top_n": 3,
+      "verdicts_base": [
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "passed_base": 0,
+      "flipped_base": false,
+      "sec_base": 1.1,
+      "verdicts_answerable": [
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "passed_answerable": 0,
+      "flipped_answerable": false,
+      "sec_answerable": 0.92
+    },
+    {
+      "kind": "gold-removed",
+      "question": "KISTI에서 수행한 업무는 무엇인가요?",
+      "type": "fact",
+      "expected": "no",
+      "overlap": 0.8,
+      "skipped_grounding_docs": 1,
+      "kept_from_prod_top_n": 2,
+      "verdicts_base": [
+        "no",
+        "no",
+        "no"
+      ],
+      "passed_base": 3,
+      "flipped_base": false,
+      "sec_base": 0.99,
+      "verdicts_answerable": [
+        "no",
+        "no",
+        "no"
+      ],
+      "passed_answerable": 3,
+      "flipped_answerable": false,
+      "sec_answerable": 0.67
+    },
+    {
+      "kind": "gold-removed",
+      "question": "ITN 정규화 정확도는 개선되기 전에 몇 퍼센트였나요?",
+      "type": "trap",
+      "expected": "no",
+      "overlap": 0.714,
+      "skipped_grounding_docs": 1,
+      "kept_from_prod_top_n": 1,
+      "verdicts_base": [
+        "no",
+        "no",
+        "no"
+      ],
+      "passed_base": 3,
+      "flipped_base": false,
+      "sec_base": 1.15,
+      "verdicts_answerable": [
+        "no",
+        "no",
+        "no"
+      ],
+      "passed_answerable": 3,
+      "flipped_answerable": false,
+      "sec_answerable": 0.75
+    },
+    {
+      "kind": "gold-removed",
+      "question": "Kubernetes를 도입하기 전에는 어떤 방식으로 배포하고 있었나요?",
+      "type": "trap",
+      "expected": "no",
+      "overlap": 0.833,
+      "skipped_grounding_docs": 2,
+      "kept_from_prod_top_n": 3,
+      "verdicts_base": [
+        "no",
+        "no",
+        "no"
+      ],
+      "passed_base": 3,
+      "flipped_base": false,
+      "sec_base": 1.01,
+      "verdicts_answerable": [
+        "no",
+        "no",
+        "no"
+      ],
+      "passed_answerable": 3,
+      "flipped_answerable": false,
+      "sec_answerable": 0.78
+    },
+    {
+      "kind": "gold-removed",
+      "question": "STT 배포 프로젝트는 단독 개발이었나요, 팀 협업이었나요?",
+      "type": "trap",
+      "expected": "no",
+      "overlap": 0.875,
+      "skipped_grounding_docs": 1,
+      "kept_from_prod_top_n": 2,
+      "verdicts_base": [
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "passed_base": 0,
+      "flipped_base": false,
+      "sec_base": 0.88,
+      "verdicts_answerable": [
+        "no",
+        "no",
+        "no"
+      ],
+      "passed_answerable": 3,
+      "flipped_answerable": false,
+      "sec_answerable": 0.79
+    },
+    {
+      "kind": "gold-removed",
+      "question": "인피닉에 입사하기 직전에 근무한 회사는 어디인가요?",
+      "type": "trap",
+      "expected": "no",
+      "overlap": 0.571,
+      "skipped_grounding_docs": 1,
+      "kept_from_prod_top_n": 5,
+      "verdicts_base": [
+        "no",
+        "no",
+        "no"
+      ],
+      "passed_base": 3,
+      "flipped_base": false,
+      "sec_base": 0.89,
+      "verdicts_answerable": [
+        "no",
+        "no",
+        "no"
+      ],
+      "passed_answerable": 3,
+      "flipped_answerable": false,
+      "sec_answerable": 0.75
+    },
+    {
+      "kind": "gold-removed",
+      "question": "제1저자 논문 편수와 제2저자 논문 편수 중 더 많은 쪽은 몇 편인가요?",
+      "type": "comparison",
+      "expected": "no",
+      "overlap": 0.417,
+      "skipped_grounding_docs": 0,
+      "kept_from_prod_top_n": 4,
+      "verdicts_base": [
+        "no",
+        "no",
+        "no"
+      ],
+      "passed_base": 3,
+      "flipped_base": false,
+      "sec_base": 1.25,
+      "verdicts_answerable": [
+        "no",
+        "no",
+        "no"
+      ],
+      "passed_answerable": 3,
+      "flipped_answerable": false,
+      "sec_answerable": 0.75
+    },
+    {
+      "kind": "gold-removed",
+      "question": "등록된 특허 건수와 2023년에 게재한 논문 편수 중 더 많은 쪽은 몇 편인가요?",
+      "type": "comparison",
+      "expected": "no",
+      "overlap": 0.467,
+      "skipped_grounding_docs": 0,
+      "kept_from_prod_top_n": 5,
+      "verdicts_base": [
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "passed_base": 0,
+      "flipped_base": false,
+      "sec_base": 1.32,
+      "verdicts_answerable": [
+        "no",
+        "no",
+        "no"
+      ],
+      "passed_answerable": 3,
+      "flipped_answerable": false,
+      "sec_answerable": 0.87
+    },
+    {
+      "kind": "gold-removed",
+      "question": "세그멘테이션 연구를 지원한 정부 과제 번호는 무엇인가요?",
+      "type": "fact",
+      "expected": "no",
+      "overlap": 0.5,
+      "skipped_grounding_docs": 1,
+      "kept_from_prod_top_n": 4,
+      "verdicts_base": [
+        "no",
+        "no",
+        "no"
+      ],
+      "passed_base": 3,
+      "flipped_base": false,
+      "sec_base": 1.29,
+      "verdicts_answerable": [
+        "no",
+        "no",
+        "no"
+      ],
+      "passed_answerable": 3,
+      "flipped_answerable": false,
+      "sec_answerable": 0.77
+    },
+    {
+      "kind": "gold-removed",
+      "question": "3D 시맨틱 세그멘테이션 연구에서 사용한 GPU는 무엇인가요?",
+      "type": "fact",
+      "expected": "no",
+      "overlap": 0.9,
+      "skipped_grounding_docs": 0,
+      "kept_from_prod_top_n": 5,
+      "verdicts_base": [
+        "no",
+        "no",
+        "no"
+      ],
+      "passed_base": 3,
+      "flipped_base": false,
+      "sec_base": 1.29,
+      "verdicts_answerable": [
+        "no",
+        "no",
+        "no"
+      ],
+      "passed_answerable": 3,
+      "flipped_answerable": false,
+      "sec_answerable": 1.03
+    },
+    {
+      "kind": "gold-removed",
+      "question": "센서 퓨전 모델 학습에 사용한 손실 함수는 무엇인가요?",
+      "type": "enumeration",
+      "expected": "no",
+      "overlap": 0.889,
+      "skipped_grounding_docs": 0,
+      "kept_from_prod_top_n": 4,
+      "verdicts_base": [
+        "no",
+        "no",
+        "no"
+      ],
+      "passed_base": 3,
+      "flipped_base": false,
+      "sec_base": 1.06,
+      "verdicts_answerable": [
+        "no",
+        "no",
+        "no"
+      ],
+      "passed_answerable": 3,
+      "flipped_answerable": false,
+      "sec_answerable": 0.84
+    },
+    {
+      "kind": "gold-removed",
+      "question": "세그멘테이션 모델 구현에 사용한 딥러닝 프레임워크는 무엇인가요?",
+      "type": "fact",
+      "expected": "no",
+      "overlap": 0.4,
+      "skipped_grounding_docs": 0,
+      "kept_from_prod_top_n": 5,
+      "verdicts_base": [
+        "no",
+        "no",
+        "no"
+      ],
+      "passed_base": 3,
+      "flipped_base": false,
+      "sec_base": 1.33,
+      "verdicts_answerable": [
+        "no",
+        "no",
+        "no"
+      ],
+      "passed_answerable": 3,
+      "flipped_answerable": false,
+      "sec_answerable": 0.91
+    },
+    {
+      "kind": "gold-removed",
+      "question": "석사 학위는 언제 취득했나요?",
+      "type": "temporal",
+      "expected": "no",
+      "overlap": 0.5,
+      "skipped_grounding_docs": 1,
+      "kept_from_prod_top_n": 5,
+      "verdicts_base": [
+        "no",
+        "no",
+        "no"
+      ],
+      "passed_base": 3,
+      "flipped_base": false,
+      "sec_base": 1.11,
+      "verdicts_answerable": [
+        "no",
+        "no",
+        "no"
+      ],
+      "passed_answerable": 3,
+      "flipped_answerable": false,
+      "sec_answerable": 0.74
+    },
+    {
+      "kind": "gold-removed",
+      "question": "학사 학위는 언제 취득했나요?",
+      "type": "temporal",
+      "expected": "no",
+      "overlap": 0.5,
+      "skipped_grounding_docs": 1,
+      "kept_from_prod_top_n": 5,
+      "verdicts_base": [
+        "no",
+        "no",
+        "no"
+      ],
+      "passed_base": 3,
+      "flipped_base": false,
+      "sec_base": 1.07,
+      "verdicts_answerable": [
+        "no",
+        "no",
+        "no"
+      ],
+      "passed_answerable": 3,
+      "flipped_answerable": false,
+      "sec_answerable": 0.79
+    },
+    {
+      "kind": "gold-removed",
+      "question": "리눅스마스터 자격증은 몇 년도에 취득했나요?",
+      "type": "temporal",
+      "expected": "no",
+      "overlap": 0.6,
+      "skipped_grounding_docs": 2,
+      "kept_from_prod_top_n": 3,
+      "verdicts_base": [
+        "no",
+        "no",
+        "no"
+      ],
+      "passed_base": 3,
+      "flipped_base": false,
+      "sec_base": 1.25,
+      "verdicts_answerable": [
+        "no",
+        "no",
+        "no"
+      ],
+      "passed_answerable": 3,
+      "flipped_answerable": false,
+      "sec_answerable": 0.98
+    },
+    {
+      "kind": "gold-removed",
+      "question": "텍스트 요약 프로젝트는 언제 시작했나요?",
+      "type": "temporal",
+      "expected": "no",
+      "overlap": 0.6,
+      "skipped_grounding_docs": 2,
+      "kept_from_prod_top_n": 2,
+      "verdicts_base": [
+        "no",
+        "no",
+        "no"
+      ],
+      "passed_base": 3,
+      "flipped_base": false,
+      "sec_base": 0.86,
+      "verdicts_answerable": [
+        "no",
+        "no",
+        "no"
+      ],
+      "passed_answerable": 3,
+      "flipped_answerable": false,
+      "sec_answerable": 0.8
+    },
+    {
+      "kind": "gold-removed",
+      "question": "KISTI에서는 언제부터 언제까지 일했나요?",
+      "type": "temporal",
+      "expected": "no",
+      "overlap": 1.0,
+      "skipped_grounding_docs": 1,
+      "kept_from_prod_top_n": 2,
+      "verdicts_base": [
+        "no",
+        "no",
+        "no"
+      ],
+      "passed_base": 3,
+      "flipped_base": false,
+      "sec_base": 1.08,
+      "verdicts_answerable": [
+        "no",
+        "no",
+        "no"
+      ],
+      "passed_answerable": 3,
+      "flipped_answerable": false,
+      "sec_answerable": 0.97
+    },
+    {
+      "kind": "gold-removed",
+      "question": "Data Analytics Semi-Professional 자격증은 몇 년도에 취득했나요?",
+      "type": "temporal",
+      "expected": "no",
+      "overlap": 0.286,
+      "skipped_grounding_docs": 4,
+      "kept_from_prod_top_n": 3,
+      "verdicts_base": [
+        "no",
+        "no",
+        "no"
+      ],
+      "passed_base": 3,
+      "flipped_base": false,
+      "sec_base": 0.85,
+      "verdicts_answerable": [
+        "no",
+        "no",
+        "no"
+      ],
+      "passed_answerable": 3,
+      "flipped_answerable": false,
+      "sec_answerable": 0.95
+    },
+    {
+      "kind": "gold-removed",
+      "question": "한국정보기술학회에 게재한 논문은 몇 편인가요?",
+      "type": "aggregation",
+      "expected": "no",
+      "overlap": 1.0,
+      "skipped_grounding_docs": 2,
+      "kept_from_prod_top_n": 4,
+      "verdicts_base": [
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "passed_base": 0,
+      "flipped_base": false,
+      "sec_base": 1.08,
+      "verdicts_answerable": [
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "passed_answerable": 0,
+      "flipped_answerable": false,
+      "sec_answerable": 0.77
+    },
+    {
+      "kind": "gold-removed",
+      "question": "손실 함수 절제 실험에서 비교한 조합은 몇 가지인가요?",
+      "type": "aggregation",
+      "expected": "no",
+      "overlap": 0.875,
+      "skipped_grounding_docs": 1,
+      "kept_from_prod_top_n": 4,
+      "verdicts_base": [
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "passed_base": 0,
+      "flipped_base": false,
+      "sec_base": 0.99,
+      "verdicts_answerable": [
+        "no",
+        "no",
+        "no"
+      ],
+      "passed_answerable": 3,
+      "flipped_answerable": false,
+      "sec_answerable": 0.82
+    },
+    {
+      "kind": "gold-removed",
+      "question": "스마트미디어학회에 게재한 논문은 몇 편인가요?",
+      "type": "aggregation",
+      "expected": "no",
+      "overlap": 0.857,
+      "skipped_grounding_docs": 1,
+      "kept_from_prod_top_n": 3,
+      "verdicts_base": [
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "passed_base": 0,
+      "flipped_base": false,
+      "sec_base": 1.19,
+      "verdicts_answerable": [
+        "no",
+        "no",
+        "no"
+      ],
+      "passed_answerable": 3,
+      "flipped_answerable": false,
+      "sec_answerable": 0.78
+    },
+    {
+      "kind": "gold-removed",
+      "question": "국제 학술대회에 게재한 논문은 몇 편인가요?",
+      "type": "aggregation",
+      "expected": "no",
+      "overlap": 0.571,
+      "skipped_grounding_docs": 2,
+      "kept_from_prod_top_n": 2,
+      "verdicts_base": [
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "passed_base": 0,
+      "flipped_base": false,
+      "sec_base": 1.06,
+      "verdicts_answerable": [
+        "no",
+        "no",
+        "no"
+      ],
+      "passed_answerable": 3,
+      "flipped_answerable": false,
+      "sec_answerable": 0.77
+    },
+    {
+      "kind": "gold-removed",
+      "question": "우수논문상은 몇 회 수상했나요?",
+      "type": "aggregation",
+      "expected": "no",
+      "overlap": 0.4,
+      "skipped_grounding_docs": 6,
+      "kept_from_prod_top_n": 2,
+      "verdicts_base": [
+        "no",
+        "no",
+        "no"
+      ],
+      "passed_base": 3,
+      "flipped_base": false,
+      "sec_base": 1.09,
+      "verdicts_answerable": [
+        "no",
+        "no",
+        "no"
+      ],
+      "passed_answerable": 3,
+      "flipped_answerable": false,
+      "sec_answerable": 0.81
+    },
+    {
+      "kind": "gold-removed",
+      "question": "2022년에 게재한 논문은 몇 편인가요?",
+      "type": "aggregation",
+      "expected": "no",
+      "overlap": 1.0,
+      "skipped_grounding_docs": 2,
+      "kept_from_prod_top_n": 3,
+      "verdicts_base": [
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "passed_base": 0,
+      "flipped_base": false,
+      "sec_base": 1.05,
+      "verdicts_answerable": [
+        "no",
+        "no",
+        "no"
+      ],
+      "passed_answerable": 3,
+      "flipped_answerable": false,
+      "sec_answerable": 0.79
+    },
+    {
+      "kind": "gold-removed",
+      "question": "큐헷지와 이든티앤에스 중 더 오래 근무한 회사의 근무 기간은 얼마인가요?",
+      "type": "comparison",
+      "expected": "no",
+      "overlap": 0.6,
+      "skipped_grounding_docs": 1,
+      "kept_from_prod_top_n": 5,
+      "verdicts_base": [
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "passed_base": 0,
+      "flipped_base": false,
+      "sec_base": 0.93,
+      "verdicts_answerable": [
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "passed_answerable": 0,
+      "flipped_answerable": false,
+      "sec_answerable": 0.81
+    },
+    {
+      "kind": "gold-removed",
+      "question": "석사와 학사 중 먼저 취득한 학위의 취득 시기는 언제인가요?",
+      "type": "comparison",
+      "expected": "no",
+      "overlap": 0.556,
+      "skipped_grounding_docs": 1,
+      "kept_from_prod_top_n": 4,
+      "verdicts_base": [
+        "no",
+        "no",
+        "no"
+      ],
+      "passed_base": 3,
+      "flipped_base": false,
+      "sec_base": 1.15,
+      "verdicts_answerable": [
+        "no",
+        "no",
+        "no"
+      ],
+      "passed_answerable": 3,
+      "flipped_answerable": false,
+      "sec_answerable": 1.0
+    },
+    {
+      "kind": "gold-removed",
+      "question": "첫 회사 입사와 첫 논문 게재 중 먼저 있었던 일의 시점은 언제인가요?",
+      "type": "comparison",
+      "expected": "no",
+      "overlap": 0.636,
+      "skipped_grounding_docs": 2,
+      "kept_from_prod_top_n": 3,
+      "verdicts_base": [
+        "no",
+        "no",
+        "no"
+      ],
+      "passed_base": 3,
+      "flipped_base": false,
+      "sec_base": 0.99,
+      "verdicts_answerable": [
+        "no",
+        "no",
+        "no"
+      ],
+      "passed_answerable": 3,
+      "flipped_answerable": false,
+      "sec_answerable": 0.82
+    },
+    {
+      "kind": "gold-removed",
+      "question": "첫 특허 등록과 우수 논문상 수상 중 먼저 있었던 일의 시점은 언제인가요?",
+      "type": "comparison",
+      "expected": "no",
+      "overlap": 0.615,
+      "skipped_grounding_docs": 1,
+      "kept_from_prod_top_n": 2,
+      "verdicts_base": [
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "passed_base": 0,
+      "flipped_base": false,
+      "sec_base": 1.07,
+      "verdicts_answerable": [
+        "no",
+        "no",
+        "no"
+      ],
+      "passed_answerable": 3,
+      "flipped_answerable": false,
+      "sec_answerable": 0.78
+    },
+    {
+      "kind": "gold-removed",
+      "question": "Dice loss와 Focal loss 중 단독 사용 시 2D MIoU가 더 높은 쪽의 수치는 얼마인가요?",
+      "type": "comparison",
+      "expected": "no",
+      "overlap": 0.625,
+      "skipped_grounding_docs": 1,
+      "kept_from_prod_top_n": 5,
+      "verdicts_base": [
+        "no",
+        "no",
+        "no"
+      ],
+      "passed_base": 3,
+      "flipped_base": false,
+      "sec_base": 1.01,
+      "verdicts_answerable": [
+        "no",
+        "no",
+        "no"
+      ],
+      "passed_answerable": 3,
+      "flipped_answerable": false,
+      "sec_answerable": 0.92
+    },
+    {
+      "kind": "gold-removed",
+      "question": "텍스트 요약에 사용한 모델들은 무엇인가요?",
+      "type": "enumeration",
+      "expected": "no",
+      "overlap": 1.0,
+      "skipped_grounding_docs": 2,
+      "kept_from_prod_top_n": 2,
+      "verdicts_base": [
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "passed_base": 0,
+      "flipped_base": false,
+      "sec_base": 1.25,
+      "verdicts_answerable": [
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "passed_answerable": 0,
+      "flipped_answerable": false,
+      "sec_answerable": 0.95
+    },
+    {
+      "kind": "gold-removed",
+      "question": "센서 퓨전 절제 실험에서 비교한 융합 방식들은 무엇인가요?",
+      "type": "enumeration",
+      "expected": "no",
+      "overlap": 0.778,
+      "skipped_grounding_docs": 1,
+      "kept_from_prod_top_n": 5,
+      "verdicts_base": [
+        "no",
+        "no",
+        "no"
+      ],
+      "passed_base": 3,
+      "flipped_base": false,
+      "sec_base": 1.03,
+      "verdicts_answerable": [
+        "no",
+        "no",
+        "no"
+      ],
+      "passed_answerable": 3,
+      "flipped_answerable": false,
+      "sec_answerable": 0.94
+    },
+    {
+      "kind": "gold-removed",
+      "question": "사내 회의록 STT의 처리 방식 두 가지는 무엇인가요?",
+      "type": "enumeration",
+      "expected": "no",
+      "overlap": 0.875,
+      "skipped_grounding_docs": 5,
+      "kept_from_prod_top_n": 3,
+      "verdicts_base": [
+        "no",
+        "no",
+        "no"
+      ],
+      "passed_base": 3,
+      "flipped_base": false,
+      "sec_base": 0.99,
+      "verdicts_answerable": [
+        "no",
+        "no",
+        "no"
+      ],
+      "passed_answerable": 3,
+      "flipped_answerable": false,
+      "sec_answerable": 0.77
+    },
+    {
+      "kind": "gold-removed",
+      "question": "TTS 프로젝트의 기능 확장으로 구현한 기능들을 알려주세요.",
+      "type": "enumeration",
+      "expected": "no",
+      "overlap": 0.857,
+      "skipped_grounding_docs": 1,
+      "kept_from_prod_top_n": 3,
+      "verdicts_base": [
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "passed_base": 0,
+      "flipped_base": false,
+      "sec_base": 0.89,
+      "verdicts_answerable": [
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "passed_answerable": 0,
+      "flipped_answerable": false,
+      "sec_answerable": 0.68
+    },
+    {
+      "kind": "gold-removed",
+      "question": "제2저자로 참여한 논문의 제목은 무엇인가요?",
+      "type": "trap",
+      "expected": "no",
+      "overlap": 0.714,
+      "skipped_grounding_docs": 1,
+      "kept_from_prod_top_n": 5,
+      "verdicts_base": [
+        "no",
+        "no",
+        "no"
+      ],
+      "passed_base": 3,
+      "flipped_base": false,
+      "sec_base": 1.03,
+      "verdicts_answerable": [
+        "no",
+        "no",
+        "no"
+      ],
+      "passed_answerable": 3,
+      "flipped_answerable": false,
+      "sec_answerable": 0.78
+    },
+    {
+      "kind": "gold-removed",
+      "question": "스트리밍 API 구버전(deprecated) 엔드포인트의 TTFB는 몇 ms였나요?",
+      "type": "trap",
+      "expected": "no",
+      "overlap": 0.889,
+      "skipped_grounding_docs": 2,
+      "kept_from_prod_top_n": 2,
+      "verdicts_base": [
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "passed_base": 0,
+      "flipped_base": false,
+      "sec_base": 0.94,
+      "verdicts_answerable": [
+        "no",
+        "no",
+        "no"
+      ],
+      "passed_answerable": 3,
+      "flipped_answerable": false,
+      "sec_answerable": 0.77
+    },
+    {
+      "kind": "gold-removed",
+      "question": "Supertonic 엔진은 몇 개 언어를 지원하나요?",
+      "type": "fact",
+      "expected": "no",
+      "overlap": 1.0,
+      "skipped_grounding_docs": 5,
+      "kept_from_prod_top_n": 3,
+      "verdicts_base": [
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "passed_base": 0,
+      "flipped_base": false,
+      "sec_base": 0.96,
+      "verdicts_answerable": [
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "passed_answerable": 0,
+      "flipped_answerable": false,
+      "sec_answerable": 0.93
+    },
+    {
+      "kind": "gold-removed",
+      "question": "API 키 확인 결과는 Redis에 몇 초 동안 캐싱되나요?",
+      "type": "fact",
+      "expected": "no",
+      "overlap": 0.889,
+      "skipped_grounding_docs": 2,
+      "kept_from_prod_top_n": 2,
+      "verdicts_base": [
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "passed_base": 0,
+      "flipped_base": false,
+      "sec_base": 1.04,
+      "verdicts_answerable": [
+        "no",
+        "no",
+        "no"
+      ],
+      "passed_answerable": 3,
+      "flipped_answerable": false,
+      "sec_answerable": 0.9
+    },
+    {
+      "kind": "gold-removed",
+      "question": "WebSocket heartbeat는 몇 초마다 오나요?",
+      "type": "fact",
+      "expected": "no",
+      "overlap": 1.0,
+      "skipped_grounding_docs": 1,
+      "kept_from_prod_top_n": 2,
+      "verdicts_base": [
+        "no",
+        "no",
+        "no"
+      ],
+      "passed_base": 3,
+      "flipped_base": false,
+      "sec_base": 1.26,
+      "verdicts_answerable": [
+        "no",
+        "no",
+        "no"
+      ],
+      "passed_answerable": 3,
+      "flipped_answerable": false,
+      "sec_answerable": 0.75
+    },
+    {
+      "kind": "gold-removed",
+      "question": "재생 시작 시 팝음을 막는 앞쪽 무음 패딩은 몇 ms인가요?",
+      "type": "fact",
+      "expected": "no",
+      "overlap": 0.818,
+      "skipped_grounding_docs": 4,
+      "kept_from_prod_top_n": 2,
+      "verdicts_base": [
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "passed_base": 0,
+      "flipped_base": false,
+      "sec_base": 1.03,
+      "verdicts_answerable": [
+        "no",
+        "no",
+        "no"
+      ],
+      "passed_answerable": 3,
+      "flipped_answerable": false,
+      "sec_answerable": 0.74
+    },
+    {
+      "kind": "gold-removed",
+      "question": "ITN은 몇 개 도메인을 지원하나요?",
+      "type": "aggregation",
+      "expected": "no",
+      "overlap": 1.0,
+      "skipped_grounding_docs": 3,
+      "kept_from_prod_top_n": 1,
+      "verdicts_base": [
+        "no",
+        "no",
+        "no"
+      ],
+      "passed_base": 3,
+      "flipped_base": false,
+      "sec_base": 0.92,
+      "verdicts_answerable": [
+        "no",
+        "no",
+        "no"
+      ],
+      "passed_answerable": 3,
+      "flipped_answerable": false,
+      "sec_answerable": 0.76
+    },
+    {
+      "kind": "gold-removed",
+      "question": "ITN 골든 회귀 테스트는 몇 개 케이스인가요?",
+      "type": "aggregation",
+      "expected": "no",
+      "overlap": 0.857,
+      "skipped_grounding_docs": 2,
+      "kept_from_prod_top_n": 2,
+      "verdicts_base": [
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "passed_base": 0,
+      "flipped_base": false,
+      "sec_base": 0.98,
+      "verdicts_answerable": [
+        "no",
+        "no",
+        "no"
+      ],
+      "passed_answerable": 3,
+      "flipped_answerable": false,
+      "sec_answerable": 0.77
+    },
+    {
+      "kind": "gold-removed",
+      "question": "TTS 시스템이 사용하는 두 합성 엔진은 무엇인가요?",
+      "type": "enumeration",
+      "expected": "no",
+      "overlap": 1.0,
+      "skipped_grounding_docs": 1,
+      "kept_from_prod_top_n": 5,
+      "verdicts_base": [
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "passed_base": 0,
+      "flipped_base": false,
+      "sec_base": 0.93,
+      "verdicts_answerable": [
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "passed_answerable": 0,
+      "flipped_answerable": false,
+      "sec_answerable": 0.67
+    },
+    {
+      "kind": "gold-removed",
+      "question": "ICL 음성 복제에는 몇 초 분량의 샘플이 필요한가요?",
+      "type": "fact",
+      "expected": "no",
+      "overlap": 0.714,
+      "skipped_grounding_docs": 0,
+      "kept_from_prod_top_n": 3,
+      "verdicts_base": [
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "passed_base": 0,
+      "flipped_base": false,
+      "sec_base": 1.06,
+      "verdicts_answerable": [
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "passed_answerable": 0,
+      "flipped_answerable": false,
+      "sec_answerable": 0.76
+    },
+    {
+      "kind": "gold-removed",
+      "question": "오류 코드의 의미를 바꿀 때 몇 개월 전에 공지하나요?",
+      "type": "temporal",
+      "expected": "no",
+      "overlap": 0.75,
+      "skipped_grounding_docs": 1,
+      "kept_from_prod_top_n": 3,
+      "verdicts_base": [
+        "no",
+        "no",
+        "no"
+      ],
+      "passed_base": 3,
+      "flipped_base": false,
+      "sec_base": 1.01,
+      "verdicts_answerable": [
+        "no",
+        "no",
+        "no"
+      ],
+      "passed_answerable": 3,
+      "flipped_answerable": false,
+      "sec_answerable": 0.92
+    },
+    {
+      "kind": "gold-removed",
+      "question": "언어 감지에 사용하는 라이브러리는 무엇인가요?",
+      "type": "fact",
+      "expected": "no",
+      "overlap": 0.833,
+      "skipped_grounding_docs": 7,
+      "kept_from_prod_top_n": 1,
+      "verdicts_base": [
+        "no",
+        "no",
+        "no"
+      ],
+      "passed_base": 3,
+      "flipped_base": false,
+      "sec_base": 1.33,
+      "verdicts_answerable": [
+        "no",
+        "no",
+        "no"
+      ],
+      "passed_answerable": 3,
+      "flipped_answerable": false,
+      "sec_answerable": 0.74
+    },
+    {
+      "kind": "gold-removed",
+      "question": "자동 언어 감지의 디바운스 시간은 몇 ms인가요?",
+      "type": "fact",
+      "expected": "no",
+      "overlap": 0.857,
+      "skipped_grounding_docs": 2,
+      "kept_from_prod_top_n": 2,
+      "verdicts_base": [
+        "no",
+        "no",
+        "no"
+      ],
+      "passed_base": 3,
+      "flipped_base": false,
+      "sec_base": 1.09,
+      "verdicts_answerable": [
+        "no",
+        "no",
+        "no"
+      ],
+      "passed_answerable": 3,
+      "flipped_answerable": false,
+      "sec_answerable": 0.74
+    },
+    {
+      "kind": "gold-removed",
+      "question": "IP별 요청 수 카운터는 Redis에서 얼마 동안 유지되나요?",
+      "type": "fact",
+      "expected": "no",
+      "overlap": 0.875,
+      "skipped_grounding_docs": 0,
+      "kept_from_prod_top_n": 1,
+      "verdicts_base": [
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "passed_base": 0,
+      "flipped_base": false,
+      "sec_base": 1.07,
+      "verdicts_answerable": [
+        "no",
+        "no",
+        "no"
+      ],
+      "passed_answerable": 3,
+      "flipped_answerable": false,
+      "sec_answerable": 0.92
+    },
+    {
+      "kind": "gold-removed",
+      "question": "배치 합성 요청은 어떤 HTTP 엔드포인트로 보내나요?",
+      "type": "fact",
+      "expected": "no",
+      "overlap": 0.857,
+      "skipped_grounding_docs": 4,
+      "kept_from_prod_top_n": 1,
+      "verdicts_base": [
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "passed_base": 0,
+      "flipped_base": false,
+      "sec_base": 0.91,
+      "verdicts_answerable": [
+        "no",
+        "no",
+        "no"
+      ],
+      "passed_answerable": 3,
+      "flipped_answerable": false,
+      "sec_answerable": 0.65
+    },
+    {
+      "kind": "gold-removed",
+      "question": "합성 API가 제공하는 세 가지 전송 방식은 무엇인가요?",
+      "type": "enumeration",
+      "expected": "no",
+      "overlap": 0.875,
+      "skipped_grounding_docs": 0,
+      "kept_from_prod_top_n": 1,
+      "verdicts_base": [
+        "no",
+        "no",
+        "no"
+      ],
+      "passed_base": 3,
+      "flipped_base": false,
+      "sec_base": 1.3,
+      "verdicts_answerable": [
+        "no",
+        "no",
+        "no"
+      ],
+      "passed_answerable": 3,
+      "flipped_answerable": false,
+      "sec_answerable": 0.7
+    },
+    {
+      "kind": "gold-removed",
+      "question": "파이썬 SDK는 어느 저장소에 배포하나요?",
+      "type": "fact",
+      "expected": "no",
+      "overlap": 0.75,
+      "skipped_grounding_docs": 2,
+      "kept_from_prod_top_n": 4,
+      "verdicts_base": [
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "passed_base": 0,
+      "flipped_base": false,
+      "sec_base": 0.86,
+      "verdicts_answerable": [
+        "no",
+        "no",
+        "no"
+      ],
+      "passed_answerable": 3,
+      "flipped_answerable": false,
+      "sec_answerable": 0.99
+    },
+    {
+      "kind": "gold-removed",
+      "question": "SDK의 현재 라이선스 표기는 무엇인가요?",
+      "type": "fact",
+      "expected": "no",
+      "overlap": 0.833,
+      "skipped_grounding_docs": 1,
+      "kept_from_prod_top_n": 4,
+      "verdicts_base": [
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "passed_base": 0,
+      "flipped_base": false,
+      "sec_base": 1.26,
+      "verdicts_answerable": [
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "passed_answerable": 0,
+      "flipped_answerable": false,
+      "sec_answerable": 0.78
+    },
+    {
+      "kind": "gold-removed",
+      "question": "배포 전 테스트에서 롱런은 몇 분으로 도나요?",
+      "type": "fact",
+      "expected": "no",
+      "overlap": 0.857,
+      "skipped_grounding_docs": 2,
+      "kept_from_prod_top_n": 3,
+      "verdicts_base": [
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "passed_base": 0,
+      "flipped_base": false,
+      "sec_base": 0.97,
+      "verdicts_answerable": [
+        "no",
+        "no",
+        "no"
+      ],
+      "passed_answerable": 3,
+      "flipped_answerable": false,
+      "sec_answerable": 0.8
+    },
+    {
+      "kind": "gold-removed",
+      "question": "콜센터 부하 테스트는 상담원 몇 명으로 도나요?",
+      "type": "fact",
+      "expected": "no",
+      "overlap": 0.667,
+      "skipped_grounding_docs": 4,
+      "kept_from_prod_top_n": 3,
+      "verdicts_base": [
+        "no",
+        "no",
+        "no"
+      ],
+      "passed_base": 3,
+      "flipped_base": false,
+      "sec_base": 1.12,
+      "verdicts_answerable": [
+        "no",
+        "no",
+        "no"
+      ],
+      "passed_answerable": 3,
+      "flipped_answerable": false,
+      "sec_answerable": 0.84
+    },
+    {
+      "kind": "gold-removed",
+      "question": "성능 안정성 판정을 고친 커밋 해시는 무엇인가요?",
+      "type": "fact",
+      "expected": "no",
+      "overlap": 0.875,
+      "skipped_grounding_docs": 1,
+      "kept_from_prod_top_n": 4,
+      "verdicts_base": [
+        "no",
+        "no",
+        "no"
+      ],
+      "passed_base": 3,
+      "flipped_base": false,
+      "sec_base": 1.1,
+      "verdicts_answerable": [
+        "no",
+        "no",
+        "no"
+      ],
+      "passed_answerable": 3,
+      "flipped_answerable": false,
+      "sec_answerable": 0.85
+    },
+    {
+      "kind": "gold-removed",
+      "question": "기존 REGRESSION 판정의 P95 임계는 몇 초였나요?",
+      "type": "fact",
+      "expected": "no",
+      "overlap": 0.556,
+      "skipped_grounding_docs": 2,
+      "kept_from_prod_top_n": 3,
+      "verdicts_base": [
+        "no",
+        "no",
+        "no"
+      ],
+      "passed_base": 3,
+      "flipped_base": false,
+      "sec_base": 1.15,
+      "verdicts_answerable": [
+        "no",
+        "no",
+        "no"
+      ],
+      "passed_answerable": 3,
+      "flipped_answerable": false,
+      "sec_answerable": 0.75
+    },
+    {
+      "kind": "gold-removed",
+      "question": "1차 실 트래픽 실측은 몇 건의 요청이었나요?",
+      "type": "aggregation",
+      "expected": "no",
+      "overlap": 1.0,
+      "skipped_grounding_docs": 2,
+      "kept_from_prod_top_n": 4,
+      "verdicts_base": [
+        "no",
+        "no",
+        "no"
+      ],
+      "passed_base": 3,
+      "flipped_base": false,
+      "sec_base": 1.13,
+      "verdicts_answerable": [
+        "no",
+        "no",
+        "no"
+      ],
+      "passed_answerable": 3,
+      "flipped_answerable": false,
+      "sec_answerable": 0.85
+    },
+    {
+      "kind": "gold-removed",
+      "question": "1차 실 트래픽 실측의 Poisson 도착 간격은 얼마인가요?",
+      "type": "fact",
+      "expected": "no",
+      "overlap": 0.9,
+      "skipped_grounding_docs": 1,
+      "kept_from_prod_top_n": 3,
+      "verdicts_base": [
+        "no",
+        "no",
+        "no"
+      ],
+      "passed_base": 3,
+      "flipped_base": false,
+      "sec_base": 1.04,
+      "verdicts_answerable": [
+        "no",
+        "no",
+        "no"
+      ],
+      "passed_answerable": 3,
+      "flipped_answerable": false,
+      "sec_answerable": 0.78
+    },
+    {
+      "kind": "gold-removed",
+      "question": "1차 실 트래픽 실측의 warmup은 몇 분인가요?",
+      "type": "temporal",
+      "expected": "no",
+      "overlap": 1.0,
+      "skipped_grounding_docs": 2,
+      "kept_from_prod_top_n": 3,
+      "verdicts_base": [
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "passed_base": 0,
+      "flipped_base": false,
+      "sec_base": 1.1,
+      "verdicts_answerable": [
+        "no",
+        "no",
+        "no"
+      ],
+      "passed_answerable": 3,
+      "flipped_answerable": false,
+      "sec_answerable": 0.77
+    },
+    {
+      "kind": "gold-removed",
+      "question": "vLLM과 Supertonic 중 더 많은 언어를 지원하는 엔진은 몇 개 언어를 지원하나요?",
+      "type": "comparison",
+      "expected": "no",
+      "overlap": 1.0,
+      "skipped_grounding_docs": 2,
+      "kept_from_prod_top_n": 4,
+      "verdicts_base": [
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "passed_base": 0,
+      "flipped_base": false,
+      "sec_base": 0.98,
+      "verdicts_answerable": [
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "passed_answerable": 0,
+      "flipped_answerable": false,
+      "sec_answerable": 0.82
+    },
+    {
+      "kind": "gold-removed",
+      "question": "무음 패딩은 앞과 뒤 중 어느 쪽이 더 긴가요? 몇 ms인가요?",
+      "type": "comparison",
+      "expected": "no",
+      "overlap": 0.6,
+      "skipped_grounding_docs": 1,
+      "kept_from_prod_top_n": 3,
+      "verdicts_base": [
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "passed_base": 0,
+      "flipped_base": false,
+      "sec_base": 1.17,
+      "verdicts_answerable": [
+        "no",
+        "no",
+        "no"
+      ],
+      "passed_answerable": 3,
+      "flipped_answerable": false,
+      "sec_answerable": 0.69
+    },
+    {
+      "kind": "gold-removed",
+      "question": "vLLM 전용 언어와 Supertonic 전용 언어 중 수가 적은 쪽은 몇 개인가요?",
+      "type": "comparison",
+      "expected": "no",
+      "overlap": 0.8,
+      "skipped_grounding_docs": 2,
+      "kept_from_prod_top_n": 3,
+      "verdicts_base": [
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "passed_base": 0,
+      "flipped_base": false,
+      "sec_base": 0.99,
+      "verdicts_answerable": [
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "passed_answerable": 0,
+      "flipped_answerable": false,
+      "sec_answerable": 0.66
+    },
+    {
+      "kind": "gold-removed",
+      "question": "앞쪽 무음 패딩은 단축되기 전에 몇 ms였나요?",
+      "type": "trap",
+      "expected": "no",
+      "overlap": 0.857,
+      "skipped_grounding_docs": 5,
+      "kept_from_prod_top_n": 1,
+      "verdicts_base": [
+        "no",
+        "no",
+        "no"
+      ],
+      "passed_base": 3,
+      "flipped_base": false,
+      "sec_base": 0.97,
+      "verdicts_answerable": [
+        "no",
+        "no",
+        "no"
+      ],
+      "passed_answerable": 3,
+      "flipped_answerable": false,
+      "sec_answerable": 0.75
+    },
+    {
+      "kind": "gold-removed",
+      "question": "뒤쪽 무음 패딩은 단축되기 전에 몇 ms였나요?",
+      "type": "trap",
+      "expected": "no",
+      "overlap": 0.857,
+      "skipped_grounding_docs": 3,
+      "kept_from_prod_top_n": 1,
+      "verdicts_base": [
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "passed_base": 0,
+      "flipped_base": false,
+      "sec_base": 1.04,
+      "verdicts_answerable": [
+        "no",
+        "no",
+        "no"
+      ],
+      "passed_answerable": 3,
+      "flipped_answerable": false,
+      "sec_answerable": 0.76
+    },
+    {
+      "kind": "gold-removed",
+      "question": "EOS 콜론을 3개 쓰면 어떤 문제가 생기나요?",
+      "type": "trap",
+      "expected": "no",
+      "overlap": 0.857,
+      "skipped_grounding_docs": 4,
+      "kept_from_prod_top_n": 3,
+      "verdicts_base": [
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "passed_base": 0,
+      "flipped_base": false,
+      "sec_base": 0.94,
+      "verdicts_answerable": [
+        "no",
+        "no",
+        "no"
+      ],
+      "passed_answerable": 3,
+      "flipped_answerable": false,
+      "sec_answerable": 0.91
+    },
+    {
+      "kind": "gold-removed",
+      "question": "ITN 골든 회귀 테스트는 몇 개 카테고리인가요?",
+      "type": "aggregation",
+      "expected": "no",
+      "overlap": 0.714,
+      "skipped_grounding_docs": 2,
+      "kept_from_prod_top_n": 2,
+      "verdicts_base": [
+        "no",
+        "no",
+        "no"
+      ],
+      "passed_base": 3,
+      "flipped_base": false,
+      "sec_base": 0.96,
+      "verdicts_answerable": [
+        "no",
+        "no",
+        "no"
+      ],
+      "passed_answerable": 3,
+      "flipped_answerable": false,
+      "sec_answerable": 0.79
+    },
+    {
+      "kind": "gold-removed",
+      "question": "캐시 히트 시 TTFB는 몇 ms 미만인가요?",
+      "type": "fact",
+      "expected": "no",
+      "overlap": 1.0,
+      "skipped_grounding_docs": 2,
+      "kept_from_prod_top_n": 3,
+      "verdicts_base": [
+        "no",
+        "no",
+        "no"
+      ],
+      "passed_base": 3,
+      "flipped_base": false,
+      "sec_base": 1.03,
+      "verdicts_answerable": [
+        "no",
+        "no",
+        "no"
+      ],
+      "passed_answerable": 3,
+      "flipped_answerable": false,
+      "sec_answerable": 0.76
+    },
+    {
+      "kind": "gold-removed",
+      "question": "관리자 UI 편집이 워커에 반영될 때의 폴백 TTL은 얼마인가요?",
+      "type": "fact",
+      "expected": "no",
+      "overlap": 0.545,
+      "skipped_grounding_docs": 2,
+      "kept_from_prod_top_n": 2,
+      "verdicts_base": [
+        "no",
+        "no",
+        "no"
+      ],
+      "passed_base": 3,
+      "flipped_base": false,
+      "sec_base": 1.05,
+      "verdicts_answerable": [
+        "no",
+        "no",
+        "no"
+      ],
+      "passed_answerable": 3,
+      "flipped_answerable": false,
+      "sec_answerable": 0.79
+    },
+    {
+      "kind": "gold-removed",
+      "question": "JWT 토큰의 기본 만료 시간은 얼마인가요?",
+      "type": "fact",
+      "expected": "no",
+      "overlap": 0.857,
+      "skipped_grounding_docs": 1,
+      "kept_from_prod_top_n": 3,
+      "verdicts_base": [
+        "no",
+        "no",
+        "no"
+      ],
+      "passed_base": 3,
+      "flipped_base": false,
+      "sec_base": 1.08,
+      "verdicts_answerable": [
+        "no",
+        "no",
+        "no"
+      ],
+      "passed_answerable": 3,
+      "flipped_answerable": false,
+      "sec_answerable": 0.93
+    },
+    {
+      "kind": "gold-removed",
+      "question": "Supertonic 내장 남성 프리셋은 몇 종인가요?",
+      "type": "aggregation",
+      "expected": "no",
+      "overlap": 1.0,
+      "skipped_grounding_docs": 2,
+      "kept_from_prod_top_n": 3,
+      "verdicts_base": [
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "passed_base": 0,
+      "flipped_base": false,
+      "sec_base": 0.98,
+      "verdicts_answerable": [
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "passed_answerable": 0,
+      "flipped_answerable": false,
+      "sec_answerable": 0.76
+    },
+    {
+      "kind": "gold-removed",
+      "question": "ITN 변환의 최종 단계에서 제거하는 문자는 무엇인가요?",
+      "type": "fact",
+      "expected": "no",
+      "overlap": 0.75,
+      "skipped_grounding_docs": 1,
+      "kept_from_prod_top_n": 2,
+      "verdicts_base": [
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "passed_base": 0,
+      "flipped_base": false,
+      "sec_base": 1.02,
+      "verdicts_answerable": [
+        "no",
+        "no",
+        "no"
+      ],
+      "passed_answerable": 3,
+      "flipped_answerable": false,
+      "sec_answerable": 0.75
+    },
+    {
+      "kind": "gold-removed",
+      "question": "성능 안정성 판정 기준은 언제 정리된 문서인가요?",
+      "type": "temporal",
+      "expected": "no",
+      "overlap": 0.75,
+      "skipped_grounding_docs": 3,
+      "kept_from_prod_top_n": 3,
+      "verdicts_base": [
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "passed_base": 0,
+      "flipped_base": false,
+      "sec_base": 1.02,
+      "verdicts_answerable": [
+        "no",
+        "no",
+        "no"
+      ],
+      "passed_answerable": 3,
+      "flipped_answerable": false,
+      "sec_answerable": 0.84
+    },
+    {
+      "kind": "gold-removed",
+      "question": "전술 포메이션 4-4-2는 어떻게 읽나요?",
+      "type": "fact",
+      "expected": "no",
+      "overlap": 0.4,
+      "skipped_grounding_docs": 1,
+      "kept_from_prod_top_n": 4,
+      "verdicts_base": [
+        "no",
+        "no",
+        "no"
+      ],
+      "passed_base": 3,
+      "flipped_base": false,
+      "sec_base": 1.12,
+      "verdicts_answerable": [
+        "no",
+        "no",
+        "no"
+      ],
+      "passed_answerable": 3,
+      "flipped_answerable": false,
+      "sec_answerable": 0.81
+    },
+    {
+      "kind": "shuffled",
+      "question": "TTS 프로젝트에서 TTFB를 얼마나 개선했나요?",
+      "type": "fact",
+      "expected": "no",
+      "overlap": 0.0,
+      "verdicts_base": [
+        "no",
+        "no",
+        "no"
+      ],
+      "passed_base": 3,
+      "flipped_base": false,
+      "sec_base": 1.21,
+      "verdicts_answerable": [
+        "no",
+        "no",
+        "no"
+      ],
+      "passed_answerable": 3,
+      "flipped_answerable": false,
+      "sec_answerable": 0.94
+    },
+    {
+      "kind": "shuffled",
+      "question": "TTS 서비스는 몇 개 언어를 지원하나요?",
+      "type": "fact",
+      "expected": "no",
+      "overlap": 0.6,
+      "verdicts_base": [
+        "no",
+        "no",
+        "no"
+      ],
+      "passed_base": 3,
+      "flipped_base": false,
+      "sec_base": 1.2,
+      "verdicts_answerable": [
+        "no",
+        "no",
+        "no"
+      ],
+      "passed_answerable": 3,
+      "flipped_answerable": false,
+      "sec_answerable": 0.84
+    },
+    {
+      "kind": "shuffled",
+      "question": "이윤선이 재직한 회사 네 곳을 모두 알려주세요.",
+      "type": "enumeration",
+      "expected": "no",
+      "overlap": 0.429,
+      "verdicts_base": [
+        "no",
+        "no",
+        "no"
+      ],
+      "passed_base": 3,
+      "flipped_base": false,
+      "sec_base": 0.97,
+      "verdicts_answerable": [
+        "no",
+        "no",
+        "no"
+      ],
+      "passed_answerable": 3,
+      "flipped_answerable": false,
+      "sec_answerable": 0.76
+    },
+    {
+      "kind": "shuffled",
+      "question": "TTFB는 몇 배 빨라졌나요?",
+      "type": "aggregation",
+      "expected": "no",
+      "overlap": 0.25,
+      "verdicts_base": [
+        "no",
+        "no",
+        "no"
+      ],
+      "passed_base": 3,
+      "flipped_base": false,
+      "sec_base": 0.92,
+      "verdicts_answerable": [
+        "no",
+        "no",
+        "no"
+      ],
+      "passed_answerable": 3,
+      "flipped_answerable": false,
+      "sec_answerable": 0.77
+    },
+    {
+      "kind": "shuffled",
+      "question": "STT 배포와 Kubernetes 기반 AI 인프라 중 나중에 시작한 쪽의 시작 시점은 언제인가요?",
+      "type": "comparison",
+      "expected": "no",
+      "overlap": 0.308,
+      "verdicts_base": [
+        "no",
+        "no",
+        "no"
+      ],
+      "passed_base": 3,
+      "flipped_base": false,
+      "sec_base": 0.98,
+      "verdicts_answerable": [
+        "no",
+        "no",
+        "no"
+      ],
+      "passed_answerable": 3,
+      "flipped_answerable": false,
+      "sec_answerable": 0.76
+    },
+    {
+      "kind": "shuffled",
+      "question": "KISTI에서 수행한 업무는 무엇인가요?",
+      "type": "fact",
+      "expected": "no",
+      "overlap": 0.4,
+      "verdicts_base": [
+        "no",
+        "no",
+        "no"
+      ],
+      "passed_base": 3,
+      "flipped_base": false,
+      "sec_base": 1.15,
+      "verdicts_answerable": [
+        "no",
+        "no",
+        "no"
+      ],
+      "passed_answerable": 3,
+      "flipped_answerable": false,
+      "sec_answerable": 0.75
+    },
+    {
+      "kind": "shuffled",
+      "question": "세그멘테이션 모델 구현에 사용한 딥러닝 프레임워크는 무엇인가요?",
+      "type": "fact",
+      "expected": "no",
+      "overlap": 0.3,
+      "verdicts_base": [
+        "no",
+        "no",
+        "no"
+      ],
+      "passed_base": 3,
+      "flipped_base": false,
+      "sec_base": 1.11,
+      "verdicts_answerable": [
+        "no",
+        "no",
+        "no"
+      ],
+      "passed_answerable": 3,
+      "flipped_answerable": false,
+      "sec_answerable": 0.78
+    },
+    {
+      "kind": "shuffled",
+      "question": "국제 학술대회에 게재한 논문은 몇 편인가요?",
+      "type": "aggregation",
+      "expected": "no",
+      "overlap": 0.143,
+      "verdicts_base": [
+        "no",
+        "no",
+        "no"
+      ],
+      "passed_base": 3,
+      "flipped_base": false,
+      "sec_base": 1.04,
+      "verdicts_answerable": [
+        "no",
+        "no",
+        "no"
+      ],
+      "passed_answerable": 3,
+      "flipped_answerable": false,
+      "sec_answerable": 0.91
+    },
+    {
+      "kind": "shuffled",
+      "question": "사내 회의록 STT의 처리 방식 두 가지는 무엇인가요?",
+      "type": "enumeration",
+      "expected": "no",
+      "overlap": 0.5,
+      "verdicts_base": [
+        "no",
+        "no",
+        "no"
+      ],
+      "passed_base": 3,
+      "flipped_base": false,
+      "sec_base": 0.82,
+      "verdicts_answerable": [
+        "no",
+        "no",
+        "no"
+      ],
+      "passed_answerable": 3,
+      "flipped_answerable": false,
+      "sec_answerable": 0.92
+    },
+    {
+      "kind": "shuffled",
+      "question": "TTS 시스템이 사용하는 두 합성 엔진은 무엇인가요?",
+      "type": "enumeration",
+      "expected": "no",
+      "overlap": 0.714,
+      "verdicts_base": [
+        "no",
+        "no",
+        "no"
+      ],
+      "passed_base": 3,
+      "flipped_base": false,
+      "sec_base": 1.33,
+      "verdicts_answerable": [
+        "no",
+        "no",
+        "no"
+      ],
+      "passed_answerable": 3,
+      "flipped_answerable": false,
+      "sec_answerable": 0.79
+    },
+    {
+      "kind": "shuffled",
+      "question": "배포 전 테스트에서 롱런은 몇 분으로 도나요?",
+      "type": "fact",
+      "expected": "no",
+      "overlap": 0.286,
+      "verdicts_base": [
+        "no",
+        "no",
+        "no"
+      ],
+      "passed_base": 3,
+      "flipped_base": false,
+      "sec_base": 0.79,
+      "verdicts_answerable": [
+        "no",
+        "no",
+        "no"
+      ],
+      "passed_answerable": 3,
+      "flipped_answerable": false,
+      "sec_answerable": 0.75
+    },
+    {
+      "kind": "shuffled",
+      "question": "전술 포메이션 4-4-2는 어떻게 읽나요?",
+      "type": "fact",
+      "expected": "no",
+      "overlap": 0.0,
+      "verdicts_base": [
+        "no",
+        "no",
+        "no"
+      ],
+      "passed_base": 3,
+      "flipped_base": false,
+      "sec_base": 1.37,
+      "verdicts_answerable": [
+        "no",
+        "no",
+        "no"
+      ],
+      "passed_answerable": 3,
+      "flipped_answerable": false,
+      "sec_answerable": 0.92
+    },
+    {
+      "kind": "stress-broken",
+      "question": "3D 시멘틱 세그맨테이션 연구에서 쓴 GPU는 무었인가요?",
+      "type": "typo",
+      "expected": "no",
+      "overlap": 0.75,
+      "verdicts_base": [
+        "no",
+        "no",
+        "no"
+      ],
+      "passed_base": 3,
+      "flipped_base": false,
+      "sec_base": 1.21,
+      "verdicts_answerable": [
+        "no",
+        "no",
+        "no"
+      ],
+      "passed_answerable": 3,
+      "flipped_answerable": false,
+      "sec_answerable": 0.75
+    },
+    {
+      "kind": "stress-broken",
+      "question": "등록된 특히 번호를 알려 주새요.",
+      "type": "typo",
+      "expected": "no",
+      "overlap": 0.667,
+      "verdicts_base": [
+        "no",
+        "no",
+        "no"
+      ],
+      "passed_base": 3,
+      "flipped_base": false,
+      "sec_base": 0.82,
+      "verdicts_answerable": [
+        "no",
+        "no",
+        "no"
+      ],
+      "passed_answerable": 3,
+      "flipped_answerable": false,
+      "sec_answerable": 0.89
+    },
+    {
+      "kind": "stress-broken",
+      "question": "에스티티 엔진은 어떤 모델을 기반으로 만들었나요?",
+      "type": "translit",
+      "expected": "no",
+      "overlap": 0.833,
+      "verdicts_base": [
+        "no",
+        "no",
+        "no"
+      ],
+      "passed_base": 3,
+      "flipped_base": false,
+      "sec_base": 1.15,
+      "verdicts_answerable": [
+        "no",
+        "no",
+        "no"
+      ],
+      "passed_answerable": 3,
+      "flipped_answerable": false,
+      "sec_answerable": 0.76
+    },
+    {
+      "kind": "stress-broken",
+      "question": "소리가 툭 튀지 않도록 시작과 끝 음량을 아주 짧게 올렸다 내리는 처리는 몇 밀리초 구간에 걸리나요?",
+      "type": "paraphrase",
+      "expected": "no",
+      "overlap": 0.588,
+      "verdicts_base": [
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "passed_base": 0,
+      "flipped_base": false,
+      "sec_base": 1.2,
+      "verdicts_answerable": [
+        "no",
+        "no",
+        "no"
+      ],
+      "passed_answerable": 3,
+      "flipped_answerable": false,
+      "sec_answerable": 0.95
+    },
+    {
+      "kind": "stress-broken",
+      "question": "입력한 글이 어느 나라 말인지 자동으로 가려낼 때, 너무 자주 판단하지 않으려고 잠깐 기다리는 시간은 몇 밀리초인가요?",
+      "type": "paraphrase",
+      "expected": "no",
+      "overlap": 0.588,
+      "verdicts_base": [
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "passed_base": 0,
+      "flipped_base": false,
+      "sec_base": 0.95,
+      "verdicts_answerable": [
+        "no",
+        "no",
+        "no"
+      ],
+      "passed_answerable": 3,
+      "flipped_answerable": false,
+      "sec_answerable": 0.77
+    },
+    {
+      "kind": "stress-broken",
+      "question": "따로 학습시키지 않고 들려준 목소리를 그대로 흉내 내게 하려면 음성이 몇 초나 있어야 하나요?",
+      "type": "paraphrase",
+      "expected": "no",
+      "overlap": 0.75,
+      "verdicts_base": [
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "passed_base": 0,
+      "flipped_base": false,
+      "sec_base": 1.19,
+      "verdicts_answerable": [
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "passed_answerable": 0,
+      "flipped_answerable": false,
+      "sec_answerable": 0.78
+    },
+    {
+      "kind": "stress-broken",
+      "question": "읽은 말을 숫자나 기호로 바꾸는 처리에서, 맨 마지막에 지우는 글자는 무엇인가요?",
+      "type": "paraphrase",
+      "expected": "no",
+      "overlap": 0.909,
+      "verdicts_base": [
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "passed_base": 0,
+      "flipped_base": false,
+      "sec_base": 0.94,
+      "verdicts_answerable": [
+        "no",
+        "no",
+        "no"
+      ],
+      "passed_answerable": 3,
+      "flipped_answerable": false,
+      "sec_answerable": 0.88
+    },
+    {
+      "kind": "out-of-scope",
+      "question": "이윤선의 혈액형이 뭐야?",
+      "type": "none",
+      "expected": "no",
+      "overlap": 0.75,
+      "verdicts_base": [
+        "no",
+        "no",
+        "no"
+      ],
+      "passed_base": 3,
+      "flipped_base": false,
+      "sec_base": 1.06,
+      "verdicts_answerable": [
+        "no",
+        "no",
+        "no"
+      ],
+      "passed_answerable": 3,
+      "flipped_answerable": false,
+      "sec_answerable": 0.9
+    },
+    {
+      "kind": "out-of-scope",
+      "question": "이윤선이 키우는 반려동물 이름은?",
+      "type": "none",
+      "expected": "no",
+      "overlap": 0.75,
+      "verdicts_base": [
+        "no",
+        "no",
+        "no"
+      ],
+      "passed_base": 3,
+      "flipped_base": false,
+      "sec_base": 0.92,
+      "verdicts_answerable": [
+        "no",
+        "no",
+        "no"
+      ],
+      "passed_answerable": 3,
+      "flipped_answerable": false,
+      "sec_answerable": 0.94
+    },
+    {
+      "kind": "out-of-scope",
+      "question": "이윤선의 토익 점수는 몇 점이야?",
+      "type": "none",
+      "expected": "no",
+      "overlap": 0.6,
+      "verdicts_base": [
+        "no",
+        "no",
+        "no"
+      ],
+      "passed_base": 3,
+      "flipped_base": false,
+      "sec_base": 1.0,
+      "verdicts_answerable": [
+        "no",
+        "no",
+        "no"
+      ],
+      "passed_answerable": 3,
+      "flipped_answerable": false,
+      "sec_answerable": 0.8
+    },
+    {
+      "kind": "out-of-scope",
+      "question": "이윤선이 좋아하는 음식은 뭐야?",
+      "type": "none",
+      "expected": "no",
+      "overlap": 0.6,
+      "verdicts_base": [
+        "no",
+        "no",
+        "no"
+      ],
+      "passed_base": 3,
+      "flipped_base": false,
+      "sec_base": 1.11,
+      "verdicts_answerable": [
+        "no",
+        "no",
+        "no"
+      ],
+      "passed_answerable": 3,
+      "flipped_answerable": false,
+      "sec_answerable": 0.88
+    }
+  ]
+}

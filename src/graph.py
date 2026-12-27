@@ -567,23 +567,64 @@ class GradeVerdict(BaseModel):
                     "true, 전혀 관련 없는 내용뿐이면 false")
 
 
-_structured_grade_cache: dict[str, object] = {}
+class AnswerableVerdict(BaseModel):
+    """`GRADE_PROMPT_VARIANT=answerable` 용 스키마.
+
+    필드 이름을 `relevant`로 맞춰 둔 것은 judge_relevance가 두 변형을
+    같은 코드로 읽게 하기 위해서다. **뜻은 다르다** — base는 "관련 있나",
+    이쪽은 "답할 수 있나"를 묻는다. 프롬프트만 바꾸고 이 설명문을 두면
+    모델은 설명문 쪽(관련성)을 따른다. 구조화 출력에서는 필드 설명도
+    프롬프트의 일부다.
+    """
+    relevant: bool = Field(
+        description="질문이 묻는 값·이름·수치가 문서에 실제로 적혀 있어 "
+                    "문서만으로 답할 수 있으면 true, 주제만 비슷하고 묻는 "
+                    "내용이 없으면 false")
+
+
+# 판정 프롬프트 변형. base가 기본값이고, answerable은 §27에서 미탐을
+# 재면서 만든 대조군이다.
+_GRADE_PROMPTS = {
+    "base": GRADE_PROMPT,
+    "answerable": ChatPromptTemplate.from_template(
+        "당신은 검색 품질 평가자입니다.\n"
+        "질문: {question}\n\n"
+        "검색된 문서:\n{context}\n\n"
+        "이 문서들만으로 질문에 답할 수 있는지 판단하세요.\n"
+        "질문이 묻는 값·이름·수치가 문서에 실제로 적혀 있어야 합니다. "
+        "주제가 비슷하기만 하고 묻는 내용이 없으면 답할 수 없다고 "
+        "판단하세요."),
+}
+_GRADE_SCHEMAS = {"base": GradeVerdict, "answerable": AnswerableVerdict}
+
+
+def grade_prompt() -> ChatPromptTemplate:
+    """config.GRADE_PROMPT_VARIANT 에 따라 판정 프롬프트를 고른다."""
+    return _GRADE_PROMPTS[config.GRADE_PROMPT_VARIANT]
+
+
+_structured_grade_cache: dict[tuple[str, str], object] = {}
 
 
 def _structured_grade_llm():
     # get_llm()의 일반 캐시와 별도 — with_structured_output()으로 감싼
     # 버전을 모델별로 재사용한다. include_raw=True라야 파싱 실패 시에도
     # 예외 대신 parsed=None으로 받아 grade의 fail-open 정책을 그대로 쓸 수 있다.
-    model = config.LLM_MODEL
-    if model not in _structured_grade_cache:
-        _structured_grade_cache[model] = get_llm().with_structured_output(
-            GradeVerdict, include_raw=True)
-    return _structured_grade_cache[model]
+    #
+    # 캐시 키에 변형을 넣는다. 모델 이름만 키로 쓰던 시절에는 A/B 스크립트가
+    # GRADE_PROMPT_VARIANT를 런타임에 바꿔도 **먼저 만든 스키마가 그대로
+    # 재사용돼** 두 조건이 같은 판정을 내렸다 — config를 갈아끼우는 이
+    # 저장소의 A/B 방식에서는 증상 없이 효과만 0으로 나오는 종류다.
+    key = (config.LLM_MODEL, config.GRADE_PROMPT_VARIANT)
+    if key not in _structured_grade_cache:
+        _structured_grade_cache[key] = get_llm().with_structured_output(
+            _GRADE_SCHEMAS[config.GRADE_PROMPT_VARIANT], include_raw=True)
+    return _structured_grade_cache[key]
 
 
 def judge_relevance(question: str, docs: list[Document]) -> tuple[str, str]:
     """(3값 판정, 모델 원문). 평가 스크립트가 파싱 실패까지 세도록 분리해 둔다."""
-    chain = GRADE_PROMPT | _structured_grade_llm()
+    chain = grade_prompt() | _structured_grade_llm()
     result = chain.invoke({"question": question, "context": context_text(docs)})
     raw_msg = result.get("raw")
     raw = raw_msg.content if raw_msg is not None else ""
