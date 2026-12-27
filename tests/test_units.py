@@ -2368,3 +2368,88 @@ def test_loop_ab_latency_is_not_read_from_the_cached_repeats():
     # 구제 0 문항 — 이 결론이 바뀌면 README §26 의 세 갈래가 통째로 바뀐다.
     assert data["rescued"] == [], (
         f"루프가 구제한 문항이 생겼다: {data['rescued']} — §26 을 다시 쓸 것")
+
+
+def test_stress_set_labels_are_copied_from_the_main_eval_set():
+    """스트레스셋의 정답 라벨이 **원문 문항에서 그대로 온 것**인지 (§26).
+
+    이 셋의 설계는 짝지음이다 — 질의만 흐트러뜨리고 정답은 그대로 둔다.
+    라벨을 손대면 떨어진 몫이 질의 탓인지 채점 탓인지 갈 수 없게 되고,
+    그러면 "루프가 구제했다" 는 주장의 근거가 사라진다.
+
+    기존 140문항 자체를 늘리지 않는 것도 여기서 함께 지킨다 — 그 수가
+    공개 수치 125/140 의 분모이므로, 문항을 더하면 그 수치가 그 자리에서
+    무효가 된다(§25 의 자기참조가 분모 쪽으로 난 것).
+    """
+    import json
+    from pathlib import Path
+
+    root = Path(__file__).resolve().parent.parent
+    base = {c["question"]: c for c in json.loads(
+        (root / "eval/eval_set.json").read_text(encoding="utf-8"))}
+    stress = json.loads((root / "eval/eval_set_retrieval_stress.json")
+                        .read_text(encoding="utf-8"))
+
+    assert len(base) == 140, (
+        f"기본 평가셋이 {len(base)}문항이다 — 공개 수치 125/140 의 분모가 "
+        f"바뀌었으면 그 수치부터 다시 재야 한다 (§25·§26)")
+
+    for c in stress:
+        src = base.get(c["original_question"])
+        assert src is not None, (
+            f"원문 문항이 평가셋에 없다: {c['original_question']!r} — "
+            f"짝지음이 깨지면 정답이 같다는 보장이 사라진다")
+        assert c["answer_patterns"] == src["answer_patterns"], (
+            f"라벨이 원문과 다르다: {c['original_question']!r}\n"
+            f"  스트레스셋: {c['answer_patterns']}\n"
+            f"  원문:       {src['answer_patterns']}\n"
+            f"  → 섭동은 질의만 바꾼다. 채점 기준을 바꾸면 비교가 성립하지 않는다")
+        assert c["question"] != c["original_question"], (
+            f"섭동이 안 들어간 문항이 있다: {c['question']!r}")
+
+
+def test_stress_ab_has_a_retrieval_failure_precondition():
+    """스트레스 A/B 의 전제 — 섭동이 **실제로 검색을 깨뜨렸는지** (§26).
+
+    질의를 흐트러뜨렸다고 검색이 깨지는 것은 아니다. 안 깨졌으면 루프는
+    개입할 일이 없고, 그 상태의 "구제 0" 은 루프에 대해 아무것도 말해 주지
+    않는다 — 140문항에서 실제로 그렇게 읽을 뻔했다.
+
+    그래서 A/B 결과 파일 옆에 검색 점검 결과를 함께 두고, 깨진 문항이
+    하나도 없으면 터뜨린다. 이 게이트가 지키는 것은 수치가 아니라
+    **그 수치를 해석할 자격**이다.
+    """
+    import json
+    from pathlib import Path
+
+    import config
+    from ingest import chunk_fingerprint
+
+    root = Path(__file__).resolve().parent.parent
+    live_md5 = chunk_fingerprint(config.CHUNKS_PATH)
+
+    probe = json.loads((root / "eval/results_retrieval_stress_probe.json")
+                       .read_text(encoding="utf-8"))
+    ab = json.loads((root / "eval/results_ab_rewrite_stress_9b.json")
+                    .read_text(encoding="utf-8"))
+    for name, data in (("probe", probe), ("ab", ab)):
+        assert data["env"]["index_chunks_md5"] == live_md5, (
+            f"{name} 은 다른 코퍼스의 측정이다 — 전제와 결과는 같은 지문 "
+            f"위에서만 짝이 된다 (§26)")
+
+    assert probe["top_k"] == config.GENERATE_TOP_N, (
+        f"점검은 상위 {probe['top_k']}청크 기준인데 현재 설정은 "
+        f"{config.GENERATE_TOP_N} 이다 — generate 가 받는 것과 다른 범위를 "
+        f"보고 '근거가 들어왔다' 고 판정하게 된다")
+
+    broken = probe["summary"]["broken_by_perturbation"]
+    assert broken, (
+        "섭동이 검색을 하나도 깨뜨리지 못했다 — 이 A/B 의 '구제 N' 은 "
+        "루프에 대해 아무것도 말해 주지 않는다 (§26)")
+
+    # 루프가 구제한다는 §26 의 결론 자체를 고정한다. 재작성된 문항의
+    # 통과 판정이 OFF 보다 많아야 한다 — 뒤집히면 §26 을 다시 써야 한다.
+    v = ab["rewritten"]
+    assert v["on"] > v["off"], (
+        f"재작성된 문항에서 ON 이 OFF 보다 낫지 않다: {v} — "
+        f"§26 의 '루프는 값을 함' 이 무너졌다")

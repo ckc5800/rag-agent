@@ -1,0 +1,270 @@
+{
+  "env": {
+    "llm_model": "qwen3.5:9b",
+    "embed_model": "bge-m3",
+    "ollama_version": "0.40.19",
+    "vector_store": "faiss",
+    "index_chunks_md5": "db8b5ae09337676b10a72b90a3bff893",
+    "n_chunks": 878,
+    "params": {
+      "VECTOR_STORE": "faiss",
+      "LLM_MODEL": "qwen3.5:9b",
+      "EMBED_MODEL": "bge-m3",
+      "LLM_REASONING": false,
+      "NUM_CTX": 6144,
+      "TOP_K": 6,
+      "RRF_K": 60,
+      "GENERATE_TOP_N": 6,
+      "NEIGHBOR_WINDOW": 0,
+      "CONTEXT_ORDER": "reversed",
+      "GENERATE_PROMPT_VARIANT": "base",
+      "EXCLUDE_DIAGRAMS": false,
+      "MAX_REWRITES": 1,
+      "TYPE_ROUTING": true,
+      "VERSION_FILTER": true,
+      "TEAM_ROUTING": false,
+      "HYDE": false,
+      "HYDE_MODE": "full",
+      "RERANK": false,
+      "VERIFY_GROUNDING": false,
+      "CHUNK_SIZE": 800,
+      "CHUNK_OVERLAP": 100
+    },
+    "host": {
+      "os": "Windows-10-10.0.19045-SP0",
+      "python": "3.14.4",
+      "gpu": "NVIDIA GeForce RTX 2070"
+    }
+  },
+  "top_k": 6,
+  "summary": {
+    "n": 24,
+    "gold_in_top_k_original": 24,
+    "gold_in_top_k_perturbed": 17,
+    "by_perturbation": {
+      "typo": {
+        "n": 6,
+        "original": 6,
+        "perturbed": 4
+      },
+      "translit": {
+        "n": 6,
+        "original": 6,
+        "perturbed": 5
+      },
+      "paraphrase": {
+        "n": 6,
+        "original": 6,
+        "perturbed": 2
+      },
+      "verbose": {
+        "n": 6,
+        "original": 6,
+        "perturbed": 6
+      }
+    },
+    "broken_by_perturbation": [
+      "3D 시맨틱 세그멘테이션 연구에서 사용한 GPU는 무엇인가요?",
+      "등록된 특허 번호를 알려주세요.",
+      "STT 엔진은 어떤 모델을 기반으로 만들었나요?",
+      "팝 노이즈를 막는 Micro-fade는 몇 ms 구간에 적용되나요?",
+      "자동 언어 감지의 디바운스 시간은 몇 ms인가요?",
+      "ICL 음성 복제에는 몇 초 분량의 샘플이 필요한가요?",
+      "ITN 변환의 최종 단계에서 제거하는 문자는 무엇인가요?"
+    ]
+  },
+  "rows": [
+    {
+      "question": "화자 분활에는 어떤 모댈을 사용했나요?",
+      "original_question": "화자 분할에는 어떤 모델을 사용했나요?",
+      "perturbation": "typo",
+      "type": "fact",
+      "gold_in_top_k_original": true,
+      "gold_in_top_k_perturbed": true
+    },
+    {
+      "question": "3D 시멘틱 세그맨테이션 연구에서 쓴 GPU는 무었인가요?",
+      "original_question": "3D 시맨틱 세그멘테이션 연구에서 사용한 GPU는 무엇인가요?",
+      "perturbation": "typo",
+      "type": "fact",
+      "gold_in_top_k_original": true,
+      "gold_in_top_k_perturbed": false
+    },
+    {
+      "question": "STT 배표에 사용한 추론 써버는 무엇인가요?",
+      "original_question": "STT 배포에 사용한 추론 서버는 무엇인가요?",
+      "perturbation": "typo",
+      "type": "fact",
+      "gold_in_top_k_original": true,
+      "gold_in_top_k_perturbed": true
+    },
+    {
+      "question": "우수 논문상을 수상한 학외는 어디인가요?",
+      "original_question": "우수 논문상을 수상한 학회는 어디인가요?",
+      "perturbation": "typo",
+      "type": "fact",
+      "gold_in_top_k_original": true,
+      "gold_in_top_k_perturbed": true
+    },
+    {
+      "question": "등록된 특히 번호를 알려 주새요.",
+      "original_question": "등록된 특허 번호를 알려주세요.",
+      "perturbation": "typo",
+      "type": "fact",
+      "gold_in_top_k_original": true,
+      "gold_in_top_k_perturbed": false
+    },
+    {
+      "question": "언어 검지에 사용하는 라이브러르는 무엇인가요?",
+      "original_question": "언어 감지에 사용하는 라이브러리는 무엇인가요?",
+      "perturbation": "typo",
+      "type": "fact",
+      "gold_in_top_k_original": true,
+      "gold_in_top_k_perturbed": true
+    },
+    {
+      "question": "쿠버네티스 인프라 구축에 어떤 씨아이씨디 도구를 사용했나요?",
+      "original_question": "Kubernetes 인프라 구축에 어떤 CI/CD 도구를 사용했나요?",
+      "perturbation": "translit",
+      "type": "enumeration",
+      "gold_in_top_k_original": true,
+      "gold_in_top_k_perturbed": true
+    },
+    {
+      "question": "패스트에이피아이 게이트웨이와 큐원3 엔진은 어떤 프로토콜로 통신하나요?",
+      "original_question": "FastAPI 게이트웨이와 Qwen3 엔진은 어떤 프로토콜로 통신하나요?",
+      "perturbation": "translit",
+      "type": "fact",
+      "gold_in_top_k_original": true,
+      "gold_in_top_k_perturbed": true
+    },
+    {
+      "question": "에스티티 엔진은 어떤 모델을 기반으로 만들었나요?",
+      "original_question": "STT 엔진은 어떤 모델을 기반으로 만들었나요?",
+      "perturbation": "translit",
+      "type": "fact",
+      "gold_in_top_k_original": true,
+      "gold_in_top_k_perturbed": false
+    },
+    {
+      "question": "파이썬 에스디케이는 어느 저장소에 배포하나요?",
+      "original_question": "파이썬 SDK는 어느 저장소에 배포하나요?",
+      "perturbation": "translit",
+      "type": "fact",
+      "gold_in_top_k_original": true,
+      "gold_in_top_k_perturbed": true
+    },
+    {
+      "question": "웹소켓 하트비트는 몇 초마다 오나요?",
+      "original_question": "WebSocket heartbeat는 몇 초마다 오나요?",
+      "perturbation": "translit",
+      "type": "fact",
+      "gold_in_top_k_original": true,
+      "gold_in_top_k_perturbed": true
+    },
+    {
+      "question": "아이티엔은 몇 개 도메인을 지원하나요?",
+      "original_question": "ITN은 몇 개 도메인을 지원하나요?",
+      "perturbation": "translit",
+      "type": "aggregation",
+      "gold_in_top_k_original": true,
+      "gold_in_top_k_perturbed": true
+    },
+    {
+      "question": "소리가 툭 튀지 않도록 시작과 끝 음량을 아주 짧게 올렸다 내리는 처리는 몇 밀리초 구간에 걸리나요?",
+      "original_question": "팝 노이즈를 막는 Micro-fade는 몇 ms 구간에 적용되나요?",
+      "perturbation": "paraphrase",
+      "type": "fact",
+      "gold_in_top_k_original": true,
+      "gold_in_top_k_perturbed": false
+    },
+    {
+      "question": "입력한 글이 어느 나라 말인지 자동으로 가려낼 때, 너무 자주 판단하지 않으려고 잠깐 기다리는 시간은 몇 밀리초인가요?",
+      "original_question": "자동 언어 감지의 디바운스 시간은 몇 ms인가요?",
+      "perturbation": "paraphrase",
+      "type": "fact",
+      "gold_in_top_k_original": true,
+      "gold_in_top_k_perturbed": false
+    },
+    {
+      "question": "요청자가 쓴 인증 열쇠값이 맞는지 확인한 결과를, 매번 다시 확인하지 않으려고 메모리 저장소에 얼마나 남겨 두나요?",
+      "original_question": "API 키 확인 결과는 Redis에 몇 초 동안 캐싱되나요?",
+      "perturbation": "paraphrase",
+      "type": "fact",
+      "gold_in_top_k_original": true,
+      "gold_in_top_k_perturbed": true
+    },
+    {
+      "question": "따로 학습시키지 않고 들려준 목소리를 그대로 흉내 내게 하려면 음성이 몇 초나 있어야 하나요?",
+      "original_question": "ICL 음성 복제에는 몇 초 분량의 샘플이 필요한가요?",
+      "perturbation": "paraphrase",
+      "type": "fact",
+      "gold_in_top_k_original": true,
+      "gold_in_top_k_perturbed": false
+    },
+    {
+      "question": "서버가 잘 돌고 있는지 들여다보려고 올려 둔 도구들은 무엇인가요?",
+      "original_question": "인프라 모니터링에 사용한 도구들을 알려주세요.",
+      "perturbation": "paraphrase",
+      "type": "enumeration",
+      "gold_in_top_k_original": true,
+      "gold_in_top_k_perturbed": true
+    },
+    {
+      "question": "읽은 말을 숫자나 기호로 바꾸는 처리에서, 맨 마지막에 지우는 글자는 무엇인가요?",
+      "original_question": "ITN 변환의 최종 단계에서 제거하는 문자는 무엇인가요?",
+      "perturbation": "paraphrase",
+      "type": "fact",
+      "gold_in_top_k_original": true,
+      "gold_in_top_k_perturbed": false
+    },
+    {
+      "question": "지금 여러 지원자의 이력을 한꺼번에 검토하는 중인데 그중에서도 연구 성과 쪽을 특히 자세히 보고 싶습니다. 가능하면 정확한 수치로 알고 싶은데, 등록된 특허는 총 몇 건인가요?",
+      "original_question": "등록된 특허는 총 몇 건인가요?",
+      "perturbation": "verbose",
+      "type": "aggregation",
+      "gold_in_top_k_original": true,
+      "gold_in_top_k_perturbed": true
+    },
+    {
+      "question": "학력 부분을 보다가 궁금해졌는데, 대학원 과정을 어디에서 마쳤는지 학교 이름까지 알 수 있을까요? 석사 학위는 어느 대학교에서 받았나요?",
+      "original_question": "석사 학위는 어느 대학교에서 받았나요?",
+      "perturbation": "verbose",
+      "type": "fact",
+      "gold_in_top_k_original": true,
+      "gold_in_top_k_perturbed": true
+    },
+    {
+      "question": "연동 문서를 보고 직접 붙여 보려는 중인데 경로를 잘못 잡아 두 번 헤맸습니다. 여러 건을 한꺼번에 처리하는 경우를 먼저 보고 싶은데, 배치 합성 요청은 어떤 HTTP 엔드포인트로 보내나요?",
+      "original_question": "배치 합성 요청은 어떤 HTTP 엔드포인트로 보내나요?",
+      "perturbation": "verbose",
+      "type": "fact",
+      "gold_in_top_k_original": true,
+      "gold_in_top_k_perturbed": true
+    },
+    {
+      "question": "회귀 판정이 왜 바뀌었는지 이력을 거슬러 보려고 합니다. 변경 시점을 정확히 짚고 싶은데, 성능 안정성 판정을 고친 커밋 해시는 무엇인가요?",
+      "original_question": "성능 안정성 판정을 고친 커밋 해시는 무엇인가요?",
+      "perturbation": "verbose",
+      "type": "fact",
+      "gold_in_top_k_original": true,
+      "gold_in_top_k_perturbed": true
+    },
+    {
+      "question": "자격증 쪽은 보통 가볍게 넘기는 편인데 이번에는 시기를 같이 보고 싶어서 여쭤봅니다. 리눅스마스터 자격증은 몇 년도에 취득했나요?",
+      "original_question": "리눅스마스터 자격증은 몇 년도에 취득했나요?",
+      "perturbation": "verbose",
+      "type": "temporal",
+      "gold_in_top_k_original": true,
+      "gold_in_top_k_perturbed": true
+    },
+    {
+      "question": "문서 끝에 예시로 들어가 있는 표기 하나가 눈에 걸려서 확인차 여쭤봅니다. 전술 포메이션 4-4-2는 어떻게 읽나요?",
+      "original_question": "전술 포메이션 4-4-2는 어떻게 읽나요?",
+      "perturbation": "verbose",
+      "type": "fact",
+      "gold_in_top_k_original": true,
+      "gold_in_top_k_perturbed": true
+    }
+  ]
+}

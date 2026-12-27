@@ -90,6 +90,11 @@ def main() -> int:
     ap.add_argument("--repeat", type=int, default=3,
                     help="조건별·질문별 반복 횟수 (3B 편차 때문에 기본 3)")
     ap.add_argument("--limit", type=int, default=None, help="앞 N문항만")
+    # 기본 평가셋(140문항)은 공개 정답률의 분모라 **문항을 더하면 그 수치가
+    # 무효가 된다.** 검색이 실제로 실패하는 질의로 루프를 시험하려면 별도
+    # 파일을 쓴다 — eval/eval_set_retrieval_stress.json (§26).
+    ap.add_argument("--set", dest="eval_set", default=str(EVAL_SET),
+                    help="평가셋 경로 (기본: eval_set.json)")
     # 기본 경로로 쓰면 3b·58청크 때의 기록을 덮어쓴다. 그 기록은 "비용은
     # 지금 코퍼스, 편익은 옛 코퍼스"라는 섞임을 보여 주는 증거라 남긴다(§26).
     ap.add_argument("--out", default=str(RESULTS),
@@ -97,7 +102,7 @@ def main() -> int:
     args = ap.parse_args()
     out_path = Path(args.out)
 
-    cases = json.loads(EVAL_SET.read_text(encoding="utf-8"))
+    cases = json.loads(Path(args.eval_set).read_text(encoding="utf-8"))
     if args.limit:
         cases = cases[:args.limit]
 
@@ -179,6 +184,7 @@ def main() -> int:
 
     out_path.write_text(json.dumps({
         "repeat": args.repeat, "model": config.LLM_MODEL,
+        "eval_set": Path(args.eval_set).name, "n_questions": len(cases),
         "env": run_metadata(),
         # 합계는 참고용 — 변수와 대조군이 섞여 있다.
         "off_accuracy": round(off_rate * 100, 1),
