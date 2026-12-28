@@ -415,6 +415,15 @@ def retrieve(state: AgentState) -> dict:
     # 물은 것과는 다른 기준으로 순서가 매겨진다.
     if config.RERANK:
         docs = rerank(state["question"], docs)
+
+    # 재작성 뒤의 재검색이면 **이전 문맥을 버릴지** 가 여기서 갈린다.
+    # 기본값(REWRITE_MERGE="")은 통째로 교체다 — 판정이 틀려 쓸데없이
+    # 재작성했는데 새 검색이 더 나쁘면, 멀쩡하던 근거가 사라진다. §27이
+    # 잰 오탐의 손해 경로가 정확히 이것이다(멀쩡한 문항 45/51 → 39/51).
+    # "rrf"면 두 순위 목록을 융합해 양쪽에서 잡힌 청크를 위로 올린다.
+    prev = state.get("documents") or []
+    if prev and config.REWRITE_MERGE == "rrf":
+        docs = rrf_fuse([prev, docs])
     return {"documents": docs}
 
 
@@ -731,7 +740,11 @@ def clean_rewrite(raw: str, original: str) -> str | None:
 
 
 def rewrite(state: AgentState) -> dict:
-    chain = REWRITE_PROMPT | get_llm(temperature=0.3)
+    # 이 노드만 temperature 가 0 이 아니다(337행 참고). 같은 질문에 매번
+    # 다른 질의를 만들므로, 재작성이 잦은 조건은 A/B 가 재현되지 않는다 —
+    # §28 이 그 때문에 같은 조건을 세 번 돌려 62.5%, 66.7% 를 얻었다.
+    # 기본값은 바꾸지 않는다(지금까지의 모든 측정이 0.3 위에 있다).
+    chain = REWRITE_PROMPT | get_llm(temperature=config.REWRITE_TEMPERATURE)
     raw = chain.invoke({"question": state["question"]}).content
     new_query = clean_rewrite(raw, state["question"])
     if new_query is None:

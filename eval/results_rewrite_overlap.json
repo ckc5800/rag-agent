@@ -1,0 +1,174 @@
+{
+  "generate_top_n": 6,
+  "top_k": 6,
+  "rows": [
+    {
+      "q": "화자 분활에는 어떤 모댈을 사용했나요?",
+      "query": "화자 분할에 사용한 모델은 무엇인가요?",
+      "top_n_same": 4,
+      "merged_vs_after": 5,
+      "merged_keeps_before": 5
+    },
+    {
+      "q": "3D 시멘틱 세그맨테이션 연구에서 쓴 GPU는 무었인가요?",
+      "query": "3D 시맨틱 세그멘테이션 연구에 사용된 GPU 모델은 무엇인가?",
+      "top_n_same": 4,
+      "merged_vs_after": 5,
+      "merged_keeps_before": 5
+    },
+    {
+      "q": "STT 배표에 사용한 추론 써버는 무엇인가요?",
+      "query": "STT 배표 작성에 사용된 추론 서버의 종류를 알려주세요.",
+      "top_n_same": 4,
+      "merged_vs_after": 5,
+      "merged_keeps_before": 5
+    },
+    {
+      "q": "우수 논문상을 수상한 학외는 어디인가요?",
+      "query": "우수 논문상 수상 학외 위치",
+      "top_n_same": 5,
+      "merged_vs_after": 5,
+      "merged_keeps_before": 6
+    },
+    {
+      "q": "등록된 특히 번호를 알려 주새요.",
+      "query": "등록된 특허 번호를 알려주세요.",
+      "top_n_same": 4,
+      "merged_vs_after": 5,
+      "merged_keeps_before": 5
+    },
+    {
+      "q": "언어 검지에 사용하는 라이브러르는 무엇인가요?",
+      "query": "언어 감지 (Language Detection) 에 사용되는 라이브러리는 무엇인가?",
+      "top_n_same": 3,
+      "merged_vs_after": 4,
+      "merged_keeps_before": 5
+    },
+    {
+      "q": "쿠버네티스 인프라 구축에 어떤 씨아이씨디 도구를 사용했나요?",
+      "query": "쿠버네티스 인프라 구축에 사용한 CI/CD 도구는 무엇인가요?",
+      "top_n_same": 4,
+      "merged_vs_after": 5,
+      "merged_keeps_before": 5
+    },
+    {
+      "q": "패스트에이피아이 게이트웨이와 큐원3 엔진은 어떤 프로토콜로 통신하나요?",
+      "query": "패스트에이피아이 게이트웨이와 큐원 3 엔진 간 통신 프로토콜은 무엇인가요?",
+      "top_n_same": 4,
+      "merged_vs_after": 4,
+      "merged_keeps_before": 6
+    },
+    {
+      "q": "에스티티 엔진은 어떤 모델을 기반으로 만들었나요?",
+      "query": "에스티티 엔진의 모델 기반",
+      "top_n_same": 2,
+      "merged_vs_after": 4,
+      "merged_keeps_before": 4
+    },
+    {
+      "q": "파이썬 에스디케이는 어느 저장소에 배포하나요?",
+      "query": "파이썬 SDCodec 라이브러리의 배포 저장소는 어디인가요?",
+      "top_n_same": 3,
+      "merged_vs_after": 5,
+      "merged_keeps_before": 4
+    },
+    {
+      "q": "웹소켓 하트비트는 몇 초마다 오나요?",
+      "query": "웹소켓 프로토콜의 하트비트 (heartbeat) 전송 주기는 얼마인가?",
+      "top_n_same": 1,
+      "merged_vs_after": 3,
+      "merged_keeps_before": 4
+    },
+    {
+      "q": "아이티엔은 몇 개 도메인을 지원하나요?",
+      "query": "아이티엔 (HTN) 이 지원하는 도메인 개수는 얼마인가요?",
+      "top_n_same": 4,
+      "merged_vs_after": 5,
+      "merged_keeps_before": 5
+    },
+    {
+      "q": "소리가 툭 튀지 않도록 시작과 끝 음량을 아주 짧게 올렸다 내리는 처리는 몇 밀리초 구간에 걸리나요?",
+      "query": "소리의 시작과 끝에서 툭 튀는 현상을 방지하기 위한 음량 페이드 인/아웃 처리 구간은 몇 밀리초인가?",
+      "top_n_same": 1,
+      "merged_vs_after": 3,
+      "merged_keeps_before": 4
+    },
+    {
+      "q": "입력한 글이 어느 나라 말인지 자동으로 가려낼 때, 너무 자주 판단하지 않으려고 잠깐 기다리는 시간은 몇 밀리초인가요?",
+      "query": "입력 언어 자동 감지 시 지연 시간을 줄이기 위한 최소 대기 시간 (밀리초) 은 얼마인가?",
+      "top_n_same": 0,
+      "merged_vs_after": 3,
+      "merged_keeps_before": 3
+    },
+    {
+      "q": "요청자가 쓴 인증 열쇠값이 맞는지 확인한 결과를, 매번 다시 확인하지 않으려고 메모리 저장소에 얼마나 남겨 두나요?",
+      "query": "인증 열쇠 값의 유효성 검증 결과를 메모리 저장소에 유지하는 기간은 얼마인가?",
+      "top_n_same": 1,
+      "merged_vs_after": 3,
+      "merged_keeps_before": 4
+    },
+    {
+      "q": "따로 학습시키지 않고 들려준 목소리를 그대로 흉내 내게 하려면 음성이 몇 초나 있어야 하나요?",
+      "query": "사전 학습 없이 즉시 목소리 복제 시 필요한 음성 데이터의 최소 길이는 얼마인가?",
+      "top_n_same": 2,
+      "merged_vs_after": 5,
+      "merged_keeps_before": 3
+    },
+    {
+      "q": "서버가 잘 돌고 있는지 들여다보려고 올려 둔 도구들은 무엇인가요?",
+      "query": "서버 상태 모니터링에 사용되는 도구는 무엇인가?",
+      "top_n_same": 3,
+      "merged_vs_after": 4,
+      "merged_keeps_before": 5
+    },
+    {
+      "q": "읽은 말을 숫자나 기호로 바꾸는 처리에서, 맨 마지막에 지우는 글자는 무엇인가요?",
+      "query": "읽은 말을 숫자나 기호로 변환하는 과정에서 맨 마지막에 지워지는 글자는 무엇인가?",
+      "top_n_same": 4,
+      "merged_vs_after": 5,
+      "merged_keeps_before": 5
+    },
+    {
+      "q": "지금 여러 지원자의 이력을 한꺼번에 검토하는 중인데 그중에서도 연구 성과 쪽을 특히 자세히 보고 싶습니다. 가능하면 정확한 수치로 알고 싶은데, 등록된 특허는 총 몇 건인가요?",
+      "query": "지원자들의 등록 특허 수를 확인하고 싶다.",
+      "top_n_same": 1,
+      "merged_vs_after": 3,
+      "merged_keeps_before": 4
+    },
+    {
+      "q": "학력 부분을 보다가 궁금해졌는데, 대학원 과정을 어디에서 마쳤는지 학교 이름까지 알 수 있을까요? 석사 학위는 어느 대학교에서 받았나요?",
+      "query": "학력 사항 중 석사 과정 이수 기관의 정확한 학교 이름을 알려주세요.",
+      "top_n_same": 3,
+      "merged_vs_after": 5,
+      "merged_keeps_before": 4
+    },
+    {
+      "q": "연동 문서를 보고 직접 붙여 보려는 중인데 경로를 잘못 잡아 두 번 헤맸습니다. 여러 건을 한꺼번에 처리하는 경우를 먼저 보고 싶은데, 배치 합성 요청은 어떤 HTTP 엔드포인트로 보내나요?",
+      "query": "배치 합성 요청을 위한 HTTP 엔드포인트는 무엇인가요?",
+      "top_n_same": 3,
+      "merged_vs_after": 4,
+      "merged_keeps_before": 5
+    },
+    {
+      "q": "회귀 판정이 왜 바뀌었는지 이력을 거슬러 보려고 합니다. 변경 시점을 정확히 짚고 싶은데, 성능 안정성 판정을 고친 커밋 해시는 무엇인가요?",
+      "query": "성능 안정성 판정 기준이 변경된 커밋 해시와 변경 이력을 찾아주세요.",
+      "top_n_same": 3,
+      "merged_vs_after": 4,
+      "merged_keeps_before": 5
+    },
+    {
+      "q": "자격증 쪽은 보통 가볍게 넘기는 편인데 이번에는 시기를 같이 보고 싶어서 여쭤봅니다. 리눅스마스터 자격증은 몇 년도에 취득했나요?",
+      "query": "리눅스마스터 자격증 취득 연도는 언제인가요?",
+      "top_n_same": 2,
+      "merged_vs_after": 4,
+      "merged_keeps_before": 4
+    },
+    {
+      "q": "문서 끝에 예시로 들어가 있는 표기 하나가 눈에 걸려서 확인차 여쭤봅니다. 전술 포메이션 4-4-2는 어떻게 읽나요?",
+      "query": "전술 포메이션 4-4-2 의 읽음 방법을 알려주세요.",
+      "top_n_same": 3,
+      "merged_vs_after": 5,
+      "merged_keeps_before": 4
+    }
+  ]
+}

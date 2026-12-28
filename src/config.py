@@ -368,6 +368,19 @@ GRADE_PROMPT_VARIANT = _env("GRADE_PROMPT_VARIANT", "base")
 # 돌리면 질의마다 두 모델을 번갈아 적재하게 된다.
 GRADE_MODEL = _env("GRADE_MODEL", "")
 
+# 재작성 뒤 재검색이 이전 문맥을 **버릴지** ("" = 교체, 기본값) 아니면
+# RRF 로 융합할지("rrf"). §27 이 잰 판정 오탐의 손해는 "쓸데없이 재작성했고
+# 새 검색이 더 나빴다" 는 경로로 들어온다 — 판정기를 고치는 대신 **판정이
+# 틀려도 근거를 잃지 않게** 만드는 쪽이다. 결과는 §28.
+REWRITE_MERGE = _env("REWRITE_MERGE", "")
+
+# 재작성 노드의 temperature. 판정과 생성은 재현성 때문에 0 인데 이 노드만
+# 0.3 이었다 — 같은 질문에 매번 다른 질의를 만든다. 재작성이 잦은 조건
+# (GRADE_PROMPT_VARIANT=answerable 은 62.5%)에서는 그것만으로 A/B 결과가
+# 흔들린다(§28). 기본값은 그대로 둔다. 지금까지의 모든 측정이 0.3 위에
+# 있어서, 바꾸면 비교 대상이 통째로 사라진다.
+REWRITE_TEMPERATURE = _env("REWRITE_TEMPERATURE", 0.3, float)
+
 # 질문 유형별로 NEIGHBOR_WINDOW·CONTEXT_ORDER를 다르게 적용할지(src/route.py).
 # NEIGHBOR_WINDOW·CONTEXT_ORDER 실험 둘 다 "어떤 유형엔 좋고 어떤 유형엔
 # 나쁘다"로 끝나 전역 기본값을 못 바꿨다 — 유형별로 다르게 주면 상충을 풀 수

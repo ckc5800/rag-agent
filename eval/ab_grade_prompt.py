@@ -39,16 +39,35 @@ from runmeta import run_metadata  # noqa: E402
 RESULTS = Path(__file__).parent / "results_ab_grade_prompt.json"
 
 
-def parse_condition(value: str) -> tuple[str, str]:
-    """조건 이름을 (판정 프롬프트 변형, 판정 모델)로 가른다.
+def parse_condition(value: str) -> dict:
+    """조건 이름을 손잡이 설정으로 푼다.
 
-    `base` 는 본 모델로 판정, `base@qwen2.5:3b` 는 **판정 노드만** 그 모델로
-    돌린다. 조건 이름에 모델을 적어 두면 결과 파일만 봐도 무엇과 무엇을
-    비교했는지 남는다 — 이 저장소에서 "어느 모델의 숫자인지" 가 사라져
+        base                              GRADE_PROMPT_VARIANT=base
+        base@qwen2.5:3b                   + GRADE_MODEL=qwen2.5:3b (판정 노드만)
+        GRADE_PROMPT_VARIANT=a,REWRITE_MERGE=rrf    적은 그대로
+
+    조건 이름에 설정을 적어 두면 결과 파일만 봐도 무엇과 무엇을 비교했는지
+    남는다 — 이 저장소에서 "어느 모델·어느 코퍼스의 숫자인지" 가 사라져
     결론이 틀렸던 적이 있다(§26).
+
+    값은 현재 config 값의 **타입에 맞춰** 변환한다. 문자열로 넣으면
+    `MAX_REWRITES="0"` 같은 것이 조용히 참이 되어 조건이 안 바뀐다.
     """
-    variant, _, model = value.partition("@")
-    return variant, model
+    if "=" not in value:
+        variant, _, model = value.partition("@")
+        return {"GRADE_PROMPT_VARIANT": variant, "GRADE_MODEL": model}
+
+    out = {}
+    for part in value.split(","):
+        k, _, v = part.partition("=")
+        k = k.strip()
+        if not hasattr(config, k):
+            raise SystemExit(f"그런 손잡이가 없다: {k}")
+        cur = getattr(config, k)
+        out[k] = int(v) if isinstance(cur, bool) is False and \
+            isinstance(cur, int) else (v.strip() if isinstance(cur, str)
+                                       else type(cur)(v))
+    return out
 
 
 def run_condition(cases: list[dict], value: str, repeat: int) -> list[dict]:
@@ -60,10 +79,9 @@ def run_condition(cases: list[dict], value: str, repeat: int) -> list[dict]:
     """
     from graph import build_graph, run
 
-    variant, model = parse_condition(value)
-    config.GRADE_PROMPT_VARIANT = variant    # judge_relevance 가 호출 시점에 읽는다
-    config.GRADE_MODEL = model               # 빈 문자열이면 본 모델
-    config.MAX_REWRITES = 1                  # 루프는 양쪽 다 켜 둔다
+    for k, v in parse_condition(value).items():
+        setattr(config, k, v)                # 노드들이 호출 시점에 읽는다
+    config.MAX_REWRITES = 1                  # 루프는 모든 조건에서 켜 둔다
     graph = build_graph()
 
     rows = []
@@ -103,6 +121,22 @@ def main() -> int:
     ap.add_argument("--set", dest="eval_set", default=str(EVAL_SET))
     ap.add_argument("--out", default=str(RESULTS))
     args = ap.parse_args()
+
+    # 조건끼리 손잡이가 **새지 않는지** 먼저 본다 — 인덱스·모델을 적재하기
+    # 전에. 어떤 조건이 REWRITE_MERGE 를 켜고 다음 조건이 그 값을 안 적으면
+    # 앞 조건의 설정이 그대로 남아 두 조건이 같은 설정으로 돈다. 이 저장소는
+    # 그 사고를 이미 겪었다(판정 스키마를 모델명만으로 캐싱해 A/B 두 조건이
+    # 같은 스키마를 썼다, §27).
+    specs = {v: parse_condition(v) for v in args.values}
+    every = set().union(*specs.values())
+    for v, spec in specs.items():
+        missing = every - set(spec)
+        if missing:
+            raise SystemExit(
+                f"조건 {v!r} 가 {sorted(missing)} 를 안 정한다 — 앞 조건의 "
+                f"값이 남는다. 모든 조건에 모든 손잡이를 적어라 "
+                f"(끄려면 `REWRITE_MERGE=` 처럼 빈 값).")
+
     out_path = Path(args.out)
     lo, hi = args.values[0], args.values[-1]
 
@@ -120,6 +154,7 @@ def main() -> int:
     print()
 
     out = {}
+
     for v in args.values:
         print(f"── 판정 조건 = {v} ──")
         out[v] = run_condition(cases, v, args.repeat)

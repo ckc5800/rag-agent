@@ -2668,3 +2668,131 @@ def test_small_judge_default_stays_off_while_it_loses_to_the_constant():
     # 미탐만 낮은 것이 능력의 증거가 아니라는 것 — 거부 편향의 부작용이다
     assert s["answerable"]["false_negative_rate"] < 5.0
     assert s["answerable"]["false_positive_rate"] > 90.0
+
+
+def test_rewrite_temperature_is_a_knob_not_a_literal():
+    """재작성 노드의 temperature 가 손잡이로 나와 있는지 (§28).
+
+    이 노드만 0 이 아니었고(판정과 생성은 0), 그래서 재작성이 잦은 조건에서
+    A/B 가 재현되지 않았다. 기본값은 0.3 그대로여야 한다 — 지금까지의 모든
+    측정이 그 위에 있어서, 바꾸면 비교 대상이 통째로 사라진다.
+    """
+    from pathlib import Path
+
+    import config
+
+    assert config.REWRITE_TEMPERATURE == 0.3
+    src = (Path(__file__).resolve().parent.parent / "src/graph.py"
+           ).read_text(encoding="utf-8")
+    body = src[src.index("def rewrite(state"):src.index("HYDE_PROMPT")]
+    assert "get_llm(temperature=config.REWRITE_TEMPERATURE)" in body
+    assert "temperature=0.3" not in body, "리터럴이 남아 있다"
+
+
+def test_every_unstable_question_in_the_recorded_runs_rewrote():
+    """흔들림의 원인을 파일이 실제로 뒷받침하는지 (§28).
+
+    §27 은 두 실행이 달라진 원인을 GPU/CPU 배치로 **의심**했다. 세 번째
+    실행까지 쌓고 보니 흔들린 문항이 전부 재작성한 문항이었다 — 재작성
+    노드의 temperature 0.3 이 원인이다. base 는 24문항 중 3문항만
+    재작성하는데 흔들린 1문항이 그 안에 있었다.
+
+    이 게이트는 그 근거가 결과 파일에서 사라지지 않게 한다. 흔들렸는데
+    재작성하지 않은 문항이 하나라도 생기면, 설명이 부족하다는 뜻이므로
+    다시 들여다봐야 한다.
+    """
+    import json
+    from pathlib import Path
+
+    root = Path(__file__).resolve().parent.parent
+    load = lambda n: json.loads((root / "eval" / n).read_text(encoding="utf-8"))
+    r1 = load("results_ab_grade_prompt_stress_run1.json")
+    r2 = load("results_ab_grade_prompt_stress.json")
+    r3 = load("results_ab_rewrite_merge.json")
+
+    pairs = [(r1, "base", r2, "base"),
+             (r1, "answerable", r2, "answerable"),
+             (r2, "answerable", r3,
+              "GRADE_PROMPT_VARIANT=answerable,REWRITE_MERGE=")]
+    unstable = 0
+    for da, va, db, vb in pairs:
+        a = {x["question"]: (x["passed"], x["rewrote"])
+             for x in da["conditions"][va]}
+        b = {x["question"]: (x["passed"], x["rewrote"])
+             for x in db["conditions"][vb]}
+        for q, (pa, wa) in a.items():
+            pb, wb = b[q]
+            if pa != pb:
+                unstable += 1
+                assert wa and wb, (
+                    f"재작성하지 않았는데 흔들린 문항이 있다: {q!r} "
+                    f"({pa}→{pb}, 재작성 {wa}/{wb}) — temperature 0.3 "
+                    f"만으로 설명되지 않으므로 §28 의 진단을 다시 봐야 한다")
+    assert unstable >= 5, f"흔들린 문항이 {unstable}개뿐 — 비교가 제대로 안 됐다"
+
+
+def test_judge_variants_tie_end_to_end_once_rewrite_is_deterministic():
+    """재작성을 결정적으로 만들면 판정 변형의 종단 차이가 사라지는지 (§28).
+
+    §27 은 answerable 과 2단 판정이 종단에서 각각 4.2, 5.6 포인트 낮다고
+    적었다. 그 측정은 전부 REWRITE_TEMPERATURE=0.3 위에 있었고, 재작성률이
+    base 12.5% 대 나머지 62.5% 라 **검증 대상 조건이 더 시끄러웠다.**
+    0 으로 고정하면 전부 같은 값이다.
+
+    이 게이트는 그 교정이 결과 파일에서 사라지지 않게 한다. 어느 변형이
+    실제로 종단에서 이긴다면 기본값을 다시 따져야 하므로, 그때는 이 게이트가
+    먼저 터져야 한다.
+    """
+    import json
+    from pathlib import Path
+
+    root = Path(__file__).resolve().parent.parent
+    load = lambda n: json.loads((root / "eval" / n).read_text(encoding="utf-8"))
+    merge = load("results_ab_rewrite_merge_temp0.json")["summary"]
+    two = load("results_ab_two_stage_temp0.json")["summary"]
+
+    accs = list(merge["accuracy"].values()) + list(two["accuracy"].values())
+    assert len(set(accs)) == 1, (
+        f"temperature 0 에서 조건별 정답률이 갈렸다: {accs} — §28 의 결론과 "
+        f"기본값을 다시 따져야 한다")
+
+    for s in (merge, two):
+        for v, spec in s["accuracy"].items():
+            assert "REWRITE_TEMPERATURE=0" in v, (
+                f"조건 {v!r} 에 재작성 temperature 가 안 적혀 있다 — "
+                f"무엇 위에서 잰 숫자인지 사라진다")
+
+    # 비용 차이는 살아남아야 한다. 같은 정답률을 더 비싸게 사는 것이 기각 사유다
+    rw = merge["rewrite_rate_pct"]
+    base = [v for k, v in rw.items() if "VARIANT=base" in k]
+    rest = [v for k, v in rw.items() if "VARIANT=base" not in k]
+    assert max(base) < min(rest), "재작성률 차이까지 사라지면 기각 사유가 없다"
+
+
+def test_rewrite_changes_the_context_so_the_null_result_means_something():
+    """융합이 0문항을 바꾼 것이 "문맥이 그대로라서" 가 아닌지 (§28).
+
+    재작성 질의가 같은 청크를 물어 왔다면 융합할 것이 없어 당연히 0문항이다.
+    그 경우 측정은 아무것도 말해 주지 않는다. 실제로는 상위 6청크 중 절반쯤이
+    갈리는데도 답이 안 바뀌었고, 그래야 "결정적인 청크가 양쪽에 다 있다" 는
+    해석이 성립한다.
+    """
+    import json
+    import statistics as st
+    from pathlib import Path
+
+    d = json.loads((Path(__file__).resolve().parent.parent
+                    / "eval/results_rewrite_overlap.json")
+                   .read_text(encoding="utf-8"))
+    n = d["generate_top_n"]
+    same = [r["top_n_same"] for r in d["rows"]]
+
+    assert len(same) >= 20
+    assert st.median(same) <= n * 0.6, (
+        f"재작성 전후 문맥이 거의 같다(중앙값 {st.median(same)}/{n}) — "
+        f"그러면 융합의 0문항은 의미가 없다")
+    assert not any(x == n for x in same), "전후가 완전히 같은 문항이 있다"
+    keeps = st.mean([r["merged_keeps_before"] for r in d["rows"]])
+    assert keeps > st.median(same), (
+        "융합이 원래 문맥을 재검색보다 더 많이 들고 있어야 "
+        "'문맥을 지켰는데도 답이 같다' 가 성립한다")

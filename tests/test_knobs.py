@@ -38,8 +38,10 @@ def test_cache_key_changes_when_any_knob_changes(monkeypatch):
     """어떤 손잡이를 바꿔도 캐시 키가 달라져야 한다 — 이게 깨진 게 원래 버그."""
     base = cache._cache_key("질문")
     for name, value in config.knobs().items():
+        # float 도 받는다 — REWRITE_TEMPERATURE(§28)가 첫 실수 손잡이다
         flipped = (not value) if isinstance(value, bool) else \
-                  (value + 1) if isinstance(value, int) else value + "_x"
+                  (value + 1) if isinstance(value, (int, float)) else \
+                  value + "_x"
         # 모듈 속성을 바꾼다 — A/B 스크립트가 실제로 하는 방식이다.
         # _KNOBS를 직접 건드리면 런타임 반영 여부를 못 잡는다.
         monkeypatch.setattr(config, name, flipped)
@@ -512,3 +514,71 @@ def test_two_stage_cannot_have_fewer_false_positives_than_the_second_stage():
         s["answerable"]["false_negative_rate"]
     assert s["two_stage"]["judge_calls_per_query"] > 1.0, (
         "2차가 한 번도 안 돌았다면 캐스케이드가 연결되지 않은 것이다")
+
+
+def test_rewrite_merge_keeps_the_context_the_first_search_found(monkeypatch):
+    """REWRITE_MERGE="rrf" 면 재검색이 이전 문맥을 버리지 않는지 (§28).
+
+    §27 이 잰 판정 오탐의 손해는 "쓸데없이 재작성했고 새 검색이 더 나빴다"
+    는 경로로 들어온다. 교체(기본값)면 멀쩡하던 근거가 사라지고, 융합이면
+    양쪽에서 잡힌 청크가 위로 올라와 **판정이 틀려도 근거를 안 잃는다.**
+    """
+    import config
+    import graph as g
+
+    old = [_doc("원래 찾은 근거 A"), _doc("원래 찾은 근거 B")]
+    new = [_doc("재검색이 찾은 C"), _doc("재검색이 찾은 D")]
+    monkeypatch.setattr(g, "hybrid_search", lambda q: list(new))
+    monkeypatch.setattr(config, "RERANK", False)
+    monkeypatch.setattr(config, "TOP_K", 4)
+
+    state = {"question": "질문", "query": "재작성된 질의", "documents": old}
+
+    monkeypatch.setattr(config, "REWRITE_MERGE", "")
+    replaced = [d.page_content for d in g.retrieve(state)["documents"]]
+    assert replaced == ["재검색이 찾은 C", "재검색이 찾은 D"], (
+        "기본값은 교체여야 한다 — 바뀌면 지금까지의 모든 측정과 비교가 깨진다")
+
+    monkeypatch.setattr(config, "REWRITE_MERGE", "rrf")
+    merged = [d.page_content for d in g.retrieve(state)["documents"]]
+    assert set(replaced) <= set(merged)
+    assert "원래 찾은 근거 A" in merged, "이전 문맥이 사라졌다"
+
+
+def test_rewrite_merge_does_nothing_on_the_first_search(monkeypatch):
+    """첫 검색에는 융합할 이전 문맥이 없다 — 켜도 순위가 그대로인지.
+
+    켜는 것만으로 1회차 검색 결과가 달라지면, A/B 가 재는 것이 "재작성 뒤
+    문맥 보존" 이 아니라 "검색 자체" 가 된다.
+    """
+    import config
+    import graph as g
+
+    found = [_doc("첫 검색 A"), _doc("첫 검색 B")]
+    monkeypatch.setattr(g, "hybrid_search", lambda q: list(found))
+    monkeypatch.setattr(config, "RERANK", False)
+    monkeypatch.setattr(config, "REWRITE_MERGE", "rrf")
+
+    for state in ({"question": "q", "query": "q"},
+                  {"question": "q", "query": "q", "documents": []}):
+        got = [d.page_content for d in g.retrieve(state)["documents"]]
+        assert got == ["첫 검색 A", "첫 검색 B"]
+
+
+def test_ab_conditions_must_set_every_knob_they_compare():
+    """A/B 조건끼리 손잡이가 새지 않게 막는지 (eval/ab_grade_prompt.py).
+
+    조건 A 가 REWRITE_MERGE 를 켜고 조건 B 가 그 값을 안 적으면, B 는 A 의
+    설정을 물려받아 **두 조건이 같은 설정으로 돈다.** 이 저장소는 판정
+    스키마를 모델명만으로 캐싱해 같은 사고를 겪었다(§27). 가드는 인덱스·
+    모델 적재 **전에** 터져야 의미가 있다 — 40분 뒤에 알면 늦다.
+    """
+    import re
+    from pathlib import Path
+
+    src = (Path(__file__).resolve().parent.parent / "eval/ab_grade_prompt.py"
+           ).read_text(encoding="utf-8")
+    guard = src.index("안 정한다")
+    warm = src.index("_warm()")
+    assert guard < warm, "가드가 예열보다 뒤에 있다 — 모델을 올린 뒤에 터진다"
+    assert re.search(r"every\s*=\s*set\(\)\.union\(\*specs\.values\(\)\)", src)
