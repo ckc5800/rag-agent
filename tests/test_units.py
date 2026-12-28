@@ -2835,3 +2835,121 @@ def test_dots_that_are_not_prose_are_left_alone():
     for rel in ("README.md", "src/config.py", "tests/test_knobs.py"):
         t = (root / rel).read_text(encoding="utf-8")
         assert "·" not in t, f"{rel} 에 가운뎃점이 남아 있다"
+
+
+def _load_140q_regression():
+    import json
+    from pathlib import Path
+
+    root = Path(__file__).resolve().parent.parent
+    return json.loads((root / "eval" / "results_ab_grade_prompt_140q_temp0.json")
+                      .read_text(encoding="utf-8"))
+
+
+def test_judge_variants_tie_on_the_full_eval_set():
+    """140문항에서도 판정 변형이 정답률을 안 바꾸는지 (§28).
+
+    §27 은 "140문항에서도 answerable 은 잃기만 할 것" 이라고 적었다. 그건
+    24문항 관측 위의 추론이었고 그 관측이 측정 산물이었다. 140문항을 실제로
+    돌리니 두 변형이 같은 값이고 **틀린 문항 집합까지 같다.**
+
+    어느 변형이 정답률에서 실제로 이긴다면 기본값을 다시 따져야 하므로,
+    그때는 이 게이트가 먼저 터져야 한다.
+    """
+    s = _load_140q_regression()["summary"]
+
+    assert s["n_questions"] == 140, s["n_questions"]
+    accs = list(s["accuracy"].values())
+    assert len(set(accs)) == 1, (
+        f"140문항에서 조건별 정답률이 갈렸다: {s['accuracy']} — §28 의 결론과 "
+        f"기본값을 다시 따져야 한다")
+    assert not s["rescued"] and not s["broken"], (
+        f"구제 {s['rescued']} / 악화 {s['broken']} — 24문항에서는 2문항이 반대 "
+        f"방향으로 상쇄됐지만 140문항에서는 뒤집힘 자체가 0이었다")
+
+    for v in s["accuracy"]:
+        assert "REWRITE_TEMPERATURE=0" in v, (
+            f"조건 {v!r} 에 재작성 temperature 가 안 적혀 있다 — 무엇 위에서 "
+            f"잰 숫자인지 사라진다(§28)")
+
+
+def test_rewrite_temperature_zero_is_deterministic_on_the_full_set():
+    """온도를 고정하면 140문항 규모에서도 흔들림이 없는지 (§28).
+
+    §28 앞부분은 24문항에서 흔들림이 사라진 것까지만 봤다. 분모를 6배로
+    늘려도(560회) 같은 조건 2회가 갈린 문항이 0개여야 한다. 흔들리기
+    시작하면 이 저장소의 A/B 결론이 다시 측정 산물이 된다.
+    """
+    d = _load_140q_regression()
+
+    for v, rows in d["conditions"].items():
+        split = [r["question"] for r in rows if 0 < r["passed"] < r["of"]]
+        assert not split, (
+            f"{v}: 같은 조건 2회가 갈린 문항 {len(split)}개 {split[:3]} — "
+            f"temperature 0 이 더 이상 결정적이지 않다")
+        drifted = [r["question"] for r in rows
+                   if len(set(r["answers"])) > 1]
+        assert not drifted, (
+            f"{v}: 회차별 답변이 다른 문항 {len(drifted)}개 {drifted[:3]} — "
+            f"채점이 같아도 생성이 흔들리면 다음 A/B 가 오염된다")
+
+
+def test_answerable_only_adds_insufficient_verdicts():
+    """판정이 갈린 문항이 전부 한 방향인지 (§28).
+
+    base 의 "부족" 판정이 answerable 의 진부분집합이라는 것이 판정기 단독
+    수치(미탐 44.2% → 22.4%, 오탐 4.3% → 18.3%)가 종단 경로에서 나타나는
+    모양이다. base 만 재작성하는 문항이 생기면 그 해석이 깨진다.
+    """
+    d = _load_140q_regression()
+    base, ans = (d["conditions"][v] for v in d["summary"]["values"])
+
+    base_only = [x["question"] for x, y in zip(base, ans)
+                 if x["rewrote"] > y["rewrote"]]
+    assert not base_only, (
+        f"base 만 재작성한 문항 {len(base_only)}개 {base_only[:3]} — "
+        f"'answerable 은 조이기만 한다' 가 더 이상 성립하지 않는다")
+
+    bw = {x["question"] for x in base if x["rewrote"]}
+    aw = {y["question"] for y in ans if y["rewrote"]}
+    assert bw < aw, f"base 재작성 {len(bw)}문항이 answerable {len(aw)}문항의 " \
+                    f"진부분집합이 아니다"
+
+
+def test_the_140q_regression_is_pinned_to_the_corpus_it_was_measured_on():
+    """이 실행을 다른 코퍼스의 기록과 비교하지 못하게 막는다 (§28).
+
+    측정 도중 다른 세션이 코퍼스를 재인제스트했다(`db8b5ae0` → `395b9c49`).
+    내 프로세스는 `_load_indexes()` 가 전역에 한 번만 적재하므로 예열 때
+    올린 쪽을 끝까지 썼고, 그 증거가 **재작성 24문항** 이다 — `db8b5ae0`
+    기록과 같고 `395b9c49` 기록(23문항)과 다르다.
+
+    지문을 안 박아 두면 나중에 다른 코퍼스의 125/140 과 나란히 놓고 "같다"
+    고 읽게 된다. 이 저장소는 사라진 코퍼스의 숫자를 공개한 적이 있다(§26).
+    """
+    import json
+    from pathlib import Path
+
+    d = _load_140q_regression()
+    root = Path(__file__).resolve().parent.parent
+    base_rows = d["conditions"][d["summary"]["values"][0]]
+
+    fp = d["env"]["index_chunks_md5"]
+    record = json.loads(
+        (root / "eval" / f"results_140q_9b_corpus_{fp[:8]}_run1.json")
+        .read_text(encoding="utf-8"))
+    assert record["env"]["index_chunks_md5"] == fp, (
+        f"기준선 기록의 지문이 {fp} 가 아니다 — 비교 대상이 다른 코퍼스다")
+
+    mine_fail = {x["question"] for x in base_rows if x["passed"] == 0}
+    rec_fail = {c["question"] for c in record["cases"] if not c["pass"]}
+    assert mine_fail == rec_fail, (
+        f"base, 온도 0 의 실패 문항이 기록과 다르다 "
+        f"(차집합 {len(mine_fail ^ rec_fail)}문항) — 온도 0.3 에서 잰 기록과 "
+        f"같다는 것이 '재작성 온도는 이 평가셋을 안 움직인다' 의 근거다")
+
+    mine_rw = {x["question"] for x in base_rows if x["rewrote"]}
+    rec_rw = {c["question"] for c in record["cases"] if c["rewrites"] > 0}
+    assert mine_rw == rec_rw, (
+        f"base, 온도 0 의 재작성 문항이 기록과 다르다 "
+        f"(차집합 {len(mine_rw ^ rec_rw)}문항)")

@@ -1,0 +1,4284 @@
+{
+  "env": {
+    "llm_model": "qwen3.5:9b",
+    "embed_model": "bge-m3",
+    "ollama_version": "0.40.26",
+    "vector_store": "faiss",
+    "index_chunks_md5": "db8b5ae09337676b10a72b90a3bff893",
+    "n_chunks": 878,
+    "params": {
+      "VECTOR_STORE": "faiss",
+      "LLM_MODEL": "qwen3.5:9b",
+      "EMBED_MODEL": "bge-m3",
+      "LLM_REASONING": false,
+      "NUM_CTX": 6144,
+      "TOP_K": 6,
+      "RRF_K": 60,
+      "GENERATE_TOP_N": 6,
+      "NEIGHBOR_WINDOW": 0,
+      "CONTEXT_ORDER": "reversed",
+      "GENERATE_PROMPT_VARIANT": "base",
+      "EXCLUDE_DIAGRAMS": false,
+      "MAX_REWRITES": 1,
+      "GRADE_PROMPT_VARIANT": "base",
+      "GRADE_MODEL": "",
+      "REWRITE_MERGE": "",
+      "REWRITE_TEMPERATURE": 0.3,
+      "TYPE_ROUTING": true,
+      "VERSION_FILTER": true,
+      "TEAM_ROUTING": false,
+      "HYDE": false,
+      "HYDE_MODE": "full",
+      "RERANK": false,
+      "VERIFY_GROUNDING": false,
+      "CHUNK_SIZE": 800,
+      "CHUNK_OVERLAP": 100
+    },
+    "host": {
+      "os": "Windows-10-10.0.19045-SP0",
+      "python": "3.14.4",
+      "gpu": "NVIDIA GeForce RTX 2070"
+    }
+  },
+  "summary": {
+    "eval_set": "eval_set.json",
+    "n_questions": 140,
+    "repeat": 2,
+    "values": [
+      "GRADE_PROMPT_VARIANT=base,REWRITE_TEMPERATURE=0",
+      "GRADE_PROMPT_VARIANT=answerable,REWRITE_TEMPERATURE=0"
+    ],
+    "accuracy": {
+      "GRADE_PROMPT_VARIANT=base,REWRITE_TEMPERATURE=0": 89.3,
+      "GRADE_PROMPT_VARIANT=answerable,REWRITE_TEMPERATURE=0": 89.3
+    },
+    "rewrite_rate_pct": {
+      "GRADE_PROMPT_VARIANT=base,REWRITE_TEMPERATURE=0": 17.1,
+      "GRADE_PROMPT_VARIANT=answerable,REWRITE_TEMPERATURE=0": 32.9
+    },
+    "first_repeat_median_sec": {
+      "GRADE_PROMPT_VARIANT=base,REWRITE_TEMPERATURE=0": 5.2,
+      "GRADE_PROMPT_VARIANT=answerable,REWRITE_TEMPERATURE=0": 9.21
+    },
+    "verdict_changed": {
+      "questions": 22,
+      "judgements": 44,
+      "GRADE_PROMPT_VARIANT=base,REWRITE_TEMPERATURE=0": 36,
+      "GRADE_PROMPT_VARIANT=answerable,REWRITE_TEMPERATURE=0": 36
+    },
+    "control_same_verdict": {
+      "questions": 118,
+      "judgements": 236,
+      "GRADE_PROMPT_VARIANT=base,REWRITE_TEMPERATURE=0": 214,
+      "GRADE_PROMPT_VARIANT=answerable,REWRITE_TEMPERATURE=0": 214
+    },
+    "rescued": [],
+    "broken": []
+  },
+  "conditions": {
+    "GRADE_PROMPT_VARIANT=base,REWRITE_TEMPERATURE=0": [
+      {
+        "question": "TTS 프로젝트에서 TTFB를 얼마나 개선했나요?",
+        "passed": 0,
+        "of": 2,
+        "rewrote": 0,
+        "first_sec": 10.49,
+        "secs": [
+          10.49,
+          10.34
+        ],
+        "answers": [
+          "TTS 프로젝트에서 TTFB는 1,943ms 에서 985ms 로 개선되어 49% 단축되었습니다. 또한 SDK 읽기 버퍼 크기를 32,768 바이트 에서 4,096 으로 낮추고 스트림 홀드백을 별도 스위치로 분리하여 경합 없는 단건 기준 TTFB 를 426ms 에서 114ms 로 줄여 총 73% 단축 효과를 얻었습니다.",
+          "TTS 프로젝트에서 TTFB는 1,943ms 에서 985ms 로 개선되어 49% 단축되었습니다. 또한 SDK 읽기 버퍼 크기를 32,768 바이트 에서 4,096 으로 낮추고 스트림 홀드백을 별도 스위치로 분리하여 경합 없는 단건 기준 TTFB 를 426ms 에서 114ms 로 줄여 총 73% 단축 효과를 얻었습니다."
+        ]
+      },
+      {
+        "question": "스트리밍 오디오의 팝 노이즈 문제를 어떻게 해결했나요?",
+        "passed": 2,
+        "of": 2,
+        "rewrote": 0,
+        "first_sec": 7.78,
+        "secs": [
+          7.78,
+          6.9
+        ],
+        "answers": [
+          "스트리밍 오디오 파편화로 인해 홀수 바이트 단위로 끊겨 들어오는 PCM 데이터를 프론트엔드 잔여 버퍼 (Residual Buffer) 로 관리하여 짝수 바이트로 강제 정렬하고, Web Audio 의 GainNode 를 활용한 마이크로 페이드 (Micro-fade) 로 청크 재생 시 초반 10ms 구간 볼륨을 부드럽게 상승시켜 팝 노이즈를 근절했습니다.",
+          "스트리밍 오디오 파편화로 인해 홀수 바이트 단위로 끊겨 들어오는 PCM 데이터를 프론트엔드 잔여 버퍼 (Residual Buffer) 로 관리하여 짝수 바이트로 강제 정렬하고, Web Audio 의 GainNode 를 활용한 마이크로 페이드 (Micro-fade) 로 청크 재생 시 초반 10ms 구간 볼륨을 부드럽게 상승시켜 팝 노이즈를 근절했습니다."
+        ]
+      },
+      {
+        "question": "이윤선의 제1저자 논문은 몇 편인가요?",
+        "passed": 2,
+        "of": 2,
+        "rewrote": 0,
+        "first_sec": 65.86,
+        "secs": [
+          65.86,
+          65.79
+        ],
+        "answers": [
+          "이윤선의 제 1 저자 논문은 총 7 편입니다.\n\n문서에 따르면 '논문 7 편 · 특허 등록 2 건 (제 1 저자 · 제 1 발명자)'으로 명시되어 있으며, [표: 1] 및 연구 수행 실적 목록을 확인하면 다음과 같이 7 편의 제 1 저자 논문이 나열됩니다.\n\n1. 국방 데이터 확보를 위한 생성 모델 Latent Diffusion 실험 (2023.08)\n2.",
+          "이윤선의 제 1 저자 논문은 총 7 편입니다.\n\n문서에 따르면 '논문 7 편 · 특허 등록 2 건 (제 1 저자 · 제 1 발명자)'으로 명시되어 있으며, [표: 1] 및 연구 수행 실적 목록을 확인하면 다음과 같이 7 편의 제 1 저자 논문이 나열됩니다.\n\n1. 국방 데이터 확보를 위한 생성 모델 Latent Diffusion 실험 (2023.08)\n2."
+        ]
+      },
+      {
+        "question": "등록된 특허 번호를 알려주세요.",
+        "passed": 2,
+        "of": 2,
+        "rewrote": 0,
+        "first_sec": 3.32,
+        "secs": [
+          3.32,
+          1.67
+        ],
+        "answers": [
+          "등록된 특허 번호는 10-2538225-0000 와 10-2538231-0000 입니다.",
+          "등록된 특허 번호는 10-2538225-0000 와 10-2538231-0000 입니다."
+        ]
+      },
+      {
+        "question": "Kubernetes 인프라 구축에 어떤 CI/CD 도구를 사용했나요?",
+        "passed": 2,
+        "of": 2,
+        "rewrote": 0,
+        "first_sec": 5.71,
+        "secs": [
+          5.71,
+          4.0
+        ],
+        "answers": [
+          "Kubernetes 인프라 구축 시 GitLab CI/CD, Jenkins, Argo Workflow, ArgoCD 를 사용했습니다.",
+          "Kubernetes 인프라 구축 시 GitLab CI/CD, Jenkins, Argo Workflow, ArgoCD 를 사용했습니다."
+        ]
+      },
+      {
+        "question": "우수 논문상을 받은 논문 제목은?",
+        "passed": 2,
+        "of": 2,
+        "rewrote": 0,
+        "first_sec": 15.37,
+        "secs": [
+          15.37,
+          4.21
+        ],
+        "answers": [
+          "국방 데이터 확보를 위한 생성 모델 Lattent Diffusion",
+          "국방 데이터 확보를 위한 생성 모델 Lattent Diffusion"
+        ]
+      },
+      {
+        "question": "TTS 시스템의 동시 처리 채널은 몇 개로 확장했나요?",
+        "passed": 2,
+        "of": 2,
+        "rewrote": 0,
+        "first_sec": 14.22,
+        "secs": [
+          14.22,
+          1.15
+        ],
+        "answers": [
+          "문서에서 찾을 수 없습니다.",
+          "문서에서 찾을 수 없습니다."
+        ]
+      },
+      {
+        "question": "화자 분할에는 어떤 모델을 사용했나요?",
+        "passed": 2,
+        "of": 2,
+        "rewrote": 0,
+        "first_sec": 29.53,
+        "secs": [
+          29.53,
+          109.04
+        ],
+        "answers": [
+          "화자 분할 (Speaker Diarization) 검토 기간인 2025 년 4 월부터 7 월까지에는 Pyannote 사전 학습 모델을 평가하고 공개 데이터로 파인튜닝을 시도했습니다. 하지만 사전 학습 모델 대비 DER 개선이 없어 미채택하여 판정 근거를 남기고 종료했습니다. 이후 사내 회의록 STT 작업 (2025 년 7 월 ~ 9 월) 에서 화자 분리는 ",
+          "화자 분할 (Speaker Diarization) 검토 기간인 2025 년 4 월부터 7 월까지에는 Pyannote 사전 학습 모델을 평가하고 공개 데이터로 파인튜닝을 시도했습니다. 하지만 사전 학습 모델 대비 DER 개선이 없어 미채택하여 판정 근거를 남기고 종료했습니다. 이후 사내 회의록 STT 작업 (2025 년 7 월 ~ 9 월) 에서 화자 분리는 "
+        ]
+      },
+      {
+        "question": "웹소켓 세션 탈취 문제는 어떻게 방어했나요?",
+        "passed": 2,
+        "of": 2,
+        "rewrote": 0,
+        "first_sec": 163.42,
+        "secs": [
+          163.42,
+          9.17
+        ],
+        "answers": [
+          "웹소켓 세션 탈취 문제를 방어하기 위해 `routers/ws_synthesize.py` 소켓 핸드쉐이크 단계에 강력한 DB 세션 싱크를 구축했습니다. 구체적으로 소켓 개방 직전에 `pwd_changed_at > payload.get(\"iat\", 0)` 조건문을 검사하여, 비밀번호 변경 후에도 구형 토큰으로 웹소켓을 열어 오디오 무한 합성 서비스를 시도하는 ",
+          "웹소켓 세션 탈취 문제를 방어하기 위해 `routers/ws_synthesize.py` 소켓 핸드쉐이크 단계에 강력한 DB 세션 싱크를 구축했습니다. 구체적으로 소켓 개방 직전에 `pwd_changed_at > payload.get(\"iat\", 0)` 조건문을 검사하여, 비밀번호 변경 후에도 구형 토큰으로 웹소켓을 열어 오디오 무한 합성 서비스를 시도하는 "
+        ]
+      },
+      {
+        "question": "이윤선이 근무한 회사들을 알려주세요.",
+        "passed": 2,
+        "of": 2,
+        "rewrote": 0,
+        "first_sec": 53.42,
+        "secs": [
+          53.42,
+          4.81
+        ],
+        "answers": [
+          "이윤선이 근무한 회사는 인피닉, 이든티앤에스, 큐헷지, 미코그룹 AICESS 입니다.",
+          "이윤선이 근무한 회사는 인피닉, 이든티앤에스, 큐헷지, 미코그룹 AICESS 입니다."
+        ]
+      },
+      {
+        "question": "TTS 시스템의 Throughput은 얼마에서 얼마로 개선됐나요?",
+        "passed": 2,
+        "of": 2,
+        "rewrote": 0,
+        "first_sec": 17.11,
+        "secs": [
+          17.11,
+          4.47
+        ],
+        "answers": [
+          "TTS 시스템의 Throughput 은 최대 안정치 기준 0.73 rps 에서 3.09 rps 로 개선되었습니다.",
+          "TTS 시스템의 Throughput 은 최대 안정치 기준 0.73 rps 에서 3.09 rps 로 개선되었습니다."
+        ]
+      },
+      {
+        "question": "TTS 서비스는 몇 개 언어를 지원하나요?",
+        "passed": 2,
+        "of": 2,
+        "rewrote": 0,
+        "first_sec": 22.12,
+        "secs": [
+          22.12,
+          10.5
+        ],
+        "answers": [
+          "TTS 서비스는 총 32 개 언어를 지원합니다. 이는 vLLM 기반 엔진이 한국어 포함 10 개 언어와 Supertonic 기반 엔진이 추가하는 22 개 언어 (베트남어, 아랍어, 힌디어 등) 를 합친 수치이며, 해당 시스템은 2026 년 10 월 15 일 CPU 엔진 제거 이전까지 지원하던 언어 수입니다.",
+          "TTS 서비스는 총 32 개 언어를 지원합니다. 이는 vLLM 기반 엔진이 한국어 포함 10 개 언어와 Supertonic 기반 엔진이 추가하는 22 개 언어 (베트남어, 아랍어, 힌디어 등) 를 합친 수치이며, 해당 시스템은 2026 년 10 월 15 일 CPU 엔진 제거 이전까지 지원하던 언어 수입니다."
+        ]
+      },
+      {
+        "question": "ITN 정규화 정확도는 몇 퍼센트에서 몇 퍼센트로 올랐나요?",
+        "passed": 2,
+        "of": 2,
+        "rewrote": 0,
+        "first_sec": 16.91,
+        "secs": [
+          16.91,
+          4.47
+        ],
+        "answers": [
+          "ITN 정규화 정확도는 50.1% 에서 70.9% 로 올랐습니다.",
+          "ITN 정규화 정확도는 50.1% 에서 70.9% 로 올랐습니다."
+        ]
+      },
+      {
+        "question": "TTS 추론 엔진은 어떤 모델을 사용하나요?",
+        "passed": 2,
+        "of": 2,
+        "rewrote": 0,
+        "first_sec": 31.16,
+        "secs": [
+          31.16,
+          7.13
+        ],
+        "answers": [
+          "TTS 추론 엔진에는 Qwen3-TTS-1.7B-Base 와 Qwen3-TTS-12Hz-0.6B-Base 가 사용됩니다. 또한 vLLM-omni 를 전용 추론 엔진으로 활용하며, Supertonic 도 다국어 및 빌트인 프리셋 처리를 위한 내장형 경량 엔진으로 함께 사용되고 있습니다.",
+          "TTS 추론 엔진에는 Qwen3-TTS-1.7B-Base 와 Qwen3-TTS-12Hz-0.6B-Base 가 사용됩니다. 또한 vLLM-omni 를 전용 추론 엔진으로 활용하며, Supertonic 도 다국어 및 빌트인 프리셋 처리를 위한 내장형 경량 엔진으로 함께 사용되고 있습니다."
+        ]
+      },
+      {
+        "question": "팝 노이즈를 막는 Micro-fade는 몇 ms 구간에 적용되나요?",
+        "passed": 2,
+        "of": 2,
+        "rewrote": 0,
+        "first_sec": 12.1,
+        "secs": [
+          12.1,
+          1.98
+        ],
+        "answers": [
+          "팝 노이즈를 막는 Micro-fade 는 10ms 구간에 적용됩니다.",
+          "팝 노이즈를 막는 Micro-fade 는 10ms 구간에 적용됩니다."
+        ]
+      },
+      {
+        "question": "석사 학위는 어느 대학교에서 받았나요?",
+        "passed": 2,
+        "of": 2,
+        "rewrote": 0,
+        "first_sec": 5.46,
+        "secs": [
+          5.46,
+          0.97
+        ],
+        "answers": [
+          "석사 학위는 인하대학교 대학원 전기컴퓨터공학과에서 받았습니다.",
+          "석사 학위는 인하대학교 대학원 전기컴퓨터공학과에서 받았습니다."
+        ]
+      },
+      {
+        "question": "영어 OPIc 등급은 무엇인가요?",
+        "passed": 2,
+        "of": 2,
+        "rewrote": 2,
+        "first_sec": 3.3,
+        "secs": [
+          3.3,
+          1.29
+        ],
+        "answers": [
+          "영어 OPIc 등급은 IM1 입니다.",
+          "영어 OPIc 등급은 IM1 입니다."
+        ]
+      },
+      {
+        "question": "STT 엔진은 어떤 모델을 기반으로 만들었나요?",
+        "passed": 2,
+        "of": 2,
+        "rewrote": 0,
+        "first_sec": 7.47,
+        "secs": [
+          7.47,
+          3.51
+        ],
+        "answers": [
+          "STT 엔진은 Faster Whisper 기반의 모델을 사용했습니다. 구체적으로 Whisper-large-v3-turbo 와 Faster Whisper 를 Triton Inference Server(Python Backend) 에 배포하여 운영했습니다.",
+          "STT 엔진은 Faster Whisper 기반의 모델을 사용했습니다. 구체적으로 Whisper-large-v3-turbo 와 Faster Whisper 를 Triton Inference Server(Python Backend) 에 배포하여 운영했습니다."
+        ]
+      },
+      {
+        "question": "설정 변경을 워커들에게 알리는 Redis Pub/Sub 토픽 이름은 무엇인가요?",
+        "passed": 2,
+        "of": 2,
+        "rewrote": 0,
+        "first_sec": 5.78,
+        "secs": [
+          5.78,
+          2.15
+        ],
+        "answers": [
+          "설정 변경을 워커들에게 알리는 Redis Pub/Sub 토픽 이름은 `config_update`입니다.",
+          "설정 변경을 워커들에게 알리는 Redis Pub/Sub 토픽 이름은 `config_update`입니다."
+        ]
+      },
+      {
+        "question": "문자 오류율(CER)은 몇 퍼센트인가요?",
+        "passed": 2,
+        "of": 2,
+        "rewrote": 2,
+        "first_sec": 9.78,
+        "secs": [
+          9.78,
+          7.15
+        ],
+        "answers": [
+          "제공된 문서에는 CER(문자 오류율)의 구체적인 수치 (예: 5%, 10% 등) 가 명시되어 있지 않습니다. 문서에는 CER 측정 방법, 버퍼 크기 제한, 캐시 히트 시 원본 바이트 전달 필요성, 그리고 Supertonic 엔진 사용 시 샘플 레이트 불일치로 인한 측정 왜곡 가능성에 대한 설명은 포함되어 있으나, 실제 계산된 CER 퍼센트 값은 찾을 수 없",
+          "제공된 문서에는 CER(문자 오류율)의 구체적인 수치 (예: 5%, 10% 등) 가 명시되어 있지 않습니다. 문서에는 CER 측정 방법, 버퍼 크기 제한, 캐시 히트 시 원본 바이트 전달 필요성, 그리고 Supertonic 엔진 사용 시 샘플 레이트 불일치로 인한 측정 왜곡 가능성에 대한 설명은 포함되어 있으나, 실제 계산된 CER 퍼센트 값은 찾을 수 없"
+        ]
+      },
+      {
+        "question": "레퍼런스 음성은 어떤 샘플레이트와 채널로 정규화되나요?",
+        "passed": 2,
+        "of": 2,
+        "rewrote": 0,
+        "first_sec": 5.87,
+        "secs": [
+          5.87,
+          1.81
+        ],
+        "answers": [
+          "레퍼런스 음성은 24kHz 의 샘플레이트와 모노 (Mono) 채널로 정규화됩니다.",
+          "레퍼런스 음성은 24kHz 의 샘플레이트와 모노 (Mono) 채널로 정규화됩니다."
+        ]
+      },
+      {
+        "question": "FastAPI 게이트웨이와 Qwen3 엔진은 어떤 프로토콜로 통신하나요?",
+        "passed": 2,
+        "of": 2,
+        "rewrote": 0,
+        "first_sec": 4.86,
+        "secs": [
+          4.86,
+          3.33
+        ],
+        "answers": [
+          "FastAPI 게이트웨이와 Qwen3 엔진은 gRPC 프로토콜을 사용하여 통신합니다. 포트는 9104이며, 전송되는 데이터 형식은 `StreamingSynthesizeRequest`입니다.",
+          "FastAPI 게이트웨이와 Qwen3 엔진은 gRPC 프로토콜을 사용하여 통신합니다. 포트는 9104이며, 전송되는 데이터 형식은 `StreamingSynthesizeRequest`입니다."
+        ]
+      },
+      {
+        "question": "이윤선이 재직한 회사 네 곳을 모두 알려주세요.",
+        "passed": 2,
+        "of": 2,
+        "rewrote": 0,
+        "first_sec": 6.11,
+        "secs": [
+          6.11,
+          2.6
+        ],
+        "answers": [
+          "이윤선이 재직한 회사는 인피닉, 이든티앤에스, 큐헷지, 미코그룹 AICESS 입니다.",
+          "이윤선이 재직한 회사는 인피닉, 이든티앤에스, 큐헷지, 미코그룹 AICESS 입니다."
+        ]
+      },
+      {
+        "question": "Kubernetes 배포 자동화는 어떤 도구들을 어떤 순서로 연결했나요?",
+        "passed": 2,
+        "of": 2,
+        "rewrote": 0,
+        "first_sec": 9.27,
+        "secs": [
+          9.27,
+          2.42
+        ],
+        "answers": [
+          "GitLab 에서 Jenkins 와 Argo Workflow 로 이어지고 Harbor 를 거쳐 ArgoCD 로 GitOps 파이프라인을 구성했습니다.",
+          "GitLab 에서 Jenkins 와 Argo Workflow 로 이어지고 Harbor 를 거쳐 ArgoCD 로 GitOps 파이프라인을 구성했습니다."
+        ]
+      },
+      {
+        "question": "인프라 모니터링에 사용한 도구들을 알려주세요.",
+        "passed": 2,
+        "of": 2,
+        "rewrote": 0,
+        "first_sec": 8.74,
+        "secs": [
+          8.74,
+          2.2
+        ],
+        "answers": [
+          "인프라 모니터링에 사용된 도구는 Prometheus, Grafana, AlertManager, Loki, ELK 입니다.",
+          "인프라 모니터링에 사용된 도구는 Prometheus, Grafana, AlertManager, Loki, ELK 입니다."
+        ]
+      },
+      {
+        "question": "3D 시맨틱 세그멘테이션 연구에서 융합한 센서 두 가지는 무엇인가요?",
+        "passed": 2,
+        "of": 2,
+        "rewrote": 0,
+        "first_sec": 13.43,
+        "secs": [
+          13.43,
+          9.99
+        ],
+        "answers": [
+          "3D 시맨틱 세그멘테이션 연구에서 융합한 센서는 카메라와 라이다입니다. 문서의 실험 결과 섹션과 관련 논문 제목, 그리고 데이터셋 설명 부분에서 '카메라'와 '라이다'가 함께 언급되어 있으며, 이를 활용한 멀티 모달 (Multi-modal) 접근이 명시적으로 기술되어 있습니다.",
+          "3D 시맨틱 세그멘테이션 연구에서 융합한 센서는 카메라와 라이다입니다. 문서의 실험 결과 섹션과 관련 논문 제목, 그리고 데이터셋 설명 부분에서 '카메라'와 '라이다'가 함께 언급되어 있으며, 이를 활용한 멀티 모달 (Multi-modal) 접근이 명시적으로 기술되어 있습니다."
+        ]
+      },
+      {
+        "question": "보유한 자격증을 알려주세요.",
+        "passed": 2,
+        "of": 2,
+        "rewrote": 0,
+        "first_sec": 4.79,
+        "secs": [
+          4.79,
+          1.84
+        ],
+        "answers": [
+          "Linux Master Level 2, ADsP 데이터분석 준전문가, OPIc IM1",
+          "Linux Master Level 2, ADsP 데이터분석 준전문가, OPIc IM1"
+        ]
+      },
+      {
+        "question": "TTS 관리자 대시보드의 프론트엔드 기술 스택은 무엇인가요?",
+        "passed": 2,
+        "of": 2,
+        "rewrote": 0,
+        "first_sec": 8.53,
+        "secs": [
+          8.53,
+          1.9
+        ],
+        "answers": [
+          "React 18, TypeScript, Vite, i18next (ko/en/ja/zh/vi)",
+          "React 18, TypeScript, Vite, i18next (ko/en/ja/zh/vi)"
+        ]
+      },
+      {
+        "question": "등록된 특허는 총 몇 건인가요?",
+        "passed": 2,
+        "of": 2,
+        "rewrote": 0,
+        "first_sec": 9.19,
+        "secs": [
+          9.19,
+          1.54
+        ],
+        "answers": [
+          "등록된 특허는 총 2 건입니다.",
+          "등록된 특허는 총 2 건입니다."
+        ]
+      },
+      {
+        "question": "제1저자 논문 수와 특허 건수를 합치면 몇 개인가요?",
+        "passed": 2,
+        "of": 2,
+        "rewrote": 0,
+        "first_sec": 8.63,
+        "secs": [
+          8.63,
+          4.53
+        ],
+        "answers": [
+          "제 1 저자 논문 수는 7 편이며, 특허 등록 건수는 2 건입니다. 두 가지를 합치면 총 9 개입니다.",
+          "제 1 저자 논문 수는 7 편이며, 특허 등록 건수는 2 건입니다. 두 가지를 합치면 총 9 개입니다."
+        ]
+      },
+      {
+        "question": "2023년에 게재한 논문은 몇 편인가요?",
+        "passed": 2,
+        "of": 2,
+        "rewrote": 0,
+        "first_sec": 48.06,
+        "secs": [
+          48.06,
+          35.2
+        ],
+        "answers": [
+          "문서에 따르면 2023 년에 게재된 논문은 총 4 편입니다.\n\n1. 국방 데이터 확보를 위한 생성 모델 Latent Diffusion 실험 (2023.08)\n2. GAN 을 활용한 데이터 생성 연구 동향 (2023.06)\n3. 센서 퓨전 기반의 Trans-Unet 을 활용한 2 차원 시맨틱 세그멘테이션의 3 차원적 해석 (2023.04)\n4. 자율 주행 도",
+          "문서에 따르면 2023 년에 게재된 논문은 총 4 편입니다.\n\n1. 국방 데이터 확보를 위한 생성 모델 Latent Diffusion 실험 (2023.08)\n2. GAN 을 활용한 데이터 생성 연구 동향 (2023.06)\n3. 센서 퓨전 기반의 Trans-Unet 을 활용한 2 차원 시맨틱 세그멘테이션의 3 차원적 해석 (2023.04)\n4. 자율 주행 도"
+        ]
+      },
+      {
+        "question": "한국자동차공학회에 게재한 논문은 몇 편인가요?",
+        "passed": 2,
+        "of": 2,
+        "rewrote": 0,
+        "first_sec": 21.03,
+        "secs": [
+          21.03,
+          9.93
+        ],
+        "answers": [
+          "한국자동차공학회에 게재된 논문은 총 2 편입니다.\n\n1. [센서 퓨전 기반의 Trans-Unet 을 활용한 2 차원 시맨틱 세그멘테이션의 3 차원적 해석] (2023.04)\n2. [자율 주행 도메인의 3 차원 시맨틱 세그멘테이션을 위한 센서 퓨전 기반의 Trans-Unet] (2022.11)",
+          "한국자동차공학회에 게재된 논문은 총 2 편입니다.\n\n1. [센서 퓨전 기반의 Trans-Unet 을 활용한 2 차원 시맨틱 세그멘테이션의 3 차원적 해석] (2023.04)\n2. [자율 주행 도메인의 3 차원 시맨틱 세그멘테이션을 위한 센서 퓨전 기반의 Trans-Unet] (2022.11)"
+        ]
+      },
+      {
+        "question": "TTFB는 몇 배 빨라졌나요?",
+        "passed": 0,
+        "of": 2,
+        "rewrote": 0,
+        "first_sec": 12.3,
+        "secs": [
+          12.3,
+          1.6
+        ],
+        "answers": [
+          "문서에서 찾을 수 없습니다.",
+          "문서에서 찾을 수 없습니다."
+        ]
+      },
+      {
+        "question": "TTS 프로젝트와 화자 분할 프로젝트 중 먼저 시작한 쪽의 시작 시점은 언제인가요?",
+        "passed": 0,
+        "of": 2,
+        "rewrote": 2,
+        "first_sec": 4.6,
+        "secs": [
+          4.6,
+          1.97
+        ],
+        "answers": [
+          "TTS 프로젝트와 화자 분할 프로젝트 중 먼저 시작한 쪽은 TTS 스트리밍 API 리팩토링으로, 시작 시점은 2025.09 입니다.",
+          "TTS 프로젝트와 화자 분할 프로젝트 중 먼저 시작한 쪽은 TTS 스트리밍 API 리팩토링으로, 시작 시점은 2025.09 입니다."
+        ]
+      },
+      {
+        "question": "인피닉과 이든티앤에스 중 더 오래 근무한 회사의 근무 기간은 얼마인가요?",
+        "passed": 2,
+        "of": 2,
+        "rewrote": 0,
+        "first_sec": 6.3,
+        "secs": [
+          6.3,
+          7.4
+        ],
+        "answers": [
+          "인피닉의 근무 기간이 더 깁니다. 인피닉은 2022 년 8 월부터 2025 년 4 월까지 약 2 년 9 개월 동안 근무했고, 이든티앤에스는 2022 년 4 월부터 2022 년 8 월까지 5 개월 동안 근무했습니다.",
+          "인피닉의 근무 기간이 더 깁니다. 인피닉은 2022 년 8 월부터 2025 년 4 월까지 약 2 년 9 개월 동안 근무했고, 이든티앤에스는 2022 년 4 월부터 2022 년 8 월까지 5 개월 동안 근무했습니다."
+        ]
+      },
+      {
+        "question": "AICESS에 입사한 날짜는 언제인가요?",
+        "passed": 0,
+        "of": 2,
+        "rewrote": 0,
+        "first_sec": 6.51,
+        "secs": [
+          6.51,
+          3.83
+        ],
+        "answers": [
+          "AICESS 에 입사한 날짜는 2025 년 4 월입니다.",
+          "AICESS 에 입사한 날짜는 2025 년 4 월입니다."
+        ]
+      },
+      {
+        "question": "인피닉에서 근무한 기간은 얼마인가요?",
+        "passed": 2,
+        "of": 2,
+        "rewrote": 0,
+        "first_sec": 5.32,
+        "secs": [
+          5.32,
+          2.61
+        ],
+        "answers": [
+          "인피닉에서 근무한 기간은 2 년 9 개월입니다.",
+          "인피닉에서 근무한 기간은 2 년 9 개월입니다."
+        ]
+      },
+      {
+        "question": "우수 논문상은 언제 수상했나요?",
+        "passed": 2,
+        "of": 2,
+        "rewrote": 0,
+        "first_sec": 10.02,
+        "secs": [
+          10.02,
+          3.55
+        ],
+        "answers": [
+          "우수 논문상은 2023 년 11 월에 수상했습니다.",
+          "우수 논문상은 2023 년 11 월에 수상했습니다."
+        ]
+      },
+      {
+        "question": "특허 두 건은 언제 등록됐나요?",
+        "passed": 2,
+        "of": 2,
+        "rewrote": 0,
+        "first_sec": 8.23,
+        "secs": [
+          8.23,
+          2.04
+        ],
+        "answers": [
+          "특허 두 건은 2023 년 5 월 25 일에 등록되었습니다.",
+          "특허 두 건은 2023 년 5 월 25 일에 등록되었습니다."
+        ]
+      },
+      {
+        "question": "제2저자로 참여한 논문은 몇 편인가요?",
+        "passed": 0,
+        "of": 2,
+        "rewrote": 0,
+        "first_sec": 9.46,
+        "secs": [
+          9.46,
+          2.3
+        ],
+        "answers": [
+          "제 2 저자로 참여한 논문은 1 편입니다.\n\n근거:\n- [리눅스 기반 디지털 사이니지 콘텐츠 서버 구현을 위한 파일 시스템 동향 분석] (한국정보기술학회, 2018.06) — 3 저자 (DBpia 저자 순서 기준)",
+          "제 2 저자로 참여한 논문은 1 편입니다.\n\n근거:\n- [리눅스 기반 디지털 사이니지 콘텐츠 서버 구현을 위한 파일 시스템 동향 분석] (한국정보기술학회, 2018.06) — 3 저자 (DBpia 저자 순서 기준)"
+        ]
+      },
+      {
+        "question": "ReDoS 방어용 ThreadPoolExecutor에 걸었던 타임아웃은 몇 초였나요?",
+        "passed": 2,
+        "of": 2,
+        "rewrote": 0,
+        "first_sec": 3.57,
+        "secs": [
+          3.57,
+          0.79
+        ],
+        "answers": [
+          "0.5 초였습니다.",
+          "0.5 초였습니다."
+        ]
+      },
+      {
+        "question": "이윤선의 혈액형은 무엇인가요?",
+        "passed": 2,
+        "of": 2,
+        "rewrote": 2,
+        "first_sec": 3.78,
+        "secs": [
+          3.78,
+          1.13
+        ],
+        "answers": [
+          "문서에서 찾을 수 없습니다",
+          "문서에서 찾을 수 없습니다"
+        ]
+      },
+      {
+        "question": "이윤선이 키우는 반려동물의 이름은 무엇인가요?",
+        "passed": 2,
+        "of": 2,
+        "rewrote": 2,
+        "first_sec": 3.73,
+        "secs": [
+          3.73,
+          1.1
+        ],
+        "answers": [
+          "문서에서 찾을 수 없습니다.",
+          "문서에서 찾을 수 없습니다."
+        ]
+      },
+      {
+        "question": "이윤선이 좋아하는 음식은 무엇인가요?",
+        "passed": 2,
+        "of": 2,
+        "rewrote": 2,
+        "first_sec": 4.13,
+        "secs": [
+          4.13,
+          1.2
+        ],
+        "answers": [
+          "문서에서 찾을 수 없습니다",
+          "문서에서 찾을 수 없습니다"
+        ]
+      },
+      {
+        "question": "이윤선의 현재 연봉은 얼마인가요?",
+        "passed": 2,
+        "of": 2,
+        "rewrote": 2,
+        "first_sec": 4.27,
+        "secs": [
+          4.27,
+          1.59
+        ],
+        "answers": [
+          "문서에서 찾을 수 없습니다",
+          "문서에서 찾을 수 없습니다"
+        ]
+      },
+      {
+        "question": "이윤선의 MBTI는 무엇인가요?",
+        "passed": 2,
+        "of": 2,
+        "rewrote": 2,
+        "first_sec": 3.86,
+        "secs": [
+          3.86,
+          1.23
+        ],
+        "answers": [
+          "문서에서 찾을 수 없습니다.",
+          "문서에서 찾을 수 없습니다."
+        ]
+      },
+      {
+        "question": "이윤선의 생년월일은 언제인가요?",
+        "passed": 2,
+        "of": 2,
+        "rewrote": 2,
+        "first_sec": 3.52,
+        "secs": [
+          3.52,
+          1.15
+        ],
+        "answers": [
+          "문서에서 찾을 수 없습니다",
+          "문서에서 찾을 수 없습니다"
+        ]
+      },
+      {
+        "question": "이윤선의 키는 몇 cm인가요?",
+        "passed": 2,
+        "of": 2,
+        "rewrote": 2,
+        "first_sec": 5.34,
+        "secs": [
+          5.34,
+          1.18
+        ],
+        "answers": [
+          "문서에서 찾을 수 없습니다",
+          "문서에서 찾을 수 없습니다"
+        ]
+      },
+      {
+        "question": "이윤선의 형제자매는 몇 명인가요?",
+        "passed": 2,
+        "of": 2,
+        "rewrote": 2,
+        "first_sec": 3.97,
+        "secs": [
+          3.97,
+          1.04
+        ],
+        "answers": [
+          "문서에서 찾을 수 없습니다.",
+          "문서에서 찾을 수 없습니다."
+        ]
+      },
+      {
+        "question": "이윤선이 사용하는 노트북 기종은 무엇인가요?",
+        "passed": 2,
+        "of": 2,
+        "rewrote": 2,
+        "first_sec": 4.08,
+        "secs": [
+          4.08,
+          1.15
+        ],
+        "answers": [
+          "문서에서 찾을 수 없습니다",
+          "문서에서 찾을 수 없습니다"
+        ]
+      },
+      {
+        "question": "이윤선의 결혼 여부를 알려주세요.",
+        "passed": 2,
+        "of": 2,
+        "rewrote": 2,
+        "first_sec": 4.6,
+        "secs": [
+          4.6,
+          0.97
+        ],
+        "answers": [
+          "문서에서 찾을 수 없습니다",
+          "문서에서 찾을 수 없습니다"
+        ]
+      },
+      {
+        "question": "인피닉과 에이아이세스 중 먼저 입사한 회사는 어디인가요?",
+        "passed": 2,
+        "of": 2,
+        "rewrote": 0,
+        "first_sec": 3.7,
+        "secs": [
+          3.7,
+          2.17
+        ],
+        "answers": [
+          "인피닉에서 먼저 입사했습니다. 문서에 따르면 인피닉의 근무 기간은 2022 년 8 월 8 일부터 2025 년 4 월 22 일까지이며, 미코 그룹 (구 에이아이세스) 은 2025 년 4 월 23 일부터 재직 중입니다.",
+          "인피닉에서 먼저 입사했습니다. 문서에 따르면 인피닉의 근무 기간은 2022 년 8 월 8 일부터 2025 년 4 월 22 일까지이며, 미코 그룹 (구 에이아이세스) 은 2025 년 4 월 23 일부터 재직 중입니다."
+        ]
+      },
+      {
+        "question": "STT 배포와 Kubernetes 기반 AI 인프라 중 나중에 시작한 쪽의 시작 시점은 언제인가요?",
+        "passed": 2,
+        "of": 2,
+        "rewrote": 0,
+        "first_sec": 3.42,
+        "secs": [
+          3.42,
+          1.2
+        ],
+        "answers": [
+          "STT 배포는 2025 년 7 월에 시작했습니다.",
+          "STT 배포는 2025 년 7 월에 시작했습니다."
+        ]
+      },
+      {
+        "question": "석사와 학사 중 나중에 취득한 학위는 어느 대학교에서 받았나요?",
+        "passed": 2,
+        "of": 2,
+        "rewrote": 0,
+        "first_sec": 4.02,
+        "secs": [
+          4.02,
+          0.76
+        ],
+        "answers": [
+          "인하대학교",
+          "인하대학교"
+        ]
+      },
+      {
+        "question": "TTS 프로젝트와 STT 배포 중 먼저 시작한 것은 무엇인가요?",
+        "passed": 2,
+        "of": 2,
+        "rewrote": 0,
+        "first_sec": 5.1,
+        "secs": [
+          5.1,
+          2.32
+        ],
+        "answers": [
+          "STT 배포가 먼저 시작되었습니다. 문서에 따르면 화자 분할 (2025.04~07) 과 STT(2025.07~09) 가 TTS 스트리밍 API 리팩토링 (2025.09 ~ 2025.10) 보다 앞서는 기간으로 기록되어 있습니다.",
+          "STT 배포가 먼저 시작되었습니다. 문서에 따르면 화자 분할 (2025.04~07) 과 STT(2025.07~09) 가 TTS 스트리밍 API 리팩토링 (2025.09 ~ 2025.10) 보다 앞서는 기간으로 기록되어 있습니다."
+        ]
+      },
+      {
+        "question": "제1저자 논문 편수와 등록 특허 건수 중 더 많은 쪽은 몇 편인가요?",
+        "passed": 2,
+        "of": 2,
+        "rewrote": 0,
+        "first_sec": 5.18,
+        "secs": [
+          5.18,
+          1.31
+        ],
+        "answers": [
+          "제 1 저자 논문 편수는 7 편이며, 등록 특허 건수는 2 건이므로 더 많은 쪽은 7 편입니다.",
+          "제 1 저자 논문 편수는 7 편이며, 등록 특허 건수는 2 건이므로 더 많은 쪽은 7 편입니다."
+        ]
+      },
+      {
+        "question": "Generative Model Research와 3D Semantic Segmentation Research 중 더 늦게 시작한 연구의 시작 시점은 언제인가요?",
+        "passed": 0,
+        "of": 2,
+        "rewrote": 2,
+        "first_sec": 7.9,
+        "secs": [
+          7.9,
+          4.39
+        ],
+        "answers": [
+          "Generative Model Research 와 3D Semantic Segmentation Research 중 더 늦게 시작한 연구는 Generative Model Research이며, 그 시작 시점은 2023 년 1 월입니다.\n\n문서에 따르면 '탱크 탐지 모델 (23 년 1 월 ~8 월)'로 표기되어 있어 이 기간에 생성 모델 관련 연구를 수행했음을 ",
+          "Generative Model Research 와 3D Semantic Segmentation Research 중 더 늦게 시작한 연구는 Generative Model Research이며, 그 시작 시점은 2023 년 1 월입니다.\n\n문서에 따르면 '탱크 탐지 모델 (23 년 1 월 ~8 월)'로 표기되어 있어 이 기간에 생성 모델 관련 연구를 수행했음을 "
+        ]
+      },
+      {
+        "question": "한국항공우주학회에 게재한 논문은 몇 편인가요?",
+        "passed": 2,
+        "of": 2,
+        "rewrote": 0,
+        "first_sec": 7.24,
+        "secs": [
+          7.24,
+          1.62
+        ],
+        "answers": [
+          "한국항공우주학회에 게재된 논문은 1 편입니다. 해당 논문은 'GAN 을 활용한 데이터 생성 연구 동향'이며, 2023 년 6 월에 게재되었습니다.",
+          "한국항공우주학회에 게재된 논문은 1 편입니다. 해당 논문은 'GAN 을 활용한 데이터 생성 연구 동향'이며, 2023 년 6 월에 게재되었습니다."
+        ]
+      },
+      {
+        "question": "이든티앤에스에서 근무한 기간은 얼마인가요?",
+        "passed": 2,
+        "of": 2,
+        "rewrote": 0,
+        "first_sec": 3.03,
+        "secs": [
+          3.03,
+          1.1
+        ],
+        "answers": [
+          "이든티앤에스에서 근무한 기간은 5 개월입니다.",
+          "이든티앤에스에서 근무한 기간은 5 개월입니다."
+        ]
+      },
+      {
+        "question": "STT 배포에 사용한 추론 서버는 무엇인가요?",
+        "passed": 2,
+        "of": 2,
+        "rewrote": 0,
+        "first_sec": 3.07,
+        "secs": [
+          3.07,
+          1.14
+        ],
+        "answers": [
+          "STT 배포에 사용한 추론 서버는 Triton 기반 파일·스트리밍 두 추론 모델입니다.",
+          "STT 배포에 사용한 추론 서버는 Triton 기반 파일·스트리밍 두 추론 모델입니다."
+        ]
+      },
+      {
+        "question": "우수 논문상을 수상한 학회는 어디인가요?",
+        "passed": 2,
+        "of": 2,
+        "rewrote": 0,
+        "first_sec": 5.27,
+        "secs": [
+          5.27,
+          0.96
+        ],
+        "answers": [
+          "우수 논문상을 수상한 학회는 한국국방기술학회입니다.",
+          "우수 논문상을 수상한 학회는 한국국방기술학회입니다."
+        ]
+      },
+      {
+        "question": "Throughput은 최적화를 모두 마친 뒤 최종적으로 몇 rps가 됐나요?",
+        "passed": 2,
+        "of": 2,
+        "rewrote": 0,
+        "first_sec": 4.71,
+        "secs": [
+          4.71,
+          2.23
+        ],
+        "answers": [
+          "Throughput 은 최적화를 모두 마친 뒤 최종적으로 3.09 rps 가 되었습니다. 이는 성과 (KPI) 항목에서 최대 안정치 0.73 에서 3.09 rps 로 상승했다고 명시되어 있으며, 처리 능력 표에서는 실측 지속 처리 rps 가 5 rps(30 분 안정)로 기록되어 있습니다.",
+          "Throughput 은 최적화를 모두 마친 뒤 최종적으로 3.09 rps 가 되었습니다. 이는 성과 (KPI) 항목에서 최대 안정치 0.73 에서 3.09 rps 로 상승했다고 명시되어 있으며, 처리 능력 표에서는 실측 지속 처리 rps 가 5 rps(30 분 안정)로 기록되어 있습니다."
+        ]
+      },
+      {
+        "question": "KISTI에서 수행한 업무는 무엇인가요?",
+        "passed": 2,
+        "of": 2,
+        "rewrote": 0,
+        "first_sec": 4.11,
+        "secs": [
+          4.11,
+          1.3
+        ],
+        "answers": [
+          "KISTI 에서 수행한 업무는 한국어 고어 (古語) 데이터 정제 및 전처리 작업입니다.",
+          "KISTI 에서 수행한 업무는 한국어 고어 (古語) 데이터 정제 및 전처리 작업입니다."
+        ]
+      },
+      {
+        "question": "TTS 프로젝트 착수 배경에서 언급된 기존 시스템의 응답 시간은 몇 초였나요?",
+        "passed": 2,
+        "of": 2,
+        "rewrote": 0,
+        "first_sec": 3.59,
+        "secs": [
+          3.59,
+          0.82
+        ],
+        "answers": [
+          "문서에서 찾을 수 없습니다.",
+          "문서에서 찾을 수 없습니다."
+        ]
+      },
+      {
+        "question": "동시 처리 채널은 확장하기 전에 몇 개였나요?",
+        "passed": 0,
+        "of": 2,
+        "rewrote": 0,
+        "first_sec": 6.43,
+        "secs": [
+          6.43,
+          3.1
+        ],
+        "answers": [
+          "동시 처리 채널은 확장하기 전에 40 개였습니다.\n\n근거는 문서의 '7. 동시성 계층 다이어그램' 섹션에서 계층 A(시스템 차단) 항목에 'active_channels ≥ 40'로 명시되어 있고, 또한 '스스로 뒤집은 판단 3 건' 부분에서 '동시 30 첫 재생 약 1.2 초는 소프트웨어 로 더 못 줄인다'라는 초기 판단이 있었으나 이후 CLC·CCF 축을",
+          "동시 처리 채널은 확장하기 전에 40 개였습니다.\n\n근거는 문서의 '7. 동시성 계층 다이어그램' 섹션에서 계층 A(시스템 차단) 항목에 'active_channels ≥ 40'로 명시되어 있고, 또한 '스스로 뒤집은 판단 3 건' 부분에서 '동시 30 첫 재생 약 1.2 초는 소프트웨어 로 더 못 줄인다'라는 초기 판단이 있었으나 이후 CLC·CCF 축을"
+        ]
+      },
+      {
+        "question": "ITN 정규화 정확도는 개선되기 전에 몇 퍼센트였나요?",
+        "passed": 2,
+        "of": 2,
+        "rewrote": 0,
+        "first_sec": 4.36,
+        "secs": [
+          4.36,
+          1.09
+        ],
+        "answers": [
+          "ITN 정규화 정확도는 개선되기 전에 50.1% 였습니다.",
+          "ITN 정규화 정확도는 개선되기 전에 50.1% 였습니다."
+        ]
+      },
+      {
+        "question": "Kubernetes를 도입하기 전에는 어떤 방식으로 배포하고 있었나요?",
+        "passed": 2,
+        "of": 2,
+        "rewrote": 0,
+        "first_sec": 3.63,
+        "secs": [
+          3.63,
+          1.44
+        ],
+        "answers": [
+          "Kubernetes 를 도입하기 전에는 AI 서비스 20 여 개를 수동으로 배포하여 한 번에 수 시간이 걸리는 방식으로 운영하고 있었습니다.",
+          "Kubernetes 를 도입하기 전에는 AI 서비스 20 여 개를 수동으로 배포하여 한 번에 수 시간이 걸리는 방식으로 운영하고 있었습니다."
+        ]
+      },
+      {
+        "question": "STT 배포 프로젝트는 단독 개발이었나요, 팀 협업이었나요?",
+        "passed": 2,
+        "of": 2,
+        "rewrote": 0,
+        "first_sec": 3.49,
+        "secs": [
+          3.49,
+          1.69
+        ],
+        "answers": [
+          "STT 배포 프로젝트는 팀 내 배포·서빙 담당으로 Faster Whisper 기반 STT 엔진의 배포·운영과 구조 개선을 맡았으며, 팀이 구성한 Triton 기반 파일·스트리밍 두 추론 모델을 배포·운영했습니다.",
+          "STT 배포 프로젝트는 팀 내 배포·서빙 담당으로 Faster Whisper 기반 STT 엔진의 배포·운영과 구조 개선을 맡았으며, 팀이 구성한 Triton 기반 파일·스트리밍 두 추론 모델을 배포·운영했습니다."
+        ]
+      },
+      {
+        "question": "인피닉에 입사하기 직전에 근무한 회사는 어디인가요?",
+        "passed": 0,
+        "of": 2,
+        "rewrote": 0,
+        "first_sec": 2.88,
+        "secs": [
+          2.88,
+          0.78
+        ],
+        "answers": [
+          "문서에서 찾을 수 없습니다",
+          "문서에서 찾을 수 없습니다"
+        ]
+      },
+      {
+        "question": "제1저자 논문 편수와 제2저자 논문 편수 중 더 많은 쪽은 몇 편인가요?",
+        "passed": 2,
+        "of": 2,
+        "rewrote": 2,
+        "first_sec": 5.84,
+        "secs": [
+          5.84,
+          2.32
+        ],
+        "answers": [
+          "제 1 저자 논문 편수는 7 편이며, 제 2 저자 논문 편수는 1 편입니다. 따라서 더 많은 쪽인 제 1 저자 논문 편수는 7 편입니다.",
+          "제 1 저자 논문 편수는 7 편이며, 제 2 저자 논문 편수는 1 편입니다. 따라서 더 많은 쪽인 제 1 저자 논문 편수는 7 편입니다."
+        ]
+      },
+      {
+        "question": "등록된 특허 건수와 2023년에 게재한 논문 편수 중 더 많은 쪽은 몇 편인가요?",
+        "passed": 0,
+        "of": 2,
+        "rewrote": 0,
+        "first_sec": 5.69,
+        "secs": [
+          5.69,
+          1.61
+        ],
+        "answers": [
+          "등록된 특허 건수는 2건이며, 2023 년에 게재된 논문 편수는 4편입니다. 따라서 더 많은 쪽은 2023 년에 게재된 논문인 4편입니다.",
+          "등록된 특허 건수는 2건이며, 2023 년에 게재된 논문 편수는 4편입니다. 따라서 더 많은 쪽은 2023 년에 게재된 논문인 4편입니다."
+        ]
+      },
+      {
+        "question": "세그멘테이션 연구를 지원한 정부 과제 번호는 무엇인가요?",
+        "passed": 0,
+        "of": 2,
+        "rewrote": 0,
+        "first_sec": 3.69,
+        "secs": [
+          3.69,
+          0.76
+        ],
+        "answers": [
+          "문서에서 찾을 수 없습니다",
+          "문서에서 찾을 수 없습니다"
+        ]
+      },
+      {
+        "question": "3D 시맨틱 세그멘테이션 연구에서 사용한 GPU는 무엇인가요?",
+        "passed": 2,
+        "of": 2,
+        "rewrote": 0,
+        "first_sec": 4.04,
+        "secs": [
+          4.04,
+          1.05
+        ],
+        "answers": [
+          "A100 80GB",
+          "A100 80GB"
+        ]
+      },
+      {
+        "question": "센서 퓨전 모델 학습에 사용한 손실 함수는 무엇인가요?",
+        "passed": 2,
+        "of": 2,
+        "rewrote": 0,
+        "first_sec": 8.05,
+        "secs": [
+          8.05,
+          3.88
+        ],
+        "answers": [
+          "문서에 따르면 센서 퓨전 모델 학습에 사용된 손실 함수는 Focal loss, Dice loss, 그리고 이들을 조합한 Dice regularized Focal loss, Focal regularized Dice loss입니다. 실험 결과 섹션에서 Loss function 항목 아래에 이러한 함수들이 나열되어 있으며, 제안 방법의 성능 분석 시에도 해당 손",
+          "문서에 따르면 센서 퓨전 모델 학습에 사용된 손실 함수는 Focal loss, Dice loss, 그리고 이들을 조합한 Dice regularized Focal loss, Focal regularized Dice loss입니다. 실험 결과 섹션에서 Loss function 항목 아래에 이러한 함수들이 나열되어 있으며, 제안 방법의 성능 분석 시에도 해당 손"
+        ]
+      },
+      {
+        "question": "세그멘테이션 모델 구현에 사용한 딥러닝 프레임워크는 무엇인가요?",
+        "passed": 0,
+        "of": 2,
+        "rewrote": 2,
+        "first_sec": 6.06,
+        "secs": [
+          6.06,
+          2.32
+        ],
+        "answers": [
+          "제공된 문서에는 세그멘테이션 모델을 구현하는 데 사용된 구체적인 딥러닝 프레임워크 (예: PyTorch, TensorFlow 등) 에 대한 언급이 없습니다. 따라서 이 질문에 대해 답변할 수 있는 근거가 문서에 존재하지 않습니다.",
+          "제공된 문서에는 세그멘테이션 모델을 구현하는 데 사용된 구체적인 딥러닝 프레임워크 (예: PyTorch, TensorFlow 등) 에 대한 언급이 없습니다. 따라서 이 질문에 대해 답변할 수 있는 근거가 문서에 존재하지 않습니다."
+        ]
+      },
+      {
+        "question": "석사 학위는 언제 취득했나요?",
+        "passed": 2,
+        "of": 2,
+        "rewrote": 0,
+        "first_sec": 3.81,
+        "secs": [
+          3.81,
+          0.93
+        ],
+        "answers": [
+          "석사 학위는 2021 년 8 월에 취득했습니다.",
+          "석사 학위는 2021 년 8 월에 취득했습니다."
+        ]
+      },
+      {
+        "question": "학사 학위는 언제 취득했나요?",
+        "passed": 2,
+        "of": 2,
+        "rewrote": 0,
+        "first_sec": 4.06,
+        "secs": [
+          4.06,
+          0.99
+        ],
+        "answers": [
+          "학사 학위는 2018 년 2 월에 취득했습니다.",
+          "학사 학위는 2018 년 2 월에 취득했습니다."
+        ]
+      },
+      {
+        "question": "리눅스마스터 자격증은 몇 년도에 취득했나요?",
+        "passed": 2,
+        "of": 2,
+        "rewrote": 0,
+        "first_sec": 3.19,
+        "secs": [
+          3.19,
+          1.09
+        ],
+        "answers": [
+          "리눅스 마스터 레벨 2 자격증은 2016 년 3 월에 취득했습니다.",
+          "리눅스 마스터 레벨 2 자격증은 2016 년 3 월에 취득했습니다."
+        ]
+      },
+      {
+        "question": "텍스트 요약 프로젝트는 언제 시작했나요?",
+        "passed": 2,
+        "of": 2,
+        "rewrote": 0,
+        "first_sec": 3.28,
+        "secs": [
+          3.28,
+          0.98
+        ],
+        "answers": [
+          "텍스트 요약 프로젝트는 2024 년 1 월에 시작했습니다.",
+          "텍스트 요약 프로젝트는 2024 년 1 월에 시작했습니다."
+        ]
+      },
+      {
+        "question": "KISTI에서는 언제부터 언제까지 일했나요?",
+        "passed": 2,
+        "of": 2,
+        "rewrote": 0,
+        "first_sec": 3.5,
+        "secs": [
+          3.5,
+          1.31
+        ],
+        "answers": [
+          "KISTI 에서 일한 기간은 2017 년 10 월부터 2018 년 1 월까지입니다.",
+          "KISTI 에서 일한 기간은 2017 년 10 월부터 2018 년 1 월까지입니다."
+        ]
+      },
+      {
+        "question": "Data Analytics Semi-Professional 자격증은 몇 년도에 취득했나요?",
+        "passed": 2,
+        "of": 2,
+        "rewrote": 0,
+        "first_sec": 3.05,
+        "secs": [
+          3.05,
+          1.09
+        ],
+        "answers": [
+          "ADsP 데이터분석 준전문가 자격증은 2021 년에 취득했습니다.",
+          "ADsP 데이터분석 준전문가 자격증은 2021 년에 취득했습니다."
+        ]
+      },
+      {
+        "question": "한국정보기술학회에 게재한 논문은 몇 편인가요?",
+        "passed": 2,
+        "of": 2,
+        "rewrote": 0,
+        "first_sec": 8.59,
+        "secs": [
+          8.59,
+          2.28
+        ],
+        "answers": [
+          "한국정보기술학회에 게재된 논문은 2 편입니다.\n\n1. Deep Learning 을 활용한 악성코드 탐지 방법 동향 분석 (2018 년 6 월)\n2. 리눅스 기반 디지털 사이니지 콘텐츠 서버 구현을 위한 파일 시스템 동향 분석 (2018 년 6 월, 3 저자)",
+          "한국정보기술학회에 게재된 논문은 2 편입니다.\n\n1. Deep Learning 을 활용한 악성코드 탐지 방법 동향 분석 (2018 년 6 월)\n2. 리눅스 기반 디지털 사이니지 콘텐츠 서버 구현을 위한 파일 시스템 동향 분석 (2018 년 6 월, 3 저자)"
+        ]
+      },
+      {
+        "question": "손실 함수 절제 실험에서 비교한 조합은 몇 가지인가요?",
+        "passed": 2,
+        "of": 2,
+        "rewrote": 0,
+        "first_sec": 8.86,
+        "secs": [
+          8.86,
+          2.41
+        ],
+        "answers": [
+          "손실 함수 절제 실험에서 비교한 조합은 5가지입니다. 이는 문서의 '4. Experiment Result: ablation test - Loss function' 섹션과 '5. Conclusion' 섹션에 명시된 내용 (Dice loss, Focal loss, Dice regularized Dice loss, Dice regularized Focal los",
+          "손실 함수 절제 실험에서 비교한 조합은 5가지입니다. 이는 문서의 '4. Experiment Result: ablation test - Loss function' 섹션과 '5. Conclusion' 섹션에 명시된 내용 (Dice loss, Focal loss, Dice regularized Dice loss, Dice regularized Focal los"
+        ]
+      },
+      {
+        "question": "스마트미디어학회에 게재한 논문은 몇 편인가요?",
+        "passed": 2,
+        "of": 2,
+        "rewrote": 0,
+        "first_sec": 7.11,
+        "secs": [
+          7.11,
+          1.88
+        ],
+        "answers": [
+          "스마트미디어학회에 게재된 논문은 1 편입니다.\n\n근거:\n- 2021 년 6 월 [비정형, 정형 데이터의 이미지 학습을 활용한 시장예측] 이 스마트미디어저널 Vol.10 No.2 에 게재되었습니다.",
+          "스마트미디어학회에 게재된 논문은 1 편입니다.\n\n근거:\n- 2021 년 6 월 [비정형, 정형 데이터의 이미지 학습을 활용한 시장예측] 이 스마트미디어저널 Vol.10 No.2 에 게재되었습니다."
+        ]
+      },
+      {
+        "question": "국제 학술대회에 게재한 논문은 몇 편인가요?",
+        "passed": 2,
+        "of": 2,
+        "rewrote": 0,
+        "first_sec": 6.21,
+        "secs": [
+          6.21,
+          1.64
+        ],
+        "answers": [
+          "국제 학술대회에 게재된 논문은 1 편입니다.\n\n근거: ICEMT 2018 (ACM 국제 학술대회) 에 게재된 'Trend of Malware Detection Using Deep Learning'이 있습니다.",
+          "국제 학술대회에 게재된 논문은 1 편입니다.\n\n근거: ICEMT 2018 (ACM 국제 학술대회) 에 게재된 'Trend of Malware Detection Using Deep Learning'이 있습니다."
+        ]
+      },
+      {
+        "question": "우수논문상은 몇 회 수상했나요?",
+        "passed": 2,
+        "of": 2,
+        "rewrote": 0,
+        "first_sec": 5.65,
+        "secs": [
+          5.65,
+          1.6
+        ],
+        "answers": [
+          "우수논문상은 한 번 수상했습니다. 국방 데이터 확보를 위한 생성 모델 Lattent Diffusion 논문으로 한국국방기술학회에서 2023 년 11 월에 수상했습니다.",
+          "우수논문상은 한 번 수상했습니다. 국방 데이터 확보를 위한 생성 모델 Lattent Diffusion 논문으로 한국국방기술학회에서 2023 년 11 월에 수상했습니다."
+        ]
+      },
+      {
+        "question": "2022년에 게재한 논문은 몇 편인가요?",
+        "passed": 2,
+        "of": 2,
+        "rewrote": 0,
+        "first_sec": 8.31,
+        "secs": [
+          8.31,
+          2.48
+        ],
+        "answers": [
+          "문서에 따르면 2022 년에 게재된 논문은 총 1 편입니다.\n\n구체적인 내용은 다음과 같습니다.\n- [자율 주행 도메인의 3 차원 시맨틱 세그멘테이션을 위한 센서 퓨전 기반의 Trans-Unet] (2022 년 11 월, 한국자동차공학회 추계학술대회)",
+          "문서에 따르면 2022 년에 게재된 논문은 총 1 편입니다.\n\n구체적인 내용은 다음과 같습니다.\n- [자율 주행 도메인의 3 차원 시맨틱 세그멘테이션을 위한 센서 퓨전 기반의 Trans-Unet] (2022 년 11 월, 한국자동차공학회 추계학술대회)"
+        ]
+      },
+      {
+        "question": "큐헷지와 이든티앤에스 중 더 오래 근무한 회사의 근무 기간은 얼마인가요?",
+        "passed": 2,
+        "of": 2,
+        "rewrote": 0,
+        "first_sec": 4.45,
+        "secs": [
+          4.45,
+          2.29
+        ],
+        "answers": [
+          "큐헷지의 근무 기간이 더 깁니다. 큐헷지는 2020 년 9 월부터 2021 년 9 월까지 약 1 년 1 개월 동안, 이든티앤에스는 2022 년 4 월부터 2022 년 8 월까지 약 5 개월 동안 근무했습니다.",
+          "큐헷지의 근무 기간이 더 깁니다. 큐헷지는 2020 년 9 월부터 2021 년 9 월까지 약 1 년 1 개월 동안, 이든티앤에스는 2022 년 4 월부터 2022 년 8 월까지 약 5 개월 동안 근무했습니다."
+        ]
+      },
+      {
+        "question": "석사와 학사 중 먼저 취득한 학위의 취득 시기는 언제인가요?",
+        "passed": 2,
+        "of": 2,
+        "rewrote": 0,
+        "first_sec": 5.32,
+        "secs": [
+          5.32,
+          1.92
+        ],
+        "answers": [
+          "석사를 먼저 취득한 시기는 2021 년 8 월이며, 학사를 먼저 취득한 시기는 2018 년 2 월입니다. 따라서 석사와 학사 중 먼저 취득한 학위는 학사이며 그 취득 시기는 2018 년 2 월입니다.",
+          "석사를 먼저 취득한 시기는 2021 년 8 월이며, 학사를 먼저 취득한 시기는 2018 년 2 월입니다. 따라서 석사와 학사 중 먼저 취득한 학위는 학사이며 그 취득 시기는 2018 년 2 월입니다."
+        ]
+      },
+      {
+        "question": "첫 회사 입사와 첫 논문 게재 중 먼저 있었던 일의 시점은 언제인가요?",
+        "passed": 0,
+        "of": 2,
+        "rewrote": 2,
+        "first_sec": 5.5,
+        "secs": [
+          5.5,
+          1.83
+        ],
+        "answers": [
+          "첫 논문 게재는 2018 년 6 월이며, 첫 회사 입사는 문서에 명시되어 있지 않습니다. 따라서 첫 회사 입사 시점을 알 수 없습니다.",
+          "첫 논문 게재는 2018 년 6 월이며, 첫 회사 입사는 문서에 명시되어 있지 않습니다. 따라서 첫 회사 입사 시점을 알 수 없습니다."
+        ]
+      },
+      {
+        "question": "첫 특허 등록과 우수 논문상 수상 중 먼저 있었던 일의 시점은 언제인가요?",
+        "passed": 2,
+        "of": 2,
+        "rewrote": 0,
+        "first_sec": 6.1,
+        "secs": [
+          6.1,
+          1.84
+        ],
+        "answers": [
+          "첫 특허 등록은 2023 년 5 월 25 일이며, 우수 논문상 수상은 2023 년 11 월입니다. 따라서 먼저 있었던 일은 2023 년 5 월 25 일의 첫 특허 등록입니다.",
+          "첫 특허 등록은 2023 년 5 월 25 일이며, 우수 논문상 수상은 2023 년 11 월입니다. 따라서 먼저 있었던 일은 2023 년 5 월 25 일의 첫 특허 등록입니다."
+        ]
+      },
+      {
+        "question": "Dice loss와 Focal loss 중 단독 사용 시 2D MIoU가 더 높은 쪽의 수치는 얼마인가요?",
+        "passed": 2,
+        "of": 2,
+        "rewrote": 0,
+        "first_sec": 4.0,
+        "secs": [
+          4.0,
+          1.11
+        ],
+        "answers": [
+          "Dice loss 를 단독 사용할 때 2D MIoU 가 0.2739 입니다.",
+          "Dice loss 를 단독 사용할 때 2D MIoU 가 0.2739 입니다."
+        ]
+      },
+      {
+        "question": "텍스트 요약에 사용한 모델들은 무엇인가요?",
+        "passed": 2,
+        "of": 2,
+        "rewrote": 0,
+        "first_sec": 4.14,
+        "secs": [
+          4.14,
+          1.43
+        ],
+        "answers": [
+          "텍스트 요약에는 BART 와 T5 모델을 사용했습니다. 대화 요약은 BART 를, 문서 요약은 T5 로 개발하여 사내 메신저에 적용했습니다.",
+          "텍스트 요약에는 BART 와 T5 모델을 사용했습니다. 대화 요약은 BART 를, 문서 요약은 T5 로 개발하여 사내 메신저에 적용했습니다."
+        ]
+      },
+      {
+        "question": "센서 퓨전 절제 실험에서 비교한 융합 방식들은 무엇인가요?",
+        "passed": 2,
+        "of": 2,
+        "rewrote": 0,
+        "first_sec": 4.24,
+        "secs": [
+          4.24,
+          1.24
+        ],
+        "answers": [
+          "센서 퓨전 절제 실험에서 비교한 융합 방식은 early fusion, mid fusion, late fusion 입니다.",
+          "센서 퓨전 절제 실험에서 비교한 융합 방식은 early fusion, mid fusion, late fusion 입니다."
+        ]
+      },
+      {
+        "question": "사내 회의록 STT의 처리 방식 두 가지는 무엇인가요?",
+        "passed": 2,
+        "of": 2,
+        "rewrote": 0,
+        "first_sec": 6.12,
+        "secs": [
+          6.12,
+          1.46
+        ],
+        "answers": [
+          "사내 회의록 STT 처리 방식은 파일 기반과 스트리밍 기반입니다.",
+          "사내 회의록 STT 처리 방식은 파일 기반과 스트리밍 기반입니다."
+        ]
+      },
+      {
+        "question": "TTS 프로젝트의 기능 확장으로 구현한 기능들을 알려주세요.",
+        "passed": 0,
+        "of": 2,
+        "rewrote": 0,
+        "first_sec": 9.34,
+        "secs": [
+          9.34,
+          4.32
+        ],
+        "answers": [
+          "TTS 프로젝트의 기능 확장을 통해 구현한 기능들은 다음과 같습니다.\n\n- 참조 음성 5~11 초 분량으로 화자의 목소리 톤과 억양을 실시간 복제하는 기능 (In-Context Learning)\n- 숫자, 날짜, 화폐 단위 등을 자연스러운 발음으로 실시간 표준화하는 Dynamic ITN 기능\n- 환각 현상 조기 차단 및 첫 발음 잘림 방지를 위한 Silen",
+          "TTS 프로젝트의 기능 확장을 통해 구현한 기능들은 다음과 같습니다.\n\n- 참조 음성 5~11 초 분량으로 화자의 목소리 톤과 억양을 실시간 복제하는 기능 (In-Context Learning)\n- 숫자, 날짜, 화폐 단위 등을 자연스러운 발음으로 실시간 표준화하는 Dynamic ITN 기능\n- 환각 현상 조기 차단 및 첫 발음 잘림 방지를 위한 Silen"
+        ]
+      },
+      {
+        "question": "제2저자로 참여한 논문의 제목은 무엇인가요?",
+        "passed": 2,
+        "of": 2,
+        "rewrote": 2,
+        "first_sec": 5.69,
+        "secs": [
+          5.69,
+          2.12
+        ],
+        "answers": [
+          "제 2 저자로 참여한 논문의 제목은 '리눅스 기반 디지털 사이니지 콘텐츠 서버 구현을 위한 파일 시스템 동향 분석'입니다.",
+          "제 2 저자로 참여한 논문의 제목은 '리눅스 기반 디지털 사이니지 콘텐츠 서버 구현을 위한 파일 시스템 동향 분석'입니다."
+        ]
+      },
+      {
+        "question": "스트리밍 API 구버전(deprecated) 엔드포인트의 TTFB는 몇 ms였나요?",
+        "passed": 2,
+        "of": 2,
+        "rewrote": 0,
+        "first_sec": 4.24,
+        "secs": [
+          4.24,
+          1.54
+        ],
+        "answers": [
+          "스트리밍 API 구버전 (deprecated) 엔드포인트의 TTFB 는 2,292ms 였습니다.",
+          "스트리밍 API 구버전 (deprecated) 엔드포인트의 TTFB 는 2,292ms 였습니다."
+        ]
+      },
+      {
+        "question": "이윤선의 TOEIC 점수는 몇 점인가요?",
+        "passed": 2,
+        "of": 2,
+        "rewrote": 2,
+        "first_sec": 4.39,
+        "secs": [
+          4.39,
+          1.91
+        ],
+        "answers": [
+          "문서에서 찾을 수 없습니다.",
+          "문서에서 찾을 수 없습니다."
+        ]
+      },
+      {
+        "question": "이윤선이 박사 학위를 받은 대학은 어디인가요?",
+        "passed": 2,
+        "of": 2,
+        "rewrote": 0,
+        "first_sec": 4.37,
+        "secs": [
+          4.37,
+          0.97
+        ],
+        "answers": [
+          "문서에서 찾을 수 없습니다",
+          "문서에서 찾을 수 없습니다"
+        ]
+      },
+      {
+        "question": "Supertonic 엔진은 몇 개 언어를 지원하나요?",
+        "passed": 2,
+        "of": 2,
+        "rewrote": 0,
+        "first_sec": 5.08,
+        "secs": [
+          5.08,
+          3.32
+        ],
+        "answers": [
+          "Supertonic 엔진은 총 31 개 언어를 지원합니다. 이는 vLLM 엔진이 지원하는 10 개 언어 (ko, en, zh, ja, de, fr, es, it, pt, ru) 와 Supertonic 이 추가적으로 지원하는 21 개 언어 (vi, ar, hi, nl, pl, sv, tr, uk, da, fi, hu, cs, sk, ro, bg, hr, sl",
+          "Supertonic 엔진은 총 31 개 언어를 지원합니다. 이는 vLLM 엔진이 지원하는 10 개 언어 (ko, en, zh, ja, de, fr, es, it, pt, ru) 와 Supertonic 이 추가적으로 지원하는 21 개 언어 (vi, ar, hi, nl, pl, sv, tr, uk, da, fi, hu, cs, sk, ro, bg, hr, sl"
+        ]
+      },
+      {
+        "question": "API 키 확인 결과는 Redis에 몇 초 동안 캐싱되나요?",
+        "passed": 2,
+        "of": 2,
+        "rewrote": 0,
+        "first_sec": 3.66,
+        "secs": [
+          3.66,
+          1.35
+        ],
+        "answers": [
+          "API 키 인증 시 확인된 유저 정보는 60 초 동안 Redis 에 캐싱됩니다.",
+          "API 키 인증 시 확인된 유저 정보는 60 초 동안 Redis 에 캐싱됩니다."
+        ]
+      },
+      {
+        "question": "WebSocket heartbeat는 몇 초마다 오나요?",
+        "passed": 2,
+        "of": 2,
+        "rewrote": 0,
+        "first_sec": 3.24,
+        "secs": [
+          3.24,
+          1.55
+        ],
+        "answers": [
+          "WebSocket heartbeat 는 30 초마다 오며, 서버가 60 초 동안 무수신 시 연결을 끊습니다.",
+          "WebSocket heartbeat 는 30 초마다 오며, 서버가 60 초 동안 무수신 시 연결을 끊습니다."
+        ]
+      },
+      {
+        "question": "재생 시작 시 팝음을 막는 앞쪽 무음 패딩은 몇 ms인가요?",
+        "passed": 2,
+        "of": 2,
+        "rewrote": 0,
+        "first_sec": 5.65,
+        "secs": [
+          5.65,
+          2.69
+        ],
+        "answers": [
+          "재생 시작 시 팝음을 막는 앞쪽 무음 패딩은 기본값으로 200ms 입니다. 이는 `silence_padding_ms` 파라미터의 기본값이며, 오디오 후처리 항목에서도 '무음 패딩 (앞)'이 재생 시작 시 팝음 방지를 위해 200ms 로 설정되어 있습니다.",
+          "재생 시작 시 팝음을 막는 앞쪽 무음 패딩은 기본값으로 200ms 입니다. 이는 `silence_padding_ms` 파라미터의 기본값이며, 오디오 후처리 항목에서도 '무음 패딩 (앞)'이 재생 시작 시 팝음 방지를 위해 200ms 로 설정되어 있습니다."
+        ]
+      },
+      {
+        "question": "ITN은 몇 개 도메인을 지원하나요?",
+        "passed": 2,
+        "of": 2,
+        "rewrote": 0,
+        "first_sec": 24.48,
+        "secs": [
+          24.48,
+          3.09
+        ],
+        "answers": [
+          "ITN 은 11 개 도메인을 지원합니다.",
+          "ITN 은 11 개 도메인을 지원합니다."
+        ]
+      },
+      {
+        "question": "ITN 골든 회귀 테스트는 몇 개 케이스인가요?",
+        "passed": 2,
+        "of": 2,
+        "rewrote": 0,
+        "first_sec": 7.22,
+        "secs": [
+          7.22,
+          3.3
+        ],
+        "answers": [
+          "ITN 골든 회귀 테스트는 101 개의 케이스입니다.",
+          "ITN 골든 회귀 테스트는 101 개의 케이스입니다."
+        ]
+      },
+      {
+        "question": "TTS 시스템이 사용하는 두 합성 엔진은 무엇인가요?",
+        "passed": 2,
+        "of": 2,
+        "rewrote": 0,
+        "first_sec": 5.63,
+        "secs": [
+          5.63,
+          2.05
+        ],
+        "answers": [
+          "TTS 시스템이 사용하는 두 합성 엔진은 Qwen3 와 Supertonic 입니다.",
+          "TTS 시스템이 사용하는 두 합성 엔진은 Qwen3 와 Supertonic 입니다."
+        ]
+      },
+      {
+        "question": "ICL 음성 복제에는 몇 초 분량의 샘플이 필요한가요?",
+        "passed": 2,
+        "of": 2,
+        "rewrote": 0,
+        "first_sec": 5.66,
+        "secs": [
+          5.66,
+          1.8
+        ],
+        "answers": [
+          "ICL 음성 복제는 3~10 초 분량의 음성 샘플이 필요합니다.",
+          "ICL 음성 복제는 3~10 초 분량의 음성 샘플이 필요합니다."
+        ]
+      },
+      {
+        "question": "오류 코드의 의미를 바꿀 때 몇 개월 전에 공지하나요?",
+        "passed": 2,
+        "of": 2,
+        "rewrote": 0,
+        "first_sec": 5.27,
+        "secs": [
+          5.27,
+          3.12
+        ],
+        "answers": [
+          "오류 코드의 의미를 변경하거나 삭제할 때는 6 개월 전 deprecation 공지를 합니다.",
+          "오류 코드의 의미를 변경하거나 삭제할 때는 6 개월 전 deprecation 공지를 합니다."
+        ]
+      },
+      {
+        "question": "언어 감지에 사용하는 라이브러리는 무엇인가요?",
+        "passed": 2,
+        "of": 2,
+        "rewrote": 0,
+        "first_sec": 6.13,
+        "secs": [
+          6.13,
+          1.23
+        ],
+        "answers": [
+          "언어 감지에 사용하는 라이브러리는 tinyld 입니다.",
+          "언어 감지에 사용하는 라이브러리는 tinyld 입니다."
+        ]
+      },
+      {
+        "question": "자동 언어 감지의 디바운스 시간은 몇 ms인가요?",
+        "passed": 2,
+        "of": 2,
+        "rewrote": 0,
+        "first_sec": 5.25,
+        "secs": [
+          5.25,
+          1.77
+        ],
+        "answers": [
+          "자동 언어 감지의 디바운스 시간은 250ms 입니다.",
+          "자동 언어 감지의 디바운스 시간은 250ms 입니다."
+        ]
+      },
+      {
+        "question": "IP별 요청 수 카운터는 Redis에서 얼마 동안 유지되나요?",
+        "passed": 2,
+        "of": 2,
+        "rewrote": 0,
+        "first_sec": 3.78,
+        "secs": [
+          3.78,
+          1.46
+        ],
+        "answers": [
+          "IP 별 요청 수 카운터는 60 분 창 동안 유지됩니다.",
+          "IP 별 요청 수 카운터는 60 분 창 동안 유지됩니다."
+        ]
+      },
+      {
+        "question": "TTS 서비스의 월 구독 요금은 얼마인가요?",
+        "passed": 2,
+        "of": 2,
+        "rewrote": 2,
+        "first_sec": 4.4,
+        "secs": [
+          4.4,
+          1.48
+        ],
+        "answers": [
+          "문서에서 찾을 수 없습니다",
+          "문서에서 찾을 수 없습니다"
+        ]
+      },
+      {
+        "question": "배치 합성 요청은 어떤 HTTP 엔드포인트로 보내나요?",
+        "passed": 2,
+        "of": 2,
+        "rewrote": 0,
+        "first_sec": 3.75,
+        "secs": [
+          3.75,
+          1.63
+        ],
+        "answers": [
+          "배치 합성 요청은 `POST /v1/tts/synthesize` 또는 `POST /v1/tts/multi` 엔드포인트로 보냅니다.",
+          "배치 합성 요청은 `POST /v1/tts/synthesize` 또는 `POST /v1/tts/multi` 엔드포인트로 보냅니다."
+        ]
+      },
+      {
+        "question": "합성 API가 제공하는 세 가지 전송 방식은 무엇인가요?",
+        "passed": 0,
+        "of": 2,
+        "rewrote": 2,
+        "first_sec": 7.47,
+        "secs": [
+          7.47,
+          2.24
+        ],
+        "answers": [
+          "제공된 문서에는 합성 API 가 제공하는 세 가지 전송 방식에 대한 명시적인 설명이 없습니다. 따라서 '문서에서 찾을 수 없습니다'로 답변합니다.",
+          "제공된 문서에는 합성 API 가 제공하는 세 가지 전송 방식에 대한 명시적인 설명이 없습니다. 따라서 '문서에서 찾을 수 없습니다'로 답변합니다."
+        ]
+      },
+      {
+        "question": "파이썬 SDK는 어느 저장소에 배포하나요?",
+        "passed": 2,
+        "of": 2,
+        "rewrote": 0,
+        "first_sec": 4.79,
+        "secs": [
+          4.79,
+          2.79
+        ],
+        "answers": [
+          "파이썬 SDK 는 PyPI 저장소에 배포합니다. 문서의 'SDK Publishing Guide' 섹션에서 `sdk/python` (PyPI) + `sdk/typescript` (npm) 으로 명시되어 있으며, Python SDK 설치 방법은 `pip install -e ./sdk/python`로 안내하고 있습니다.",
+          "파이썬 SDK 는 PyPI 저장소에 배포합니다. 문서의 'SDK Publishing Guide' 섹션에서 `sdk/python` (PyPI) + `sdk/typescript` (npm) 으로 명시되어 있으며, Python SDK 설치 방법은 `pip install -e ./sdk/python`로 안내하고 있습니다."
+        ]
+      },
+      {
+        "question": "SDK의 현재 라이선스 표기는 무엇인가요?",
+        "passed": 2,
+        "of": 2,
+        "rewrote": 0,
+        "first_sec": 3.37,
+        "secs": [
+          3.37,
+          1.16
+        ],
+        "answers": [
+          "SDK 의 현재 라이선스는 Proprietary/UNLICENSE 입니다.",
+          "SDK 의 현재 라이선스는 Proprietary/UNLICENSE 입니다."
+        ]
+      },
+      {
+        "question": "배포 전 테스트에서 롱런은 몇 분으로 도나요?",
+        "passed": 2,
+        "of": 2,
+        "rewrote": 0,
+        "first_sec": 3.76,
+        "secs": [
+          3.76,
+          1.46
+        ],
+        "answers": [
+          "배포 전 테스트에서 롱런은 6 시간 (360 분) 으로 도나갑니다.",
+          "배포 전 테스트에서 롱런은 6 시간 (360 분) 으로 도나갑니다."
+        ]
+      },
+      {
+        "question": "콜센터 부하 테스트는 상담원 몇 명으로 도나요?",
+        "passed": 2,
+        "of": 2,
+        "rewrote": 2,
+        "first_sec": 5.0,
+        "secs": [
+          5.0,
+          1.7
+        ],
+        "answers": [
+          "콜센터 부하 테스트는 상담원 30명으로 진행되었습니다.",
+          "콜센터 부하 테스트는 상담원 30명으로 진행되었습니다."
+        ]
+      },
+      {
+        "question": "성능 안정성 판정을 고친 커밋 해시는 무엇인가요?",
+        "passed": 2,
+        "of": 2,
+        "rewrote": 0,
+        "first_sec": 4.39,
+        "secs": [
+          4.39,
+          1.1
+        ],
+        "answers": [
+          "bcaaad7",
+          "bcaaad7"
+        ]
+      },
+      {
+        "question": "기존 REGRESSION 판정의 P95 임계는 몇 초였나요?",
+        "passed": 2,
+        "of": 2,
+        "rewrote": 0,
+        "first_sec": 4.09,
+        "secs": [
+          4.09,
+          1.28
+        ],
+        "answers": [
+          "기존 REGRESSION 판정의 P95 임계는 2 초였습니다.",
+          "기존 REGRESSION 판정의 P95 임계는 2 초였습니다."
+        ]
+      },
+      {
+        "question": "1차 실 트래픽 실측은 몇 건의 요청이었나요?",
+        "passed": 2,
+        "of": 2,
+        "rewrote": 0,
+        "first_sec": 4.62,
+        "secs": [
+          4.62,
+          1.33
+        ],
+        "answers": [
+          "1 차 실측은 총 920 건의 요청이었습니다.",
+          "1 차 실측은 총 920 건의 요청이었습니다."
+        ]
+      },
+      {
+        "question": "1차 실 트래픽 실측의 Poisson 도착 간격은 얼마인가요?",
+        "passed": 2,
+        "of": 2,
+        "rewrote": 0,
+        "first_sec": 4.72,
+        "secs": [
+          4.72,
+          1.51
+        ],
+        "answers": [
+          "1 차 실 트래픽 실측의 Poisson 도착 간격은 3 초입니다.",
+          "1 차 실 트래픽 실측의 Poisson 도착 간격은 3 초입니다."
+        ]
+      },
+      {
+        "question": "1차 실 트래픽 실측의 warmup은 몇 분인가요?",
+        "passed": 2,
+        "of": 2,
+        "rewrote": 0,
+        "first_sec": 4.36,
+        "secs": [
+          4.36,
+          1.35
+        ],
+        "answers": [
+          "1 차 실측의 warmup 은 5 분입니다.",
+          "1 차 실측의 warmup 은 5 분입니다."
+        ]
+      },
+      {
+        "question": "vLLM과 Supertonic 중 더 많은 언어를 지원하는 엔진은 몇 개 언어를 지원하나요?",
+        "passed": 2,
+        "of": 2,
+        "rewrote": 0,
+        "first_sec": 5.63,
+        "secs": [
+          5.63,
+          3.45
+        ],
+        "answers": [
+          "Supertonic 엔진이 더 많은 언어를 지원합니다. 총 31개 언어를 지원하며, 이는 vLLM 엔진의 10개 언어 (ko, en, zh, ja, de, fr, es, it, pt, ru) 에 Supertonic 엔진이 추가하는 21 개 언어 (vi, ar, hi, nl, pl, sv, tr, uk, da, fi, hu, cs, sk, ro, bg, hr",
+          "Supertonic 엔진이 더 많은 언어를 지원합니다. 총 31개 언어를 지원하며, 이는 vLLM 엔진의 10개 언어 (ko, en, zh, ja, de, fr, es, it, pt, ru) 에 Supertonic 엔진이 추가하는 21 개 언어 (vi, ar, hi, nl, pl, sv, tr, uk, da, fi, hu, cs, sk, ro, bg, hr"
+        ]
+      },
+      {
+        "question": "무음 패딩은 앞과 뒤 중 어느 쪽이 더 긴가요? 몇 ms인가요?",
+        "passed": 0,
+        "of": 2,
+        "rewrote": 0,
+        "first_sec": 6.14,
+        "secs": [
+          6.14,
+          3.09
+        ],
+        "answers": [
+          "문서에서 찾을 수 없습니다. 제공된 문서에는 특정 시점의 기본값으로 '앞' 무음 패딩이 200ms, '뒤' 무음 패딩이 250ms로 명시되어 있으나, 이 두 값 중 어느 쪽이 더 긴지에 대한 직접적인 비교 설명이나 일반적인 결론은 포함되어 있지 않습니다. 또한 문서에 따르면 파라미터 설정에 따라 앞과 뒤의 길이가 달라질 수 있으므로 고정된 비교 결과가 없습",
+          "문서에서 찾을 수 없습니다. 제공된 문서에는 특정 시점의 기본값으로 '앞' 무음 패딩이 200ms, '뒤' 무음 패딩이 250ms로 명시되어 있으나, 이 두 값 중 어느 쪽이 더 긴지에 대한 직접적인 비교 설명이나 일반적인 결론은 포함되어 있지 않습니다. 또한 문서에 따르면 파라미터 설정에 따라 앞과 뒤의 길이가 달라질 수 있으므로 고정된 비교 결과가 없습"
+        ]
+      },
+      {
+        "question": "vLLM 전용 언어와 Supertonic 전용 언어 중 수가 적은 쪽은 몇 개인가요?",
+        "passed": 2,
+        "of": 2,
+        "rewrote": 0,
+        "first_sec": 4.28,
+        "secs": [
+          4.28,
+          1.82
+        ],
+        "answers": [
+          "vLLM 전용 언어는 10 개이고, Supertonic 전용 언어는 21 개이므로 수가 적은 쪽은 vLLM 전용 언어이며 개수는 10 개입니다.",
+          "vLLM 전용 언어는 10 개이고, Supertonic 전용 언어는 21 개이므로 수가 적은 쪽은 vLLM 전용 언어이며 개수는 10 개입니다."
+        ]
+      },
+      {
+        "question": "앞쪽 무음 패딩은 단축되기 전에 몇 ms였나요?",
+        "passed": 2,
+        "of": 2,
+        "rewrote": 0,
+        "first_sec": 4.98,
+        "secs": [
+          4.98,
+          1.43
+        ],
+        "answers": [
+          "앞쪽 무음 패딩은 단축되기 전에 500ms 였습니다.",
+          "앞쪽 무음 패딩은 단축되기 전에 500ms 였습니다."
+        ]
+      },
+      {
+        "question": "뒤쪽 무음 패딩은 단축되기 전에 몇 ms였나요?",
+        "passed": 2,
+        "of": 2,
+        "rewrote": 0,
+        "first_sec": 4.2,
+        "secs": [
+          4.2,
+          1.46
+        ],
+        "answers": [
+          "뒤쪽 무음 패딩은 단축되기 전에 1500ms 였습니다.",
+          "뒤쪽 무음 패딩은 단축되기 전에 1500ms 였습니다."
+        ]
+      },
+      {
+        "question": "EOS 콜론을 3개 쓰면 어떤 문제가 생기나요?",
+        "passed": 2,
+        "of": 2,
+        "rewrote": 0,
+        "first_sec": 4.57,
+        "secs": [
+          4.57,
+          1.81
+        ],
+        "answers": [
+          "EOS 콜론을 3 개 (`:::`) 사용하면 과잉 억제로 인해 hallucination guard 가 60 초 또는 30 초에 발화하여 타임아웃이 발생합니다.",
+          "EOS 콜론을 3 개 (`:::`) 사용하면 과잉 억제로 인해 hallucination guard 가 60 초 또는 30 초에 발화하여 타임아웃이 발생합니다."
+        ]
+      },
+      {
+        "question": "ITN 골든 회귀 테스트는 몇 개 카테고리인가요?",
+        "passed": 2,
+        "of": 2,
+        "rewrote": 0,
+        "first_sec": 4.41,
+        "secs": [
+          4.41,
+          1.29
+        ],
+        "answers": [
+          "ITN 골든 회귀 테스트는 24 개 카테고리입니다.",
+          "ITN 골든 회귀 테스트는 24 개 카테고리입니다."
+        ]
+      },
+      {
+        "question": "캐시 히트 시 TTFB는 몇 ms 미만인가요?",
+        "passed": 2,
+        "of": 2,
+        "rewrote": 0,
+        "first_sec": 4.56,
+        "secs": [
+          4.56,
+          1.34
+        ],
+        "answers": [
+          "캐시 히트 시 TTFB 는 50ms 미만입니다.",
+          "캐시 히트 시 TTFB 는 50ms 미만입니다."
+        ]
+      },
+      {
+        "question": "관리자 UI 편집이 워커에 반영될 때의 폴백 TTL은 얼마인가요?",
+        "passed": 2,
+        "of": 2,
+        "rewrote": 0,
+        "first_sec": 5.61,
+        "secs": [
+          5.61,
+          3.11
+        ],
+        "answers": [
+          "관리자 UI 편집이 워커에 반영될 때의 폴백 TTL 은 5 초입니다. 이는 Redis pub/sub 기반 멀티워커 설정 무효화 및 설정 캐시 관련 설명에서 \"TTL 기반 폴백도 있음 (5 초)\"라고 명시되어 있으며, 설정 캐시 부분에서도 로컬 캐시의 TTL 을 5 초로 정의하고 있습니다.",
+          "관리자 UI 편집이 워커에 반영될 때의 폴백 TTL 은 5 초입니다. 이는 Redis pub/sub 기반 멀티워커 설정 무효화 및 설정 캐시 관련 설명에서 \"TTL 기반 폴백도 있음 (5 초)\"라고 명시되어 있으며, 설정 캐시 부분에서도 로컬 캐시의 TTL 을 5 초로 정의하고 있습니다."
+        ]
+      },
+      {
+        "question": "JWT 토큰의 기본 만료 시간은 얼마인가요?",
+        "passed": 2,
+        "of": 2,
+        "rewrote": 0,
+        "first_sec": 3.82,
+        "secs": [
+          3.82,
+          1.27
+        ],
+        "answers": [
+          "JWT 토큰의 기본 만료 시간은 24 시간입니다.",
+          "JWT 토큰의 기본 만료 시간은 24 시간입니다."
+        ]
+      },
+      {
+        "question": "Supertonic 내장 남성 프리셋은 몇 종인가요?",
+        "passed": 2,
+        "of": 2,
+        "rewrote": 0,
+        "first_sec": 4.63,
+        "secs": [
+          4.63,
+          2.31
+        ],
+        "answers": [
+          "Supertonic 내장 남성 프리셋은 총 5 종입니다. 이는 `supertonic_m1`부터 `supertonic_m5`까지의 ID 로 정의되며, 문서에 따르면 남성용 스타일 프리셋은 M1~M5 로 명시되어 있습니다.",
+          "Supertonic 내장 남성 프리셋은 총 5 종입니다. 이는 `supertonic_m1`부터 `supertonic_m5`까지의 ID 로 정의되며, 문서에 따르면 남성용 스타일 프리셋은 M1~M5 로 명시되어 있습니다."
+        ]
+      },
+      {
+        "question": "ITN 변환의 최종 단계에서 제거하는 문자는 무엇인가요?",
+        "passed": 2,
+        "of": 2,
+        "rewrote": 0,
+        "first_sec": 5.22,
+        "secs": [
+          5.22,
+          2.28
+        ],
+        "answers": [
+          "ITN 변환의 최종 단계에서 제거하는 문자는 괄호입니다. 이는 모든 변환이 완료된 후 최종 단계에서 잔존 `()` 괄호를 제거하여 TTS 모델이 이를 읽을 때 발생할 수 있는 오동작 (약 2 초 포즈) 을 방지하기 위함입니다.",
+          "ITN 변환의 최종 단계에서 제거하는 문자는 괄호입니다. 이는 모든 변환이 완료된 후 최종 단계에서 잔존 `()` 괄호를 제거하여 TTS 모델이 이를 읽을 때 발생할 수 있는 오동작 (약 2 초 포즈) 을 방지하기 위함입니다."
+        ]
+      },
+      {
+        "question": "성능 안정성 판정 기준은 언제 정리된 문서인가요?",
+        "passed": 2,
+        "of": 2,
+        "rewrote": 0,
+        "first_sec": 4.22,
+        "secs": [
+          4.22,
+          1.37
+        ],
+        "answers": [
+          "성능 안정성 판정 기준은 2026 년 7 월 14 일 정리의 문서입니다.",
+          "성능 안정성 판정 기준은 2026 년 7 월 14 일 정리의 문서입니다."
+        ]
+      },
+      {
+        "question": "전술 포메이션 4-4-2는 어떻게 읽나요?",
+        "passed": 2,
+        "of": 2,
+        "rewrote": 0,
+        "first_sec": 5.55,
+        "secs": [
+          5.55,
+          2.31
+        ],
+        "answers": [
+          "전술 포메이션 `4-4-2` 는 스포츠 추가 패턴에 따라 \"사 사 이\"로 읽습니다. 이는 한 자리 숫자 3 개 이상이 하이픈으로 연결된 경우, 각 숫자를 고유어 수사로 변환하여 읽는 규칙을 따릅니다.",
+          "전술 포메이션 `4-4-2` 는 스포츠 추가 패턴에 따라 \"사 사 이\"로 읽습니다. 이는 한 자리 숫자 3 개 이상이 하이픈으로 연결된 경우, 각 숫자를 고유어 수사로 변환하여 읽는 규칙을 따릅니다."
+        ]
+      },
+      {
+        "question": "TTS 서비스의 SLA 위반 시 보상 규정은 무엇인가요?",
+        "passed": 2,
+        "of": 2,
+        "rewrote": 2,
+        "first_sec": 4.64,
+        "secs": [
+          4.64,
+          1.9
+        ],
+        "answers": [
+          "제공된 문서에는 TTS 서비스의 SLA 위반 시 보상 규정에 대한 내용은 포함되어 있지 않습니다. 따라서 해당 정보는 문서에서 찾을 수 없습니다.",
+          "제공된 문서에는 TTS 서비스의 SLA 위반 시 보상 규정에 대한 내용은 포함되어 있지 않습니다. 따라서 해당 정보는 문서에서 찾을 수 없습니다."
+        ]
+      },
+      {
+        "question": "TTS 엔진 라이선스의 연간 갱신 비용은 얼마인가요?",
+        "passed": 2,
+        "of": 2,
+        "rewrote": 2,
+        "first_sec": 5.06,
+        "secs": [
+          5.06,
+          1.55
+        ],
+        "answers": [
+          "문서에서 찾을 수 없습니다",
+          "문서에서 찾을 수 없습니다"
+        ]
+      }
+    ],
+    "GRADE_PROMPT_VARIANT=answerable,REWRITE_TEMPERATURE=0": [
+      {
+        "question": "TTS 프로젝트에서 TTFB를 얼마나 개선했나요?",
+        "passed": 0,
+        "of": 2,
+        "rewrote": 0,
+        "first_sec": 6.13,
+        "secs": [
+          6.13,
+          3.39
+        ],
+        "answers": [
+          "TTS 프로젝트에서 TTFB는 1,943ms 에서 985ms 로 개선되어 49% 단축되었습니다. 또한 SDK 읽기 버퍼 크기를 32,768 바이트 에서 4,096 으로 낮추고 스트림 홀드백을 별도 스위치로 분리하여 경합 없는 단건 기준 TTFB 를 426ms 에서 114ms 로 줄여 총 73% 단축 효과를 얻었습니다.",
+          "TTS 프로젝트에서 TTFB는 1,943ms 에서 985ms 로 개선되어 49% 단축되었습니다. 또한 SDK 읽기 버퍼 크기를 32,768 바이트 에서 4,096 으로 낮추고 스트림 홀드백을 별도 스위치로 분리하여 경합 없는 단건 기준 TTFB 를 426ms 에서 114ms 로 줄여 총 73% 단축 효과를 얻었습니다."
+        ]
+      },
+      {
+        "question": "스트리밍 오디오의 팝 노이즈 문제를 어떻게 해결했나요?",
+        "passed": 2,
+        "of": 2,
+        "rewrote": 0,
+        "first_sec": 6.12,
+        "secs": [
+          6.12,
+          3.11
+        ],
+        "answers": [
+          "스트리밍 오디오 파편화로 인해 홀수 바이트 단위로 끊겨 들어오는 PCM 데이터를 프론트엔드 잔여 버퍼 (Residual Buffer) 로 관리하여 짝수 바이트로 강제 정렬하고, Web Audio 의 GainNode 를 활용한 마이크로 페이드 (Micro-fade) 로 청크 재생 시 초반 10ms 구간 볼륨을 부드럽게 상승시켜 팝 노이즈를 근절했습니다.",
+          "스트리밍 오디오 파편화로 인해 홀수 바이트 단위로 끊겨 들어오는 PCM 데이터를 프론트엔드 잔여 버퍼 (Residual Buffer) 로 관리하여 짝수 바이트로 강제 정렬하고, Web Audio 의 GainNode 를 활용한 마이크로 페이드 (Micro-fade) 로 청크 재생 시 초반 10ms 구간 볼륨을 부드럽게 상승시켜 팝 노이즈를 근절했습니다."
+        ]
+      },
+      {
+        "question": "이윤선의 제1저자 논문은 몇 편인가요?",
+        "passed": 2,
+        "of": 2,
+        "rewrote": 0,
+        "first_sec": 13.44,
+        "secs": [
+          13.44,
+          8.09
+        ],
+        "answers": [
+          "이윤선의 제 1 저자 논문은 총 7 편입니다.\n\n문서에 따르면 '논문 7 편 · 특허 등록 2 건 (제 1 저자 · 제 1 발명자)'으로 명시되어 있으며, [표: 1] 및 연구 수행 실적 목록을 확인하면 다음과 같이 7 편의 제 1 저자 논문이 나열됩니다.\n\n1. 국방 데이터 확보를 위한 생성 모델 Latent Diffusion 실험 (2023.08)\n2.",
+          "이윤선의 제 1 저자 논문은 총 7 편입니다.\n\n문서에 따르면 '논문 7 편 · 특허 등록 2 건 (제 1 저자 · 제 1 발명자)'으로 명시되어 있으며, [표: 1] 및 연구 수행 실적 목록을 확인하면 다음과 같이 7 편의 제 1 저자 논문이 나열됩니다.\n\n1. 국방 데이터 확보를 위한 생성 모델 Latent Diffusion 실험 (2023.08)\n2."
+        ]
+      },
+      {
+        "question": "등록된 특허 번호를 알려주세요.",
+        "passed": 2,
+        "of": 2,
+        "rewrote": 0,
+        "first_sec": 3.63,
+        "secs": [
+          3.63,
+          1.82
+        ],
+        "answers": [
+          "등록된 특허 번호는 10-2538225-0000 와 10-2538231-0000 입니다.",
+          "등록된 특허 번호는 10-2538225-0000 와 10-2538231-0000 입니다."
+        ]
+      },
+      {
+        "question": "Kubernetes 인프라 구축에 어떤 CI/CD 도구를 사용했나요?",
+        "passed": 2,
+        "of": 2,
+        "rewrote": 0,
+        "first_sec": 3.25,
+        "secs": [
+          3.25,
+          1.4
+        ],
+        "answers": [
+          "Kubernetes 인프라 구축 시 GitLab CI/CD, Jenkins, Argo Workflow, ArgoCD 를 사용했습니다.",
+          "Kubernetes 인프라 구축 시 GitLab CI/CD, Jenkins, Argo Workflow, ArgoCD 를 사용했습니다."
+        ]
+      },
+      {
+        "question": "우수 논문상을 받은 논문 제목은?",
+        "passed": 2,
+        "of": 2,
+        "rewrote": 0,
+        "first_sec": 5.76,
+        "secs": [
+          5.76,
+          1.36
+        ],
+        "answers": [
+          "국방 데이터 확보를 위한 생성 모델 Lattent Diffusion",
+          "국방 데이터 확보를 위한 생성 모델 Lattent Diffusion"
+        ]
+      },
+      {
+        "question": "TTS 시스템의 동시 처리 채널은 몇 개로 확장했나요?",
+        "passed": 2,
+        "of": 2,
+        "rewrote": 2,
+        "first_sec": 9.83,
+        "secs": [
+          9.83,
+          6.63
+        ],
+        "answers": [
+          "제공된 문서에는 TTS 시스템의 동시 처리 채널이 '몇 개'로 확장되었는지에 대한 구체적인 수치 (예: 총 100 개, 최대 200 개 등) 가 명시되어 있지 않습니다.\n\n문서에 포함된 관련 내용은 다음과 같습니다.\n- Redis 분산 세마포어를 통해 멀티 워커 환경에서 동시 접속 채널 수를 원자적으로 카운트하여 GPU 과부하를 방지합니다.\n- 시스템 차단",
+          "제공된 문서에는 TTS 시스템의 동시 처리 채널이 '몇 개'로 확장되었는지에 대한 구체적인 수치 (예: 총 100 개, 최대 200 개 등) 가 명시되어 있지 않습니다.\n\n문서에 포함된 관련 내용은 다음과 같습니다.\n- Redis 분산 세마포어를 통해 멀티 워커 환경에서 동시 접속 채널 수를 원자적으로 카운트하여 GPU 과부하를 방지합니다.\n- 시스템 차단"
+        ]
+      },
+      {
+        "question": "화자 분할에는 어떤 모델을 사용했나요?",
+        "passed": 2,
+        "of": 2,
+        "rewrote": 0,
+        "first_sec": 6.59,
+        "secs": [
+          6.59,
+          3.82
+        ],
+        "answers": [
+          "화자 분할 (Speaker Diarization) 검토 기간인 2025 년 4 월부터 7 월까지에는 Pyannote 사전 학습 모델을 평가하고 공개 데이터로 파인튜닝을 시도했습니다. 하지만 사전 학습 모델 대비 DER 개선이 없어 미채택하여 판정 근거를 남기고 종료했습니다. 이후 사내 회의록 STT 작업 (2025 년 7 월 ~ 9 월) 에서 화자 분리는 ",
+          "화자 분할 (Speaker Diarization) 검토 기간인 2025 년 4 월부터 7 월까지에는 Pyannote 사전 학습 모델을 평가하고 공개 데이터로 파인튜닝을 시도했습니다. 하지만 사전 학습 모델 대비 DER 개선이 없어 미채택하여 판정 근거를 남기고 종료했습니다. 이후 사내 회의록 STT 작업 (2025 년 7 월 ~ 9 월) 에서 화자 분리는 "
+        ]
+      },
+      {
+        "question": "웹소켓 세션 탈취 문제는 어떻게 방어했나요?",
+        "passed": 2,
+        "of": 2,
+        "rewrote": 0,
+        "first_sec": 67.21,
+        "secs": [
+          67.21,
+          5.31
+        ],
+        "answers": [
+          "웹소켓 세션 탈취 문제를 방어하기 위해 `routers/ws_synthesize.py` 소켓 핸드쉐이크 단계에 강력한 DB 세션 싱크를 구축했습니다. 구체적으로 소켓 개방 직전에 `pwd_changed_at > payload.get(\"iat\", 0)` 조건문을 검사하여, 비밀번호 변경 후에도 구형 토큰으로 웹소켓을 열어 오디오 무한 합성 서비스를 시도하는 ",
+          "웹소켓 세션 탈취 문제를 방어하기 위해 `routers/ws_synthesize.py` 소켓 핸드쉐이크 단계에 강력한 DB 세션 싱크를 구축했습니다. 구체적으로 소켓 개방 직전에 `pwd_changed_at > payload.get(\"iat\", 0)` 조건문을 검사하여, 비밀번호 변경 후에도 구형 토큰으로 웹소켓을 열어 오디오 무한 합성 서비스를 시도하는 "
+        ]
+      },
+      {
+        "question": "이윤선이 근무한 회사들을 알려주세요.",
+        "passed": 2,
+        "of": 2,
+        "rewrote": 0,
+        "first_sec": 12.68,
+        "secs": [
+          12.68,
+          7.62
+        ],
+        "answers": [
+          "이윤선이 근무한 회사는 인피닉, 이든티앤에스, 큐헷지, 미코그룹 AICESS 입니다.",
+          "이윤선이 근무한 회사는 인피닉, 이든티앤에스, 큐헷지, 미코그룹 AICESS 입니다."
+        ]
+      },
+      {
+        "question": "TTS 시스템의 Throughput은 얼마에서 얼마로 개선됐나요?",
+        "passed": 2,
+        "of": 2,
+        "rewrote": 0,
+        "first_sec": 29.28,
+        "secs": [
+          29.28,
+          9.0
+        ],
+        "answers": [
+          "TTS 시스템의 Throughput 은 최대 안정치 기준 0.73 rps 에서 3.09 rps 로 개선되었습니다.",
+          "TTS 시스템의 Throughput 은 최대 안정치 기준 0.73 rps 에서 3.09 rps 로 개선되었습니다."
+        ]
+      },
+      {
+        "question": "TTS 서비스는 몇 개 언어를 지원하나요?",
+        "passed": 2,
+        "of": 2,
+        "rewrote": 0,
+        "first_sec": 14.99,
+        "secs": [
+          14.99,
+          13.34
+        ],
+        "answers": [
+          "TTS 서비스는 총 32 개 언어를 지원합니다. 이는 vLLM 기반 엔진이 한국어 포함 10 개 언어와 Supertonic 기반 엔진이 추가하는 22 개 언어 (베트남어, 아랍어, 힌디어 등) 를 합친 수치이며, 해당 시스템은 2026 년 10 월 15 일 CPU 엔진 제거 이전까지 지원하던 언어 수입니다.",
+          "TTS 서비스는 총 32 개 언어를 지원합니다. 이는 vLLM 기반 엔진이 한국어 포함 10 개 언어와 Supertonic 기반 엔진이 추가하는 22 개 언어 (베트남어, 아랍어, 힌디어 등) 를 합친 수치이며, 해당 시스템은 2026 년 10 월 15 일 CPU 엔진 제거 이전까지 지원하던 언어 수입니다."
+        ]
+      },
+      {
+        "question": "ITN 정규화 정확도는 몇 퍼센트에서 몇 퍼센트로 올랐나요?",
+        "passed": 2,
+        "of": 2,
+        "rewrote": 0,
+        "first_sec": 13.01,
+        "secs": [
+          13.01,
+          9.75
+        ],
+        "answers": [
+          "ITN 정규화 정확도는 50.1% 에서 70.9% 로 올랐습니다.",
+          "ITN 정규화 정확도는 50.1% 에서 70.9% 로 올랐습니다."
+        ]
+      },
+      {
+        "question": "TTS 추론 엔진은 어떤 모델을 사용하나요?",
+        "passed": 2,
+        "of": 2,
+        "rewrote": 0,
+        "first_sec": 13.41,
+        "secs": [
+          13.41,
+          15.25
+        ],
+        "answers": [
+          "TTS 추론 엔진에는 Qwen3-TTS-1.7B-Base 와 Qwen3-TTS-12Hz-0.6B-Base 가 사용됩니다. 또한 vLLM-omni 를 전용 추론 엔진으로 활용하며, Supertonic 도 다국어 및 빌트인 프리셋 처리를 위한 내장형 경량 엔진으로 함께 사용되고 있습니다.",
+          "TTS 추론 엔진에는 Qwen3-TTS-1.7B-Base 와 Qwen3-TTS-12Hz-0.6B-Base 가 사용됩니다. 또한 vLLM-omni 를 전용 추론 엔진으로 활용하며, Supertonic 도 다국어 및 빌트인 프리셋 처리를 위한 내장형 경량 엔진으로 함께 사용되고 있습니다."
+        ]
+      },
+      {
+        "question": "팝 노이즈를 막는 Micro-fade는 몇 ms 구간에 적용되나요?",
+        "passed": 2,
+        "of": 2,
+        "rewrote": 0,
+        "first_sec": 12.57,
+        "secs": [
+          12.57,
+          5.87
+        ],
+        "answers": [
+          "팝 노이즈를 막는 Micro-fade 는 10ms 구간에 적용됩니다.",
+          "팝 노이즈를 막는 Micro-fade 는 10ms 구간에 적용됩니다."
+        ]
+      },
+      {
+        "question": "석사 학위는 어느 대학교에서 받았나요?",
+        "passed": 2,
+        "of": 2,
+        "rewrote": 0,
+        "first_sec": 12.09,
+        "secs": [
+          12.09,
+          9.19
+        ],
+        "answers": [
+          "석사 학위는 인하대학교 대학원 전기컴퓨터공학과에서 받았습니다.",
+          "석사 학위는 인하대학교 대학원 전기컴퓨터공학과에서 받았습니다."
+        ]
+      },
+      {
+        "question": "영어 OPIc 등급은 무엇인가요?",
+        "passed": 2,
+        "of": 2,
+        "rewrote": 2,
+        "first_sec": 5.63,
+        "secs": [
+          5.63,
+          8.48
+        ],
+        "answers": [
+          "영어 OPIc 등급은 IM1 입니다.",
+          "영어 OPIc 등급은 IM1 입니다."
+        ]
+      },
+      {
+        "question": "STT 엔진은 어떤 모델을 기반으로 만들었나요?",
+        "passed": 2,
+        "of": 2,
+        "rewrote": 2,
+        "first_sec": 9.67,
+        "secs": [
+          9.67,
+          5.28
+        ],
+        "answers": [
+          "STT 엔진은 Faster Whisper 기반 모델 (Whisper-large-v3-turbo 포함) 을 기반으로 만들어졌습니다. 또한 Triton Inference Server 를 활용하여 파일 및 스트리밍 두 가지 추론 모델을 배포하고 운영했습니다.",
+          "STT 엔진은 Faster Whisper 기반 모델 (Whisper-large-v3-turbo 포함) 을 기반으로 만들어졌습니다. 또한 Triton Inference Server 를 활용하여 파일 및 스트리밍 두 가지 추론 모델을 배포하고 운영했습니다."
+        ]
+      },
+      {
+        "question": "설정 변경을 워커들에게 알리는 Redis Pub/Sub 토픽 이름은 무엇인가요?",
+        "passed": 2,
+        "of": 2,
+        "rewrote": 0,
+        "first_sec": 6.19,
+        "secs": [
+          6.19,
+          5.4
+        ],
+        "answers": [
+          "설정 변경을 워커들에게 알리는 Redis Pub/Sub 토픽 이름은 `config_update`입니다.",
+          "설정 변경을 워커들에게 알리는 Redis Pub/Sub 토픽 이름은 `config_update`입니다."
+        ]
+      },
+      {
+        "question": "문자 오류율(CER)은 몇 퍼센트인가요?",
+        "passed": 2,
+        "of": 2,
+        "rewrote": 2,
+        "first_sec": 13.93,
+        "secs": [
+          13.93,
+          20.09
+        ],
+        "answers": [
+          "제공된 문서에는 CER(문자 오류율)의 구체적인 수치 (예: 5%, 10% 등) 가 명시되어 있지 않습니다. 문서에는 CER 측정 방법, 버퍼 크기 제한, 캐시 히트 시 원본 바이트 전달 필요성, 그리고 Supertonic 엔진 사용 시 샘플 레이트 불일치로 인한 측정 왜곡 가능성에 대한 설명은 포함되어 있으나, 실제 계산된 CER 퍼센트 값은 찾을 수 없",
+          "제공된 문서에는 CER(문자 오류율)의 구체적인 수치 (예: 5%, 10% 등) 가 명시되어 있지 않습니다. 문서에는 CER 측정 방법, 버퍼 크기 제한, 캐시 히트 시 원본 바이트 전달 필요성, 그리고 Supertonic 엔진 사용 시 샘플 레이트 불일치로 인한 측정 왜곡 가능성에 대한 설명은 포함되어 있으나, 실제 계산된 CER 퍼센트 값은 찾을 수 없"
+        ]
+      },
+      {
+        "question": "레퍼런스 음성은 어떤 샘플레이트와 채널로 정규화되나요?",
+        "passed": 2,
+        "of": 2,
+        "rewrote": 0,
+        "first_sec": 9.33,
+        "secs": [
+          9.33,
+          7.51
+        ],
+        "answers": [
+          "레퍼런스 음성은 24kHz 의 샘플레이트와 모노 (Mono) 채널로 정규화됩니다.",
+          "레퍼런스 음성은 24kHz 의 샘플레이트와 모노 (Mono) 채널로 정규화됩니다."
+        ]
+      },
+      {
+        "question": "FastAPI 게이트웨이와 Qwen3 엔진은 어떤 프로토콜로 통신하나요?",
+        "passed": 2,
+        "of": 2,
+        "rewrote": 0,
+        "first_sec": 7.54,
+        "secs": [
+          7.54,
+          7.06
+        ],
+        "answers": [
+          "FastAPI 게이트웨이와 Qwen3 엔진은 gRPC 프로토콜을 사용하여 통신합니다. 포트는 9104이며, 전송되는 데이터 형식은 `StreamingSynthesizeRequest`입니다.",
+          "FastAPI 게이트웨이와 Qwen3 엔진은 gRPC 프로토콜을 사용하여 통신합니다. 포트는 9104이며, 전송되는 데이터 형식은 `StreamingSynthesizeRequest`입니다."
+        ]
+      },
+      {
+        "question": "이윤선이 재직한 회사 네 곳을 모두 알려주세요.",
+        "passed": 2,
+        "of": 2,
+        "rewrote": 0,
+        "first_sec": 12.0,
+        "secs": [
+          12.0,
+          10.42
+        ],
+        "answers": [
+          "이윤선이 재직한 회사는 인피닉, 이든티앤에스, 큐헷지, 미코그룹 AICESS 입니다.",
+          "이윤선이 재직한 회사는 인피닉, 이든티앤에스, 큐헷지, 미코그룹 AICESS 입니다."
+        ]
+      },
+      {
+        "question": "Kubernetes 배포 자동화는 어떤 도구들을 어떤 순서로 연결했나요?",
+        "passed": 2,
+        "of": 2,
+        "rewrote": 0,
+        "first_sec": 19.35,
+        "secs": [
+          19.35,
+          12.47
+        ],
+        "answers": [
+          "GitLab 에서 Jenkins 와 Argo Workflow 로 이어지고 Harbor 를 거쳐 ArgoCD 로 GitOps 파이프라인을 구성했습니다.",
+          "GitLab 에서 Jenkins 와 Argo Workflow 로 이어지고 Harbor 를 거쳐 ArgoCD 로 GitOps 파이프라인을 구성했습니다."
+        ]
+      },
+      {
+        "question": "인프라 모니터링에 사용한 도구들을 알려주세요.",
+        "passed": 2,
+        "of": 2,
+        "rewrote": 0,
+        "first_sec": 10.47,
+        "secs": [
+          10.47,
+          3.76
+        ],
+        "answers": [
+          "인프라 모니터링에 사용된 도구는 Prometheus, Grafana, AlertManager, Loki, ELK 입니다.",
+          "인프라 모니터링에 사용된 도구는 Prometheus, Grafana, AlertManager, Loki, ELK 입니다."
+        ]
+      },
+      {
+        "question": "3D 시맨틱 세그멘테이션 연구에서 융합한 센서 두 가지는 무엇인가요?",
+        "passed": 2,
+        "of": 2,
+        "rewrote": 0,
+        "first_sec": 6.49,
+        "secs": [
+          6.49,
+          5.62
+        ],
+        "answers": [
+          "3D 시맨틱 세그멘테이션 연구에서 융합한 센서는 카메라와 라이다입니다. 문서의 실험 결과 섹션과 관련 논문 제목, 그리고 데이터셋 설명 부분에서 '카메라'와 '라이다'가 함께 언급되어 있으며, 이를 활용한 멀티 모달 (Multi-modal) 접근이 명시적으로 기술되어 있습니다.",
+          "3D 시맨틱 세그멘테이션 연구에서 융합한 센서는 카메라와 라이다입니다. 문서의 실험 결과 섹션과 관련 논문 제목, 그리고 데이터셋 설명 부분에서 '카메라'와 '라이다'가 함께 언급되어 있으며, 이를 활용한 멀티 모달 (Multi-modal) 접근이 명시적으로 기술되어 있습니다."
+        ]
+      },
+      {
+        "question": "보유한 자격증을 알려주세요.",
+        "passed": 2,
+        "of": 2,
+        "rewrote": 0,
+        "first_sec": 5.1,
+        "secs": [
+          5.1,
+          6.73
+        ],
+        "answers": [
+          "보유한 자격증은 다음과 같습니다.\nLinux Master Level 2 (2016.03)\nADsP 데이터분석 준전문가 (2021.02)\nEnglish OPIc IM1 (2021.10)",
+          "보유한 자격증은 다음과 같습니다.\nLinux Master Level 2 (2016.03)\nADsP 데이터분석 준전문가 (2021.02)\nEnglish OPIc IM1 (2021.10)"
+        ]
+      },
+      {
+        "question": "TTS 관리자 대시보드의 프론트엔드 기술 스택은 무엇인가요?",
+        "passed": 2,
+        "of": 2,
+        "rewrote": 0,
+        "first_sec": 10.24,
+        "secs": [
+          10.24,
+          15.18
+        ],
+        "answers": [
+          "React 18, TypeScript, Vite, i18next (ko/en/ja/zh/vi)",
+          "React 18, TypeScript, Vite, i18next (ko/en/ja/zh/vi)"
+        ]
+      },
+      {
+        "question": "등록된 특허는 총 몇 건인가요?",
+        "passed": 2,
+        "of": 2,
+        "rewrote": 0,
+        "first_sec": 19.42,
+        "secs": [
+          19.42,
+          3.97
+        ],
+        "answers": [
+          "등록된 특허는 총 2 건입니다.",
+          "등록된 특허는 총 2 건입니다."
+        ]
+      },
+      {
+        "question": "제1저자 논문 수와 특허 건수를 합치면 몇 개인가요?",
+        "passed": 2,
+        "of": 2,
+        "rewrote": 0,
+        "first_sec": 11.44,
+        "secs": [
+          11.44,
+          3.63
+        ],
+        "answers": [
+          "제 1 저자 논문 수는 7 편이며, 특허 등록 건수는 2 건입니다. 두 가지를 합치면 총 9 개입니다.",
+          "제 1 저자 논문 수는 7 편이며, 특허 등록 건수는 2 건입니다. 두 가지를 합치면 총 9 개입니다."
+        ]
+      },
+      {
+        "question": "2023년에 게재한 논문은 몇 편인가요?",
+        "passed": 2,
+        "of": 2,
+        "rewrote": 0,
+        "first_sec": 16.94,
+        "secs": [
+          16.94,
+          12.81
+        ],
+        "answers": [
+          "문서에 따르면 2023 년에 게재된 논문은 총 4 편입니다.\n\n1. 국방 데이터 확보를 위한 생성 모델 Latent Diffusion 실험 (2023.08)\n2. GAN 을 활용한 데이터 생성 연구 동향 (2023.06)\n3. 센서 퓨전 기반의 Trans-Unet 을 활용한 2 차원 시맨틱 세그멘테이션의 3 차원적 해석 (2023.04)\n4. 자율 주행 도",
+          "문서에 따르면 2023 년에 게재된 논문은 총 4 편입니다.\n\n1. 국방 데이터 확보를 위한 생성 모델 Latent Diffusion 실험 (2023.08)\n2. GAN 을 활용한 데이터 생성 연구 동향 (2023.06)\n3. 센서 퓨전 기반의 Trans-Unet 을 활용한 2 차원 시맨틱 세그멘테이션의 3 차원적 해석 (2023.04)\n4. 자율 주행 도"
+        ]
+      },
+      {
+        "question": "한국자동차공학회에 게재한 논문은 몇 편인가요?",
+        "passed": 2,
+        "of": 2,
+        "rewrote": 2,
+        "first_sec": 20.33,
+        "secs": [
+          20.33,
+          14.25
+        ],
+        "answers": [
+          "한국자동차공학회에 게재된 논문은 총 2 편입니다.\n\n1. [센서 퓨전 기반의 Trans-Unet 을 활용한 2 차원 시맨틱 세그멘테이션의 3 차원적 해석](https://www.dbpia.co.kr/journal/articleDetail?nodeId=NODE11232100) (2023 년 4 월 게재, 한국자동차공학회논문집 31 권 4 호)\n2. [자율 주",
+          "한국자동차공학회에 게재된 논문은 총 2 편입니다.\n\n1. [센서 퓨전 기반의 Trans-Unet 을 활용한 2 차원 시맨틱 세그멘테이션의 3 차원적 해석](https://www.dbpia.co.kr/journal/articleDetail?nodeId=NODE11232100) (2023 년 4 월 게재, 한국자동차공학회논문집 31 권 4 호)\n2. [자율 주"
+        ]
+      },
+      {
+        "question": "TTFB는 몇 배 빨라졌나요?",
+        "passed": 0,
+        "of": 2,
+        "rewrote": 2,
+        "first_sec": 16.75,
+        "secs": [
+          16.75,
+          7.81
+        ],
+        "answers": [
+          "문서에서 찾을 수 없습니다",
+          "문서에서 찾을 수 없습니다"
+        ]
+      },
+      {
+        "question": "TTS 프로젝트와 화자 분할 프로젝트 중 먼저 시작한 쪽의 시작 시점은 언제인가요?",
+        "passed": 0,
+        "of": 2,
+        "rewrote": 2,
+        "first_sec": 12.22,
+        "secs": [
+          12.22,
+          8.8
+        ],
+        "answers": [
+          "TTS 프로젝트와 화자 분할 프로젝트 중 먼저 시작한 쪽은 TTS 스트리밍 API 리팩토링으로, 시작 시점은 2025.09 입니다.",
+          "TTS 프로젝트와 화자 분할 프로젝트 중 먼저 시작한 쪽은 TTS 스트리밍 API 리팩토링으로, 시작 시점은 2025.09 입니다."
+        ]
+      },
+      {
+        "question": "인피닉과 이든티앤에스 중 더 오래 근무한 회사의 근무 기간은 얼마인가요?",
+        "passed": 2,
+        "of": 2,
+        "rewrote": 0,
+        "first_sec": 7.86,
+        "secs": [
+          7.86,
+          5.92
+        ],
+        "answers": [
+          "인피닉의 근무 기간이 더 깁니다. 인피닉은 2022 년 8 월부터 2025 년 4 월까지 약 2 년 9 개월 동안 근무했고, 이든티앤에스는 2022 년 4 월부터 2022 년 8 월까지 5 개월 동안 근무했습니다.",
+          "인피닉의 근무 기간이 더 깁니다. 인피닉은 2022 년 8 월부터 2025 년 4 월까지 약 2 년 9 개월 동안 근무했고, 이든티앤에스는 2022 년 4 월부터 2022 년 8 월까지 5 개월 동안 근무했습니다."
+        ]
+      },
+      {
+        "question": "AICESS에 입사한 날짜는 언제인가요?",
+        "passed": 0,
+        "of": 2,
+        "rewrote": 0,
+        "first_sec": 6.08,
+        "secs": [
+          6.08,
+          4.8
+        ],
+        "answers": [
+          "AICESS 에 입사한 날짜는 2025 년 4 월입니다.",
+          "AICESS 에 입사한 날짜는 2025 년 4 월입니다."
+        ]
+      },
+      {
+        "question": "인피닉에서 근무한 기간은 얼마인가요?",
+        "passed": 2,
+        "of": 2,
+        "rewrote": 0,
+        "first_sec": 7.35,
+        "secs": [
+          7.35,
+          9.61
+        ],
+        "answers": [
+          "인피닉에서 근무한 기간은 2 년 9 개월입니다.",
+          "인피닉에서 근무한 기간은 2 년 9 개월입니다."
+        ]
+      },
+      {
+        "question": "우수 논문상은 언제 수상했나요?",
+        "passed": 2,
+        "of": 2,
+        "rewrote": 0,
+        "first_sec": 12.24,
+        "secs": [
+          12.24,
+          12.93
+        ],
+        "answers": [
+          "우수 논문상은 2023 년 11 월에 수상했습니다.",
+          "우수 논문상은 2023 년 11 월에 수상했습니다."
+        ]
+      },
+      {
+        "question": "특허 두 건은 언제 등록됐나요?",
+        "passed": 2,
+        "of": 2,
+        "rewrote": 0,
+        "first_sec": 9.66,
+        "secs": [
+          9.66,
+          5.51
+        ],
+        "answers": [
+          "특허 두 건은 2023 년 5 월 25 일에 등록되었습니다.",
+          "특허 두 건은 2023 년 5 월 25 일에 등록되었습니다."
+        ]
+      },
+      {
+        "question": "제2저자로 참여한 논문은 몇 편인가요?",
+        "passed": 0,
+        "of": 2,
+        "rewrote": 2,
+        "first_sec": 23.2,
+        "secs": [
+          23.2,
+          14.27
+        ],
+        "answers": [
+          "제 2 저자로 참여한 논문은 1 편입니다.\n\n근거: 문서의 '연구 수행 실적' 표에서 2018 년 6 월 게재된 '[리눅스 기반 디지털 사이니지 콘텐츠 서버 구현을 위한 파일 시스템 동향 분석]' 항목에 '3 저자 (DBpia 저자 순서 기준)'라고 명시되어 있습니다.",
+          "제 2 저자로 참여한 논문은 1 편입니다.\n\n근거: 문서의 '연구 수행 실적' 표에서 2018 년 6 월 게재된 '[리눅스 기반 디지털 사이니지 콘텐츠 서버 구현을 위한 파일 시스템 동향 분석]' 항목에 '3 저자 (DBpia 저자 순서 기준)'라고 명시되어 있습니다."
+        ]
+      },
+      {
+        "question": "ReDoS 방어용 ThreadPoolExecutor에 걸었던 타임아웃은 몇 초였나요?",
+        "passed": 2,
+        "of": 2,
+        "rewrote": 0,
+        "first_sec": 7.37,
+        "secs": [
+          7.37,
+          4.72
+        ],
+        "answers": [
+          "0.5 초였습니다.",
+          "0.5 초였습니다."
+        ]
+      },
+      {
+        "question": "이윤선의 혈액형은 무엇인가요?",
+        "passed": 2,
+        "of": 2,
+        "rewrote": 2,
+        "first_sec": 13.63,
+        "secs": [
+          13.63,
+          5.95
+        ],
+        "answers": [
+          "문서에서 찾을 수 없습니다",
+          "문서에서 찾을 수 없습니다"
+        ]
+      },
+      {
+        "question": "이윤선이 키우는 반려동물의 이름은 무엇인가요?",
+        "passed": 2,
+        "of": 2,
+        "rewrote": 2,
+        "first_sec": 8.76,
+        "secs": [
+          8.76,
+          7.34
+        ],
+        "answers": [
+          "문서에서 찾을 수 없습니다.",
+          "문서에서 찾을 수 없습니다."
+        ]
+      },
+      {
+        "question": "이윤선이 좋아하는 음식은 무엇인가요?",
+        "passed": 2,
+        "of": 2,
+        "rewrote": 2,
+        "first_sec": 11.27,
+        "secs": [
+          11.27,
+          6.67
+        ],
+        "answers": [
+          "문서에서 찾을 수 없습니다",
+          "문서에서 찾을 수 없습니다"
+        ]
+      },
+      {
+        "question": "이윤선의 현재 연봉은 얼마인가요?",
+        "passed": 2,
+        "of": 2,
+        "rewrote": 2,
+        "first_sec": 14.23,
+        "secs": [
+          14.23,
+          7.08
+        ],
+        "answers": [
+          "문서에서 찾을 수 없습니다",
+          "문서에서 찾을 수 없습니다"
+        ]
+      },
+      {
+        "question": "이윤선의 MBTI는 무엇인가요?",
+        "passed": 2,
+        "of": 2,
+        "rewrote": 2,
+        "first_sec": 10.23,
+        "secs": [
+          10.23,
+          5.95
+        ],
+        "answers": [
+          "문서에서 찾을 수 없습니다.",
+          "문서에서 찾을 수 없습니다."
+        ]
+      },
+      {
+        "question": "이윤선의 생년월일은 언제인가요?",
+        "passed": 2,
+        "of": 2,
+        "rewrote": 2,
+        "first_sec": 8.74,
+        "secs": [
+          8.74,
+          8.2
+        ],
+        "answers": [
+          "문서에서 찾을 수 없습니다",
+          "문서에서 찾을 수 없습니다"
+        ]
+      },
+      {
+        "question": "이윤선의 키는 몇 cm인가요?",
+        "passed": 2,
+        "of": 2,
+        "rewrote": 2,
+        "first_sec": 17.52,
+        "secs": [
+          17.52,
+          11.24
+        ],
+        "answers": [
+          "문서에서 찾을 수 없습니다",
+          "문서에서 찾을 수 없습니다"
+        ]
+      },
+      {
+        "question": "이윤선의 형제자매는 몇 명인가요?",
+        "passed": 2,
+        "of": 2,
+        "rewrote": 2,
+        "first_sec": 12.85,
+        "secs": [
+          12.85,
+          10.87
+        ],
+        "answers": [
+          "문서에서 찾을 수 없습니다.",
+          "문서에서 찾을 수 없습니다."
+        ]
+      },
+      {
+        "question": "이윤선이 사용하는 노트북 기종은 무엇인가요?",
+        "passed": 2,
+        "of": 2,
+        "rewrote": 2,
+        "first_sec": 12.2,
+        "secs": [
+          12.2,
+          6.88
+        ],
+        "answers": [
+          "문서에서 찾을 수 없습니다",
+          "문서에서 찾을 수 없습니다"
+        ]
+      },
+      {
+        "question": "이윤선의 결혼 여부를 알려주세요.",
+        "passed": 2,
+        "of": 2,
+        "rewrote": 2,
+        "first_sec": 11.22,
+        "secs": [
+          11.22,
+          7.13
+        ],
+        "answers": [
+          "문서에서 찾을 수 없습니다",
+          "문서에서 찾을 수 없습니다"
+        ]
+      },
+      {
+        "question": "인피닉과 에이아이세스 중 먼저 입사한 회사는 어디인가요?",
+        "passed": 2,
+        "of": 2,
+        "rewrote": 2,
+        "first_sec": 11.25,
+        "secs": [
+          11.25,
+          13.83
+        ],
+        "answers": [
+          "인피닉에서 먼저 입사했습니다. 문서에 따르면 이윤선은 2022 년 8 월 8 일부터 인피닉에서 근무했으며, 2025 년 4 월 23 일부터 미코그룹 AICESS(구 에이아이세스) 에서 근무하고 있습니다.",
+          "인피닉에서 먼저 입사했습니다. 문서에 따르면 이윤선은 2022 년 8 월 8 일부터 인피닉에서 근무했으며, 2025 년 4 월 23 일부터 미코그룹 AICESS(구 에이아이세스) 에서 근무하고 있습니다."
+        ]
+      },
+      {
+        "question": "STT 배포와 Kubernetes 기반 AI 인프라 중 나중에 시작한 쪽의 시작 시점은 언제인가요?",
+        "passed": 2,
+        "of": 2,
+        "rewrote": 0,
+        "first_sec": 5.89,
+        "secs": [
+          5.89,
+          5.63
+        ],
+        "answers": [
+          "STT 배포는 2025 년 7 월에 시작했습니다.",
+          "STT 배포는 2025 년 7 월에 시작했습니다."
+        ]
+      },
+      {
+        "question": "석사와 학사 중 나중에 취득한 학위는 어느 대학교에서 받았나요?",
+        "passed": 2,
+        "of": 2,
+        "rewrote": 0,
+        "first_sec": 7.87,
+        "secs": [
+          7.87,
+          2.57
+        ],
+        "answers": [
+          "인하대학교",
+          "인하대학교"
+        ]
+      },
+      {
+        "question": "TTS 프로젝트와 STT 배포 중 먼저 시작한 것은 무엇인가요?",
+        "passed": 2,
+        "of": 2,
+        "rewrote": 2,
+        "first_sec": 10.78,
+        "secs": [
+          10.78,
+          9.24
+        ],
+        "answers": [
+          "STT 배포가 먼저 시작되었습니다. 문서에 따르면 화자 분할은 2025 년 4 월부터 7 월까지, STT 배포는 2025 년 7 월부터 9 월까지 수행되었으며, TTS 스트리밍 API 리팩토링은 2025 년 9 월부터 시작되었습니다.",
+          "STT 배포가 먼저 시작되었습니다. 문서에 따르면 화자 분할은 2025 년 4 월부터 7 월까지, STT 배포는 2025 년 7 월부터 9 월까지 수행되었으며, TTS 스트리밍 API 리팩토링은 2025 년 9 월부터 시작되었습니다."
+        ]
+      },
+      {
+        "question": "제1저자 논문 편수와 등록 특허 건수 중 더 많은 쪽은 몇 편인가요?",
+        "passed": 2,
+        "of": 2,
+        "rewrote": 0,
+        "first_sec": 8.15,
+        "secs": [
+          8.15,
+          6.84
+        ],
+        "answers": [
+          "제 1 저자 논문 편수는 7 편이며, 등록 특허 건수는 2 건이므로 더 많은 쪽은 7 편입니다.",
+          "제 1 저자 논문 편수는 7 편이며, 등록 특허 건수는 2 건이므로 더 많은 쪽은 7 편입니다."
+        ]
+      },
+      {
+        "question": "Generative Model Research와 3D Semantic Segmentation Research 중 더 늦게 시작한 연구의 시작 시점은 언제인가요?",
+        "passed": 0,
+        "of": 2,
+        "rewrote": 2,
+        "first_sec": 13.51,
+        "secs": [
+          13.51,
+          9.55
+        ],
+        "answers": [
+          "Generative Model Research 와 3D Semantic Segmentation Research 중 더 늦게 시작한 연구는 Generative Model Research이며, 그 시작 시점은 2023 년 1 월입니다.\n\n문서에 따르면 '탱크 탐지 모델 (23 년 1 월 ~8 월)'로 표기되어 있어 이 기간에 생성 모델 관련 연구를 수행했음을 ",
+          "Generative Model Research 와 3D Semantic Segmentation Research 중 더 늦게 시작한 연구는 Generative Model Research이며, 그 시작 시점은 2023 년 1 월입니다.\n\n문서에 따르면 '탱크 탐지 모델 (23 년 1 월 ~8 월)'로 표기되어 있어 이 기간에 생성 모델 관련 연구를 수행했음을 "
+        ]
+      },
+      {
+        "question": "한국항공우주학회에 게재한 논문은 몇 편인가요?",
+        "passed": 2,
+        "of": 2,
+        "rewrote": 0,
+        "first_sec": 10.46,
+        "secs": [
+          10.46,
+          4.89
+        ],
+        "answers": [
+          "한국항공우주학회에 게재된 논문은 1 편입니다. 해당 논문은 'GAN 을 활용한 데이터 생성 연구 동향'이며, 2023 년 6 월에 게재되었습니다.",
+          "한국항공우주학회에 게재된 논문은 1 편입니다. 해당 논문은 'GAN 을 활용한 데이터 생성 연구 동향'이며, 2023 년 6 월에 게재되었습니다."
+        ]
+      },
+      {
+        "question": "이든티앤에스에서 근무한 기간은 얼마인가요?",
+        "passed": 2,
+        "of": 2,
+        "rewrote": 0,
+        "first_sec": 6.16,
+        "secs": [
+          6.16,
+          4.77
+        ],
+        "answers": [
+          "이든티앤에스에서 근무한 기간은 5 개월입니다.",
+          "이든티앤에스에서 근무한 기간은 5 개월입니다."
+        ]
+      },
+      {
+        "question": "STT 배포에 사용한 추론 서버는 무엇인가요?",
+        "passed": 2,
+        "of": 2,
+        "rewrote": 0,
+        "first_sec": 6.45,
+        "secs": [
+          6.45,
+          3.59
+        ],
+        "answers": [
+          "STT 배포에 사용한 추론 서버는 Triton 기반 파일·스트리밍 두 추론 모델입니다.",
+          "STT 배포에 사용한 추론 서버는 Triton 기반 파일·스트리밍 두 추론 모델입니다."
+        ]
+      },
+      {
+        "question": "우수 논문상을 수상한 학회는 어디인가요?",
+        "passed": 2,
+        "of": 2,
+        "rewrote": 0,
+        "first_sec": 8.32,
+        "secs": [
+          8.32,
+          6.04
+        ],
+        "answers": [
+          "우수 논문상을 수상한 학회는 한국국방기술학회입니다.",
+          "우수 논문상을 수상한 학회는 한국국방기술학회입니다."
+        ]
+      },
+      {
+        "question": "Throughput은 최적화를 모두 마친 뒤 최종적으로 몇 rps가 됐나요?",
+        "passed": 2,
+        "of": 2,
+        "rewrote": 0,
+        "first_sec": 8.57,
+        "secs": [
+          8.57,
+          6.71
+        ],
+        "answers": [
+          "Throughput 은 최적화를 모두 마친 뒤 최종적으로 3.09 rps 가 되었습니다. 이는 성과 (KPI) 항목에서 최대 안정치 0.73 에서 3.09 rps 로 상승했다고 명시되어 있으며, 처리 능력 표에서는 실측 지속 처리 rps 가 5 rps(30 분 안정)로 기록되어 있습니다.",
+          "Throughput 은 최적화를 모두 마친 뒤 최종적으로 3.09 rps 가 되었습니다. 이는 성과 (KPI) 항목에서 최대 안정치 0.73 에서 3.09 rps 로 상승했다고 명시되어 있으며, 처리 능력 표에서는 실측 지속 처리 rps 가 5 rps(30 분 안정)로 기록되어 있습니다."
+        ]
+      },
+      {
+        "question": "KISTI에서 수행한 업무는 무엇인가요?",
+        "passed": 2,
+        "of": 2,
+        "rewrote": 2,
+        "first_sec": 9.06,
+        "secs": [
+          9.06,
+          5.5
+        ],
+        "answers": [
+          "KISTI 에서 수행한 업무는 한국어 고어 (고전어) 데이터 정제 및 전처리 작업입니다.",
+          "KISTI 에서 수행한 업무는 한국어 고어 (고전어) 데이터 정제 및 전처리 작업입니다."
+        ]
+      },
+      {
+        "question": "TTS 프로젝트 착수 배경에서 언급된 기존 시스템의 응답 시간은 몇 초였나요?",
+        "passed": 2,
+        "of": 2,
+        "rewrote": 2,
+        "first_sec": 10.59,
+        "secs": [
+          10.59,
+          7.91
+        ],
+        "answers": [
+          "제공된 문서에는 TTS 프로젝트 착수 배경과 관련하여 기존 시스템의 응답 시간을 명시적으로 언급한 내용은 없습니다. 따라서 '문서에서 찾을 수 없습니다'로 답변합니다.",
+          "제공된 문서에는 TTS 프로젝트 착수 배경과 관련하여 기존 시스템의 응답 시간을 명시적으로 언급한 내용은 없습니다. 따라서 '문서에서 찾을 수 없습니다'로 답변합니다."
+        ]
+      },
+      {
+        "question": "동시 처리 채널은 확장하기 전에 몇 개였나요?",
+        "passed": 0,
+        "of": 2,
+        "rewrote": 2,
+        "first_sec": 12.37,
+        "secs": [
+          12.37,
+          8.23
+        ],
+        "answers": [
+          "동시 처리 채널은 확장하기 전에 16 개였습니다. 이는 GPU 가 감당할 수 있는 요청 수를 초과하지 않도록 입구에서 막는 메커니즘인 배압 (Backpressure) 제어 설명에 '기본: 16 × GPU 수'로 명시되어 있으며, 동시 활성 채널이 임계치를 넘으면 신규 요청을 거절하는 기준치로 언급되고 있습니다.",
+          "동시 처리 채널은 확장하기 전에 16 개였습니다. 이는 GPU 가 감당할 수 있는 요청 수를 초과하지 않도록 입구에서 막는 메커니즘인 배압 (Backpressure) 제어 설명에 '기본: 16 × GPU 수'로 명시되어 있으며, 동시 활성 채널이 임계치를 넘으면 신규 요청을 거절하는 기준치로 언급되고 있습니다."
+        ]
+      },
+      {
+        "question": "ITN 정규화 정확도는 개선되기 전에 몇 퍼센트였나요?",
+        "passed": 2,
+        "of": 2,
+        "rewrote": 2,
+        "first_sec": 13.77,
+        "secs": [
+          13.77,
+          7.62
+        ],
+        "answers": [
+          "ITN 정규화 정확도는 개선되기 전에 50.1%였습니다.",
+          "ITN 정규화 정확도는 개선되기 전에 50.1%였습니다."
+        ]
+      },
+      {
+        "question": "Kubernetes를 도입하기 전에는 어떤 방식으로 배포하고 있었나요?",
+        "passed": 2,
+        "of": 2,
+        "rewrote": 2,
+        "first_sec": 9.83,
+        "secs": [
+          9.83,
+          7.72
+        ],
+        "answers": [
+          "Kubernetes 를 도입하기 전에는 AI 서비스 20 여 개를 수동으로 배포하여 한 번에 수 시간이 걸리는 방식으로 운영하고 있었습니다.",
+          "Kubernetes 를 도입하기 전에는 AI 서비스 20 여 개를 수동으로 배포하여 한 번에 수 시간이 걸리는 방식으로 운영하고 있었습니다."
+        ]
+      },
+      {
+        "question": "STT 배포 프로젝트는 단독 개발이었나요, 팀 협업이었나요?",
+        "passed": 2,
+        "of": 2,
+        "rewrote": 0,
+        "first_sec": 7.51,
+        "secs": [
+          7.51,
+          5.9
+        ],
+        "answers": [
+          "STT 배포 프로젝트는 팀 내 배포·서빙 담당으로 Faster Whisper 기반 STT 엔진의 배포·운영과 구조 개선을 맡았으며, 팀이 구성한 Triton 기반 파일·스트리밍 두 추론 모델을 배포·운영했습니다.",
+          "STT 배포 프로젝트는 팀 내 배포·서빙 담당으로 Faster Whisper 기반 STT 엔진의 배포·운영과 구조 개선을 맡았으며, 팀이 구성한 Triton 기반 파일·스트리밍 두 추론 모델을 배포·운영했습니다."
+        ]
+      },
+      {
+        "question": "인피닉에 입사하기 직전에 근무한 회사는 어디인가요?",
+        "passed": 0,
+        "of": 2,
+        "rewrote": 2,
+        "first_sec": 9.2,
+        "secs": [
+          9.2,
+          8.12
+        ],
+        "answers": [
+          "문서에서 찾을 수 없습니다",
+          "문서에서 찾을 수 없습니다"
+        ]
+      },
+      {
+        "question": "제1저자 논문 편수와 제2저자 논문 편수 중 더 많은 쪽은 몇 편인가요?",
+        "passed": 2,
+        "of": 2,
+        "rewrote": 2,
+        "first_sec": 12.29,
+        "secs": [
+          12.29,
+          9.26
+        ],
+        "answers": [
+          "제 1 저자 논문 편수는 7 편이며, 제 2 저자 논문 편수는 1 편입니다. 따라서 더 많은 쪽인 제 1 저자 논문 편수는 7 편입니다.",
+          "제 1 저자 논문 편수는 7 편이며, 제 2 저자 논문 편수는 1 편입니다. 따라서 더 많은 쪽인 제 1 저자 논문 편수는 7 편입니다."
+        ]
+      },
+      {
+        "question": "등록된 특허 건수와 2023년에 게재한 논문 편수 중 더 많은 쪽은 몇 편인가요?",
+        "passed": 0,
+        "of": 2,
+        "rewrote": 0,
+        "first_sec": 8.4,
+        "secs": [
+          8.4,
+          3.69
+        ],
+        "answers": [
+          "등록된 특허 건수는 2건이며, 2023 년에 게재된 논문 편수는 4편입니다. 따라서 더 많은 쪽은 2023 년에 게재된 논문인 4편입니다.",
+          "등록된 특허 건수는 2건이며, 2023 년에 게재된 논문 편수는 4편입니다. 따라서 더 많은 쪽은 2023 년에 게재된 논문인 4편입니다."
+        ]
+      },
+      {
+        "question": "세그멘테이션 연구를 지원한 정부 과제 번호는 무엇인가요?",
+        "passed": 0,
+        "of": 2,
+        "rewrote": 0,
+        "first_sec": 5.09,
+        "secs": [
+          5.09,
+          67.17
+        ],
+        "answers": [
+          "문서에서 찾을 수 없습니다",
+          "문서에서 찾을 수 없습니다"
+        ]
+      },
+      {
+        "question": "3D 시맨틱 세그멘테이션 연구에서 사용한 GPU는 무엇인가요?",
+        "passed": 2,
+        "of": 2,
+        "rewrote": 0,
+        "first_sec": 9.3,
+        "secs": [
+          9.3,
+          7.23
+        ],
+        "answers": [
+          "A100 80GB",
+          "A100 80GB"
+        ]
+      },
+      {
+        "question": "센서 퓨전 모델 학습에 사용한 손실 함수는 무엇인가요?",
+        "passed": 2,
+        "of": 2,
+        "rewrote": 0,
+        "first_sec": 17.9,
+        "secs": [
+          17.9,
+          6.95
+        ],
+        "answers": [
+          "문서에 따르면 센서 퓨전 모델 학습에 사용된 손실 함수는 Focal loss, Dice loss, 그리고 이들을 조합한 Dice regularized Focal loss, Focal regularized Dice loss입니다. 실험 결과 섹션에서 Loss function 항목 아래에 이러한 함수들이 나열되어 있으며, 제안 방법의 성능 분석 시에도 해당 손",
+          "문서에 따르면 센서 퓨전 모델 학습에 사용된 손실 함수는 Focal loss, Dice loss, 그리고 이들을 조합한 Dice regularized Focal loss, Focal regularized Dice loss입니다. 실험 결과 섹션에서 Loss function 항목 아래에 이러한 함수들이 나열되어 있으며, 제안 방법의 성능 분석 시에도 해당 손"
+        ]
+      },
+      {
+        "question": "세그멘테이션 모델 구현에 사용한 딥러닝 프레임워크는 무엇인가요?",
+        "passed": 0,
+        "of": 2,
+        "rewrote": 2,
+        "first_sec": 12.68,
+        "secs": [
+          12.68,
+          8.49
+        ],
+        "answers": [
+          "제공된 문서에는 세그멘테이션 모델을 구현하는 데 사용된 구체적인 딥러닝 프레임워크 (예: PyTorch, TensorFlow 등) 에 대한 언급이 없습니다. 따라서 이 질문에 대해 답변할 수 있는 근거가 문서에 존재하지 않습니다.",
+          "제공된 문서에는 세그멘테이션 모델을 구현하는 데 사용된 구체적인 딥러닝 프레임워크 (예: PyTorch, TensorFlow 등) 에 대한 언급이 없습니다. 따라서 이 질문에 대해 답변할 수 있는 근거가 문서에 존재하지 않습니다."
+        ]
+      },
+      {
+        "question": "석사 학위는 언제 취득했나요?",
+        "passed": 2,
+        "of": 2,
+        "rewrote": 0,
+        "first_sec": 9.21,
+        "secs": [
+          9.21,
+          7.88
+        ],
+        "answers": [
+          "석사 학위는 2021 년 8 월에 취득했습니다.",
+          "석사 학위는 2021 년 8 월에 취득했습니다."
+        ]
+      },
+      {
+        "question": "학사 학위는 언제 취득했나요?",
+        "passed": 2,
+        "of": 2,
+        "rewrote": 0,
+        "first_sec": 9.73,
+        "secs": [
+          9.73,
+          4.98
+        ],
+        "answers": [
+          "학사 학위는 2018 년 2 월에 취득했습니다.",
+          "학사 학위는 2018 년 2 월에 취득했습니다."
+        ]
+      },
+      {
+        "question": "리눅스마스터 자격증은 몇 년도에 취득했나요?",
+        "passed": 2,
+        "of": 2,
+        "rewrote": 0,
+        "first_sec": 7.82,
+        "secs": [
+          7.82,
+          5.23
+        ],
+        "answers": [
+          "리눅스 마스터 레벨 2 자격증은 2016 년 3 월에 취득했습니다.",
+          "리눅스 마스터 레벨 2 자격증은 2016 년 3 월에 취득했습니다."
+        ]
+      },
+      {
+        "question": "텍스트 요약 프로젝트는 언제 시작했나요?",
+        "passed": 2,
+        "of": 2,
+        "rewrote": 0,
+        "first_sec": 7.06,
+        "secs": [
+          7.06,
+          5.02
+        ],
+        "answers": [
+          "텍스트 요약 프로젝트는 2024 년 1 월에 시작했습니다.",
+          "텍스트 요약 프로젝트는 2024 년 1 월에 시작했습니다."
+        ]
+      },
+      {
+        "question": "KISTI에서는 언제부터 언제까지 일했나요?",
+        "passed": 2,
+        "of": 2,
+        "rewrote": 2,
+        "first_sec": 8.54,
+        "secs": [
+          8.54,
+          7.17
+        ],
+        "answers": [
+          "KISTI에서는 2017 년 10 월부터 2018 년 1 월까지 일했습니다.",
+          "KISTI에서는 2017 년 10 월부터 2018 년 1 월까지 일했습니다."
+        ]
+      },
+      {
+        "question": "Data Analytics Semi-Professional 자격증은 몇 년도에 취득했나요?",
+        "passed": 2,
+        "of": 2,
+        "rewrote": 0,
+        "first_sec": 6.58,
+        "secs": [
+          6.58,
+          4.96
+        ],
+        "answers": [
+          "ADsP 데이터분석 준전문가 자격증은 2021 년에 취득했습니다.",
+          "ADsP 데이터분석 준전문가 자격증은 2021 년에 취득했습니다."
+        ]
+      },
+      {
+        "question": "한국정보기술학회에 게재한 논문은 몇 편인가요?",
+        "passed": 2,
+        "of": 2,
+        "rewrote": 0,
+        "first_sec": 12.49,
+        "secs": [
+          12.49,
+          5.54
+        ],
+        "answers": [
+          "한국정보기술학회에 게재된 논문은 2 편입니다.\n\n1. Deep Learning 을 활용한 악성코드 탐지 방법 동향 분석 (2018 년 6 월)\n2. 리눅스 기반 디지털 사이니지 콘텐츠 서버 구현을 위한 파일 시스템 동향 분석 (2018 년 6 월, 3 저자)",
+          "한국정보기술학회에 게재된 논문은 2 편입니다.\n\n1. Deep Learning 을 활용한 악성코드 탐지 방법 동향 분석 (2018 년 6 월)\n2. 리눅스 기반 디지털 사이니지 콘텐츠 서버 구현을 위한 파일 시스템 동향 분석 (2018 년 6 월, 3 저자)"
+        ]
+      },
+      {
+        "question": "손실 함수 절제 실험에서 비교한 조합은 몇 가지인가요?",
+        "passed": 2,
+        "of": 2,
+        "rewrote": 0,
+        "first_sec": 13.51,
+        "secs": [
+          13.51,
+          8.58
+        ],
+        "answers": [
+          "손실 함수 절제 실험에서 비교한 조합은 5가지입니다. 이는 문서의 '4. Experiment Result: ablation test - Loss function' 섹션과 '5. Conclusion' 섹션에 명시된 내용 (Dice loss, Focal loss, Dice regularized Dice loss, Dice regularized Focal los",
+          "손실 함수 절제 실험에서 비교한 조합은 5가지입니다. 이는 문서의 '4. Experiment Result: ablation test - Loss function' 섹션과 '5. Conclusion' 섹션에 명시된 내용 (Dice loss, Focal loss, Dice regularized Dice loss, Dice regularized Focal los"
+        ]
+      },
+      {
+        "question": "스마트미디어학회에 게재한 논문은 몇 편인가요?",
+        "passed": 2,
+        "of": 2,
+        "rewrote": 0,
+        "first_sec": 12.72,
+        "secs": [
+          12.72,
+          10.67
+        ],
+        "answers": [
+          "스마트미디어학회에 게재된 논문은 1 편입니다.\n\n근거:\n- 2021 년 6 월 [비정형, 정형 데이터의 이미지 학습을 활용한 시장예측] 이 스마트미디어저널 Vol.10 No.2 에 게재되었습니다.",
+          "스마트미디어학회에 게재된 논문은 1 편입니다.\n\n근거:\n- 2021 년 6 월 [비정형, 정형 데이터의 이미지 학습을 활용한 시장예측] 이 스마트미디어저널 Vol.10 No.2 에 게재되었습니다."
+        ]
+      },
+      {
+        "question": "국제 학술대회에 게재한 논문은 몇 편인가요?",
+        "passed": 2,
+        "of": 2,
+        "rewrote": 0,
+        "first_sec": 8.79,
+        "secs": [
+          8.79,
+          5.3
+        ],
+        "answers": [
+          "국제 학술대회에 게재된 논문은 1 편입니다.\n\n근거: ICEMT 2018 (ACM 국제 학술대회) 에 게재된 'Trend of Malware Detection Using Deep Learning'이 있습니다.",
+          "국제 학술대회에 게재된 논문은 1 편입니다.\n\n근거: ICEMT 2018 (ACM 국제 학술대회) 에 게재된 'Trend of Malware Detection Using Deep Learning'이 있습니다."
+        ]
+      },
+      {
+        "question": "우수논문상은 몇 회 수상했나요?",
+        "passed": 2,
+        "of": 2,
+        "rewrote": 0,
+        "first_sec": 11.56,
+        "secs": [
+          11.56,
+          9.59
+        ],
+        "answers": [
+          "우수논문상은 한 번 수상했습니다. 국방 데이터 확보를 위한 생성 모델 Lattent Diffusion 논문으로 한국국방기술학회에서 2023 년 11 월에 수상했습니다.",
+          "우수논문상은 한 번 수상했습니다. 국방 데이터 확보를 위한 생성 모델 Lattent Diffusion 논문으로 한국국방기술학회에서 2023 년 11 월에 수상했습니다."
+        ]
+      },
+      {
+        "question": "2022년에 게재한 논문은 몇 편인가요?",
+        "passed": 2,
+        "of": 2,
+        "rewrote": 0,
+        "first_sec": 22.66,
+        "secs": [
+          22.66,
+          10.45
+        ],
+        "answers": [
+          "문서에 따르면 2022 년에 게재된 논문은 총 1 편입니다.\n\n구체적인 내용은 다음과 같습니다.\n- [자율 주행 도메인의 3 차원 시맨틱 세그멘테이션을 위한 센서 퓨전 기반의 Trans-Unet] (2022 년 11 월, 한국자동차공학회 추계학술대회)",
+          "문서에 따르면 2022 년에 게재된 논문은 총 1 편입니다.\n\n구체적인 내용은 다음과 같습니다.\n- [자율 주행 도메인의 3 차원 시맨틱 세그멘테이션을 위한 센서 퓨전 기반의 Trans-Unet] (2022 년 11 월, 한국자동차공학회 추계학술대회)"
+        ]
+      },
+      {
+        "question": "큐헷지와 이든티앤에스 중 더 오래 근무한 회사의 근무 기간은 얼마인가요?",
+        "passed": 2,
+        "of": 2,
+        "rewrote": 0,
+        "first_sec": 11.26,
+        "secs": [
+          11.26,
+          4.18
+        ],
+        "answers": [
+          "큐헷지의 근무 기간이 더 깁니다. 큐헷지는 2020 년 9 월부터 2021 년 9 월까지 약 1 년 1 개월 동안, 이든티앤에스는 2022 년 4 월부터 2022 년 8 월까지 약 5 개월 동안 근무했습니다.",
+          "큐헷지의 근무 기간이 더 깁니다. 큐헷지는 2020 년 9 월부터 2021 년 9 월까지 약 1 년 1 개월 동안, 이든티앤에스는 2022 년 4 월부터 2022 년 8 월까지 약 5 개월 동안 근무했습니다."
+        ]
+      },
+      {
+        "question": "석사와 학사 중 먼저 취득한 학위의 취득 시기는 언제인가요?",
+        "passed": 2,
+        "of": 2,
+        "rewrote": 0,
+        "first_sec": 8.34,
+        "secs": [
+          8.34,
+          5.91
+        ],
+        "answers": [
+          "석사를 먼저 취득한 시기는 2021 년 8 월이며, 학사를 먼저 취득한 시기는 2018 년 2 월입니다. 따라서 석사와 학사 중 먼저 취득한 학위는 학사이며 그 취득 시기는 2018 년 2 월입니다.",
+          "석사를 먼저 취득한 시기는 2021 년 8 월이며, 학사를 먼저 취득한 시기는 2018 년 2 월입니다. 따라서 석사와 학사 중 먼저 취득한 학위는 학사이며 그 취득 시기는 2018 년 2 월입니다."
+        ]
+      },
+      {
+        "question": "첫 회사 입사와 첫 논문 게재 중 먼저 있었던 일의 시점은 언제인가요?",
+        "passed": 0,
+        "of": 2,
+        "rewrote": 2,
+        "first_sec": 9.06,
+        "secs": [
+          9.06,
+          8.98
+        ],
+        "answers": [
+          "첫 논문 게재는 2018 년 6 월이며, 첫 회사 입사는 문서에 명시되어 있지 않습니다. 따라서 첫 회사 입사 시점을 알 수 없습니다.",
+          "첫 논문 게재는 2018 년 6 월이며, 첫 회사 입사는 문서에 명시되어 있지 않습니다. 따라서 첫 회사 입사 시점을 알 수 없습니다."
+        ]
+      },
+      {
+        "question": "첫 특허 등록과 우수 논문상 수상 중 먼저 있었던 일의 시점은 언제인가요?",
+        "passed": 2,
+        "of": 2,
+        "rewrote": 0,
+        "first_sec": 11.95,
+        "secs": [
+          11.95,
+          8.52
+        ],
+        "answers": [
+          "첫 특허 등록은 2023 년 5 월 25 일이며, 우수 논문상 수상은 2023 년 11 월입니다. 따라서 먼저 있었던 일은 2023 년 5 월 25 일의 첫 특허 등록입니다.",
+          "첫 특허 등록은 2023 년 5 월 25 일이며, 우수 논문상 수상은 2023 년 11 월입니다. 따라서 먼저 있었던 일은 2023 년 5 월 25 일의 첫 특허 등록입니다."
+        ]
+      },
+      {
+        "question": "Dice loss와 Focal loss 중 단독 사용 시 2D MIoU가 더 높은 쪽의 수치는 얼마인가요?",
+        "passed": 2,
+        "of": 2,
+        "rewrote": 0,
+        "first_sec": 7.39,
+        "secs": [
+          7.39,
+          3.0
+        ],
+        "answers": [
+          "Dice loss 를 단독 사용할 때 2D MIoU 가 0.2739 입니다.",
+          "Dice loss 를 단독 사용할 때 2D MIoU 가 0.2739 입니다."
+        ]
+      },
+      {
+        "question": "텍스트 요약에 사용한 모델들은 무엇인가요?",
+        "passed": 2,
+        "of": 2,
+        "rewrote": 0,
+        "first_sec": 5.78,
+        "secs": [
+          5.78,
+          4.62
+        ],
+        "answers": [
+          "텍스트 요약에는 BART 와 T5 모델을 사용했습니다. 대화 요약은 BART 를, 문서 요약은 T5 로 개발하여 사내 메신저에 적용했습니다.",
+          "텍스트 요약에는 BART 와 T5 모델을 사용했습니다. 대화 요약은 BART 를, 문서 요약은 T5 로 개발하여 사내 메신저에 적용했습니다."
+        ]
+      },
+      {
+        "question": "센서 퓨전 절제 실험에서 비교한 융합 방식들은 무엇인가요?",
+        "passed": 2,
+        "of": 2,
+        "rewrote": 0,
+        "first_sec": 6.2,
+        "secs": [
+          6.2,
+          3.5
+        ],
+        "answers": [
+          "센서 퓨전 절제 실험에서 비교한 융합 방식은 early fusion, mid fusion, late fusion 입니다.",
+          "센서 퓨전 절제 실험에서 비교한 융합 방식은 early fusion, mid fusion, late fusion 입니다."
+        ]
+      },
+      {
+        "question": "사내 회의록 STT의 처리 방식 두 가지는 무엇인가요?",
+        "passed": 2,
+        "of": 2,
+        "rewrote": 2,
+        "first_sec": 9.97,
+        "secs": [
+          9.97,
+          5.0
+        ],
+        "answers": [
+          "사내 회의록 STT 처리 방식은 파일 기반과 스트리밍 기반입니다.",
+          "사내 회의록 STT 처리 방식은 파일 기반과 스트리밍 기반입니다."
+        ]
+      },
+      {
+        "question": "TTS 프로젝트의 기능 확장으로 구현한 기능들을 알려주세요.",
+        "passed": 0,
+        "of": 2,
+        "rewrote": 0,
+        "first_sec": 11.86,
+        "secs": [
+          11.86,
+          5.68
+        ],
+        "answers": [
+          "TTS 프로젝트의 기능 확장을 통해 구현한 기능들은 다음과 같습니다.\n\n- 참조 음성 5~11 초 분량으로 화자의 목소리 톤과 억양을 실시간 복제하는 기능 (In-Context Learning)\n- 숫자, 날짜, 화폐 단위 등을 자연스러운 발음으로 실시간 표준화하는 Dynamic ITN 기능\n- 환각 현상 조기 차단 및 첫 발음 잘림 방지를 위한 Silen",
+          "TTS 프로젝트의 기능 확장을 통해 구현한 기능들은 다음과 같습니다.\n\n- 참조 음성 5~11 초 분량으로 화자의 목소리 톤과 억양을 실시간 복제하는 기능 (In-Context Learning)\n- 숫자, 날짜, 화폐 단위 등을 자연스러운 발음으로 실시간 표준화하는 Dynamic ITN 기능\n- 환각 현상 조기 차단 및 첫 발음 잘림 방지를 위한 Silen"
+        ]
+      },
+      {
+        "question": "제2저자로 참여한 논문의 제목은 무엇인가요?",
+        "passed": 2,
+        "of": 2,
+        "rewrote": 2,
+        "first_sec": 9.21,
+        "secs": [
+          9.21,
+          5.32
+        ],
+        "answers": [
+          "제 2 저자로 참여한 논문의 제목은 '리눅스 기반 디지털 사이니지 콘텐츠 서버 구현을 위한 파일 시스템 동향 분석'입니다.",
+          "제 2 저자로 참여한 논문의 제목은 '리눅스 기반 디지털 사이니지 콘텐츠 서버 구현을 위한 파일 시스템 동향 분석'입니다."
+        ]
+      },
+      {
+        "question": "스트리밍 API 구버전(deprecated) 엔드포인트의 TTFB는 몇 ms였나요?",
+        "passed": 2,
+        "of": 2,
+        "rewrote": 0,
+        "first_sec": 5.63,
+        "secs": [
+          5.63,
+          3.69
+        ],
+        "answers": [
+          "스트리밍 API 구버전 (deprecated) 엔드포인트의 TTFB 는 2,292ms 였습니다.",
+          "스트리밍 API 구버전 (deprecated) 엔드포인트의 TTFB 는 2,292ms 였습니다."
+        ]
+      },
+      {
+        "question": "이윤선의 TOEIC 점수는 몇 점인가요?",
+        "passed": 2,
+        "of": 2,
+        "rewrote": 2,
+        "first_sec": 9.2,
+        "secs": [
+          9.2,
+          6.55
+        ],
+        "answers": [
+          "문서에서 찾을 수 없습니다.",
+          "문서에서 찾을 수 없습니다."
+        ]
+      },
+      {
+        "question": "이윤선이 박사 학위를 받은 대학은 어디인가요?",
+        "passed": 2,
+        "of": 2,
+        "rewrote": 2,
+        "first_sec": 12.13,
+        "secs": [
+          12.13,
+          23.67
+        ],
+        "answers": [
+          "문서에서 찾을 수 없습니다",
+          "문서에서 찾을 수 없습니다"
+        ]
+      },
+      {
+        "question": "Supertonic 엔진은 몇 개 언어를 지원하나요?",
+        "passed": 2,
+        "of": 2,
+        "rewrote": 0,
+        "first_sec": 11.32,
+        "secs": [
+          11.32,
+          5.6
+        ],
+        "answers": [
+          "Supertonic 엔진은 총 31 개 언어를 지원합니다. 이는 vLLM 엔진이 지원하는 10 개 언어 (ko, en, zh, ja, de, fr, es, it, pt, ru) 와 Supertonic 이 추가적으로 지원하는 21 개 언어 (vi, ar, hi, nl, pl, sv, tr, uk, da, fi, hu, cs, sk, ro, bg, hr, sl",
+          "Supertonic 엔진은 총 31 개 언어를 지원합니다. 이는 vLLM 엔진이 지원하는 10 개 언어 (ko, en, zh, ja, de, fr, es, it, pt, ru) 와 Supertonic 이 추가적으로 지원하는 21 개 언어 (vi, ar, hi, nl, pl, sv, tr, uk, da, fi, hu, cs, sk, ro, bg, hr, sl"
+        ]
+      },
+      {
+        "question": "API 키 확인 결과는 Redis에 몇 초 동안 캐싱되나요?",
+        "passed": 2,
+        "of": 2,
+        "rewrote": 0,
+        "first_sec": 6.19,
+        "secs": [
+          6.19,
+          6.01
+        ],
+        "answers": [
+          "API 키 인증 시 확인된 유저 정보는 60 초 동안 Redis 에 캐싱됩니다.",
+          "API 키 인증 시 확인된 유저 정보는 60 초 동안 Redis 에 캐싱됩니다."
+        ]
+      },
+      {
+        "question": "WebSocket heartbeat는 몇 초마다 오나요?",
+        "passed": 2,
+        "of": 2,
+        "rewrote": 2,
+        "first_sec": 9.52,
+        "secs": [
+          9.52,
+          6.75
+        ],
+        "answers": [
+          "WebSocket heartbeat 는 30 초마다 오며, 서버가 `{\"status\":\"heartbeat\"}` 를 송신합니다.",
+          "WebSocket heartbeat 는 30 초마다 오며, 서버가 `{\"status\":\"heartbeat\"}` 를 송신합니다."
+        ]
+      },
+      {
+        "question": "재생 시작 시 팝음을 막는 앞쪽 무음 패딩은 몇 ms인가요?",
+        "passed": 2,
+        "of": 2,
+        "rewrote": 0,
+        "first_sec": 11.09,
+        "secs": [
+          11.09,
+          6.1
+        ],
+        "answers": [
+          "재생 시작 시 팝음을 막는 앞쪽 무음 패딩은 기본값으로 200ms 입니다. 이는 `silence_padding_ms` 파라미터의 기본값이며, 오디오 후처리 항목에서도 '무음 패딩 (앞)'이 재생 시작 시 팝음 방지를 위해 200ms 로 설정되어 있습니다.",
+          "재생 시작 시 팝음을 막는 앞쪽 무음 패딩은 기본값으로 200ms 입니다. 이는 `silence_padding_ms` 파라미터의 기본값이며, 오디오 후처리 항목에서도 '무음 패딩 (앞)'이 재생 시작 시 팝음 방지를 위해 200ms 로 설정되어 있습니다."
+        ]
+      },
+      {
+        "question": "ITN은 몇 개 도메인을 지원하나요?",
+        "passed": 2,
+        "of": 2,
+        "rewrote": 0,
+        "first_sec": 7.09,
+        "secs": [
+          7.09,
+          4.01
+        ],
+        "answers": [
+          "ITN 은 11 개 도메인을 지원합니다.",
+          "ITN 은 11 개 도메인을 지원합니다."
+        ]
+      },
+      {
+        "question": "ITN 골든 회귀 테스트는 몇 개 케이스인가요?",
+        "passed": 2,
+        "of": 2,
+        "rewrote": 0,
+        "first_sec": 6.67,
+        "secs": [
+          6.67,
+          3.61
+        ],
+        "answers": [
+          "ITN 골든 회귀 테스트는 101 개의 케이스입니다.",
+          "ITN 골든 회귀 테스트는 101 개의 케이스입니다."
+        ]
+      },
+      {
+        "question": "TTS 시스템이 사용하는 두 합성 엔진은 무엇인가요?",
+        "passed": 2,
+        "of": 2,
+        "rewrote": 0,
+        "first_sec": 8.33,
+        "secs": [
+          8.33,
+          5.84
+        ],
+        "answers": [
+          "TTS 시스템이 사용하는 두 합성 엔진은 Qwen3 와 Supertonic 입니다.",
+          "TTS 시스템이 사용하는 두 합성 엔진은 Qwen3 와 Supertonic 입니다."
+        ]
+      },
+      {
+        "question": "ICL 음성 복제에는 몇 초 분량의 샘플이 필요한가요?",
+        "passed": 2,
+        "of": 2,
+        "rewrote": 0,
+        "first_sec": 7.2,
+        "secs": [
+          7.2,
+          5.36
+        ],
+        "answers": [
+          "ICL 음성 복제는 3~10 초 분량의 음성 샘플이 필요합니다.",
+          "ICL 음성 복제는 3~10 초 분량의 음성 샘플이 필요합니다."
+        ]
+      },
+      {
+        "question": "오류 코드의 의미를 바꿀 때 몇 개월 전에 공지하나요?",
+        "passed": 2,
+        "of": 2,
+        "rewrote": 0,
+        "first_sec": 10.64,
+        "secs": [
+          10.64,
+          4.65
+        ],
+        "answers": [
+          "오류 코드의 의미를 변경하거나 삭제할 때는 6 개월 전 deprecation 공지를 합니다.",
+          "오류 코드의 의미를 변경하거나 삭제할 때는 6 개월 전 deprecation 공지를 합니다."
+        ]
+      },
+      {
+        "question": "언어 감지에 사용하는 라이브러리는 무엇인가요?",
+        "passed": 2,
+        "of": 2,
+        "rewrote": 0,
+        "first_sec": 8.49,
+        "secs": [
+          8.49,
+          4.76
+        ],
+        "answers": [
+          "언어 감지에 사용하는 라이브러리는 tinyld 입니다.",
+          "언어 감지에 사용하는 라이브러리는 tinyld 입니다."
+        ]
+      },
+      {
+        "question": "자동 언어 감지의 디바운스 시간은 몇 ms인가요?",
+        "passed": 2,
+        "of": 2,
+        "rewrote": 0,
+        "first_sec": 7.58,
+        "secs": [
+          7.58,
+          4.22
+        ],
+        "answers": [
+          "자동 언어 감지의 디바운스 시간은 250ms 입니다.",
+          "자동 언어 감지의 디바운스 시간은 250ms 입니다."
+        ]
+      },
+      {
+        "question": "IP별 요청 수 카운터는 Redis에서 얼마 동안 유지되나요?",
+        "passed": 2,
+        "of": 2,
+        "rewrote": 0,
+        "first_sec": 6.7,
+        "secs": [
+          6.7,
+          4.06
+        ],
+        "answers": [
+          "IP 별 요청 수 카운터는 60 분 창 동안 유지됩니다.",
+          "IP 별 요청 수 카운터는 60 분 창 동안 유지됩니다."
+        ]
+      },
+      {
+        "question": "TTS 서비스의 월 구독 요금은 얼마인가요?",
+        "passed": 2,
+        "of": 2,
+        "rewrote": 2,
+        "first_sec": 16.01,
+        "secs": [
+          16.01,
+          12.93
+        ],
+        "answers": [
+          "문서에서 찾을 수 없습니다",
+          "문서에서 찾을 수 없습니다"
+        ]
+      },
+      {
+        "question": "배치 합성 요청은 어떤 HTTP 엔드포인트로 보내나요?",
+        "passed": 2,
+        "of": 2,
+        "rewrote": 0,
+        "first_sec": 9.49,
+        "secs": [
+          9.49,
+          6.75
+        ],
+        "answers": [
+          "배치 합성 요청은 `POST /v1/tts/synthesize` 또는 `POST /v1/tts/multi` 엔드포인트로 보냅니다.",
+          "배치 합성 요청은 `POST /v1/tts/synthesize` 또는 `POST /v1/tts/multi` 엔드포인트로 보냅니다."
+        ]
+      },
+      {
+        "question": "합성 API가 제공하는 세 가지 전송 방식은 무엇인가요?",
+        "passed": 0,
+        "of": 2,
+        "rewrote": 2,
+        "first_sec": 15.71,
+        "secs": [
+          15.71,
+          9.44
+        ],
+        "answers": [
+          "제공된 문서에는 합성 API 가 제공하는 세 가지 전송 방식에 대한 명시적인 설명이 없습니다. 따라서 '문서에서 찾을 수 없습니다'로 답변합니다.",
+          "제공된 문서에는 합성 API 가 제공하는 세 가지 전송 방식에 대한 명시적인 설명이 없습니다. 따라서 '문서에서 찾을 수 없습니다'로 답변합니다."
+        ]
+      },
+      {
+        "question": "파이썬 SDK는 어느 저장소에 배포하나요?",
+        "passed": 2,
+        "of": 2,
+        "rewrote": 2,
+        "first_sec": 8.62,
+        "secs": [
+          8.62,
+          8.8
+        ],
+        "answers": [
+          "파이썬 SDK 는 PyPI 저장소에 배포합니다.",
+          "파이썬 SDK 는 PyPI 저장소에 배포합니다."
+        ]
+      },
+      {
+        "question": "SDK의 현재 라이선스 표기는 무엇인가요?",
+        "passed": 2,
+        "of": 2,
+        "rewrote": 2,
+        "first_sec": 9.33,
+        "secs": [
+          9.33,
+          8.15
+        ],
+        "answers": [
+          "SDK 의 현재 라이선스는 Proprietary/UNLICENSE 입니다.",
+          "SDK 의 현재 라이선스는 Proprietary/UNLICENSE 입니다."
+        ]
+      },
+      {
+        "question": "배포 전 테스트에서 롱런은 몇 분으로 도나요?",
+        "passed": 2,
+        "of": 2,
+        "rewrote": 0,
+        "first_sec": 8.65,
+        "secs": [
+          8.65,
+          8.66
+        ],
+        "answers": [
+          "배포 전 테스트에서 롱런은 6 시간 (360 분) 으로 도나갑니다.",
+          "배포 전 테스트에서 롱런은 6 시간 (360 분) 으로 도나갑니다."
+        ]
+      },
+      {
+        "question": "콜센터 부하 테스트는 상담원 몇 명으로 도나요?",
+        "passed": 2,
+        "of": 2,
+        "rewrote": 2,
+        "first_sec": 9.23,
+        "secs": [
+          9.23,
+          5.38
+        ],
+        "answers": [
+          "콜센터 부하 테스트는 상담원 30명으로 진행되었습니다.",
+          "콜센터 부하 테스트는 상담원 30명으로 진행되었습니다."
+        ]
+      },
+      {
+        "question": "성능 안정성 판정을 고친 커밋 해시는 무엇인가요?",
+        "passed": 2,
+        "of": 2,
+        "rewrote": 0,
+        "first_sec": 7.42,
+        "secs": [
+          7.42,
+          4.05
+        ],
+        "answers": [
+          "bcaaad7",
+          "bcaaad7"
+        ]
+      },
+      {
+        "question": "기존 REGRESSION 판정의 P95 임계는 몇 초였나요?",
+        "passed": 2,
+        "of": 2,
+        "rewrote": 0,
+        "first_sec": 8.41,
+        "secs": [
+          8.41,
+          3.95
+        ],
+        "answers": [
+          "기존 REGRESSION 판정의 P95 임계는 2 초였습니다.",
+          "기존 REGRESSION 판정의 P95 임계는 2 초였습니다."
+        ]
+      },
+      {
+        "question": "1차 실 트래픽 실측은 몇 건의 요청이었나요?",
+        "passed": 2,
+        "of": 2,
+        "rewrote": 0,
+        "first_sec": 7.58,
+        "secs": [
+          7.58,
+          5.86
+        ],
+        "answers": [
+          "1 차 실측은 총 920 건의 요청이었습니다.",
+          "1 차 실측은 총 920 건의 요청이었습니다."
+        ]
+      },
+      {
+        "question": "1차 실 트래픽 실측의 Poisson 도착 간격은 얼마인가요?",
+        "passed": 2,
+        "of": 2,
+        "rewrote": 0,
+        "first_sec": 7.82,
+        "secs": [
+          7.82,
+          4.42
+        ],
+        "answers": [
+          "1 차 실 트래픽 실측의 Poisson 도착 간격은 3 초입니다.",
+          "1 차 실 트래픽 실측의 Poisson 도착 간격은 3 초입니다."
+        ]
+      },
+      {
+        "question": "1차 실 트래픽 실측의 warmup은 몇 분인가요?",
+        "passed": 2,
+        "of": 2,
+        "rewrote": 0,
+        "first_sec": 6.91,
+        "secs": [
+          6.91,
+          4.02
+        ],
+        "answers": [
+          "1 차 실측의 warmup 은 5 분입니다.",
+          "1 차 실측의 warmup 은 5 분입니다."
+        ]
+      },
+      {
+        "question": "vLLM과 Supertonic 중 더 많은 언어를 지원하는 엔진은 몇 개 언어를 지원하나요?",
+        "passed": 2,
+        "of": 2,
+        "rewrote": 0,
+        "first_sec": 8.04,
+        "secs": [
+          8.04,
+          6.19
+        ],
+        "answers": [
+          "Supertonic 엔진이 더 많은 언어를 지원합니다. 총 31개 언어를 지원하며, 이는 vLLM 엔진의 10개 언어 (ko, en, zh, ja, de, fr, es, it, pt, ru) 에 Supertonic 엔진이 추가하는 21 개 언어 (vi, ar, hi, nl, pl, sv, tr, uk, da, fi, hu, cs, sk, ro, bg, hr",
+          "Supertonic 엔진이 더 많은 언어를 지원합니다. 총 31개 언어를 지원하며, 이는 vLLM 엔진의 10개 언어 (ko, en, zh, ja, de, fr, es, it, pt, ru) 에 Supertonic 엔진이 추가하는 21 개 언어 (vi, ar, hi, nl, pl, sv, tr, uk, da, fi, hu, cs, sk, ro, bg, hr"
+        ]
+      },
+      {
+        "question": "무음 패딩은 앞과 뒤 중 어느 쪽이 더 긴가요? 몇 ms인가요?",
+        "passed": 0,
+        "of": 2,
+        "rewrote": 0,
+        "first_sec": 8.87,
+        "secs": [
+          8.87,
+          6.06
+        ],
+        "answers": [
+          "문서에서 찾을 수 없습니다. 제공된 문서에는 특정 시점의 기본값으로 '앞' 무음 패딩이 200ms, '뒤' 무음 패딩이 250ms로 명시되어 있으나, 이 두 값 중 어느 쪽이 더 긴지에 대한 직접적인 비교 설명이나 일반적인 결론은 포함되어 있지 않습니다. 또한 문서에 따르면 파라미터 설정에 따라 앞과 뒤의 길이가 달라질 수 있으므로 고정된 비교 결과가 없습",
+          "문서에서 찾을 수 없습니다. 제공된 문서에는 특정 시점의 기본값으로 '앞' 무음 패딩이 200ms, '뒤' 무음 패딩이 250ms로 명시되어 있으나, 이 두 값 중 어느 쪽이 더 긴지에 대한 직접적인 비교 설명이나 일반적인 결론은 포함되어 있지 않습니다. 또한 문서에 따르면 파라미터 설정에 따라 앞과 뒤의 길이가 달라질 수 있으므로 고정된 비교 결과가 없습"
+        ]
+      },
+      {
+        "question": "vLLM 전용 언어와 Supertonic 전용 언어 중 수가 적은 쪽은 몇 개인가요?",
+        "passed": 2,
+        "of": 2,
+        "rewrote": 0,
+        "first_sec": 5.42,
+        "secs": [
+          5.42,
+          4.64
+        ],
+        "answers": [
+          "vLLM 전용 언어는 10 개이고, Supertonic 전용 언어는 21 개이므로 수가 적은 쪽은 vLLM 전용 언어이며 개수는 10 개입니다.",
+          "vLLM 전용 언어는 10 개이고, Supertonic 전용 언어는 21 개이므로 수가 적은 쪽은 vLLM 전용 언어이며 개수는 10 개입니다."
+        ]
+      },
+      {
+        "question": "앞쪽 무음 패딩은 단축되기 전에 몇 ms였나요?",
+        "passed": 2,
+        "of": 2,
+        "rewrote": 0,
+        "first_sec": 7.73,
+        "secs": [
+          7.73,
+          5.86
+        ],
+        "answers": [
+          "앞쪽 무음 패딩은 단축되기 전에 500ms 였습니다.",
+          "앞쪽 무음 패딩은 단축되기 전에 500ms 였습니다."
+        ]
+      },
+      {
+        "question": "뒤쪽 무음 패딩은 단축되기 전에 몇 ms였나요?",
+        "passed": 2,
+        "of": 2,
+        "rewrote": 0,
+        "first_sec": 7.64,
+        "secs": [
+          7.64,
+          4.08
+        ],
+        "answers": [
+          "뒤쪽 무음 패딩은 단축되기 전에 1500ms 였습니다.",
+          "뒤쪽 무음 패딩은 단축되기 전에 1500ms 였습니다."
+        ]
+      },
+      {
+        "question": "EOS 콜론을 3개 쓰면 어떤 문제가 생기나요?",
+        "passed": 2,
+        "of": 2,
+        "rewrote": 2,
+        "first_sec": 8.31,
+        "secs": [
+          8.31,
+          7.57
+        ],
+        "answers": [
+          "EOS 콜론을 3 개(`:::`) 사용하면 과잉 억제로 인해 hallucination guard 가 60 초 또는 30 초에 발화하여 문제가 발생합니다.",
+          "EOS 콜론을 3 개(`:::`) 사용하면 과잉 억제로 인해 hallucination guard 가 60 초 또는 30 초에 발화하여 문제가 발생합니다."
+        ]
+      },
+      {
+        "question": "ITN 골든 회귀 테스트는 몇 개 카테고리인가요?",
+        "passed": 2,
+        "of": 2,
+        "rewrote": 0,
+        "first_sec": 7.41,
+        "secs": [
+          7.41,
+          4.89
+        ],
+        "answers": [
+          "ITN 골든 회귀 테스트는 24 개 카테고리입니다.",
+          "ITN 골든 회귀 테스트는 24 개 카테고리입니다."
+        ]
+      },
+      {
+        "question": "캐시 히트 시 TTFB는 몇 ms 미만인가요?",
+        "passed": 2,
+        "of": 2,
+        "rewrote": 0,
+        "first_sec": 8.12,
+        "secs": [
+          8.12,
+          4.69
+        ],
+        "answers": [
+          "캐시 히트 시 TTFB 는 50ms 미만입니다.",
+          "캐시 히트 시 TTFB 는 50ms 미만입니다."
+        ]
+      },
+      {
+        "question": "관리자 UI 편집이 워커에 반영될 때의 폴백 TTL은 얼마인가요?",
+        "passed": 2,
+        "of": 2,
+        "rewrote": 0,
+        "first_sec": 9.48,
+        "secs": [
+          9.48,
+          7.64
+        ],
+        "answers": [
+          "관리자 UI 편집이 워커에 반영될 때의 폴백 TTL 은 5 초입니다. 이는 Redis pub/sub 기반 멀티워커 설정 무효화 및 설정 캐시 관련 설명에서 \"TTL 기반 폴백도 있음 (5 초)\"라고 명시되어 있으며, 설정 캐시 부분에서도 로컬 캐시의 TTL 을 5 초로 정의하고 있습니다.",
+          "관리자 UI 편집이 워커에 반영될 때의 폴백 TTL 은 5 초입니다. 이는 Redis pub/sub 기반 멀티워커 설정 무효화 및 설정 캐시 관련 설명에서 \"TTL 기반 폴백도 있음 (5 초)\"라고 명시되어 있으며, 설정 캐시 부분에서도 로컬 캐시의 TTL 을 5 초로 정의하고 있습니다."
+        ]
+      },
+      {
+        "question": "JWT 토큰의 기본 만료 시간은 얼마인가요?",
+        "passed": 2,
+        "of": 2,
+        "rewrote": 0,
+        "first_sec": 7.32,
+        "secs": [
+          7.32,
+          2.44
+        ],
+        "answers": [
+          "JWT 토큰의 기본 만료 시간은 24 시간입니다.",
+          "JWT 토큰의 기본 만료 시간은 24 시간입니다."
+        ]
+      },
+      {
+        "question": "Supertonic 내장 남성 프리셋은 몇 종인가요?",
+        "passed": 2,
+        "of": 2,
+        "rewrote": 0,
+        "first_sec": 5.32,
+        "secs": [
+          5.32,
+          4.87
+        ],
+        "answers": [
+          "Supertonic 내장 남성 프리셋은 총 5 종입니다. 이는 `supertonic_m1`부터 `supertonic_m5`까지의 ID 로 정의되며, 문서에 따르면 남성용 스타일 프리셋은 M1~M5 로 명시되어 있습니다.",
+          "Supertonic 내장 남성 프리셋은 총 5 종입니다. 이는 `supertonic_m1`부터 `supertonic_m5`까지의 ID 로 정의되며, 문서에 따르면 남성용 스타일 프리셋은 M1~M5 로 명시되어 있습니다."
+        ]
+      },
+      {
+        "question": "ITN 변환의 최종 단계에서 제거하는 문자는 무엇인가요?",
+        "passed": 2,
+        "of": 2,
+        "rewrote": 0,
+        "first_sec": 5.9,
+        "secs": [
+          5.9,
+          3.13
+        ],
+        "answers": [
+          "ITN 변환의 최종 단계에서 제거하는 문자는 괄호입니다. 이는 모든 변환이 완료된 후 최종 단계에서 잔존 `()` 괄호를 제거하여 TTS 모델이 이를 읽을 때 발생할 수 있는 오동작 (약 2 초 포즈) 을 방지하기 위함입니다.",
+          "ITN 변환의 최종 단계에서 제거하는 문자는 괄호입니다. 이는 모든 변환이 완료된 후 최종 단계에서 잔존 `()` 괄호를 제거하여 TTS 모델이 이를 읽을 때 발생할 수 있는 오동작 (약 2 초 포즈) 을 방지하기 위함입니다."
+        ]
+      },
+      {
+        "question": "성능 안정성 판정 기준은 언제 정리된 문서인가요?",
+        "passed": 2,
+        "of": 2,
+        "rewrote": 2,
+        "first_sec": 7.71,
+        "secs": [
+          7.71,
+          6.52
+        ],
+        "answers": [
+          "성능 안정성 판정 기준은 2026 년 7 월 14 일 정리의 문서입니다.",
+          "성능 안정성 판정 기준은 2026 년 7 월 14 일 정리의 문서입니다."
+        ]
+      },
+      {
+        "question": "전술 포메이션 4-4-2는 어떻게 읽나요?",
+        "passed": 2,
+        "of": 2,
+        "rewrote": 2,
+        "first_sec": 7.83,
+        "secs": [
+          7.83,
+          7.7
+        ],
+        "answers": [
+          "전술 포메이션 4-4-2 는 \"사 사 이\"로 읽습니다. 이는 스포츠 추가 패턴에서 한 자리 숫자 3 개 이상 하이픈 연결인 경우를 고유어 수사로 변환하는 규칙에 따릅니다.",
+          "전술 포메이션 4-4-2 는 \"사 사 이\"로 읽습니다. 이는 스포츠 추가 패턴에서 한 자리 숫자 3 개 이상 하이픈 연결인 경우를 고유어 수사로 변환하는 규칙에 따릅니다."
+        ]
+      },
+      {
+        "question": "TTS 서비스의 SLA 위반 시 보상 규정은 무엇인가요?",
+        "passed": 2,
+        "of": 2,
+        "rewrote": 2,
+        "first_sec": 8.55,
+        "secs": [
+          8.55,
+          5.07
+        ],
+        "answers": [
+          "제공된 문서에는 TTS 서비스의 SLA 위반 시 보상 규정에 대한 내용은 포함되어 있지 않습니다. 따라서 해당 정보는 문서에서 찾을 수 없습니다.",
+          "제공된 문서에는 TTS 서비스의 SLA 위반 시 보상 규정에 대한 내용은 포함되어 있지 않습니다. 따라서 해당 정보는 문서에서 찾을 수 없습니다."
+        ]
+      },
+      {
+        "question": "TTS 엔진 라이선스의 연간 갱신 비용은 얼마인가요?",
+        "passed": 2,
+        "of": 2,
+        "rewrote": 2,
+        "first_sec": 54.22,
+        "secs": [
+          54.22,
+          9.1
+        ],
+        "answers": [
+          "문서에서 찾을 수 없습니다",
+          "문서에서 찾을 수 없습니다"
+        ]
+      }
+    ]
+  }
+}
