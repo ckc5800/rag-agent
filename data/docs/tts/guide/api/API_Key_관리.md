@@ -4,7 +4,7 @@
 
 > **v0.8.0 변경**: 응답 헤더에 `X-Engine`, `X-Engine-Fallback`이 추가되어 B2B 클라이언트는 어떤 엔진이 응답했는지(vLLM 또는 Supertonic) 식별 가능.
 >
-> **v0.9.0 변경**: API Key 라이프사이클·인증 로직 자체는 변동 없음. 단, AIVOX 호환 라우터(`POST /v1/audio/speech`, `WS /ws/tts`)가 추가되어 동일한 `sk-` 키로 신규 OpenAI 호환 경로 사용 가능 (별도 키 발급 불필요).
+> **v0.9.0 변경**: API Key 라이프사이클·인증 로직 자체는 변동 없음. 단, 레거시 TTS 호환 라우터(`POST /v1/audio/speech`, `WS /ws/tts`)가 추가되어 동일한 `sk-` 키로 신규 OpenAI 호환 경로 사용 가능 (별도 키 발급 불필요).
 
 ## 1. API 키 발급 및 저장 (Issuance & Storage)
 엔드포인트: `POST /v1/auth/api-key`

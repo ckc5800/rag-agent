@@ -1,6 +1,6 @@
-# AIVOX TTS → Qwen3-TTS Enterprise 마이그레이션 가이드
+# 레거시 TTS TTS → Qwen3-TTS Enterprise 마이그레이션 가이드
 
-> 외부 개발자 대상. 기존 AIVOX TTS API 클라이언트를 신규 시스템으로 옮기는 방법.
+> 외부 개발자 대상. 기존 레거시 TTS TTS API 클라이언트를 신규 시스템으로 옮기는 방법.
 > 본 문서는 외부 개발자에게 그대로 전달 가능합니다.
 
 ---
@@ -13,7 +13,7 @@
 
 ## 1. 변경 없음 ✅
 
-다음 항목들은 AIVOX 시절 코드 그대로 사용하면 됩니다.
+다음 항목들은 레거시 TTS 시절 코드 그대로 사용하면 됩니다.
 
 | 항목 | 동일 유지 |
 |------|---------|
@@ -33,7 +33,7 @@
 ### 2-1. URL host
 
 ```diff
-- https://aivox.example.com/v1/audio/speech
+- https://legacy-tts.example.com/v1/audio/speech
 + https://qwen3-tts.example.com/v1/audio/speech
 ```
 
@@ -42,7 +42,7 @@
 신규 시스템에서 발급받은 `sk-` 토큰으로 교체. 헤더 이름(`X-API-Key`)은 그대로.
 
 ```diff
-- X-API-Key: sk-aivox-abc123...
+- X-API-Key: sk-legacy-abc123...
 + X-API-Key: sk-qwen3-xyz789...
 ```
 
@@ -50,7 +50,7 @@
 
 ### 2-3. Voice 이름
 
-> ⚠️ **여기가 가장 큰 변경점입니다.** AIVOX의 프리셋 이름(Sohee, Dylan 등)은 더 이상 존재하지 않습니다.
+> ⚠️ **여기가 가장 큰 변경점입니다.** 레거시 TTS의 프리셋 이름(Sohee, Dylan 등)은 더 이상 존재하지 않습니다.
 
 신규 시스템은 더 많은 voice를 지원하지만 ID 체계가 다릅니다. **자동 매핑하지 않는 이유는, 같은 이름인데 목소리가 다르면 더 큰 혼란을 만들기 때문**입니다. (Sohee를 임의로 다른 한국어 여성 voice에 매핑하면 톤/억양이 달라 "음성 품질이 떨어졌다"는 클레임의 원인이 됩니다.)
 
@@ -66,7 +66,7 @@ curl -H "X-API-Key: sk-..." https://qwen3-tts.example.com/v1/audio/voices
 curl -H "X-API-Key: sk-..." "https://qwen3-tts.example.com/v1/audio/voices?engine=vllm"
 curl -H "X-API-Key: sk-..." "https://qwen3-tts.example.com/v1/audio/voices?engine=supertonic"
 
-# 언어 필터 (AIVOX 호환 키워드 지원)
+# 언어 필터 (레거시 TTS 호환 키워드 지원)
 curl -H "X-API-Key: sk-..." "https://qwen3-tts.example.com/v1/audio/voices?language=Korean"
 
 # WebSocket /ws/tts 에서 쓸 수 있는 voice만 (Supertonic 제외)
@@ -204,7 +204,7 @@ for v in voices:
 
 #### 기존 voice → 신규 voice 추천 매핑 (참고용)
 
-| AIVOX voice | 권장 신규 voice 후보 |
+| 레거시 TTS voice | 권장 신규 voice 후보 |
 |------------|----------------|
 | **Sohee** (한국어 여성) | `qwen_kor_female_01_5s` (아이유 5s), `qwen_kor_female_02_5s`, 또는 Qwen3-TTS 내장 `qwen_st_f1` ~ `f5` |
 | **한국어 남성 (단일)** | `qwen_kor_male_01_5s`, 또는 Qwen3-TTS 내장 `qwen_st_m1` ~ `m5` |
@@ -219,7 +219,7 @@ for v in voices:
 
 #### 보너스: 추가 지원 언어
 
-AIVOX는 4개 언어(한/영/중/일)만 지원했지만, 신규 시스템은 더 넓은 언어를 지원합니다. vLLM(고품질 ICL)은 **10개 언어**(ko/en/zh/ja/de/fr/es/it/pt/ru)를 네이티브 지원하고, Supertonic 엔진이 아래 **추가 21개 언어**를 더 커버합니다.
+레거시 TTS는 4개 언어(한/영/중/일)만 지원했지만, 신규 시스템은 더 넓은 언어를 지원합니다. vLLM(고품질 ICL)은 **10개 언어**(ko/en/zh/ja/de/fr/es/it/pt/ru)를 네이티브 지원하고, Supertonic 엔진이 아래 **추가 21개 언어**를 더 커버합니다.
 
 베트남어, 아랍어, 힌디어, 네덜란드어, 폴란드어, 스웨덴어, 터키어, 우크라이나어, 덴마크어, 핀란드어, 헝가리어, 체코어, 슬로바키아어, 루마니아어, 불가리아어, 크로아티아어, 슬로베니아어, 리투아니아어, 라트비아어, 에스토니아어, 그리스어.
 
@@ -241,7 +241,7 @@ AIVOX는 4개 언어(한/영/중/일)만 지원했지만, 신규 시스템은 �
 
 ## 3-2. 신규 고급 옵션 (선택 사용) ✨
 
-신규 시스템은 AIVOX보다 훨씬 풍부한 합성 제어 옵션을 제공합니다. **기존 AIVOX 코드는 그대로 두어도 동작**하지만, 다음 필드를 추가하면 합성 품질·안전성을 더 정밀하게 제어할 수 있습니다.
+신규 시스템은 레거시 TTS보다 훨씬 풍부한 합성 제어 옵션을 제공합니다. **기존 레거시 TTS 코드는 그대로 두어도 동작**하지만, 다음 필드를 추가하면 합성 품질·안전성을 더 정밀하게 제어할 수 있습니다.
 
 ### 운율 제어 (vLLM 전용)
 
@@ -273,7 +273,7 @@ AIVOX는 4개 언어(한/영/중/일)만 지원했지만, 신규 시스템은 �
 
 | 감정 톤 | temperature | top_p | speed | 비고 |
 |------|------------|-------|-------|-----|
-| default | 1.0 | 1.0 | 1.0 | AIVOX 기본 — 환각 빈도↑ |
+| default | 1.0 | 1.0 | 1.0 | 레거시 TTS 기본 — 환각 빈도↑ |
 | **권장 기본** | **0.65** | **0.85** | **1.0** | platform default |
 | energetic (활기) | 1.3 | 0.95 | 1.1 | 다채로운 운율 |
 | soft (부드러움) | 0.75 | 0.88 | 0.92 | 안정 + 약간 느림 |
@@ -335,8 +335,8 @@ AIVOX는 4개 언어(한/영/중/일)만 지원했지만, 신규 시스템은 �
 
 | 필드 | 기본값 | 의미 |
 |------|------|------|
-| `temperature` | **0.65** | 환각 방지 + 자연성 균형 (AIVOX 기본 1.0보다 안전) |
-| `top_p` | **0.85** | 안정성 우선 (AIVOX 기본 1.0보다 명확) |
+| `temperature` | **0.65** | 환각 방지 + 자연성 균형 (레거시 TTS 기본 1.0보다 안전) |
+| `top_p` | **0.85** | 안정성 우선 (레거시 TTS 기본 1.0보다 명확) |
 | `speed` | 1.0 | 표준 속도 |
 | `use_icl` | **true** | 음성 클로닝 ON — ref_audio 있는 voice는 자동 클로닝, ref_audio 없는 voice는 no-op |
 | `use_silence_guard` | **true** (v0.9.8 ON) | 환각/noise loop 자동 차단. `silence_hangover_ms=300` + `max_silence_ms=700` 조합으로 false-positive 방지 |
@@ -362,7 +362,7 @@ AIVOX는 4개 언어(한/영/중/일)만 지원했지만, 신규 시스템은 �
 | `supertonic_total_steps` | **6** | 속도 우선 (8 균형, 10~12 고품질) |
 | `supertonic_style` | M1 | 남성 1번 |
 
-> 💡 **AIVOX보다 더 안전한 기본값**: AIVOX는 `temperature=1.0, top_p=1.0`이라 가끔 발음 꼬임/환각 발생. 신규 시스템은 `0.65/0.85`로 미리 안정화. 외부 개발자가 1.0/1.0을 명시적으로 보내면 AIVOX와 동일한 동작 가능.
+> 💡 **레거시 TTS보다 더 안전한 기본값**: 레거시 TTS는 `temperature=1.0, top_p=1.0`이라 가끔 발음 꼬임/환각 발생. 신규 시스템은 `0.65/0.85`로 미리 안정화. 외부 개발자가 1.0/1.0을 명시적으로 보내면 레거시 TTS와 동일한 동작 가능.
 >
 > 🛠️ **운영자가 변경 가능**: 위 기본값은 platform 운영자(super_admin)가 Admin 패널 또는 `PATCH /v1/admin/settings`로 언제든지 변경할 수 있습니다. 통합 시점의 실제 default가 궁금하면 `GET /v1/capabilities` 또는 `GET /v1/admin/settings`로 조회하세요. 통합 코드가 특정 동작을 가정한다면 해당 옵션을 요청 body에 **명시적으로** 전달하는 것을 권장합니다.
 
@@ -533,7 +533,7 @@ ws.send(JSON.stringify({
 ### 4-1. inline `ref_audio`
 
 ```jsonc
-// 기존 AIVOX 호출 — 신규 시스템에서는 거절됨
+// 기존 레거시 TTS 호출 — 신규 시스템에서는 거절됨
 {
   "input": "안녕하세요",
   "task_type": "Base",
@@ -569,13 +569,13 @@ curl -X POST -H "X-API-Key: sk-..." \
 
 ## 5. WebSocket 실시간 합성 (`/ws/tts`)
 
-기존 AIVOX의 WebSocket 프로토콜이 그대로 지원됩니다. **호스트만 바꾸면 작동**합니다.
+기존 레거시 TTS의 WebSocket 프로토콜이 그대로 지원됩니다. **호스트만 바꾸면 작동**합니다.
 
 ### 5-1. 접속
 
 ```javascript
 // Before
-const ws = new WebSocket("wss://aivox.example.com/ws/tts?api_key=sk-aivox-old");
+const ws = new WebSocket("wss://legacy-tts.example.com/ws/tts?api_key=sk-legacy-old");
 
 // After
 const ws = new WebSocket("wss://qwen3-tts.example.com/ws/tts?api_key=sk-new");
@@ -633,8 +633,8 @@ ws.send(JSON.stringify({ type: "ping" }));
 | 항목 | 처리 |
 |------|------|
 | `style` (neutral/conversational/expressive/formal) | **무시됨**. 대신 `temperature`/`top_p`/`speed`를 직접 지정 (3-2 절 권장 톤 표 참조) |
-| Supertonic voice (`supertonic_*`) | **400 에러**. 44.1kHz sample rate가 AIVOX의 24kHz 가정과 불일치하여 사전 차단 |
-| 동일 세션 내 새 `tts.request` | **이전 요청 자동 취소** 후 새 요청 시작 (AIVOX와 동일) |
+| Supertonic voice (`supertonic_*`) | **400 에러**. 44.1kHz sample rate가 레거시 TTS의 24kHz 가정과 불일치하여 사전 차단 |
+| 동일 세션 내 새 `tts.request` | **이전 요청 자동 취소** 후 새 요청 시작 (레거시 TTS와 동일) |
 
 ### 5-4. 신규 고급 옵션 (선택 사용)
 
@@ -713,7 +713,7 @@ asyncio.run(synthesize_streaming())
 
 > ⛔ **신규 시스템은 자체 품질 평가(UTMOS/CER/WER) 기능을 내장하지 않습니다.**
 
-AIVOX의 `evaluate` 엔드포인트로 UTMOS/CER/WER 점수를 자동 측정하던 QA 파이프라인은 신규 시스템에서 **동작하지 않습니다**. 이유:
+레거시 TTS의 `evaluate` 엔드포인트로 UTMOS/CER/WER 점수를 자동 측정하던 QA 파이프라인은 신규 시스템에서 **동작하지 않습니다**. 이유:
 - 신규 시스템엔 UTMOS22, ASR 모델이 통합되어 있지 않음
 - 합성 자체는 정상 작동하나 점수 산출 로직이 부재
 
@@ -732,10 +732,10 @@ AIVOX의 `evaluate` 엔드포인트로 UTMOS/CER/WER 점수를 자동 측정하�
 ```python
 import requests
 
-# Before (AIVOX)
+# Before (레거시 TTS)
 # response = requests.post(
-#     "https://aivox.example.com/v1/audio/speech",
-#     headers={"X-API-Key": "sk-aivox-old"},
+#     "https://legacy-tts.example.com/v1/audio/speech",
+#     headers={"X-API-Key": "sk-legacy-old"},
 #     json={"input": "안녕하세요", "voice": "Sohee", "language": "Korean"}
 # )
 

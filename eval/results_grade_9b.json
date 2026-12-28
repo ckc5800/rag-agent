@@ -2,9 +2,9 @@
   "env": {
     "llm_model": "qwen3.5:9b",
     "embed_model": "bge-m3",
-    "ollama_version": "0.40.19",
+    "ollama_version": "0.40.26",
     "vector_store": "faiss",
-    "index_chunks_md5": "db8b5ae09337676b10a72b90a3bff893",
+    "index_chunks_md5": "395b9c49338fb749d0ab464663d8a5e6",
     "n_chunks": 878,
     "params": {
       "VECTOR_STORE": "faiss",
@@ -20,6 +20,10 @@
       "GENERATE_PROMPT_VARIANT": "base",
       "EXCLUDE_DIAGRAMS": false,
       "MAX_REWRITES": 1,
+      "GRADE_PROMPT_VARIANT": "base",
+      "GRADE_MODEL": "",
+      "REWRITE_MERGE": "",
+      "REWRITE_TEMPERATURE": 0.3,
       "TYPE_ROUTING": true,
       "VERSION_FILTER": true,
       "TEAM_ROUTING": false,
@@ -66,7 +70,7 @@
       "passed": 3,
       "of": 3,
       "flipped": false,
-      "sec": 1.0
+      "sec": 15.5
     },
     {
       "kind": "positive",
@@ -80,7 +84,7 @@
       "passed": 3,
       "of": 3,
       "flipped": false,
-      "sec": 0.9
+      "sec": 0.8
     },
     {
       "kind": "positive",
@@ -108,7 +112,7 @@
       "passed": 3,
       "of": 3,
       "flipped": false,
-      "sec": 0.7
+      "sec": 0.6
     },
     {
       "kind": "positive",
@@ -122,7 +126,7 @@
       "passed": 3,
       "of": 3,
       "flipped": false,
-      "sec": 0.9
+      "sec": 0.8
     },
     {
       "kind": "positive",
@@ -150,7 +154,7 @@
       "passed": 3,
       "of": 3,
       "flipped": false,
-      "sec": 0.9
+      "sec": 0.8
     },
     {
       "kind": "positive",
@@ -164,7 +168,7 @@
       "passed": 3,
       "of": 3,
       "flipped": false,
-      "sec": 0.9
+      "sec": 0.8
     },
     {
       "kind": "positive",
@@ -178,7 +182,7 @@
       "passed": 3,
       "of": 3,
       "flipped": false,
-      "sec": 0.8
+      "sec": 0.7
     },
     {
       "kind": "positive",
@@ -192,7 +196,7 @@
       "passed": 3,
       "of": 3,
       "flipped": false,
-      "sec": 0.9
+      "sec": 0.8
     },
     {
       "kind": "positive",
@@ -206,7 +210,7 @@
       "passed": 3,
       "of": 3,
       "flipped": false,
-      "sec": 1.1
+      "sec": 1.0
     },
     {
       "kind": "positive",
@@ -220,7 +224,7 @@
       "passed": 3,
       "of": 3,
       "flipped": false,
-      "sec": 1.2
+      "sec": 1.1
     },
     {
       "kind": "retrieval-miss",
@@ -234,7 +238,7 @@
       "passed": 3,
       "of": 3,
       "flipped": false,
-      "sec": 1.1
+      "sec": 1.0
     },
     {
       "kind": "shuffled",
@@ -262,7 +266,7 @@
       "passed": 3,
       "of": 3,
       "flipped": false,
-      "sec": 0.9
+      "sec": 0.8
     },
     {
       "kind": "shuffled",
@@ -290,7 +294,7 @@
       "passed": 3,
       "of": 3,
       "flipped": false,
-      "sec": 1.1
+      "sec": 1.0
     },
     {
       "kind": "shuffled",
@@ -304,7 +308,7 @@
       "passed": 3,
       "of": 3,
       "flipped": false,
-      "sec": 0.9
+      "sec": 0.8
     },
     {
       "kind": "shuffled",
@@ -318,7 +322,7 @@
       "passed": 3,
       "of": 3,
       "flipped": false,
-      "sec": 0.9
+      "sec": 0.8
     },
     {
       "kind": "shuffled",
@@ -332,7 +336,7 @@
       "passed": 3,
       "of": 3,
       "flipped": false,
-      "sec": 1.1
+      "sec": 1.0
     },
     {
       "kind": "shuffled",
@@ -346,7 +350,7 @@
       "passed": 3,
       "of": 3,
       "flipped": false,
-      "sec": 0.8
+      "sec": 0.7
     },
     {
       "kind": "shuffled",
@@ -360,7 +364,7 @@
       "passed": 3,
       "of": 3,
       "flipped": false,
-      "sec": 0.8
+      "sec": 0.7
     },
     {
       "kind": "shuffled",
@@ -374,7 +378,7 @@
       "passed": 0,
       "of": 3,
       "flipped": false,
-      "sec": 1.4
+      "sec": 1.1
     },
     {
       "kind": "out-of-scope",
@@ -388,7 +392,7 @@
       "passed": 3,
       "of": 3,
       "flipped": false,
-      "sec": 1.0
+      "sec": 0.9
     },
     {
       "kind": "out-of-scope",
@@ -416,7 +420,7 @@
       "passed": 3,
       "of": 3,
       "flipped": false,
-      "sec": 0.9
+      "sec": 0.8
     },
     {
       "kind": "out-of-scope",
@@ -430,7 +434,7 @@
       "passed": 3,
       "of": 3,
       "flipped": false,
-      "sec": 1.1
+      "sec": 0.9
     }
   ]
 }

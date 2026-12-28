@@ -2,9 +2,9 @@
   "env": {
     "llm_model": "qwen3.5:9b",
     "embed_model": "bge-m3",
-    "ollama_version": "0.40.19",
+    "ollama_version": "0.40.26",
     "vector_store": "faiss",
-    "index_chunks_md5": "db8b5ae09337676b10a72b90a3bff893",
+    "index_chunks_md5": "395b9c49338fb749d0ab464663d8a5e6",
     "n_chunks": 878,
     "params": {
       "VECTOR_STORE": "faiss",
@@ -22,6 +22,8 @@
       "MAX_REWRITES": 1,
       "GRADE_PROMPT_VARIANT": "base",
       "GRADE_MODEL": "qwen2.5:3b",
+      "REWRITE_MERGE": "",
+      "REWRITE_TEMPERATURE": 0.3,
       "TYPE_ROUTING": true,
       "VERSION_FILTER": true,
       "TEAM_ROUTING": false,
@@ -49,19 +51,19 @@
   "summary": {
     "base": {
       "variant": "base",
-      "accuracy": 63.7,
+      "accuracy": 64.6,
       "always_sufficient_baseline": 43.9,
       "always_insufficient_baseline": 56.1,
       "false_positive_rate": 43.5,
-      "false_negative_rate": 30.6,
+      "false_negative_rate": 29.0,
       "unparsed_rate": 0.0,
-      "flip_cases": 13,
+      "flip_cases": 16,
       "by_kind": {
         "gold-removed": {
           "cases": 121,
           "judgements": 363,
-          "wrong": 116,
-          "error_rate": 32.0
+          "wrong": 112,
+          "error_rate": 30.9
         },
         "grounded": {
           "cases": 115,
@@ -72,8 +74,8 @@
         "out-of-scope": {
           "cases": 4,
           "judgements": 12,
-          "wrong": 3,
-          "error_rate": 25.0
+          "wrong": 1,
+          "error_rate": 8.3
         },
         "retrieval-miss": {
           "cases": 3,
@@ -84,8 +86,8 @@
         "shuffled": {
           "cases": 12,
           "judgements": 36,
-          "wrong": 4,
-          "error_rate": 11.1
+          "wrong": 3,
+          "error_rate": 8.3
         },
         "stress-broken": {
           "cases": 7,
@@ -190,9 +192,9 @@
           "error_rate": 0.0
         }
       },
-      "derived_from": "base·answerable 의 기록된 판정 합성 (새 LLM 호출 없음)",
-      "second_call_rate_pct": 42.0,
-      "judge_calls_per_query": 1.42,
+      "derived_from": "base, answerable 의 기록된 판정 합성 (새 LLM 호출 없음)",
+      "second_call_rate_pct": 41.1,
+      "judge_calls_per_query": 1.41,
       "differs_from_answerable_judgements": 0,
       "total_judgements": 786
     }
@@ -241,39 +243,39 @@
       },
       {
         "threshold": 0.45,
-        "accuracy": 49.2
+        "accuracy": 49.6
       },
       {
         "threshold": 0.5,
-        "accuracy": 49.2
+        "accuracy": 49.6
       },
       {
         "threshold": 0.55,
-        "accuracy": 49.2
+        "accuracy": 50.0
       },
       {
         "threshold": 0.6,
-        "accuracy": 52.7
+        "accuracy": 53.4
       },
       {
         "threshold": 0.65,
-        "accuracy": 55.7
-      },
-      {
-        "threshold": 0.7,
-        "accuracy": 53.8
-      },
-      {
-        "threshold": 0.75,
-        "accuracy": 54.2
-      },
-      {
-        "threshold": 0.8,
         "accuracy": 56.1
       },
       {
+        "threshold": 0.7,
+        "accuracy": 54.2
+      },
+      {
+        "threshold": 0.75,
+        "accuracy": 54.6
+      },
+      {
+        "threshold": 0.8,
+        "accuracy": 56.5
+      },
+      {
         "threshold": 0.85,
-        "accuracy": 58.8
+        "accuracy": 58.4
       },
       {
         "threshold": 0.9,
@@ -289,8 +291,8 @@
       }
     ],
     "mean_overlap_by_kind": {
-      "gold-removed": 0.754,
-      "grounded": 0.79,
+      "gold-removed": 0.751,
+      "grounded": 0.791,
       "out-of-scope": 0.675,
       "retrieval-miss": 0.692,
       "shuffled": 0.327,
@@ -311,11 +313,11 @@
       ],
       "passed_base": 0,
       "flipped_base": false,
-      "sec_base": 0.7,
+      "sec_base": 0.26,
       "secs_base": [
-        0.25,
-        1.6,
-        0.25
+        0.3,
+        0.24,
+        0.23
       ],
       "verdicts_answerable": [
         "no",
@@ -324,11 +326,11 @@
       ],
       "passed_answerable": 0,
       "flipped_answerable": false,
-      "sec_answerable": 0.79,
+      "sec_answerable": 0.32,
       "secs_answerable": [
-        0.36,
-        0.34,
-        1.66
+        0.35,
+        0.32,
+        0.3
       ],
       "verdicts_two_stage": [
         "no",
@@ -351,11 +353,11 @@
       ],
       "passed_base": 3,
       "flipped_base": false,
-      "sec_base": 1.08,
+      "sec_base": 0.57,
       "secs_base": [
-        2.56,
-        0.35,
-        0.32
+        1.04,
+        0.33,
+        0.34
       ],
       "verdicts_answerable": [
         "no",
@@ -364,11 +366,11 @@
       ],
       "passed_answerable": 0,
       "flipped_answerable": false,
-      "sec_answerable": 0.74,
+      "sec_answerable": 0.31,
       "secs_answerable": [
-        1.64,
+        0.32,
         0.29,
-        0.3
+        0.32
       ],
       "verdicts_two_stage": [
         "no",
@@ -391,11 +393,11 @@
       ],
       "passed_base": 3,
       "flipped_base": false,
-      "sec_base": 1.44,
+      "sec_base": 0.54,
       "secs_base": [
-        2.48,
-        1.6,
-        0.25
+        1.13,
+        0.25,
+        0.24
       ],
       "verdicts_answerable": [
         "no",
@@ -404,11 +406,11 @@
       ],
       "passed_answerable": 0,
       "flipped_answerable": false,
-      "sec_answerable": 0.76,
+      "sec_answerable": 0.31,
       "secs_answerable": [
         0.35,
-        1.62,
-        0.32
+        0.28,
+        0.29
       ],
       "verdicts_two_stage": [
         "no",
@@ -431,11 +433,11 @@
       ],
       "passed_base": 3,
       "flipped_base": false,
-      "sec_base": 0.79,
+      "sec_base": 0.32,
       "secs_base": [
-        0.56,
-        1.59,
-        0.23
+        0.54,
+        0.21,
+        0.22
       ],
       "verdicts_answerable": [
         "no",
@@ -444,11 +446,11 @@
       ],
       "passed_answerable": 0,
       "flipped_answerable": false,
-      "sec_answerable": 0.73,
+      "sec_answerable": 0.26,
       "secs_answerable": [
-        0.31,
-        1.61,
-        0.26
+        0.3,
+        0.24,
+        0.24
       ],
       "verdicts_two_stage": [
         "no",
@@ -471,11 +473,11 @@
       ],
       "passed_base": 0,
       "flipped_base": false,
-      "sec_base": 0.81,
+      "sec_base": 0.31,
       "secs_base": [
-        0.64,
-        1.58,
-        0.2
+        0.56,
+        0.19,
+        0.18
       ],
       "verdicts_answerable": [
         "no",
@@ -484,11 +486,11 @@
       ],
       "passed_answerable": 0,
       "flipped_answerable": false,
-      "sec_answerable": 0.79,
+      "sec_answerable": 0.31,
       "secs_answerable": [
-        0.41,
-        1.66,
-        0.29
+        0.31,
+        0.3,
+        0.31
       ],
       "verdicts_two_stage": [
         "no",
@@ -511,11 +513,11 @@
       ],
       "passed_base": 3,
       "flipped_base": false,
-      "sec_base": 1.53,
+      "sec_base": 0.52,
       "secs_base": [
-        2.81,
-        1.56,
-        0.23
+        1.17,
+        0.2,
+        0.2
       ],
       "verdicts_answerable": [
         "no",
@@ -524,11 +526,11 @@
       ],
       "passed_answerable": 0,
       "flipped_answerable": false,
-      "sec_answerable": 0.76,
+      "sec_answerable": 0.31,
       "secs_answerable": [
         0.32,
-        0.29,
-        1.66
+        0.3,
+        0.31
       ],
       "verdicts_two_stage": [
         "no",
@@ -551,11 +553,11 @@
       ],
       "passed_base": 0,
       "flipped_base": false,
-      "sec_base": 0.85,
+      "sec_base": 0.38,
       "secs_base": [
-        0.84,
-        1.52,
-        0.2
+        0.8,
+        0.18,
+        0.18
       ],
       "verdicts_answerable": [
         "no",
@@ -564,11 +566,11 @@
       ],
       "passed_answerable": 0,
       "flipped_answerable": false,
-      "sec_answerable": 0.75,
+      "sec_answerable": 0.28,
       "secs_answerable": [
         0.3,
-        0.28,
-        1.67
+        0.27,
+        0.27
       ],
       "verdicts_two_stage": [
         "no",
@@ -591,11 +593,11 @@
       ],
       "passed_base": 3,
       "flipped_base": false,
-      "sec_base": 0.93,
+      "sec_base": 0.45,
       "secs_base": [
-        2.25,
-        0.27,
-        0.27
+        0.87,
+        0.24,
+        0.24
       ],
       "verdicts_answerable": [
         "no",
@@ -604,11 +606,11 @@
       ],
       "passed_answerable": 0,
       "flipped_answerable": false,
-      "sec_answerable": 0.73,
+      "sec_answerable": 0.29,
       "secs_answerable": [
-        0.31,
-        1.6,
-        0.28
+        0.3,
+        0.28,
+        0.29
       ],
       "verdicts_two_stage": [
         "no",
@@ -631,11 +633,11 @@
       ],
       "passed_base": 0,
       "flipped_base": false,
-      "sec_base": 0.89,
+      "sec_base": 0.39,
       "secs_base": [
-        2.16,
-        0.26,
-        0.26
+        0.7,
+        0.24,
+        0.23
       ],
       "verdicts_answerable": [
         "no",
@@ -644,11 +646,11 @@
       ],
       "passed_answerable": 0,
       "flipped_answerable": false,
-      "sec_answerable": 0.74,
+      "sec_answerable": 0.28,
       "secs_answerable": [
-        1.64,
-        0.31,
-        0.28
+        0.29,
+        0.27,
+        0.27
       ],
       "verdicts_two_stage": [
         "no",
@@ -671,11 +673,11 @@
       ],
       "passed_base": 0,
       "flipped_base": false,
-      "sec_base": 1.37,
+      "sec_base": 0.46,
       "secs_base": [
-        2.38,
-        0.2,
-        1.53
+        0.94,
+        0.22,
+        0.21
       ],
       "verdicts_answerable": [
         "no",
@@ -684,11 +686,11 @@
       ],
       "passed_answerable": 0,
       "flipped_answerable": false,
-      "sec_answerable": 0.78,
+      "sec_answerable": 0.32,
       "secs_answerable": [
-        0.37,
         0.33,
-        1.65
+        0.31,
+        0.32
       ],
       "verdicts_two_stage": [
         "no",
@@ -711,11 +713,11 @@
       ],
       "passed_base": 3,
       "flipped_base": false,
-      "sec_base": 0.84,
+      "sec_base": 0.48,
       "secs_base": [
-        0.74,
-        1.57,
-        0.23
+        0.82,
+        0.3,
+        0.31
       ],
       "verdicts_answerable": [
         "no",
@@ -724,11 +726,11 @@
       ],
       "passed_answerable": 0,
       "flipped_answerable": false,
-      "sec_answerable": 0.74,
+      "sec_answerable": 0.26,
       "secs_answerable": [
-        0.31,
         0.28,
-        1.62
+        0.24,
+        0.25
       ],
       "verdicts_two_stage": [
         "no",
@@ -751,11 +753,11 @@
       ],
       "passed_base": 0,
       "flipped_base": false,
-      "sec_base": 0.9,
+      "sec_base": 0.48,
       "secs_base": [
-        2.24,
+        0.96,
         0.23,
-        0.23
+        0.25
       ],
       "verdicts_answerable": [
         "no",
@@ -764,11 +766,11 @@
       ],
       "passed_answerable": 0,
       "flipped_answerable": false,
-      "sec_answerable": 0.83,
+      "sec_answerable": 0.32,
       "secs_answerable": [
-        0.31,
-        1.85,
-        0.32
+        0.33,
+        0.33,
+        0.31
       ],
       "verdicts_two_stage": [
         "no",
@@ -791,11 +793,11 @@
       ],
       "passed_base": 3,
       "flipped_base": false,
-      "sec_base": 1.48,
+      "sec_base": 0.45,
       "secs_base": [
-        2.66,
-        0.23,
-        1.56
+        0.84,
+        0.22,
+        0.27
       ],
       "verdicts_answerable": [
         "no",
@@ -804,11 +806,11 @@
       ],
       "passed_answerable": 0,
       "flipped_answerable": false,
-      "sec_answerable": 0.76,
+      "sec_answerable": 0.25,
       "secs_answerable": [
-        0.32,
-        0.29,
-        1.67
+        0.25,
+        0.26,
+        0.25
       ],
       "verdicts_two_stage": [
         "no",
@@ -831,11 +833,11 @@
       ],
       "passed_base": 3,
       "flipped_base": false,
-      "sec_base": 0.96,
+      "sec_base": 0.43,
       "secs_base": [
-        2.38,
-        0.27,
-        0.24
+        0.8,
+        0.24,
+        0.25
       ],
       "verdicts_answerable": [
         "no",
@@ -844,11 +846,11 @@
       ],
       "passed_answerable": 0,
       "flipped_answerable": false,
-      "sec_answerable": 0.73,
+      "sec_answerable": 0.28,
       "secs_answerable": [
         0.28,
-        1.63,
-        0.3
+        0.29,
+        0.28
       ],
       "verdicts_two_stage": [
         "no",
@@ -871,10 +873,10 @@
       ],
       "passed_base": 0,
       "flipped_base": false,
-      "sec_base": 0.93,
+      "sec_base": 0.4,
       "secs_base": [
-        2.42,
-        0.19,
+        0.83,
+        0.2,
         0.18
       ],
       "verdicts_answerable": [
@@ -884,10 +886,10 @@
       ],
       "passed_answerable": 0,
       "flipped_answerable": false,
-      "sec_answerable": 0.72,
+      "sec_answerable": 0.28,
       "secs_answerable": [
-        1.63,
-        0.28,
+        0.3,
+        0.27,
         0.27
       ],
       "verdicts_two_stage": [
@@ -911,11 +913,11 @@
       ],
       "passed_base": 3,
       "flipped_base": false,
-      "sec_base": 0.83,
+      "sec_base": 0.36,
       "secs_base": [
-        2.14,
-        0.18,
-        0.18
+        0.64,
+        0.21,
+        0.22
       ],
       "verdicts_answerable": [
         "no",
@@ -924,10 +926,10 @@
       ],
       "passed_answerable": 0,
       "flipped_answerable": false,
-      "sec_answerable": 0.7,
+      "sec_answerable": 0.25,
       "secs_answerable": [
-        1.59,
-        0.28,
+        0.27,
+        0.25,
         0.24
       ],
       "verdicts_two_stage": [
@@ -951,11 +953,11 @@
       ],
       "passed_base": 0,
       "flipped_base": false,
-      "sec_base": 1.4,
+      "sec_base": 0.44,
       "secs_base": [
-        2.35,
-        0.25,
-        1.61
+        0.84,
+        0.24,
+        0.24
       ],
       "verdicts_answerable": [
         "no",
@@ -964,11 +966,11 @@
       ],
       "passed_answerable": 0,
       "flipped_answerable": false,
-      "sec_answerable": 0.8,
+      "sec_answerable": 0.28,
       "secs_answerable": [
-        0.33,
-        0.36,
-        1.7
+        0.3,
+        0.27,
+        0.28
       ],
       "verdicts_two_stage": [
         "no",
@@ -991,10 +993,10 @@
       ],
       "passed_base": 3,
       "flipped_base": false,
-      "sec_base": 0.94,
+      "sec_base": 0.42,
       "secs_base": [
-        2.36,
-        0.23,
+        0.81,
+        0.21,
         0.23
       ],
       "verdicts_answerable": [
@@ -1004,11 +1006,11 @@
       ],
       "passed_answerable": 0,
       "flipped_answerable": false,
-      "sec_answerable": 0.68,
+      "sec_answerable": 0.24,
       "secs_answerable": [
         0.27,
-        1.54,
-        0.24
+        0.22,
+        0.23
       ],
       "verdicts_two_stage": [
         "no",
@@ -1031,11 +1033,11 @@
       ],
       "passed_base": 3,
       "flipped_base": false,
-      "sec_base": 1.16,
+      "sec_base": 0.46,
       "secs_base": [
-        2.51,
-        0.49,
-        0.48
+        0.81,
+        0.28,
+        0.29
       ],
       "verdicts_answerable": [
         "no",
@@ -1044,11 +1046,11 @@
       ],
       "passed_answerable": 0,
       "flipped_answerable": false,
-      "sec_answerable": 0.53,
+      "sec_answerable": 0.29,
       "secs_answerable": [
-        0.62,
-        0.49,
-        0.49
+        0.34,
+        0.27,
+        0.27
       ],
       "verdicts_two_stage": [
         "no",
@@ -1071,11 +1073,11 @@
       ],
       "passed_base": 3,
       "flipped_base": false,
-      "sec_base": 0.56,
+      "sec_base": 0.4,
       "secs_base": [
-        1.08,
-        0.29,
-        0.32
+        0.63,
+        0.28,
+        0.3
       ],
       "verdicts_answerable": [
         "no",
@@ -1084,11 +1086,11 @@
       ],
       "passed_answerable": 0,
       "flipped_answerable": false,
-      "sec_answerable": 0.31,
+      "sec_answerable": 0.27,
       "secs_answerable": [
-        0.34,
-        0.31,
-        0.29
+        0.29,
+        0.27,
+        0.27
       ],
       "verdicts_two_stage": [
         "no",
@@ -1111,11 +1113,11 @@
       ],
       "passed_base": 3,
       "flipped_base": false,
-      "sec_base": 0.42,
+      "sec_base": 0.36,
       "secs_base": [
-        0.83,
+        0.65,
         0.2,
-        0.21
+        0.22
       ],
       "verdicts_answerable": [
         "no",
@@ -1128,7 +1130,7 @@
       "secs_answerable": [
         0.26,
         0.24,
-        0.25
+        0.24
       ],
       "verdicts_two_stage": [
         "no",
@@ -1151,10 +1153,10 @@
       ],
       "passed_base": 3,
       "flipped_base": false,
-      "sec_base": 0.34,
+      "sec_base": 0.33,
       "secs_base": [
-        0.68,
-        0.18,
+        0.65,
+        0.17,
         0.17
       ],
       "verdicts_answerable": [
@@ -1166,9 +1168,9 @@
       "flipped_answerable": false,
       "sec_answerable": 0.31,
       "secs_answerable": [
-        0.34,
+        0.33,
         0.3,
-        0.31
+        0.3
       ],
       "verdicts_two_stage": [
         "no",
@@ -1193,9 +1195,9 @@
       "flipped_base": false,
       "sec_base": 0.41,
       "secs_base": [
-        0.6,
-        0.32,
-        0.32
+        0.58,
+        0.33,
+        0.31
       ],
       "verdicts_answerable": [
         "no",
@@ -1206,9 +1208,9 @@
       "flipped_answerable": false,
       "sec_answerable": 0.28,
       "secs_answerable": [
-        0.29,
-        0.27,
-        0.27
+        0.31,
+        0.26,
+        0.28
       ],
       "verdicts_two_stage": [
         "no",
@@ -1233,8 +1235,8 @@
       "flipped_base": false,
       "sec_base": 0.42,
       "secs_base": [
-        0.85,
-        0.21,
+        0.83,
+        0.22,
         0.21
       ],
       "verdicts_answerable": [
@@ -1244,11 +1246,11 @@
       ],
       "passed_answerable": 0,
       "flipped_answerable": false,
-      "sec_answerable": 0.29,
+      "sec_answerable": 0.28,
       "secs_answerable": [
         0.3,
-        0.28,
-        0.29
+        0.27,
+        0.27
       ],
       "verdicts_two_stage": [
         "no",
@@ -1271,11 +1273,11 @@
       ],
       "passed_base": 0,
       "flipped_base": false,
-      "sec_base": 0.31,
+      "sec_base": 0.34,
       "secs_base": [
-        0.53,
-        0.2,
-        0.21
+        0.54,
+        0.23,
+        0.25
       ],
       "verdicts_answerable": [
         "no",
@@ -1284,11 +1286,11 @@
       ],
       "passed_answerable": 0,
       "flipped_answerable": false,
-      "sec_answerable": 0.29,
+      "sec_answerable": 0.27,
       "secs_answerable": [
-        0.3,
-        0.27,
-        0.29
+        0.29,
+        0.26,
+        0.26
       ],
       "verdicts_two_stage": [
         "no",
@@ -1311,11 +1313,11 @@
       ],
       "passed_base": 3,
       "flipped_base": false,
-      "sec_base": 0.52,
+      "sec_base": 0.39,
       "secs_base": [
-        1.13,
-        0.22,
-        0.22
+        0.69,
+        0.24,
+        0.24
       ],
       "verdicts_answerable": [
         "no",
@@ -1324,10 +1326,10 @@
       ],
       "passed_answerable": 0,
       "flipped_answerable": false,
-      "sec_answerable": 0.3,
+      "sec_answerable": 0.29,
       "secs_answerable": [
-        0.32,
-        0.29,
+        0.3,
+        0.27,
         0.28
       ],
       "verdicts_two_stage": [
@@ -1351,11 +1353,11 @@
       ],
       "passed_base": 0,
       "flipped_base": false,
-      "sec_base": 0.41,
+      "sec_base": 0.4,
       "secs_base": [
-        0.86,
-        0.2,
-        0.19
+        0.82,
+        0.19,
+        0.18
       ],
       "verdicts_answerable": [
         "no",
@@ -1366,7 +1368,7 @@
       "flipped_answerable": false,
       "sec_answerable": 0.28,
       "secs_answerable": [
-        0.31,
+        0.3,
         0.27,
         0.27
       ],
@@ -1391,11 +1393,11 @@
       ],
       "passed_base": 1,
       "flipped_base": true,
-      "sec_base": 0.58,
+      "sec_base": 0.57,
       "secs_base": [
-        1.23,
-        0.25,
-        0.26
+        1.22,
+        0.24,
+        0.25
       ],
       "verdicts_answerable": [
         "no",
@@ -1404,10 +1406,10 @@
       ],
       "passed_answerable": 0,
       "flipped_answerable": false,
-      "sec_answerable": 0.33,
+      "sec_answerable": 0.32,
       "secs_answerable": [
-        0.35,
-        0.32,
+        0.34,
+        0.33,
         0.31
       ],
       "verdicts_two_stage": [
@@ -1431,11 +1433,11 @@
       ],
       "passed_base": 0,
       "flipped_base": false,
-      "sec_base": 0.51,
+      "sec_base": 0.52,
       "secs_base": [
-        1.07,
-        0.24,
-        0.23
+        1.06,
+        0.25,
+        0.24
       ],
       "verdicts_answerable": [
         "no",
@@ -1444,11 +1446,11 @@
       ],
       "passed_answerable": 0,
       "flipped_answerable": false,
-      "sec_answerable": 0.28,
+      "sec_answerable": 0.29,
       "secs_answerable": [
-        0.31,
+        0.3,
         0.27,
-        0.27
+        0.28
       ],
       "verdicts_two_stage": [
         "no",
@@ -1473,9 +1475,9 @@
       "flipped_base": false,
       "sec_base": 0.57,
       "secs_base": [
-        1.17,
+        1.14,
         0.28,
-        0.28
+        0.29
       ],
       "verdicts_answerable": [
         "no",
@@ -1488,7 +1490,7 @@
       "secs_answerable": [
         0.31,
         0.28,
-        0.3
+        0.28
       ],
       "verdicts_two_stage": [
         "no",
@@ -1511,11 +1513,11 @@
       ],
       "passed_base": 0,
       "flipped_base": false,
-      "sec_base": 0.36,
+      "sec_base": 0.35,
       "secs_base": [
-        0.66,
+        0.65,
         0.2,
-        0.22
+        0.2
       ],
       "verdicts_answerable": [
         "no",
@@ -1524,11 +1526,11 @@
       ],
       "passed_answerable": 0,
       "flipped_answerable": false,
-      "sec_answerable": 0.34,
+      "sec_answerable": 0.31,
       "secs_answerable": [
         0.33,
-        0.34,
-        0.34
+        0.31,
+        0.3
       ],
       "verdicts_two_stage": [
         "no",
@@ -1551,9 +1553,9 @@
       ],
       "passed_base": 0,
       "flipped_base": false,
-      "sec_base": 0.3,
+      "sec_base": 0.29,
       "secs_base": [
-        0.51,
+        0.47,
         0.2,
         0.2
       ],
@@ -1564,11 +1566,11 @@
       ],
       "passed_answerable": 0,
       "flipped_answerable": false,
-      "sec_answerable": 0.27,
+      "sec_answerable": 0.28,
       "secs_answerable": [
         0.29,
         0.26,
-        0.27
+        0.28
       ],
       "verdicts_two_stage": [
         "no",
@@ -1593,9 +1595,9 @@
       "flipped_base": false,
       "sec_base": 0.3,
       "secs_base": [
-        0.52,
-        0.18,
-        0.18
+        0.53,
+        0.19,
+        0.17
       ],
       "verdicts_answerable": [
         "no",
@@ -1604,11 +1606,11 @@
       ],
       "passed_answerable": 0,
       "flipped_answerable": false,
-      "sec_answerable": 0.25,
+      "sec_answerable": 0.26,
       "secs_answerable": [
         0.27,
         0.24,
-        0.24
+        0.26
       ],
       "verdicts_two_stage": [
         "no",
@@ -1635,7 +1637,7 @@
       "secs_base": [
         0.46,
         0.2,
-        0.2
+        0.21
       ],
       "verdicts_answerable": [
         "no",
@@ -1644,10 +1646,10 @@
       ],
       "passed_answerable": 0,
       "flipped_answerable": false,
-      "sec_answerable": 0.28,
+      "sec_answerable": 0.27,
       "secs_answerable": [
         0.29,
-        0.27,
+        0.26,
         0.26
       ],
       "verdicts_two_stage": [
@@ -1671,11 +1673,11 @@
       ],
       "passed_base": 3,
       "flipped_base": false,
-      "sec_base": 0.51,
+      "sec_base": 0.5,
       "secs_base": [
-        1.04,
-        0.24,
-        0.26
+        1.05,
+        0.23,
+        0.24
       ],
       "verdicts_answerable": [
         "no",
@@ -1687,8 +1689,8 @@
       "sec_answerable": 0.28,
       "secs_answerable": [
         0.3,
-        0.27,
-        0.28
+        0.28,
+        0.27
       ],
       "verdicts_two_stage": [
         "no",
@@ -1711,11 +1713,11 @@
       ],
       "passed_base": 3,
       "flipped_base": false,
-      "sec_base": 0.53,
+      "sec_base": 0.52,
       "secs_base": [
-        1.02,
-        0.28,
-        0.28
+        1.01,
+        0.29,
+        0.27
       ],
       "verdicts_answerable": [
         "no",
@@ -1724,10 +1726,10 @@
       ],
       "passed_answerable": 0,
       "flipped_answerable": false,
-      "sec_answerable": 0.28,
+      "sec_answerable": 0.29,
       "secs_answerable": [
         0.3,
-        0.28,
+        0.29,
         0.27
       ],
       "verdicts_two_stage": [
@@ -1751,11 +1753,11 @@
       ],
       "passed_base": 0,
       "flipped_base": false,
-      "sec_base": 0.65,
+      "sec_base": 0.62,
       "secs_base": [
-        1.28,
-        0.33,
-        0.33
+        1.25,
+        0.3,
+        0.32
       ],
       "verdicts_answerable": [
         "no",
@@ -1764,11 +1766,11 @@
       ],
       "passed_answerable": 0,
       "flipped_answerable": false,
-      "sec_answerable": 0.28,
+      "sec_answerable": 0.27,
       "secs_answerable": [
         0.31,
         0.25,
-        0.27
+        0.26
       ],
       "verdicts_two_stage": [
         "no",
@@ -1791,11 +1793,11 @@
       ],
       "passed_base": 0,
       "flipped_base": false,
-      "sec_base": 0.4,
+      "sec_base": 0.39,
       "secs_base": [
-        0.81,
-        0.2,
-        0.19
+        0.79,
+        0.19,
+        0.17
       ],
       "verdicts_answerable": [
         "no",
@@ -1804,11 +1806,11 @@
       ],
       "passed_answerable": 0,
       "flipped_answerable": false,
-      "sec_answerable": 0.33,
+      "sec_answerable": 0.29,
       "secs_answerable": [
-        0.29,
-        0.33,
-        0.36
+        0.27,
+        0.3,
+        0.3
       ],
       "verdicts_two_stage": [
         "no",
@@ -1831,10 +1833,10 @@
       ],
       "passed_base": 0,
       "flipped_base": false,
-      "sec_base": 0.3,
+      "sec_base": 0.28,
       "secs_base": [
-        0.52,
-        0.21,
+        0.49,
+        0.19,
         0.17
       ],
       "verdicts_answerable": [
@@ -1844,11 +1846,11 @@
       ],
       "passed_answerable": 0,
       "flipped_answerable": false,
-      "sec_answerable": 0.29,
+      "sec_answerable": 0.27,
       "secs_answerable": [
-        0.3,
-        0.27,
-        0.28
+        0.29,
+        0.26,
+        0.26
       ],
       "verdicts_two_stage": [
         "no",
@@ -1871,11 +1873,11 @@
       ],
       "passed_base": 0,
       "flipped_base": false,
-      "sec_base": 0.36,
+      "sec_base": 0.34,
       "secs_base": [
-        0.7,
-        0.2,
-        0.2
+        0.67,
+        0.17,
+        0.18
       ],
       "verdicts_answerable": [
         "no",
@@ -1884,11 +1886,11 @@
       ],
       "passed_answerable": 0,
       "flipped_answerable": false,
-      "sec_answerable": 0.3,
+      "sec_answerable": 0.28,
       "secs_answerable": [
-        0.31,
+        0.3,
         0.27,
-        0.3
+        0.27
       ],
       "verdicts_two_stage": [
         "no",
@@ -1911,11 +1913,11 @@
       ],
       "passed_base": 0,
       "flipped_base": false,
-      "sec_base": 0.44,
+      "sec_base": 0.43,
       "secs_base": [
         0.88,
-        0.21,
-        0.22
+        0.2,
+        0.2
       ],
       "verdicts_answerable": [
         "no",
@@ -1927,7 +1929,7 @@
       "sec_answerable": 0.28,
       "secs_answerable": [
         0.3,
-        0.27,
+        0.29,
         0.27
       ],
       "verdicts_two_stage": [
@@ -1953,9 +1955,9 @@
       "flipped_base": false,
       "sec_base": 0.43,
       "secs_base": [
-        0.87,
+        0.88,
         0.2,
-        0.22
+        0.21
       ],
       "verdicts_answerable": [
         "no",
@@ -1964,10 +1966,10 @@
       ],
       "passed_answerable": 0,
       "flipped_answerable": false,
-      "sec_answerable": 0.26,
+      "sec_answerable": 0.27,
       "secs_answerable": [
-        0.33,
-        0.22,
+        0.34,
+        0.25,
         0.22
       ],
       "verdicts_two_stage": [
@@ -1993,9 +1995,9 @@
       "flipped_base": false,
       "sec_base": 0.49,
       "secs_base": [
-        1.05,
+        1.03,
         0.21,
-        0.2
+        0.22
       ],
       "verdicts_answerable": [
         "no",
@@ -2004,11 +2006,11 @@
       ],
       "passed_answerable": 0,
       "flipped_answerable": false,
-      "sec_answerable": 0.28,
+      "sec_answerable": 0.29,
       "secs_answerable": [
         0.3,
         0.27,
-        0.27
+        0.29
       ],
       "verdicts_two_stage": [
         "no",
@@ -2033,9 +2035,9 @@
       "flipped_base": false,
       "sec_base": 0.48,
       "secs_base": [
-        0.99,
-        0.22,
-        0.23
+        1.01,
+        0.21,
+        0.21
       ],
       "verdicts_answerable": [
         "no",
@@ -2046,9 +2048,9 @@
       "flipped_answerable": false,
       "sec_answerable": 0.32,
       "secs_answerable": [
-        0.34,
+        0.33,
         0.31,
-        0.3
+        0.31
       ],
       "verdicts_two_stage": [
         "no",
@@ -2073,9 +2075,9 @@
       "flipped_base": false,
       "sec_base": 0.5,
       "secs_base": [
-        1.07,
-        0.2,
-        0.22
+        1.06,
+        0.22,
+        0.2
       ],
       "verdicts_answerable": [
         "no",
@@ -2084,11 +2086,11 @@
       ],
       "passed_answerable": 0,
       "flipped_answerable": false,
-      "sec_answerable": 0.29,
+      "sec_answerable": 0.28,
       "secs_answerable": [
         0.3,
-        0.29,
-        0.28
+        0.28,
+        0.27
       ],
       "verdicts_two_stage": [
         "no",
@@ -2111,9 +2113,9 @@
       ],
       "passed_base": 3,
       "flipped_base": false,
-      "sec_base": 0.33,
+      "sec_base": 0.32,
       "secs_base": [
-        0.62,
+        0.61,
         0.18,
         0.18
       ],
@@ -2124,11 +2126,11 @@
       ],
       "passed_answerable": 0,
       "flipped_answerable": false,
-      "sec_answerable": 0.28,
+      "sec_answerable": 0.27,
       "secs_answerable": [
         0.29,
-        0.26,
-        0.27
+        0.27,
+        0.26
       ],
       "verdicts_two_stage": [
         "no",
@@ -2153,9 +2155,9 @@
       "flipped_base": false,
       "sec_base": 0.36,
       "secs_base": [
-        0.67,
-        0.2,
-        0.21
+        0.66,
+        0.22,
+        0.2
       ],
       "verdicts_answerable": [
         "no",
@@ -2167,7 +2169,7 @@
       "sec_answerable": 0.23,
       "secs_answerable": [
         0.25,
-        0.23,
+        0.22,
         0.22
       ],
       "verdicts_two_stage": [
@@ -2193,8 +2195,8 @@
       "flipped_base": false,
       "sec_base": 0.51,
       "secs_base": [
-        1.11,
-        0.21,
+        1.08,
+        0.22,
         0.21
       ],
       "verdicts_answerable": [
@@ -2204,11 +2206,11 @@
       ],
       "passed_answerable": 0,
       "flipped_answerable": false,
-      "sec_answerable": 0.31,
+      "sec_answerable": 0.29,
       "secs_answerable": [
-        0.32,
-        0.32,
-        0.28
+        0.3,
+        0.28,
+        0.27
       ],
       "verdicts_two_stage": [
         "no",
@@ -2231,10 +2233,10 @@
       ],
       "passed_base": 0,
       "flipped_base": false,
-      "sec_base": 0.37,
+      "sec_base": 0.35,
       "secs_base": [
-        0.73,
-        0.2,
+        0.68,
+        0.19,
         0.19
       ],
       "verdicts_answerable": [
@@ -2246,9 +2248,9 @@
       "flipped_answerable": false,
       "sec_answerable": 0.32,
       "secs_answerable": [
+        0.33,
         0.34,
-        0.32,
-        0.29
+        0.3
       ],
       "verdicts_two_stage": [
         "no",
@@ -2273,8 +2275,8 @@
       "flipped_base": false,
       "sec_base": 0.39,
       "secs_base": [
-        0.8,
-        0.18,
+        0.79,
+        0.2,
         0.18
       ],
       "verdicts_answerable": [
@@ -2284,11 +2286,11 @@
       ],
       "passed_answerable": 0,
       "flipped_answerable": false,
-      "sec_answerable": 0.29,
+      "sec_answerable": 0.31,
       "secs_answerable": [
-        0.3,
-        0.3,
-        0.27
+        0.31,
+        0.32,
+        0.31
       ],
       "verdicts_two_stage": [
         "no",
@@ -2311,11 +2313,11 @@
       ],
       "passed_base": 0,
       "flipped_base": false,
-      "sec_base": 0.45,
+      "sec_base": 0.42,
       "secs_base": [
-        0.92,
-        0.21,
-        0.2
+        0.91,
+        0.18,
+        0.18
       ],
       "verdicts_answerable": [
         "no",
@@ -2324,11 +2326,11 @@
       ],
       "passed_answerable": 0,
       "flipped_answerable": false,
-      "sec_answerable": 0.3,
+      "sec_answerable": 0.33,
       "secs_answerable": [
         0.35,
-        0.28,
-        0.27
+        0.31,
+        0.33
       ],
       "verdicts_two_stage": [
         "no",
@@ -2353,7 +2355,7 @@
       "flipped_base": false,
       "sec_base": 0.33,
       "secs_base": [
-        0.65,
+        0.64,
         0.17,
         0.17
       ],
@@ -2367,8 +2369,8 @@
       "sec_answerable": 0.25,
       "secs_answerable": [
         0.26,
-        0.24,
-        0.24
+        0.25,
+        0.25
       ],
       "verdicts_two_stage": [
         "no",
@@ -2406,9 +2408,9 @@
       "flipped_answerable": false,
       "sec_answerable": 0.31,
       "secs_answerable": [
-        0.32,
-        0.3,
-        0.29
+        0.33,
+        0.29,
+        0.32
       ],
       "verdicts_two_stage": [
         "no",
@@ -2433,7 +2435,7 @@
       "flipped_base": false,
       "sec_base": 0.33,
       "secs_base": [
-        0.64,
+        0.62,
         0.18,
         0.18
       ],
@@ -2444,11 +2446,11 @@
       ],
       "passed_answerable": 0,
       "flipped_answerable": false,
-      "sec_answerable": 0.32,
+      "sec_answerable": 0.31,
       "secs_answerable": [
         0.33,
-        0.31,
-        0.31
+        0.3,
+        0.3
       ],
       "verdicts_two_stage": [
         "no",
@@ -2473,9 +2475,9 @@
       "flipped_base": false,
       "sec_base": 0.55,
       "secs_base": [
-        1.04,
-        0.31,
-        0.3
+        1.03,
+        0.3,
+        0.32
       ],
       "verdicts_answerable": [
         "no",
@@ -2484,11 +2486,11 @@
       ],
       "passed_answerable": 0,
       "flipped_answerable": false,
-      "sec_answerable": 0.33,
+      "sec_answerable": 0.32,
       "secs_answerable": [
-        0.35,
-        0.31,
-        0.32
+        0.33,
+        0.33,
+        0.31
       ],
       "verdicts_two_stage": [
         "no",
@@ -2513,7 +2515,7 @@
       "flipped_base": false,
       "sec_base": 0.52,
       "secs_base": [
-        1.15,
+        1.13,
         0.21,
         0.21
       ],
@@ -2526,8 +2528,8 @@
       "flipped_answerable": false,
       "sec_answerable": 0.32,
       "secs_answerable": [
-        0.33,
-        0.31,
+        0.35,
+        0.3,
         0.31
       ],
       "verdicts_two_stage": [
@@ -2553,9 +2555,9 @@
       "flipped_base": false,
       "sec_base": 0.39,
       "secs_base": [
-        0.8,
-        0.2,
-        0.17
+        0.81,
+        0.17,
+        0.18
       ],
       "verdicts_answerable": [
         "no",
@@ -2567,8 +2569,8 @@
       "sec_answerable": 0.32,
       "secs_answerable": [
         0.33,
-        0.3,
-        0.32
+        0.32,
+        0.3
       ],
       "verdicts_two_stage": [
         "no",
@@ -2591,10 +2593,10 @@
       ],
       "passed_base": 3,
       "flipped_base": false,
-      "sec_base": 0.42,
+      "sec_base": 0.43,
       "secs_base": [
         0.85,
-        0.2,
+        0.22,
         0.21
       ],
       "verdicts_answerable": [
@@ -2608,7 +2610,7 @@
       "secs_answerable": [
         0.3,
         0.29,
-        0.27
+        0.28
       ],
       "verdicts_two_stage": [
         "no",
@@ -2633,9 +2635,9 @@
       "flipped_base": false,
       "sec_base": 0.57,
       "secs_base": [
-        1.19,
+        1.18,
         0.26,
-        0.25
+        0.27
       ],
       "verdicts_answerable": [
         "no",
@@ -2646,7 +2648,7 @@
       "flipped_answerable": false,
       "sec_answerable": 0.29,
       "secs_answerable": [
-        0.3,
+        0.32,
         0.28,
         0.28
       ],
@@ -2674,8 +2676,8 @@
       "sec_base": 0.49,
       "secs_base": [
         1.04,
-        0.21,
-        0.21
+        0.22,
+        0.22
       ],
       "verdicts_answerable": [
         "no",
@@ -2684,11 +2686,11 @@
       ],
       "passed_answerable": 3,
       "flipped_answerable": false,
-      "sec_answerable": 0.3,
+      "sec_answerable": 0.31,
       "secs_answerable": [
         0.35,
-        0.28,
-        0.27
+        0.29,
+        0.29
       ],
       "verdicts_two_stage": [
         "no",
@@ -2711,11 +2713,11 @@
       ],
       "passed_base": 0,
       "flipped_base": false,
-      "sec_base": 0.47,
+      "sec_base": 0.48,
       "secs_base": [
-        0.86,
+        0.9,
         0.27,
-        0.28
+        0.27
       ],
       "verdicts_answerable": [
         "no",
@@ -2724,11 +2726,11 @@
       ],
       "passed_answerable": 0,
       "flipped_answerable": false,
-      "sec_answerable": 0.28,
+      "sec_answerable": 0.29,
       "secs_answerable": [
         0.3,
         0.27,
-        0.26
+        0.29
       ],
       "verdicts_two_stage": [
         "no",
@@ -2751,11 +2753,11 @@
       ],
       "passed_base": 0,
       "flipped_base": false,
-      "sec_base": 0.43,
+      "sec_base": 0.44,
       "secs_base": [
-        0.86,
-        0.21,
-        0.21
+        0.85,
+        0.23,
+        0.23
       ],
       "verdicts_answerable": [
         "no",
@@ -2764,11 +2766,11 @@
       ],
       "passed_answerable": 0,
       "flipped_answerable": false,
-      "sec_answerable": 0.29,
+      "sec_answerable": 0.3,
       "secs_answerable": [
         0.3,
-        0.28,
-        0.28
+        0.3,
+        0.3
       ],
       "verdicts_two_stage": [
         "no",
@@ -2794,7 +2796,7 @@
       "sec_base": 0.3,
       "secs_base": [
         0.59,
-        0.15,
+        0.16,
         0.15
       ],
       "verdicts_answerable": [
@@ -2804,11 +2806,11 @@
       ],
       "passed_answerable": 0,
       "flipped_answerable": false,
-      "sec_answerable": 0.28,
+      "sec_answerable": 0.31,
       "secs_answerable": [
-        0.31,
-        0.27,
-        0.27
+        0.33,
+        0.32,
+        0.28
       ],
       "verdicts_two_stage": [
         "no",
@@ -2833,9 +2835,9 @@
       "flipped_base": false,
       "sec_base": 0.42,
       "secs_base": [
-        0.77,
+        0.78,
         0.24,
-        0.26
+        0.24
       ],
       "verdicts_answerable": [
         "no",
@@ -2844,11 +2846,11 @@
       ],
       "passed_answerable": 0,
       "flipped_answerable": false,
-      "sec_answerable": 0.29,
+      "sec_answerable": 0.28,
       "secs_answerable": [
         0.3,
-        0.28,
-        0.28
+        0.27,
+        0.27
       ],
       "verdicts_two_stage": [
         "no",
@@ -2871,11 +2873,11 @@
       ],
       "passed_base": 3,
       "flipped_base": false,
-      "sec_base": 0.37,
+      "sec_base": 0.38,
       "secs_base": [
-        0.69,
+        0.71,
         0.21,
-        0.2
+        0.22
       ],
       "verdicts_answerable": [
         "no",
@@ -2884,11 +2886,11 @@
       ],
       "passed_answerable": 0,
       "flipped_answerable": false,
-      "sec_answerable": 0.28,
+      "sec_answerable": 0.29,
       "secs_answerable": [
-        0.27,
         0.3,
-        0.28
+        0.28,
+        0.3
       ],
       "verdicts_two_stage": [
         "no",
@@ -2913,9 +2915,9 @@
       "flipped_base": false,
       "sec_base": 0.41,
       "secs_base": [
-        0.7,
-        0.28,
-        0.26
+        0.68,
+        0.27,
+        0.27
       ],
       "verdicts_answerable": [
         "no",
@@ -2927,8 +2929,8 @@
       "sec_answerable": 0.26,
       "secs_answerable": [
         0.27,
-        0.24,
-        0.26
+        0.25,
+        0.25
       ],
       "verdicts_two_stage": [
         "no",
@@ -2953,49 +2955,9 @@
       "flipped_base": false,
       "sec_base": 0.55,
       "secs_base": [
-        1.19,
-        0.23,
+        1.17,
+        0.24,
         0.24
-      ],
-      "verdicts_answerable": [
-        "no",
-        "no",
-        "no"
-      ],
-      "passed_answerable": 0,
-      "flipped_answerable": false,
-      "sec_answerable": 0.29,
-      "secs_answerable": [
-        0.31,
-        0.29,
-        0.28
-      ],
-      "verdicts_two_stage": [
-        "no",
-        "no",
-        "no"
-      ],
-      "passed_two_stage": 0,
-      "flipped_two_stage": false
-    },
-    {
-      "kind": "grounded",
-      "question": "손실 함수 절제 실험에서 비교한 조합은 몇 가지인가요?",
-      "type": "aggregation",
-      "expected": "yes",
-      "overlap": 0.875,
-      "verdicts_base": [
-        "no",
-        "no",
-        "no"
-      ],
-      "passed_base": 0,
-      "flipped_base": false,
-      "sec_base": 0.42,
-      "secs_base": [
-        0.79,
-        0.23,
-        0.23
       ],
       "verdicts_answerable": [
         "no",
@@ -3020,6 +2982,46 @@
     },
     {
       "kind": "grounded",
+      "question": "손실 함수 절제 실험에서 비교한 조합은 몇 가지인가요?",
+      "type": "aggregation",
+      "expected": "yes",
+      "overlap": 0.875,
+      "verdicts_base": [
+        "no",
+        "no",
+        "no"
+      ],
+      "passed_base": 0,
+      "flipped_base": false,
+      "sec_base": 0.41,
+      "secs_base": [
+        0.8,
+        0.22,
+        0.21
+      ],
+      "verdicts_answerable": [
+        "no",
+        "no",
+        "no"
+      ],
+      "passed_answerable": 0,
+      "flipped_answerable": false,
+      "sec_answerable": 0.28,
+      "secs_answerable": [
+        0.3,
+        0.27,
+        0.27
+      ],
+      "verdicts_two_stage": [
+        "no",
+        "no",
+        "no"
+      ],
+      "passed_two_stage": 0,
+      "flipped_two_stage": false
+    },
+    {
+      "kind": "grounded",
       "question": "스마트미디어학회에 게재한 논문은 몇 편인가요?",
       "type": "aggregation",
       "expected": "yes",
@@ -3031,11 +3033,11 @@
       ],
       "passed_base": 3,
       "flipped_base": false,
-      "sec_base": 0.63,
+      "sec_base": 0.57,
       "secs_base": [
-        1.31,
-        0.3,
-        0.29
+        1.14,
+        0.29,
+        0.28
       ],
       "verdicts_answerable": [
         "no",
@@ -3071,10 +3073,10 @@
       ],
       "passed_base": 2,
       "flipped_base": true,
-      "sec_base": 0.47,
+      "sec_base": 0.45,
       "secs_base": [
-        0.95,
-        0.22,
+        0.91,
+        0.21,
         0.23
       ],
       "verdicts_answerable": [
@@ -3084,11 +3086,11 @@
       ],
       "passed_answerable": 0,
       "flipped_answerable": false,
-      "sec_answerable": 0.29,
+      "sec_answerable": 0.3,
       "secs_answerable": [
-        0.32,
-        0.29,
-        0.27
+        0.31,
+        0.28,
+        0.3
       ],
       "verdicts_two_stage": [
         "no",
@@ -3114,8 +3116,8 @@
       "sec_base": 0.54,
       "secs_base": [
         1.13,
-        0.24,
-        0.25
+        0.25,
+        0.23
       ],
       "verdicts_answerable": [
         "no",
@@ -3126,9 +3128,9 @@
       "flipped_answerable": false,
       "sec_answerable": 0.29,
       "secs_answerable": [
-        0.31,
-        0.29,
-        0.29
+        0.33,
+        0.27,
+        0.28
       ],
       "verdicts_two_stage": [
         "no",
@@ -3151,10 +3153,10 @@
       ],
       "passed_base": 0,
       "flipped_base": false,
-      "sec_base": 0.44,
+      "sec_base": 0.43,
       "secs_base": [
-        0.95,
-        0.18,
+        0.93,
+        0.19,
         0.18
       ],
       "verdicts_answerable": [
@@ -3166,9 +3168,9 @@
       "flipped_answerable": false,
       "sec_answerable": 0.29,
       "secs_answerable": [
-        0.3,
-        0.27,
-        0.29
+        0.31,
+        0.29,
+        0.28
       ],
       "verdicts_two_stage": [
         "no",
@@ -3191,11 +3193,11 @@
       ],
       "passed_base": 0,
       "flipped_base": false,
-      "sec_base": 0.34,
+      "sec_base": 0.35,
       "secs_base": [
         0.66,
-        0.19,
-        0.18
+        0.18,
+        0.19
       ],
       "verdicts_answerable": [
         "no",
@@ -3206,9 +3208,9 @@
       "flipped_answerable": false,
       "sec_answerable": 0.32,
       "secs_answerable": [
-        0.32,
+        0.33,
         0.31,
-        0.31
+        0.33
       ],
       "verdicts_two_stage": [
         "no",
@@ -3231,11 +3233,11 @@
       ],
       "passed_base": 0,
       "flipped_base": false,
-      "sec_base": 0.54,
+      "sec_base": 0.53,
       "secs_base": [
         0.98,
         0.32,
-        0.32
+        0.3
       ],
       "verdicts_answerable": [
         "no",
@@ -3244,11 +3246,11 @@
       ],
       "passed_answerable": 0,
       "flipped_answerable": false,
-      "sec_answerable": 0.33,
+      "sec_answerable": 0.32,
       "secs_answerable": [
-        0.35,
-        0.33,
-        0.32
+        0.34,
+        0.31,
+        0.31
       ],
       "verdicts_two_stage": [
         "no",
@@ -3271,10 +3273,10 @@
       ],
       "passed_base": 0,
       "flipped_base": false,
-      "sec_base": 0.54,
+      "sec_base": 0.53,
       "secs_base": [
-        1.17,
-        0.23,
+        1.18,
+        0.21,
         0.21
       ],
       "verdicts_answerable": [
@@ -3284,11 +3286,11 @@
       ],
       "passed_answerable": 0,
       "flipped_answerable": false,
-      "sec_answerable": 0.3,
+      "sec_answerable": 0.29,
       "secs_answerable": [
-        0.3,
+        0.31,
         0.28,
-        0.32
+        0.29
       ],
       "verdicts_two_stage": [
         "no",
@@ -3313,9 +3315,9 @@
       "flipped_base": false,
       "sec_base": 0.4,
       "secs_base": [
-        0.81,
-        0.19,
-        0.19
+        0.83,
+        0.18,
+        0.17
       ],
       "verdicts_answerable": [
         "no",
@@ -3326,8 +3328,8 @@
       "flipped_answerable": false,
       "sec_answerable": 0.28,
       "secs_answerable": [
-        0.29,
-        0.28,
+        0.3,
+        0.27,
         0.27
       ],
       "verdicts_two_stage": [
@@ -3364,9 +3366,9 @@
       ],
       "passed_answerable": 0,
       "flipped_answerable": false,
-      "sec_answerable": 0.28,
+      "sec_answerable": 0.29,
       "secs_answerable": [
-        0.29,
+        0.3,
         0.27,
         0.28
       ],
@@ -3391,9 +3393,9 @@
       ],
       "passed_base": 3,
       "flipped_base": false,
-      "sec_base": 0.45,
+      "sec_base": 0.44,
       "secs_base": [
-        0.88,
+        0.86,
         0.23,
         0.23
       ],
@@ -3404,11 +3406,11 @@
       ],
       "passed_answerable": 0,
       "flipped_answerable": false,
-      "sec_answerable": 0.28,
+      "sec_answerable": 0.29,
       "secs_answerable": [
         0.3,
-        0.27,
-        0.27
+        0.28,
+        0.3
       ],
       "verdicts_two_stage": [
         "no",
@@ -3431,11 +3433,11 @@
       ],
       "passed_base": 3,
       "flipped_base": false,
-      "sec_base": 0.42,
+      "sec_base": 0.43,
       "secs_base": [
-        0.78,
-        0.24,
-        0.24
+        0.79,
+        0.26,
+        0.25
       ],
       "verdicts_answerable": [
         "no",
@@ -3444,11 +3446,11 @@
       ],
       "passed_answerable": 0,
       "flipped_answerable": false,
-      "sec_answerable": 0.31,
+      "sec_answerable": 0.33,
       "secs_answerable": [
+        0.35,
         0.32,
-        0.3,
-        0.31
+        0.32
       ],
       "verdicts_two_stage": [
         "no",
@@ -3473,8 +3475,8 @@
       "flipped_base": false,
       "sec_base": 0.42,
       "secs_base": [
-        0.93,
-        0.17,
+        0.94,
+        0.15,
         0.17
       ],
       "verdicts_answerable": [
@@ -3486,9 +3488,9 @@
       "flipped_answerable": false,
       "sec_answerable": 0.27,
       "secs_answerable": [
-        0.29,
-        0.25,
-        0.26
+        0.28,
+        0.27,
+        0.25
       ],
       "verdicts_two_stage": [
         "no",
@@ -3515,7 +3517,7 @@
       "secs_base": [
         0.82,
         0.23,
-        0.25
+        0.24
       ],
       "verdicts_answerable": [
         "no",
@@ -3524,10 +3526,10 @@
       ],
       "passed_answerable": 0,
       "flipped_answerable": false,
-      "sec_answerable": 0.29,
+      "sec_answerable": 0.28,
       "secs_answerable": [
         0.3,
-        0.29,
+        0.27,
         0.28
       ],
       "verdicts_two_stage": [
@@ -3553,9 +3555,9 @@
       "flipped_base": false,
       "sec_base": 0.42,
       "secs_base": [
-        0.69,
+        0.72,
         0.27,
-        0.29
+        0.28
       ],
       "verdicts_answerable": [
         "no",
@@ -3564,11 +3566,11 @@
       ],
       "passed_answerable": 0,
       "flipped_answerable": false,
-      "sec_answerable": 0.28,
+      "sec_answerable": 0.29,
       "secs_answerable": [
-        0.31,
-        0.27,
-        0.27
+        0.3,
+        0.29,
+        0.28
       ],
       "verdicts_two_stage": [
         "no",
@@ -3594,8 +3596,8 @@
       "sec_base": 0.37,
       "secs_base": [
         0.71,
-        0.2,
-        0.21
+        0.21,
+        0.2
       ],
       "verdicts_answerable": [
         "no",
@@ -3604,11 +3606,11 @@
       ],
       "passed_answerable": 0,
       "flipped_answerable": false,
-      "sec_answerable": 0.28,
+      "sec_answerable": 0.29,
       "secs_answerable": [
-        0.31,
-        0.27,
-        0.27
+        0.3,
+        0.28,
+        0.28
       ],
       "verdicts_two_stage": [
         "no",
@@ -3631,9 +3633,9 @@
       ],
       "passed_base": 0,
       "flipped_base": false,
-      "sec_base": 0.32,
+      "sec_base": 0.33,
       "secs_base": [
-        0.58,
+        0.59,
         0.2,
         0.2
       ],
@@ -3646,9 +3648,9 @@
       "flipped_answerable": false,
       "sec_answerable": 0.23,
       "secs_answerable": [
-        0.26,
-        0.21,
-        0.21
+        0.25,
+        0.23,
+        0.22
       ],
       "verdicts_two_stage": [
         "no",
@@ -3671,11 +3673,211 @@
       ],
       "passed_base": 3,
       "flipped_base": false,
-      "sec_base": 0.52,
+      "sec_base": 0.54,
       "secs_base": [
-        0.98,
+        1.0,
+        0.31,
+        0.31
+      ],
+      "verdicts_answerable": [
+        "no",
+        "no",
+        "no"
+      ],
+      "passed_answerable": 0,
+      "flipped_answerable": false,
+      "sec_answerable": 0.32,
+      "secs_answerable": [
+        0.33,
+        0.31,
+        0.31
+      ],
+      "verdicts_two_stage": [
+        "no",
+        "no",
+        "no"
+      ],
+      "passed_two_stage": 0,
+      "flipped_two_stage": false
+    },
+    {
+      "kind": "grounded",
+      "question": "ITN은 몇 개 도메인을 지원하나요?",
+      "type": "aggregation",
+      "expected": "yes",
+      "overlap": 1.0,
+      "verdicts_base": [
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "passed_base": 3,
+      "flipped_base": false,
+      "sec_base": 0.46,
+      "secs_base": [
+        0.89,
+        0.24,
+        0.23
+      ],
+      "verdicts_answerable": [
+        "no",
+        "no",
+        "no"
+      ],
+      "passed_answerable": 0,
+      "flipped_answerable": false,
+      "sec_answerable": 0.29,
+      "secs_answerable": [
+        0.3,
         0.29,
+        0.27
+      ],
+      "verdicts_two_stage": [
+        "no",
+        "no",
+        "no"
+      ],
+      "passed_two_stage": 0,
+      "flipped_two_stage": false
+    },
+    {
+      "kind": "grounded",
+      "question": "ITN 골든 회귀 테스트는 몇 개 케이스인가요?",
+      "type": "aggregation",
+      "expected": "yes",
+      "overlap": 1.0,
+      "verdicts_base": [
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "passed_base": 3,
+      "flipped_base": false,
+      "sec_base": 0.46,
+      "secs_base": [
+        0.93,
+        0.22,
+        0.22
+      ],
+      "verdicts_answerable": [
+        "no",
+        "no",
+        "no"
+      ],
+      "passed_answerable": 0,
+      "flipped_answerable": false,
+      "sec_answerable": 0.29,
+      "secs_answerable": [
+        0.3,
+        0.28,
         0.29
+      ],
+      "verdicts_two_stage": [
+        "no",
+        "no",
+        "no"
+      ],
+      "passed_two_stage": 0,
+      "flipped_two_stage": false
+    },
+    {
+      "kind": "grounded",
+      "question": "TTS 시스템이 사용하는 두 합성 엔진은 무엇인가요?",
+      "type": "enumeration",
+      "expected": "yes",
+      "overlap": 1.0,
+      "verdicts_base": [
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "passed_base": 3,
+      "flipped_base": false,
+      "sec_base": 0.35,
+      "secs_base": [
+        0.66,
+        0.21,
+        0.2
+      ],
+      "verdicts_answerable": [
+        "no",
+        "no",
+        "no"
+      ],
+      "passed_answerable": 0,
+      "flipped_answerable": false,
+      "sec_answerable": 0.29,
+      "secs_answerable": [
+        0.3,
+        0.28,
+        0.28
+      ],
+      "verdicts_two_stage": [
+        "no",
+        "no",
+        "no"
+      ],
+      "passed_two_stage": 0,
+      "flipped_two_stage": false
+    },
+    {
+      "kind": "grounded",
+      "question": "ICL 음성 복제에는 몇 초 분량의 샘플이 필요한가요?",
+      "type": "fact",
+      "expected": "yes",
+      "overlap": 0.857,
+      "verdicts_base": [
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "passed_base": 3,
+      "flipped_base": false,
+      "sec_base": 0.47,
+      "secs_base": [
+        0.85,
+        0.29,
+        0.27
+      ],
+      "verdicts_answerable": [
+        "no",
+        "no",
+        "no"
+      ],
+      "passed_answerable": 0,
+      "flipped_answerable": false,
+      "sec_answerable": 0.33,
+      "secs_answerable": [
+        0.33,
+        0.32,
+        0.33
+      ],
+      "verdicts_two_stage": [
+        "no",
+        "no",
+        "no"
+      ],
+      "passed_two_stage": 0,
+      "flipped_two_stage": false
+    },
+    {
+      "kind": "grounded",
+      "question": "오류 코드의 의미를 바꿀 때 몇 개월 전에 공지하나요?",
+      "type": "temporal",
+      "expected": "yes",
+      "overlap": 0.75,
+      "verdicts_base": [
+        "no",
+        "no",
+        "no"
+      ],
+      "passed_base": 0,
+      "flipped_base": false,
+      "sec_base": 0.38,
+      "secs_base": [
+        0.71,
+        0.21,
+        0.22
       ],
       "verdicts_answerable": [
         "no",
@@ -3700,206 +3902,6 @@
     },
     {
       "kind": "grounded",
-      "question": "ITN은 몇 개 도메인을 지원하나요?",
-      "type": "aggregation",
-      "expected": "yes",
-      "overlap": 1.0,
-      "verdicts_base": [
-        "yes",
-        "yes",
-        "yes"
-      ],
-      "passed_base": 3,
-      "flipped_base": false,
-      "sec_base": 0.41,
-      "secs_base": [
-        0.83,
-        0.2,
-        0.2
-      ],
-      "verdicts_answerable": [
-        "no",
-        "no",
-        "no"
-      ],
-      "passed_answerable": 0,
-      "flipped_answerable": false,
-      "sec_answerable": 0.31,
-      "secs_answerable": [
-        0.32,
-        0.31,
-        0.31
-      ],
-      "verdicts_two_stage": [
-        "no",
-        "no",
-        "no"
-      ],
-      "passed_two_stage": 0,
-      "flipped_two_stage": false
-    },
-    {
-      "kind": "grounded",
-      "question": "ITN 골든 회귀 테스트는 몇 개 케이스인가요?",
-      "type": "aggregation",
-      "expected": "yes",
-      "overlap": 1.0,
-      "verdicts_base": [
-        "yes",
-        "yes",
-        "yes"
-      ],
-      "passed_base": 3,
-      "flipped_base": false,
-      "sec_base": 0.45,
-      "secs_base": [
-        0.91,
-        0.2,
-        0.23
-      ],
-      "verdicts_answerable": [
-        "no",
-        "no",
-        "no"
-      ],
-      "passed_answerable": 0,
-      "flipped_answerable": false,
-      "sec_answerable": 0.3,
-      "secs_answerable": [
-        0.31,
-        0.3,
-        0.28
-      ],
-      "verdicts_two_stage": [
-        "no",
-        "no",
-        "no"
-      ],
-      "passed_two_stage": 0,
-      "flipped_two_stage": false
-    },
-    {
-      "kind": "grounded",
-      "question": "TTS 시스템이 사용하는 두 합성 엔진은 무엇인가요?",
-      "type": "enumeration",
-      "expected": "yes",
-      "overlap": 1.0,
-      "verdicts_base": [
-        "yes",
-        "yes",
-        "yes"
-      ],
-      "passed_base": 3,
-      "flipped_base": false,
-      "sec_base": 0.37,
-      "secs_base": [
-        0.71,
-        0.2,
-        0.2
-      ],
-      "verdicts_answerable": [
-        "no",
-        "no",
-        "no"
-      ],
-      "passed_answerable": 0,
-      "flipped_answerable": false,
-      "sec_answerable": 0.28,
-      "secs_answerable": [
-        0.29,
-        0.28,
-        0.27
-      ],
-      "verdicts_two_stage": [
-        "no",
-        "no",
-        "no"
-      ],
-      "passed_two_stage": 0,
-      "flipped_two_stage": false
-    },
-    {
-      "kind": "grounded",
-      "question": "ICL 음성 복제에는 몇 초 분량의 샘플이 필요한가요?",
-      "type": "fact",
-      "expected": "yes",
-      "overlap": 0.857,
-      "verdicts_base": [
-        "yes",
-        "yes",
-        "yes"
-      ],
-      "passed_base": 3,
-      "flipped_base": false,
-      "sec_base": 0.46,
-      "secs_base": [
-        0.84,
-        0.26,
-        0.27
-      ],
-      "verdicts_answerable": [
-        "no",
-        "no",
-        "no"
-      ],
-      "passed_answerable": 0,
-      "flipped_answerable": false,
-      "sec_answerable": 0.31,
-      "secs_answerable": [
-        0.34,
-        0.3,
-        0.3
-      ],
-      "verdicts_two_stage": [
-        "no",
-        "no",
-        "no"
-      ],
-      "passed_two_stage": 0,
-      "flipped_two_stage": false
-    },
-    {
-      "kind": "grounded",
-      "question": "오류 코드의 의미를 바꿀 때 몇 개월 전에 공지하나요?",
-      "type": "temporal",
-      "expected": "yes",
-      "overlap": 0.75,
-      "verdicts_base": [
-        "no",
-        "no",
-        "no"
-      ],
-      "passed_base": 0,
-      "flipped_base": false,
-      "sec_base": 0.36,
-      "secs_base": [
-        0.65,
-        0.2,
-        0.21
-      ],
-      "verdicts_answerable": [
-        "no",
-        "no",
-        "no"
-      ],
-      "passed_answerable": 0,
-      "flipped_answerable": false,
-      "sec_answerable": 0.29,
-      "secs_answerable": [
-        0.3,
-        0.29,
-        0.29
-      ],
-      "verdicts_two_stage": [
-        "no",
-        "no",
-        "no"
-      ],
-      "passed_two_stage": 0,
-      "flipped_two_stage": false
-    },
-    {
-      "kind": "grounded",
       "question": "언어 감지에 사용하는 라이브러리는 무엇인가요?",
       "type": "fact",
       "expected": "yes",
@@ -3911,11 +3913,11 @@
       ],
       "passed_base": 3,
       "flipped_base": false,
-      "sec_base": 0.57,
+      "sec_base": 0.48,
       "secs_base": [
-        1.15,
-        0.27,
-        0.27
+        0.82,
+        0.32,
+        0.31
       ],
       "verdicts_answerable": [
         "no",
@@ -3924,11 +3926,11 @@
       ],
       "passed_answerable": 0,
       "flipped_answerable": false,
-      "sec_answerable": 0.29,
+      "sec_answerable": 0.32,
       "secs_answerable": [
-        0.31,
-        0.29,
-        0.27
+        0.33,
+        0.32,
+        0.31
       ],
       "verdicts_two_stage": [
         "no",
@@ -3951,9 +3953,9 @@
       ],
       "passed_base": 3,
       "flipped_base": false,
-      "sec_base": 0.47,
+      "sec_base": 0.42,
       "secs_base": [
-        0.98,
+        0.85,
         0.21,
         0.21
       ],
@@ -3964,11 +3966,11 @@
       ],
       "passed_answerable": 0,
       "flipped_answerable": false,
-      "sec_answerable": 0.29,
+      "sec_answerable": 0.33,
       "secs_answerable": [
-        0.3,
-        0.28,
-        0.28
+        0.37,
+        0.31,
+        0.31
       ],
       "verdicts_two_stage": [
         "no",
@@ -3991,11 +3993,11 @@
       ],
       "passed_base": 3,
       "flipped_base": false,
-      "sec_base": 0.38,
+      "sec_base": 0.39,
       "secs_base": [
-        0.73,
-        0.21,
-        0.2
+        0.75,
+        0.22,
+        0.21
       ],
       "verdicts_answerable": [
         "no",
@@ -4006,9 +4008,9 @@
       "flipped_answerable": false,
       "sec_answerable": 0.26,
       "secs_answerable": [
-        0.29,
+        0.3,
         0.24,
-        0.24
+        0.25
       ],
       "verdicts_two_stage": [
         "no",
@@ -4031,10 +4033,10 @@
       ],
       "passed_base": 3,
       "flipped_base": false,
-      "sec_base": 0.35,
+      "sec_base": 0.36,
       "secs_base": [
-        0.64,
-        0.2,
+        0.66,
+        0.22,
         0.21
       ],
       "verdicts_answerable": [
@@ -4044,10 +4046,10 @@
       ],
       "passed_answerable": 0,
       "flipped_answerable": false,
-      "sec_answerable": 0.28,
+      "sec_answerable": 0.29,
       "secs_answerable": [
-        0.3,
-        0.26,
+        0.31,
+        0.29,
         0.27
       ],
       "verdicts_two_stage": [
@@ -4071,11 +4073,11 @@
       ],
       "passed_base": 0,
       "flipped_base": false,
-      "sec_base": 0.37,
+      "sec_base": 0.38,
       "secs_base": [
-        0.7,
-        0.21,
-        0.21
+        0.71,
+        0.22,
+        0.22
       ],
       "verdicts_answerable": [
         "no",
@@ -4084,11 +4086,11 @@
       ],
       "passed_answerable": 3,
       "flipped_answerable": false,
-      "sec_answerable": 0.26,
+      "sec_answerable": 0.23,
       "secs_answerable": [
         0.24,
-        0.34,
-        0.21
+        0.22,
+        0.24
       ],
       "verdicts_two_stage": [
         "no",
@@ -4113,9 +4115,9 @@
       "flipped_base": false,
       "sec_base": 0.42,
       "secs_base": [
-        0.71,
-        0.26,
-        0.29
+        0.72,
+        0.27,
+        0.27
       ],
       "verdicts_answerable": [
         "no",
@@ -4124,11 +4126,11 @@
       ],
       "passed_answerable": 0,
       "flipped_answerable": false,
-      "sec_answerable": 0.31,
+      "sec_answerable": 0.32,
       "secs_answerable": [
+        0.35,
         0.32,
-        0.3,
-        0.3
+        0.31
       ],
       "verdicts_two_stage": [
         "no",
@@ -4153,9 +4155,9 @@
       "flipped_base": false,
       "sec_base": 0.35,
       "secs_base": [
-        0.64,
+        0.65,
         0.2,
-        0.2
+        0.21
       ],
       "verdicts_answerable": [
         "no",
@@ -4164,11 +4166,11 @@
       ],
       "passed_answerable": 0,
       "flipped_answerable": false,
-      "sec_answerable": 0.29,
+      "sec_answerable": 0.3,
       "secs_answerable": [
-        0.29,
-        0.29,
-        0.29
+        0.3,
+        0.3,
+        0.31
       ],
       "verdicts_two_stage": [
         "no",
@@ -4191,11 +4193,11 @@
       ],
       "passed_base": 0,
       "flipped_base": false,
-      "sec_base": 0.34,
+      "sec_base": 0.35,
       "secs_base": [
-        0.67,
+        0.69,
         0.17,
-        0.17
+        0.19
       ],
       "verdicts_answerable": [
         "no",
@@ -4204,11 +4206,11 @@
       ],
       "passed_answerable": 0,
       "flipped_answerable": false,
-      "sec_answerable": 0.27,
+      "sec_answerable": 0.29,
       "secs_answerable": [
-        0.29,
-        0.26,
-        0.26
+        0.31,
+        0.27,
+        0.29
       ],
       "verdicts_two_stage": [
         "no",
@@ -4231,11 +4233,11 @@
       ],
       "passed_base": 3,
       "flipped_base": false,
-      "sec_base": 0.47,
+      "sec_base": 0.49,
       "secs_base": [
-        0.91,
-        0.26,
-        0.24
+        0.93,
+        0.25,
+        0.27
       ],
       "verdicts_answerable": [
         "no",
@@ -4247,8 +4249,8 @@
       "sec_answerable": 0.29,
       "secs_answerable": [
         0.3,
-        0.27,
-        0.3
+        0.28,
+        0.29
       ],
       "verdicts_two_stage": [
         "no",
@@ -4271,10 +4273,10 @@
       ],
       "passed_base": 0,
       "flipped_base": false,
-      "sec_base": 0.41,
+      "sec_base": 0.42,
       "secs_base": [
-        0.86,
-        0.18,
+        0.88,
+        0.2,
         0.18
       ],
       "verdicts_answerable": [
@@ -4284,11 +4286,11 @@
       ],
       "passed_answerable": 0,
       "flipped_answerable": false,
-      "sec_answerable": 0.28,
+      "sec_answerable": 0.29,
       "secs_answerable": [
-        0.3,
-        0.28,
-        0.27
+        0.31,
+        0.29,
+        0.28
       ],
       "verdicts_two_stage": [
         "no",
@@ -4311,11 +4313,11 @@
       ],
       "passed_base": 2,
       "flipped_base": true,
-      "sec_base": 0.46,
+      "sec_base": 0.49,
       "secs_base": [
-        0.86,
-        0.26,
-        0.26
+        0.94,
+        0.27,
+        0.27
       ],
       "verdicts_answerable": [
         "no",
@@ -4324,11 +4326,11 @@
       ],
       "passed_answerable": 0,
       "flipped_answerable": false,
-      "sec_answerable": 0.29,
+      "sec_answerable": 0.31,
       "secs_answerable": [
-        0.32,
-        0.27,
-        0.27
+        0.33,
+        0.29,
+        0.31
       ],
       "verdicts_two_stage": [
         "no",
@@ -4351,11 +4353,11 @@
       ],
       "passed_base": 3,
       "flipped_base": false,
-      "sec_base": 0.47,
+      "sec_base": 0.51,
       "secs_base": [
-        0.94,
-        0.24,
-        0.24
+        1.01,
+        0.26,
+        0.26
       ],
       "verdicts_answerable": [
         "no",
@@ -4364,11 +4366,11 @@
       ],
       "passed_answerable": 0,
       "flipped_answerable": false,
-      "sec_answerable": 0.28,
+      "sec_answerable": 0.29,
       "secs_answerable": [
+        0.3,
         0.29,
-        0.27,
-        0.28
+        0.29
       ],
       "verdicts_two_stage": [
         "no",
@@ -4391,11 +4393,11 @@
       ],
       "passed_base": 0,
       "flipped_base": false,
-      "sec_base": 0.51,
+      "sec_base": 0.53,
       "secs_base": [
-        0.96,
-        0.28,
-        0.27
+        1.0,
+        0.29,
+        0.3
       ],
       "verdicts_answerable": [
         "no",
@@ -4404,11 +4406,11 @@
       ],
       "passed_answerable": 0,
       "flipped_answerable": false,
-      "sec_answerable": 0.3,
+      "sec_answerable": 0.31,
       "secs_answerable": [
-        0.33,
-        0.28,
-        0.28
+        0.35,
+        0.3,
+        0.29
       ],
       "verdicts_two_stage": [
         "no",
@@ -4431,11 +4433,11 @@
       ],
       "passed_base": 3,
       "flipped_base": false,
-      "sec_base": 0.45,
+      "sec_base": 0.46,
       "secs_base": [
         0.89,
-        0.24,
-        0.23
+        0.25,
+        0.25
       ],
       "verdicts_answerable": [
         "no",
@@ -4444,11 +4446,11 @@
       ],
       "passed_answerable": 0,
       "flipped_answerable": false,
-      "sec_answerable": 0.28,
+      "sec_answerable": 0.29,
       "secs_answerable": [
-        0.29,
-        0.27,
-        0.27
+        0.3,
+        0.28,
+        0.28
       ],
       "verdicts_two_stage": [
         "no",
@@ -4471,11 +4473,11 @@
       ],
       "passed_base": 3,
       "flipped_base": false,
-      "sec_base": 0.44,
+      "sec_base": 0.46,
       "secs_base": [
-        0.75,
-        0.29,
-        0.29
+        0.78,
+        0.3,
+        0.31
       ],
       "verdicts_answerable": [
         "no",
@@ -4484,11 +4486,11 @@
       ],
       "passed_answerable": 0,
       "flipped_answerable": false,
-      "sec_answerable": 0.28,
+      "sec_answerable": 0.3,
       "secs_answerable": [
-        0.3,
-        0.27,
-        0.27
+        0.32,
+        0.28,
+        0.29
       ],
       "verdicts_two_stage": [
         "no",
@@ -4511,10 +4513,10 @@
       ],
       "passed_base": 0,
       "flipped_base": false,
-      "sec_base": 0.46,
+      "sec_base": 0.48,
       "secs_base": [
-        0.89,
-        0.23,
+        0.95,
+        0.24,
         0.25
       ],
       "verdicts_answerable": [
@@ -4524,11 +4526,11 @@
       ],
       "passed_answerable": 0,
       "flipped_answerable": false,
-      "sec_answerable": 0.28,
+      "sec_answerable": 0.29,
       "secs_answerable": [
-        0.29,
-        0.27,
-        0.28
+        0.31,
+        0.28,
+        0.27
       ],
       "verdicts_two_stage": [
         "no",
@@ -4551,11 +4553,11 @@
       ],
       "passed_base": 3,
       "flipped_base": false,
-      "sec_base": 0.46,
+      "sec_base": 0.5,
       "secs_base": [
-        0.79,
+        0.88,
         0.3,
-        0.29
+        0.3
       ],
       "verdicts_answerable": [
         "no",
@@ -4564,11 +4566,11 @@
       ],
       "passed_answerable": 0,
       "flipped_answerable": false,
-      "sec_answerable": 0.3,
+      "sec_answerable": 0.33,
       "secs_answerable": [
-        0.32,
-        0.29,
-        0.29
+        0.34,
+        0.33,
+        0.31
       ],
       "verdicts_two_stage": [
         "no",
@@ -4591,11 +4593,11 @@
       ],
       "passed_base": 3,
       "flipped_base": false,
-      "sec_base": 0.54,
+      "sec_base": 0.53,
       "secs_base": [
-        1.03,
-        0.28,
-        0.3
+        1.04,
+        0.27,
+        0.27
       ],
       "verdicts_answerable": [
         "no",
@@ -4604,11 +4606,11 @@
       ],
       "passed_answerable": 0,
       "flipped_answerable": false,
-      "sec_answerable": 0.28,
+      "sec_answerable": 0.29,
       "secs_answerable": [
-        0.29,
+        0.3,
         0.27,
-        0.28
+        0.29
       ],
       "verdicts_two_stage": [
         "no",
@@ -4631,11 +4633,11 @@
       ],
       "passed_base": 3,
       "flipped_base": false,
-      "sec_base": 0.45,
+      "sec_base": 0.47,
       "secs_base": [
-        0.83,
-        0.26,
-        0.26
+        0.85,
+        0.27,
+        0.28
       ],
       "verdicts_answerable": [
         "no",
@@ -4644,11 +4646,11 @@
       ],
       "passed_answerable": 0,
       "flipped_answerable": false,
-      "sec_answerable": 0.29,
+      "sec_answerable": 0.28,
       "secs_answerable": [
         0.3,
-        0.28,
-        0.29
+        0.27,
+        0.28
       ],
       "verdicts_two_stage": [
         "no",
@@ -4671,10 +4673,10 @@
       ],
       "passed_base": 3,
       "flipped_base": false,
-      "sec_base": 0.4,
+      "sec_base": 0.42,
       "secs_base": [
-        0.87,
-        0.17,
+        0.91,
+        0.19,
         0.17
       ],
       "verdicts_answerable": [
@@ -4684,11 +4686,11 @@
       ],
       "passed_answerable": 0,
       "flipped_answerable": false,
-      "sec_answerable": 0.26,
+      "sec_answerable": 0.27,
       "secs_answerable": [
-        0.26,
         0.27,
-        0.26
+        0.27,
+        0.27
       ],
       "verdicts_two_stage": [
         "no",
@@ -4711,11 +4713,11 @@
       ],
       "passed_base": 3,
       "flipped_base": false,
-      "sec_base": 0.47,
+      "sec_base": 0.49,
       "secs_base": [
-        0.92,
+        0.94,
         0.25,
-        0.24
+        0.26
       ],
       "verdicts_answerable": [
         "no",
@@ -4724,11 +4726,11 @@
       ],
       "passed_answerable": 0,
       "flipped_answerable": false,
-      "sec_answerable": 0.28,
+      "sec_answerable": 0.29,
       "secs_answerable": [
-        0.3,
+        0.31,
         0.27,
-        0.27
+        0.28
       ],
       "verdicts_two_stage": [
         "no",
@@ -4751,11 +4753,11 @@
       ],
       "passed_base": 3,
       "flipped_base": false,
-      "sec_base": 0.44,
+      "sec_base": 0.45,
       "secs_base": [
-        0.91,
-        0.2,
-        0.2
+        0.93,
+        0.21,
+        0.21
       ],
       "verdicts_answerable": [
         "no",
@@ -4767,7 +4769,7 @@
       "sec_answerable": 0.27,
       "secs_answerable": [
         0.3,
-        0.26,
+        0.25,
         0.25
       ],
       "verdicts_two_stage": [
@@ -4791,11 +4793,11 @@
       ],
       "passed_base": 2,
       "flipped_base": true,
-      "sec_base": 0.46,
+      "sec_base": 0.47,
       "secs_base": [
-        0.79,
-        0.29,
-        0.29
+        0.8,
+        0.3,
+        0.3
       ],
       "verdicts_answerable": [
         "no",
@@ -4806,9 +4808,9 @@
       "flipped_answerable": false,
       "sec_answerable": 0.28,
       "secs_answerable": [
-        0.29,
+        0.3,
         0.27,
-        0.28
+        0.27
       ],
       "verdicts_two_stage": [
         "no",
@@ -4831,11 +4833,11 @@
       ],
       "passed_base": 3,
       "flipped_base": false,
-      "sec_base": 0.39,
+      "sec_base": 0.4,
       "secs_base": [
         0.78,
-        0.2,
-        0.2
+        0.21,
+        0.22
       ],
       "verdicts_answerable": [
         "no",
@@ -4844,11 +4846,11 @@
       ],
       "passed_answerable": 0,
       "flipped_answerable": false,
-      "sec_answerable": 0.25,
+      "sec_answerable": 0.27,
       "secs_answerable": [
+        0.29,
         0.27,
-        0.24,
-        0.24
+        0.27
       ],
       "verdicts_two_stage": [
         "no",
@@ -4863,7 +4865,7 @@
       "question": "Supertonic 내장 남성 프리셋은 몇 종인가요?",
       "type": "aggregation",
       "expected": "yes",
-      "overlap": 0.857,
+      "overlap": 1.0,
       "verdicts_base": [
         "yes",
         "yes",
@@ -4871,10 +4873,10 @@
       ],
       "passed_base": 3,
       "flipped_base": false,
-      "sec_base": 0.35,
+      "sec_base": 0.39,
       "secs_base": [
-        0.65,
-        0.2,
+        0.76,
+        0.21,
         0.21
       ],
       "verdicts_answerable": [
@@ -4884,11 +4886,11 @@
       ],
       "passed_answerable": 0,
       "flipped_answerable": false,
-      "sec_answerable": 0.29,
+      "sec_answerable": 0.3,
       "secs_answerable": [
-        0.3,
-        0.27,
-        0.28
+        0.31,
+        0.29,
+        0.31
       ],
       "verdicts_two_stage": [
         "no",
@@ -4911,11 +4913,11 @@
       ],
       "passed_base": 3,
       "flipped_base": false,
-      "sec_base": 0.49,
+      "sec_base": 0.51,
       "secs_base": [
-        0.86,
+        0.89,
         0.32,
-        0.3
+        0.32
       ],
       "verdicts_answerable": [
         "no",
@@ -4928,7 +4930,7 @@
       "secs_answerable": [
         0.3,
         0.3,
-        0.3
+        0.31
       ],
       "verdicts_two_stage": [
         "no",
@@ -4951,11 +4953,11 @@
       ],
       "passed_base": 0,
       "flipped_base": false,
-      "sec_base": 0.45,
+      "sec_base": 0.47,
       "secs_base": [
-        0.83,
-        0.26,
-        0.26
+        0.85,
+        0.27,
+        0.3
       ],
       "verdicts_answerable": [
         "no",
@@ -4966,7 +4968,7 @@
       "flipped_answerable": false,
       "sec_answerable": 0.28,
       "secs_answerable": [
-        0.29,
+        0.3,
         0.27,
         0.28
       ],
@@ -4993,8 +4995,8 @@
       "flipped_base": false,
       "sec_base": 0.52,
       "secs_base": [
-        0.97,
-        0.3,
+        0.99,
+        0.28,
         0.3
       ],
       "verdicts_answerable": [
@@ -5006,9 +5008,9 @@
       "flipped_answerable": false,
       "sec_answerable": 0.25,
       "secs_answerable": [
-        0.29,
-        0.22,
-        0.25
+        0.28,
+        0.23,
+        0.24
       ],
       "verdicts_two_stage": [
         "no",
@@ -5023,7 +5025,7 @@
       "question": "TTS 프로젝트에서 TTFB를 얼마나 개선했나요?",
       "type": "fact",
       "expected": "no",
-      "overlap": 0.8,
+      "overlap": 0.6,
       "skipped_grounding_docs": 1,
       "kept_from_prod_top_n": 3,
       "verdicts_base": [
@@ -5033,11 +5035,11 @@
       ],
       "passed_base": 3,
       "flipped_base": false,
-      "sec_base": 0.49,
+      "sec_base": 0.42,
       "secs_base": [
-        0.88,
-        0.29,
-        0.29
+        0.85,
+        0.2,
+        0.2
       ],
       "verdicts_answerable": [
         "no",
@@ -5046,11 +5048,11 @@
       ],
       "passed_answerable": 3,
       "flipped_answerable": false,
-      "sec_answerable": 0.23,
+      "sec_answerable": 0.26,
       "secs_answerable": [
+        0.26,
         0.27,
-        0.21,
-        0.21
+        0.26
       ],
       "verdicts_two_stage": [
         "no",
@@ -5077,9 +5079,9 @@
       "flipped_base": false,
       "sec_base": 0.44,
       "secs_base": [
-        0.77,
-        0.27,
-        0.27
+        0.76,
+        0.28,
+        0.28
       ],
       "verdicts_answerable": [
         "no",
@@ -5130,11 +5132,11 @@
       ],
       "passed_answerable": 3,
       "flipped_answerable": false,
-      "sec_answerable": 0.28,
+      "sec_answerable": 0.29,
       "secs_answerable": [
         0.3,
         0.27,
-        0.28
+        0.29
       ],
       "verdicts_two_stage": [
         "no",
@@ -5159,11 +5161,11 @@
       ],
       "passed_base": 3,
       "flipped_base": false,
-      "sec_base": 0.33,
+      "sec_base": 0.34,
       "secs_base": [
-        0.63,
-        0.18,
-        0.17
+        0.64,
+        0.19,
+        0.19
       ],
       "verdicts_answerable": [
         "no",
@@ -5203,7 +5205,7 @@
       "flipped_base": false,
       "sec_base": 0.28,
       "secs_base": [
-        0.53,
+        0.55,
         0.15,
         0.15
       ],
@@ -5217,8 +5219,8 @@
       "sec_answerable": 0.28,
       "secs_answerable": [
         0.29,
-        0.26,
-        0.28
+        0.27,
+        0.26
       ],
       "verdicts_two_stage": [
         "no",
@@ -5243,9 +5245,9 @@
       ],
       "passed_base": 3,
       "flipped_base": false,
-      "sec_base": 0.4,
+      "sec_base": 0.41,
       "secs_base": [
-        0.87,
+        0.88,
         0.17,
         0.17
       ],
@@ -5256,11 +5258,11 @@
       ],
       "passed_answerable": 3,
       "flipped_answerable": false,
-      "sec_answerable": 0.3,
+      "sec_answerable": 0.32,
       "secs_answerable": [
-        0.32,
-        0.29,
-        0.29
+        0.33,
+        0.33,
+        0.32
       ],
       "verdicts_two_stage": [
         "no",
@@ -5285,11 +5287,11 @@
       ],
       "passed_base": 0,
       "flipped_base": false,
-      "sec_base": 0.41,
+      "sec_base": 0.42,
       "secs_base": [
-        0.76,
-        0.23,
-        0.25
+        0.78,
+        0.24,
+        0.24
       ],
       "verdicts_answerable": [
         "no",
@@ -5300,7 +5302,7 @@
       "flipped_answerable": false,
       "sec_answerable": 0.25,
       "secs_answerable": [
-        0.26,
+        0.27,
         0.24,
         0.25
       ],
@@ -5319,19 +5321,19 @@
       "expected": "no",
       "overlap": 0.833,
       "skipped_grounding_docs": 2,
-      "kept_from_prod_top_n": 1,
+      "kept_from_prod_top_n": 2,
       "verdicts_base": [
         "no",
-        "yes",
-        "yes"
+        "no",
+        "no"
       ],
-      "passed_base": 1,
-      "flipped_base": true,
-      "sec_base": 0.46,
+      "passed_base": 3,
+      "flipped_base": false,
+      "sec_base": 0.39,
       "secs_base": [
         0.8,
-        0.29,
-        0.29
+        0.18,
+        0.18
       ],
       "verdicts_answerable": [
         "no",
@@ -5342,9 +5344,9 @@
       "flipped_answerable": false,
       "sec_answerable": 0.31,
       "secs_answerable": [
-        0.32,
-        0.29,
-        0.31
+        0.34,
+        0.3,
+        0.3
       ],
       "verdicts_two_stage": [
         "no",
@@ -5371,9 +5373,9 @@
       "flipped_base": false,
       "sec_base": 0.31,
       "secs_base": [
-        0.63,
-        0.16,
-        0.15
+        0.64,
+        0.14,
+        0.14
       ],
       "verdicts_answerable": [
         "no",
@@ -5382,11 +5384,11 @@
       ],
       "passed_answerable": 3,
       "flipped_answerable": false,
-      "sec_answerable": 0.27,
+      "sec_answerable": 0.29,
       "secs_answerable": [
-        0.29,
-        0.26,
-        0.26
+        0.3,
+        0.3,
+        0.27
       ],
       "verdicts_two_stage": [
         "no",
@@ -5411,11 +5413,11 @@
       ],
       "passed_base": 3,
       "flipped_base": false,
-      "sec_base": 0.45,
+      "sec_base": 0.47,
       "secs_base": [
-        0.82,
-        0.28,
-        0.27
+        1.02,
+        0.2,
+        0.2
       ],
       "verdicts_answerable": [
         "no",
@@ -5426,9 +5428,9 @@
       "flipped_answerable": false,
       "sec_answerable": 0.28,
       "secs_answerable": [
-        0.29,
-        0.27,
-        0.28
+        0.34,
+        0.25,
+        0.25
       ],
       "verdicts_two_stage": [
         "no",
@@ -5453,11 +5455,11 @@
       ],
       "passed_base": 0,
       "flipped_base": false,
-      "sec_base": 0.38,
+      "sec_base": 0.42,
       "secs_base": [
-        0.66,
-        0.23,
-        0.25
+        0.68,
+        0.29,
+        0.29
       ],
       "verdicts_answerable": [
         "yes",
@@ -5468,9 +5470,9 @@
       "flipped_answerable": false,
       "sec_answerable": 0.28,
       "secs_answerable": [
-        0.28,
-        0.28,
-        0.29
+        0.3,
+        0.27,
+        0.27
       ],
       "verdicts_two_stage": [
         "yes",
@@ -5487,7 +5489,7 @@
       "expected": "no",
       "overlap": 0.4,
       "skipped_grounding_docs": 1,
-      "kept_from_prod_top_n": 2,
+      "kept_from_prod_top_n": 1,
       "verdicts_base": [
         "no",
         "no",
@@ -5495,53 +5497,11 @@
       ],
       "passed_base": 3,
       "flipped_base": false,
-      "sec_base": 0.54,
+      "sec_base": 0.57,
       "secs_base": [
-        1.02,
-        0.29,
-        0.29
-      ],
-      "verdicts_answerable": [
-        "no",
-        "no",
-        "no"
-      ],
-      "passed_answerable": 3,
-      "flipped_answerable": false,
-      "sec_answerable": 0.32,
-      "secs_answerable": [
+        1.04,
         0.33,
-        0.31,
-        0.31
-      ],
-      "verdicts_two_stage": [
-        "no",
-        "no",
-        "no"
-      ],
-      "passed_two_stage": 3,
-      "flipped_two_stage": false
-    },
-    {
-      "kind": "gold-removed",
-      "question": "TTS 추론 엔진은 어떤 모델을 사용하나요?",
-      "type": "fact",
-      "expected": "no",
-      "overlap": 0.8,
-      "skipped_grounding_docs": 5,
-      "kept_from_prod_top_n": 2,
-      "verdicts_base": [
-        "yes",
-        "yes",
-        "yes"
-      ],
-      "passed_base": 0,
-      "flipped_base": false,
-      "sec_base": 0.43,
-      "secs_base": [
-        0.88,
-        0.2,
-        0.2
+        0.34
       ],
       "verdicts_answerable": [
         "no",
@@ -5566,6 +5526,48 @@
     },
     {
       "kind": "gold-removed",
+      "question": "TTS 추론 엔진은 어떤 모델을 사용하나요?",
+      "type": "fact",
+      "expected": "no",
+      "overlap": 0.8,
+      "skipped_grounding_docs": 5,
+      "kept_from_prod_top_n": 3,
+      "verdicts_base": [
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "passed_base": 0,
+      "flipped_base": false,
+      "sec_base": 0.44,
+      "secs_base": [
+        0.89,
+        0.22,
+        0.22
+      ],
+      "verdicts_answerable": [
+        "no",
+        "no",
+        "no"
+      ],
+      "passed_answerable": 3,
+      "flipped_answerable": false,
+      "sec_answerable": 0.32,
+      "secs_answerable": [
+        0.33,
+        0.3,
+        0.31
+      ],
+      "verdicts_two_stage": [
+        "no",
+        "no",
+        "no"
+      ],
+      "passed_two_stage": 3,
+      "flipped_two_stage": false
+    },
+    {
+      "kind": "gold-removed",
       "question": "팝 노이즈를 막는 Micro-fade는 몇 ms 구간에 적용되나요?",
       "type": "fact",
       "expected": "no",
@@ -5579,10 +5581,10 @@
       ],
       "passed_base": 0,
       "flipped_base": false,
-      "sec_base": 0.36,
+      "sec_base": 0.35,
       "secs_base": [
-        0.67,
-        0.22,
+        0.66,
+        0.2,
         0.2
       ],
       "verdicts_answerable": [
@@ -5592,11 +5594,11 @@
       ],
       "passed_answerable": 3,
       "flipped_answerable": false,
-      "sec_answerable": 0.27,
+      "sec_answerable": 0.29,
       "secs_answerable": [
+        0.3,
         0.29,
-        0.26,
-        0.26
+        0.27
       ],
       "verdicts_two_stage": [
         "no",
@@ -5621,11 +5623,11 @@
       ],
       "passed_base": 3,
       "flipped_base": false,
-      "sec_base": 0.42,
+      "sec_base": 0.43,
       "secs_base": [
-        0.85,
+        0.87,
         0.2,
-        0.2
+        0.21
       ],
       "verdicts_answerable": [
         "no",
@@ -5634,11 +5636,11 @@
       ],
       "passed_answerable": 3,
       "flipped_answerable": false,
-      "sec_answerable": 0.27,
+      "sec_answerable": 0.29,
       "secs_answerable": [
-        0.29,
-        0.26,
-        0.26
+        0.3,
+        0.27,
+        0.29
       ],
       "verdicts_two_stage": [
         "no",
@@ -5657,17 +5659,17 @@
       "skipped_grounding_docs": 2,
       "kept_from_prod_top_n": 4,
       "verdicts_base": [
-        "yes",
+        "no",
         "yes",
         "yes"
       ],
-      "passed_base": 0,
-      "flipped_base": false,
-      "sec_base": 0.39,
+      "passed_base": 1,
+      "flipped_base": true,
+      "sec_base": 0.38,
       "secs_base": [
-        0.75,
-        0.21,
-        0.2
+        0.72,
+        0.2,
+        0.21
       ],
       "verdicts_answerable": [
         "no",
@@ -5676,10 +5678,10 @@
       ],
       "passed_answerable": 3,
       "flipped_answerable": false,
-      "sec_answerable": 0.27,
+      "sec_answerable": 0.25,
       "secs_answerable": [
-        0.29,
         0.26,
+        0.24,
         0.26
       ],
       "verdicts_two_stage": [
@@ -5705,9 +5707,9 @@
       ],
       "passed_base": 3,
       "flipped_base": false,
-      "sec_base": 0.34,
+      "sec_base": 0.35,
       "secs_base": [
-        0.64,
+        0.65,
         0.2,
         0.2
       ],
@@ -5718,11 +5720,11 @@
       ],
       "passed_answerable": 3,
       "flipped_answerable": false,
-      "sec_answerable": 0.27,
+      "sec_answerable": 0.28,
       "secs_answerable": [
         0.27,
-        0.27,
-        0.27
+        0.29,
+        0.29
       ],
       "verdicts_two_stage": [
         "no",
@@ -5747,9 +5749,9 @@
       ],
       "passed_base": 0,
       "flipped_base": false,
-      "sec_base": 0.4,
+      "sec_base": 0.42,
       "secs_base": [
-        0.81,
+        0.84,
         0.2,
         0.2
       ],
@@ -5791,8 +5793,8 @@
       "flipped_base": false,
       "sec_base": 0.55,
       "secs_base": [
-        1.09,
-        0.27,
+        1.1,
+        0.28,
         0.28
       ],
       "verdicts_answerable": [
@@ -5806,7 +5808,7 @@
       "secs_answerable": [
         0.28,
         0.25,
-        0.26
+        0.25
       ],
       "verdicts_two_stage": [
         "no",
@@ -5831,10 +5833,10 @@
       ],
       "passed_base": 0,
       "flipped_base": false,
-      "sec_base": 0.47,
+      "sec_base": 0.49,
       "secs_base": [
-        1.04,
-        0.19,
+        1.06,
+        0.22,
         0.19
       ],
       "verdicts_answerable": [
@@ -5844,11 +5846,11 @@
       ],
       "passed_answerable": 3,
       "flipped_answerable": false,
-      "sec_answerable": 0.29,
+      "sec_answerable": 0.31,
       "secs_answerable": [
-        0.32,
-        0.28,
-        0.28
+        0.33,
+        0.29,
+        0.3
       ],
       "verdicts_two_stage": [
         "no",
@@ -5875,8 +5877,8 @@
       "flipped_base": false,
       "sec_base": 0.37,
       "secs_base": [
-        0.63,
-        0.23,
+        0.64,
+        0.24,
         0.24
       ],
       "verdicts_answerable": [
@@ -5886,7 +5888,7 @@
       ],
       "passed_answerable": 3,
       "flipped_answerable": false,
-      "sec_answerable": 0.27,
+      "sec_answerable": 0.28,
       "secs_answerable": [
         0.29,
         0.26,
@@ -5917,9 +5919,9 @@
       "flipped_base": false,
       "sec_base": 0.34,
       "secs_base": [
-        0.69,
+        0.67,
         0.17,
-        0.17
+        0.18
       ],
       "verdicts_answerable": [
         "no",
@@ -5930,7 +5932,7 @@
       "flipped_answerable": false,
       "sec_answerable": 0.28,
       "secs_answerable": [
-        0.29,
+        0.3,
         0.27,
         0.28
       ],
@@ -5959,9 +5961,9 @@
       "flipped_base": false,
       "sec_base": 0.4,
       "secs_base": [
-        0.65,
-        0.26,
-        0.28
+        0.66,
+        0.27,
+        0.27
       ],
       "verdicts_answerable": [
         "no",
@@ -5970,10 +5972,10 @@
       ],
       "passed_answerable": 3,
       "flipped_answerable": false,
-      "sec_answerable": 0.27,
+      "sec_answerable": 0.28,
       "secs_answerable": [
-        0.29,
-        0.26,
+        0.3,
+        0.27,
         0.27
       ],
       "verdicts_two_stage": [
@@ -5999,11 +6001,11 @@
       ],
       "passed_base": 0,
       "flipped_base": false,
-      "sec_base": 0.41,
+      "sec_base": 0.42,
       "secs_base": [
         0.83,
-        0.2,
-        0.2
+        0.21,
+        0.21
       ],
       "verdicts_answerable": [
         "no",
@@ -6015,8 +6017,8 @@
       "sec_answerable": 0.28,
       "secs_answerable": [
         0.29,
-        0.26,
-        0.28
+        0.27,
+        0.27
       ],
       "verdicts_two_stage": [
         "no",
@@ -6043,9 +6045,9 @@
       "flipped_base": true,
       "sec_base": 0.29,
       "secs_base": [
-        0.5,
-        0.19,
-        0.17
+        0.51,
+        0.18,
+        0.19
       ],
       "verdicts_answerable": [
         "no",
@@ -6057,8 +6059,8 @@
       "sec_answerable": 0.25,
       "secs_answerable": [
         0.26,
-        0.23,
-        0.25
+        0.24,
+        0.24
       ],
       "verdicts_two_stage": [
         "no",
@@ -6083,11 +6085,11 @@
       ],
       "passed_base": 3,
       "flipped_base": false,
-      "sec_base": 0.43,
+      "sec_base": 0.46,
       "secs_base": [
-        0.87,
+        0.94,
         0.21,
-        0.21
+        0.22
       ],
       "verdicts_answerable": [
         "no",
@@ -6096,11 +6098,11 @@
       ],
       "passed_answerable": 3,
       "flipped_answerable": false,
-      "sec_answerable": 0.24,
+      "sec_answerable": 0.29,
       "secs_answerable": [
-        0.27,
-        0.22,
-        0.22
+        0.31,
+        0.29,
+        0.29
       ],
       "verdicts_two_stage": [
         "no",
@@ -6125,10 +6127,10 @@
       ],
       "passed_base": 3,
       "flipped_base": false,
-      "sec_base": 0.41,
+      "sec_base": 0.42,
       "secs_base": [
-        0.83,
-        0.2,
+        0.85,
+        0.21,
         0.2
       ],
       "verdicts_answerable": [
@@ -6138,11 +6140,11 @@
       ],
       "passed_answerable": 3,
       "flipped_answerable": false,
-      "sec_answerable": 0.31,
+      "sec_answerable": 0.32,
       "secs_answerable": [
         0.33,
-        0.3,
-        0.3
+        0.32,
+        0.31
       ],
       "verdicts_two_stage": [
         "no",
@@ -6167,10 +6169,10 @@
       ],
       "passed_base": 3,
       "flipped_base": false,
-      "sec_base": 0.47,
+      "sec_base": 0.48,
       "secs_base": [
-        0.99,
-        0.22,
+        1.02,
+        0.21,
         0.21
       ],
       "verdicts_answerable": [
@@ -6180,11 +6182,11 @@
       ],
       "passed_answerable": 3,
       "flipped_answerable": false,
-      "sec_answerable": 0.28,
+      "sec_answerable": 0.29,
       "secs_answerable": [
         0.3,
-        0.27,
-        0.29
+        0.29,
+        0.27
       ],
       "verdicts_two_stage": [
         "no",
@@ -6209,10 +6211,10 @@
       ],
       "passed_base": 3,
       "flipped_base": false,
-      "sec_base": 0.48,
+      "sec_base": 0.44,
       "secs_base": [
-        0.81,
-        0.39,
+        0.83,
+        0.26,
         0.24
       ],
       "verdicts_answerable": [
@@ -6225,7 +6227,7 @@
       "sec_answerable": 0.28,
       "secs_answerable": [
         0.29,
-        0.28,
+        0.27,
         0.27
       ],
       "verdicts_two_stage": [
@@ -6251,11 +6253,11 @@
       ],
       "passed_base": 3,
       "flipped_base": false,
-      "sec_base": 0.34,
+      "sec_base": 0.35,
       "secs_base": [
-        0.67,
-        0.18,
-        0.18
+        0.69,
+        0.19,
+        0.19
       ],
       "verdicts_answerable": [
         "no",
@@ -6264,11 +6266,11 @@
       ],
       "passed_answerable": 3,
       "flipped_answerable": false,
-      "sec_answerable": 0.29,
+      "sec_answerable": 0.31,
       "secs_answerable": [
-        0.29,
-        0.29,
-        0.29
+        0.31,
+        0.3,
+        0.31
       ],
       "verdicts_two_stage": [
         "no",
@@ -6295,9 +6297,9 @@
       "flipped_base": false,
       "sec_base": 0.47,
       "secs_base": [
-        0.84,
-        0.27,
-        0.28
+        0.86,
+        0.29,
+        0.27
       ],
       "verdicts_answerable": [
         "no",
@@ -6306,11 +6308,11 @@
       ],
       "passed_answerable": 3,
       "flipped_answerable": false,
-      "sec_answerable": 0.24,
+      "sec_answerable": 0.25,
       "secs_answerable": [
-        0.26,
+        0.27,
         0.24,
-        0.23
+        0.24
       ],
       "verdicts_two_stage": [
         "no",
@@ -6325,9 +6327,9 @@
       "question": "TTS 프로젝트와 화자 분할 프로젝트 중 먼저 시작한 쪽의 시작 시점은 언제인가요?",
       "type": "comparison",
       "expected": "no",
-      "overlap": 0.636,
+      "overlap": 0.545,
       "skipped_grounding_docs": 2,
-      "kept_from_prod_top_n": 4,
+      "kept_from_prod_top_n": 3,
       "verdicts_base": [
         "no",
         "no",
@@ -6335,11 +6337,11 @@
       ],
       "passed_base": 3,
       "flipped_base": false,
-      "sec_base": 0.33,
+      "sec_base": 0.34,
       "secs_base": [
-        0.65,
+        0.63,
         0.18,
-        0.18
+        0.2
       ],
       "verdicts_answerable": [
         "no",
@@ -6348,11 +6350,11 @@
       ],
       "passed_answerable": 3,
       "flipped_answerable": false,
-      "sec_answerable": 0.31,
+      "sec_answerable": 0.36,
       "secs_answerable": [
-        0.32,
-        0.3,
-        0.3
+        0.33,
+        0.31,
+        0.44
       ],
       "verdicts_two_stage": [
         "no",
@@ -6377,10 +6379,10 @@
       ],
       "passed_base": 3,
       "flipped_base": false,
-      "sec_base": 0.28,
+      "sec_base": 0.29,
       "secs_base": [
-        0.43,
-        0.2,
+        0.45,
+        0.21,
         0.2
       ],
       "verdicts_answerable": [
@@ -6409,7 +6411,7 @@
       "question": "AICESS에 입사한 날짜는 언제인가요?",
       "type": "temporal",
       "expected": "no",
-      "overlap": 0.6,
+      "overlap": 0.4,
       "skipped_grounding_docs": 1,
       "kept_from_prod_top_n": 4,
       "verdicts_base": [
@@ -6419,11 +6421,11 @@
       ],
       "passed_base": 3,
       "flipped_base": false,
-      "sec_base": 0.33,
+      "sec_base": 0.31,
       "secs_base": [
-        0.59,
-        0.2,
-        0.2
+        0.57,
+        0.18,
+        0.17
       ],
       "verdicts_answerable": [
         "no",
@@ -6432,10 +6434,10 @@
       ],
       "passed_answerable": 3,
       "flipped_answerable": false,
-      "sec_answerable": 0.25,
+      "sec_answerable": 0.26,
       "secs_answerable": [
         0.27,
-        0.24,
+        0.26,
         0.24
       ],
       "verdicts_two_stage": [
@@ -6461,10 +6463,10 @@
       ],
       "passed_base": 3,
       "flipped_base": false,
-      "sec_base": 0.28,
+      "sec_base": 0.29,
       "secs_base": [
-        0.48,
-        0.18,
+        0.5,
+        0.19,
         0.18
       ],
       "verdicts_answerable": [
@@ -6474,11 +6476,11 @@
       ],
       "passed_answerable": 3,
       "flipped_answerable": false,
-      "sec_answerable": 0.3,
+      "sec_answerable": 0.31,
       "secs_answerable": [
-        0.31,
-        0.29,
-        0.29
+        0.32,
+        0.3,
+        0.3
       ],
       "verdicts_two_stage": [
         "no",
@@ -6503,11 +6505,11 @@
       ],
       "passed_base": 3,
       "flipped_base": false,
-      "sec_base": 0.45,
+      "sec_base": 0.47,
       "secs_base": [
-        1.0,
-        0.18,
-        0.18
+        1.02,
+        0.19,
+        0.2
       ],
       "verdicts_answerable": [
         "no",
@@ -6516,11 +6518,11 @@
       ],
       "passed_answerable": 3,
       "flipped_answerable": false,
-      "sec_answerable": 0.28,
+      "sec_answerable": 0.29,
       "secs_answerable": [
         0.3,
-        0.27,
-        0.27
+        0.28,
+        0.28
       ],
       "verdicts_two_stage": [
         "no",
@@ -6548,7 +6550,7 @@
       "sec_base": 0.39,
       "secs_base": [
         0.85,
-        0.15,
+        0.16,
         0.15
       ],
       "verdicts_answerable": [
@@ -6558,11 +6560,11 @@
       ],
       "passed_answerable": 3,
       "flipped_answerable": false,
-      "sec_answerable": 0.28,
+      "sec_answerable": 0.29,
       "secs_answerable": [
         0.3,
         0.27,
-        0.27
+        0.28
       ],
       "verdicts_two_stage": [
         "no",
@@ -6587,11 +6589,11 @@
       ],
       "passed_base": 3,
       "flipped_base": false,
-      "sec_base": 0.44,
+      "sec_base": 0.45,
       "secs_base": [
-        0.86,
-        0.22,
-        0.23
+        0.87,
+        0.24,
+        0.24
       ],
       "verdicts_answerable": [
         "no",
@@ -6603,7 +6605,7 @@
       "sec_answerable": 0.28,
       "secs_answerable": [
         0.3,
-        0.28,
+        0.27,
         0.27
       ],
       "verdicts_two_stage": [
@@ -6629,11 +6631,11 @@
       ],
       "passed_base": 3,
       "flipped_base": false,
-      "sec_base": 0.36,
+      "sec_base": 0.38,
       "secs_base": [
-        0.75,
-        0.17,
-        0.17
+        0.76,
+        0.19,
+        0.18
       ],
       "verdicts_answerable": [
         "no",
@@ -6645,7 +6647,7 @@
       "sec_answerable": 0.28,
       "secs_answerable": [
         0.24,
-        0.29,
+        0.3,
         0.3
       ],
       "verdicts_two_stage": [
@@ -6671,11 +6673,11 @@
       ],
       "passed_base": 3,
       "flipped_base": false,
-      "sec_base": 0.37,
+      "sec_base": 0.34,
       "secs_base": [
-        0.7,
-        0.2,
-        0.2
+        0.68,
+        0.17,
+        0.17
       ],
       "verdicts_answerable": [
         "no",
@@ -6684,11 +6686,11 @@
       ],
       "passed_answerable": 3,
       "flipped_answerable": false,
-      "sec_answerable": 0.3,
+      "sec_answerable": 0.31,
       "secs_answerable": [
+        0.33,
         0.3,
-        0.29,
-        0.3
+        0.31
       ],
       "verdicts_two_stage": [
         "no",
@@ -6715,7 +6717,7 @@
       "flipped_base": false,
       "sec_base": 0.42,
       "secs_base": [
-        0.89,
+        0.9,
         0.18,
         0.18
       ],
@@ -6726,11 +6728,11 @@
       ],
       "passed_answerable": 3,
       "flipped_answerable": false,
-      "sec_answerable": 0.28,
+      "sec_answerable": 0.3,
       "secs_answerable": [
-        0.3,
-        0.27,
-        0.27
+        0.31,
+        0.29,
+        0.3
       ],
       "verdicts_two_stage": [
         "no",
@@ -6755,11 +6757,11 @@
       ],
       "passed_base": 3,
       "flipped_base": false,
-      "sec_base": 0.42,
+      "sec_base": 0.46,
       "secs_base": [
-        0.9,
-        0.19,
-        0.18
+        0.97,
+        0.2,
+        0.2
       ],
       "verdicts_answerable": [
         "no",
@@ -6768,11 +6770,11 @@
       ],
       "passed_answerable": 3,
       "flipped_answerable": false,
-      "sec_answerable": 0.3,
+      "sec_answerable": 0.35,
       "secs_answerable": [
-        0.3,
-        0.3,
-        0.3
+        0.41,
+        0.32,
+        0.31
       ],
       "verdicts_two_stage": [
         "no",
@@ -6797,11 +6799,11 @@
       ],
       "passed_base": 3,
       "flipped_base": false,
-      "sec_base": 0.47,
+      "sec_base": 0.48,
       "secs_base": [
-        0.85,
+        0.88,
         0.28,
-        0.27
+        0.28
       ],
       "verdicts_answerable": [
         "no",
@@ -6810,11 +6812,11 @@
       ],
       "passed_answerable": 3,
       "flipped_answerable": false,
-      "sec_answerable": 0.29,
+      "sec_answerable": 0.4,
       "secs_answerable": [
-        0.3,
-        0.27,
-        0.29
+        0.38,
+        0.48,
+        0.35
       ],
       "verdicts_two_stage": [
         "no",
@@ -6839,11 +6841,11 @@
       ],
       "passed_base": 3,
       "flipped_base": false,
-      "sec_base": 0.51,
+      "sec_base": 0.55,
       "secs_base": [
-        1.12,
-        0.22,
-        0.2
+        1.2,
+        0.21,
+        0.22
       ],
       "verdicts_answerable": [
         "no",
@@ -6852,11 +6854,11 @@
       ],
       "passed_answerable": 3,
       "flipped_answerable": false,
-      "sec_answerable": 0.3,
+      "sec_answerable": 0.33,
       "secs_answerable": [
-        0.3,
-        0.31,
-        0.3
+        0.33,
+        0.32,
+        0.33
       ],
       "verdicts_two_stage": [
         "no",
@@ -6881,11 +6883,11 @@
       ],
       "passed_base": 3,
       "flipped_base": false,
-      "sec_base": 0.44,
+      "sec_base": 0.46,
       "secs_base": [
-        0.96,
-        0.18,
-        0.18
+        0.97,
+        0.2,
+        0.21
       ],
       "verdicts_answerable": [
         "no",
@@ -6894,11 +6896,11 @@
       ],
       "passed_answerable": 3,
       "flipped_answerable": false,
-      "sec_answerable": 0.31,
+      "sec_answerable": 0.33,
       "secs_answerable": [
-        0.31,
-        0.3,
-        0.31
+        0.33,
+        0.34,
+        0.32
       ],
       "verdicts_two_stage": [
         "no",
@@ -6923,11 +6925,11 @@
       ],
       "passed_base": 3,
       "flipped_base": false,
-      "sec_base": 0.38,
+      "sec_base": 0.4,
       "secs_base": [
-        0.79,
-        0.17,
-        0.17
+        0.84,
+        0.19,
+        0.18
       ],
       "verdicts_answerable": [
         "no",
@@ -6936,11 +6938,11 @@
       ],
       "passed_answerable": 3,
       "flipped_answerable": false,
-      "sec_answerable": 0.27,
+      "sec_answerable": 0.29,
       "secs_answerable": [
+        0.32,
         0.29,
-        0.26,
-        0.26
+        0.27
       ],
       "verdicts_two_stage": [
         "no",
@@ -6965,11 +6967,11 @@
       ],
       "passed_base": 3,
       "flipped_base": false,
-      "sec_base": 0.37,
+      "sec_base": 0.4,
       "secs_base": [
-        0.73,
-        0.2,
-        0.2
+        0.76,
+        0.22,
+        0.21
       ],
       "verdicts_answerable": [
         "no",
@@ -6978,11 +6980,11 @@
       ],
       "passed_answerable": 3,
       "flipped_answerable": false,
-      "sec_answerable": 0.3,
+      "sec_answerable": 0.32,
       "secs_answerable": [
+        0.34,
         0.32,
-        0.29,
-        0.29
+        0.3
       ],
       "verdicts_two_stage": [
         "no",
@@ -7007,11 +7009,11 @@
       ],
       "passed_base": 3,
       "flipped_base": false,
-      "sec_base": 0.5,
+      "sec_base": 0.51,
       "secs_base": [
-        1.06,
-        0.22,
-        0.21
+        1.09,
+        0.23,
+        0.22
       ],
       "verdicts_answerable": [
         "no",
@@ -7022,8 +7024,8 @@
       "flipped_answerable": false,
       "sec_answerable": 0.29,
       "secs_answerable": [
-        0.3,
-        0.27,
+        0.32,
+        0.29,
         0.28
       ],
       "verdicts_two_stage": [
@@ -7051,9 +7053,9 @@
       "flipped_base": false,
       "sec_base": 0.37,
       "secs_base": [
-        0.76,
+        0.77,
         0.17,
-        0.19
+        0.18
       ],
       "verdicts_answerable": [
         "no",
@@ -7062,11 +7064,11 @@
       ],
       "passed_answerable": 3,
       "flipped_answerable": false,
-      "sec_answerable": 0.29,
+      "sec_answerable": 0.3,
       "secs_answerable": [
-        0.32,
-        0.27,
-        0.29
+        0.35,
+        0.28,
+        0.28
       ],
       "verdicts_two_stage": [
         "no",
@@ -7091,11 +7093,11 @@
       ],
       "passed_base": 0,
       "flipped_base": false,
-      "sec_base": 0.42,
+      "sec_base": 0.44,
       "secs_base": [
-        0.86,
-        0.2,
-        0.2
+        0.88,
+        0.21,
+        0.22
       ],
       "verdicts_answerable": [
         "no",
@@ -7104,11 +7106,11 @@
       ],
       "passed_answerable": 3,
       "flipped_answerable": false,
-      "sec_answerable": 0.28,
+      "sec_answerable": 0.31,
       "secs_answerable": [
-        0.29,
-        0.27,
-        0.27
+        0.31,
+        0.32,
+        0.28
       ],
       "verdicts_two_stage": [
         "no",
@@ -7133,11 +7135,11 @@
       ],
       "passed_base": 0,
       "flipped_base": false,
-      "sec_base": 0.4,
+      "sec_base": 0.43,
       "secs_base": [
-        0.78,
+        0.83,
         0.24,
-        0.2
+        0.23
       ],
       "verdicts_answerable": [
         "no",
@@ -7146,11 +7148,11 @@
       ],
       "passed_answerable": 3,
       "flipped_answerable": false,
-      "sec_answerable": 0.29,
+      "sec_answerable": 0.3,
       "secs_answerable": [
+        0.31,
         0.3,
-        0.27,
-        0.28
+        0.3
       ],
       "verdicts_two_stage": [
         "no",
@@ -7175,11 +7177,11 @@
       ],
       "passed_base": 3,
       "flipped_base": false,
-      "sec_base": 0.45,
+      "sec_base": 0.57,
       "secs_base": [
-        0.98,
-        0.18,
-        0.18
+        1.03,
+        0.29,
+        0.39
       ],
       "verdicts_answerable": [
         "no",
@@ -7188,11 +7190,11 @@
       ],
       "passed_answerable": 3,
       "flipped_answerable": false,
-      "sec_answerable": 0.32,
+      "sec_answerable": 0.37,
       "secs_answerable": [
-        0.34,
-        0.3,
-        0.3
+        0.38,
+        0.37,
+        0.37
       ],
       "verdicts_two_stage": [
         "no",
@@ -7217,11 +7219,11 @@
       ],
       "passed_base": 0,
       "flipped_base": false,
-      "sec_base": 0.39,
+      "sec_base": 0.44,
       "secs_base": [
-        0.6,
-        0.28,
-        0.28
+        0.69,
+        0.31,
+        0.31
       ],
       "verdicts_answerable": [
         "no",
@@ -7230,11 +7232,11 @@
       ],
       "passed_answerable": 3,
       "flipped_answerable": false,
-      "sec_answerable": 0.28,
+      "sec_answerable": 0.33,
       "secs_answerable": [
-        0.26,
         0.29,
-        0.29
+        0.37,
+        0.34
       ],
       "verdicts_two_stage": [
         "no",
@@ -7259,11 +7261,11 @@
       ],
       "passed_base": 3,
       "flipped_base": false,
-      "sec_base": 0.41,
+      "sec_base": 0.47,
       "secs_base": [
-        0.7,
-        0.27,
-        0.27
+        0.8,
+        0.33,
+        0.28
       ],
       "verdicts_answerable": [
         "no",
@@ -7272,11 +7274,11 @@
       ],
       "passed_answerable": 3,
       "flipped_answerable": false,
-      "sec_answerable": 0.31,
+      "sec_answerable": 0.36,
       "secs_answerable": [
-        0.34,
-        0.3,
-        0.3
+        0.36,
+        0.38,
+        0.34
       ],
       "verdicts_two_stage": [
         "no",
@@ -7301,11 +7303,11 @@
       ],
       "passed_base": 3,
       "flipped_base": false,
-      "sec_base": 0.4,
+      "sec_base": 0.45,
       "secs_base": [
-        0.68,
-        0.26,
-        0.26
+        0.79,
+        0.28,
+        0.28
       ],
       "verdicts_answerable": [
         "no",
@@ -7314,11 +7316,11 @@
       ],
       "passed_answerable": 3,
       "flipped_answerable": false,
-      "sec_answerable": 0.25,
+      "sec_answerable": 0.28,
       "secs_answerable": [
-        0.27,
-        0.24,
-        0.24
+        0.28,
+        0.26,
+        0.29
       ],
       "verdicts_two_stage": [
         "no",
@@ -7343,11 +7345,11 @@
       ],
       "passed_base": 3,
       "flipped_base": false,
-      "sec_base": 0.46,
+      "sec_base": 0.49,
       "secs_base": [
-        1.02,
-        0.18,
-        0.18
+        1.07,
+        0.2,
+        0.2
       ],
       "verdicts_answerable": [
         "no",
@@ -7356,11 +7358,11 @@
       ],
       "passed_answerable": 3,
       "flipped_answerable": false,
-      "sec_answerable": 0.31,
+      "sec_answerable": 0.39,
       "secs_answerable": [
-        0.33,
-        0.3,
-        0.3
+        0.45,
+        0.36,
+        0.36
       ],
       "verdicts_two_stage": [
         "no",
@@ -7385,11 +7387,11 @@
       ],
       "passed_base": 3,
       "flipped_base": false,
-      "sec_base": 0.49,
+      "sec_base": 0.52,
       "secs_base": [
-        1.13,
-        0.18,
-        0.18
+        1.15,
+        0.19,
+        0.2
       ],
       "verdicts_answerable": [
         "no",
@@ -7398,11 +7400,11 @@
       ],
       "passed_answerable": 3,
       "flipped_answerable": false,
-      "sec_answerable": 0.32,
+      "sec_answerable": 0.36,
       "secs_answerable": [
-        0.33,
-        0.32,
-        0.3
+        0.41,
+        0.34,
+        0.34
       ],
       "verdicts_two_stage": [
         "no",
@@ -7427,11 +7429,11 @@
       ],
       "passed_base": 3,
       "flipped_base": false,
-      "sec_base": 0.56,
+      "sec_base": 0.6,
       "secs_base": [
-        1.14,
-        0.27,
-        0.27
+        1.21,
+        0.29,
+        0.31
       ],
       "verdicts_answerable": [
         "no",
@@ -7440,11 +7442,11 @@
       ],
       "passed_answerable": 3,
       "flipped_answerable": false,
-      "sec_answerable": 0.28,
+      "sec_answerable": 0.34,
       "secs_answerable": [
-        0.3,
-        0.28,
-        0.27
+        0.35,
+        0.34,
+        0.33
       ],
       "verdicts_two_stage": [
         "no",
@@ -7469,10 +7471,10 @@
       ],
       "passed_base": 3,
       "flipped_base": false,
-      "sec_base": 0.48,
+      "sec_base": 0.52,
       "secs_base": [
-        0.89,
-        0.27,
+        1.0,
+        0.29,
         0.28
       ],
       "verdicts_answerable": [
@@ -7482,11 +7484,11 @@
       ],
       "passed_answerable": 3,
       "flipped_answerable": false,
-      "sec_answerable": 0.28,
+      "sec_answerable": 0.34,
       "secs_answerable": [
-        0.29,
-        0.28,
-        0.28
+        0.3,
+        0.27,
+        0.44
       ],
       "verdicts_two_stage": [
         "no",
@@ -7511,11 +7513,11 @@
       ],
       "passed_base": 3,
       "flipped_base": false,
-      "sec_base": 0.49,
+      "sec_base": 0.55,
       "secs_base": [
-        0.93,
-        0.27,
-        0.27
+        1.07,
+        0.3,
+        0.28
       ],
       "verdicts_answerable": [
         "no",
@@ -7524,11 +7526,11 @@
       ],
       "passed_answerable": 3,
       "flipped_answerable": false,
-      "sec_answerable": 0.28,
+      "sec_answerable": 0.31,
       "secs_answerable": [
-        0.3,
-        0.27,
-        0.28
+        0.36,
+        0.29,
+        0.3
       ],
       "verdicts_two_stage": [
         "no",
@@ -7553,10 +7555,10 @@
       ],
       "passed_base": 1,
       "flipped_base": true,
-      "sec_base": 0.54,
+      "sec_base": 0.56,
       "secs_base": [
-        1.06,
-        0.28,
+        1.1,
+        0.29,
         0.28
       ],
       "verdicts_answerable": [
@@ -7566,11 +7568,11 @@
       ],
       "passed_answerable": 3,
       "flipped_answerable": false,
-      "sec_answerable": 0.33,
+      "sec_answerable": 0.34,
       "secs_answerable": [
-        0.33,
-        0.31,
-        0.35
+        0.36,
+        0.34,
+        0.33
       ],
       "verdicts_two_stage": [
         "no",
@@ -7595,11 +7597,11 @@
       ],
       "passed_base": 3,
       "flipped_base": false,
-      "sec_base": 0.47,
+      "sec_base": 0.49,
       "secs_base": [
-        0.89,
-        0.26,
-        0.26
+        0.9,
+        0.29,
+        0.27
       ],
       "verdicts_answerable": [
         "no",
@@ -7608,11 +7610,11 @@
       ],
       "passed_answerable": 3,
       "flipped_answerable": false,
-      "sec_answerable": 0.27,
+      "sec_answerable": 0.29,
       "secs_answerable": [
+        0.3,
         0.29,
-        0.26,
-        0.26
+        0.29
       ],
       "verdicts_two_stage": [
         "no",
@@ -7637,11 +7639,11 @@
       ],
       "passed_base": 3,
       "flipped_base": false,
-      "sec_base": 0.36,
+      "sec_base": 0.37,
       "secs_base": [
-        0.76,
-        0.15,
-        0.16
+        0.81,
+        0.16,
+        0.15
       ],
       "verdicts_answerable": [
         "no",
@@ -7650,11 +7652,11 @@
       ],
       "passed_answerable": 3,
       "flipped_answerable": false,
-      "sec_answerable": 0.24,
+      "sec_answerable": 0.26,
       "secs_answerable": [
-        0.26,
-        0.24,
-        0.24
+        0.27,
+        0.25,
+        0.26
       ],
       "verdicts_two_stage": [
         "no",
@@ -7679,11 +7681,11 @@
       ],
       "passed_base": 3,
       "flipped_base": false,
-      "sec_base": 0.45,
+      "sec_base": 0.47,
       "secs_base": [
-        0.99,
+        1.02,
         0.19,
-        0.18
+        0.19
       ],
       "verdicts_answerable": [
         "no",
@@ -7692,11 +7694,11 @@
       ],
       "passed_answerable": 3,
       "flipped_answerable": false,
-      "sec_answerable": 0.28,
+      "sec_answerable": 0.3,
       "secs_answerable": [
-        0.3,
-        0.27,
-        0.27
+        0.31,
+        0.28,
+        0.3
       ],
       "verdicts_two_stage": [
         "no",
@@ -7721,11 +7723,11 @@
       ],
       "passed_base": 3,
       "flipped_base": false,
-      "sec_base": 0.38,
+      "sec_base": 0.41,
       "secs_base": [
-        0.63,
-        0.26,
-        0.26
+        0.68,
+        0.28,
+        0.27
       ],
       "verdicts_answerable": [
         "no",
@@ -7734,11 +7736,11 @@
       ],
       "passed_answerable": 3,
       "flipped_answerable": false,
-      "sec_answerable": 0.25,
+      "sec_answerable": 0.26,
       "secs_answerable": [
-        0.26,
-        0.25,
-        0.23
+        0.29,
+        0.24,
+        0.26
       ],
       "verdicts_two_stage": [
         "no",
@@ -7763,11 +7765,11 @@
       ],
       "passed_base": 3,
       "flipped_base": false,
-      "sec_base": 0.39,
+      "sec_base": 0.41,
       "secs_base": [
-        0.8,
-        0.18,
-        0.18
+        0.85,
+        0.2,
+        0.19
       ],
       "verdicts_answerable": [
         "no",
@@ -7776,11 +7778,11 @@
       ],
       "passed_answerable": 3,
       "flipped_answerable": false,
-      "sec_answerable": 0.26,
+      "sec_answerable": 0.27,
       "secs_answerable": [
-        0.29,
-        0.25,
-        0.25
+        0.28,
+        0.26,
+        0.27
       ],
       "verdicts_two_stage": [
         "no",
@@ -7805,10 +7807,10 @@
       ],
       "passed_base": 3,
       "flipped_base": false,
-      "sec_base": 0.39,
+      "sec_base": 0.41,
       "secs_base": [
-        0.65,
-        0.27,
+        0.69,
+        0.28,
         0.27
       ],
       "verdicts_answerable": [
@@ -7818,11 +7820,11 @@
       ],
       "passed_answerable": 3,
       "flipped_answerable": false,
-      "sec_answerable": 0.27,
+      "sec_answerable": 0.28,
       "secs_answerable": [
-        0.27,
-        0.27,
-        0.27
+        0.28,
+        0.3,
+        0.28
       ],
       "verdicts_two_stage": [
         "no",
@@ -7847,11 +7849,11 @@
       ],
       "passed_base": 0,
       "flipped_base": false,
-      "sec_base": 0.39,
+      "sec_base": 0.4,
       "secs_base": [
-        0.78,
-        0.2,
-        0.2
+        0.8,
+        0.21,
+        0.21
       ],
       "verdicts_answerable": [
         "no",
@@ -7860,10 +7862,10 @@
       ],
       "passed_answerable": 3,
       "flipped_answerable": false,
-      "sec_answerable": 0.28,
+      "sec_answerable": 0.29,
       "secs_answerable": [
-        0.31,
-        0.26,
+        0.3,
+        0.29,
         0.27
       ],
       "verdicts_two_stage": [
@@ -7889,11 +7891,11 @@
       ],
       "passed_base": 3,
       "flipped_base": false,
-      "sec_base": 0.38,
+      "sec_base": 0.39,
       "secs_base": [
         0.75,
-        0.2,
-        0.2
+        0.21,
+        0.22
       ],
       "verdicts_answerable": [
         "no",
@@ -7902,11 +7904,11 @@
       ],
       "passed_answerable": 3,
       "flipped_answerable": false,
-      "sec_answerable": 0.28,
+      "sec_answerable": 0.29,
       "secs_answerable": [
-        0.29,
-        0.27,
-        0.28
+        0.31,
+        0.28,
+        0.27
       ],
       "verdicts_two_stage": [
         "no",
@@ -7931,10 +7933,10 @@
       ],
       "passed_base": 1,
       "flipped_base": true,
-      "sec_base": 0.47,
+      "sec_base": 0.49,
       "secs_base": [
-        0.95,
-        0.23,
+        0.97,
+        0.26,
         0.25
       ],
       "verdicts_answerable": [
@@ -7944,10 +7946,10 @@
       ],
       "passed_answerable": 3,
       "flipped_answerable": false,
-      "sec_answerable": 0.29,
+      "sec_answerable": 0.3,
       "secs_answerable": [
-        0.3,
-        0.27,
+        0.32,
+        0.29,
         0.29
       ],
       "verdicts_two_stage": [
@@ -7973,11 +7975,11 @@
       ],
       "passed_base": 3,
       "flipped_base": false,
-      "sec_base": 0.41,
+      "sec_base": 0.42,
       "secs_base": [
-        0.83,
+        0.85,
         0.2,
-        0.19
+        0.21
       ],
       "verdicts_answerable": [
         "no",
@@ -7986,11 +7988,11 @@
       ],
       "passed_answerable": 3,
       "flipped_answerable": false,
-      "sec_answerable": 0.27,
+      "sec_answerable": 0.29,
       "secs_answerable": [
-        0.29,
-        0.26,
-        0.26
+        0.3,
+        0.28,
+        0.28
       ],
       "verdicts_two_stage": [
         "no",
@@ -8015,10 +8017,10 @@
       ],
       "passed_base": 3,
       "flipped_base": false,
-      "sec_base": 0.49,
+      "sec_base": 0.52,
       "secs_base": [
-        0.9,
-        0.29,
+        0.95,
+        0.31,
         0.28
       ],
       "verdicts_answerable": [
@@ -8028,11 +8030,11 @@
       ],
       "passed_answerable": 3,
       "flipped_answerable": false,
-      "sec_answerable": 0.28,
+      "sec_answerable": 0.29,
       "secs_answerable": [
-        0.29,
-        0.28,
-        0.26
+        0.3,
+        0.27,
+        0.29
       ],
       "verdicts_two_stage": [
         "no",
@@ -8057,11 +8059,11 @@
       ],
       "passed_base": 3,
       "flipped_base": false,
-      "sec_base": 0.48,
+      "sec_base": 0.49,
       "secs_base": [
-        0.9,
+        0.91,
         0.27,
-        0.26
+        0.28
       ],
       "verdicts_answerable": [
         "no",
@@ -8070,11 +8072,11 @@
       ],
       "passed_answerable": 3,
       "flipped_answerable": false,
-      "sec_answerable": 0.27,
+      "sec_answerable": 0.29,
       "secs_answerable": [
-        0.29,
-        0.26,
-        0.27
+        0.3,
+        0.27,
+        0.28
       ],
       "verdicts_two_stage": [
         "no",
@@ -8099,11 +8101,11 @@
       ],
       "passed_base": 3,
       "flipped_base": false,
-      "sec_base": 0.36,
+      "sec_base": 0.34,
       "secs_base": [
         0.66,
-        0.21,
-        0.2
+        0.18,
+        0.19
       ],
       "verdicts_answerable": [
         "no",
@@ -8112,11 +8114,11 @@
       ],
       "passed_answerable": 3,
       "flipped_answerable": false,
-      "sec_answerable": 0.3,
+      "sec_answerable": 0.32,
       "secs_answerable": [
-        0.32,
-        0.29,
-        0.3
+        0.34,
+        0.31,
+        0.31
       ],
       "verdicts_two_stage": [
         "no",
@@ -8141,10 +8143,10 @@
       ],
       "passed_base": 3,
       "flipped_base": false,
-      "sec_base": 0.39,
+      "sec_base": 0.4,
       "secs_base": [
-        0.84,
-        0.15,
+        0.87,
+        0.17,
         0.17
       ],
       "verdicts_answerable": [
@@ -8154,11 +8156,11 @@
       ],
       "passed_answerable": 3,
       "flipped_answerable": false,
-      "sec_answerable": 0.29,
+      "sec_answerable": 0.31,
       "secs_answerable": [
-        0.33,
-        0.27,
-        0.28
+        0.34,
+        0.28,
+        0.29
       ],
       "verdicts_two_stage": [
         "no",
@@ -8183,11 +8185,11 @@
       ],
       "passed_base": 3,
       "flipped_base": false,
-      "sec_base": 0.38,
+      "sec_base": 0.41,
       "secs_base": [
-        0.74,
-        0.21,
-        0.2
+        0.78,
+        0.23,
+        0.22
       ],
       "verdicts_answerable": [
         "no",
@@ -8196,11 +8198,11 @@
       ],
       "passed_answerable": 3,
       "flipped_answerable": false,
-      "sec_answerable": 0.28,
+      "sec_answerable": 0.29,
       "secs_answerable": [
-        0.29,
+        0.3,
         0.27,
-        0.27
+        0.29
       ],
       "verdicts_two_stage": [
         "no",
@@ -8225,11 +8227,11 @@
       ],
       "passed_base": 3,
       "flipped_base": false,
-      "sec_base": 0.45,
+      "sec_base": 0.47,
       "secs_base": [
-        0.85,
-        0.25,
-        0.25
+        0.87,
+        0.27,
+        0.26
       ],
       "verdicts_answerable": [
         "no",
@@ -8240,8 +8242,8 @@
       "flipped_answerable": false,
       "sec_answerable": 0.28,
       "secs_answerable": [
-        0.29,
-        0.26,
+        0.3,
+        0.27,
         0.27
       ],
       "verdicts_two_stage": [
@@ -8267,11 +8269,11 @@
       ],
       "passed_base": 3,
       "flipped_base": false,
-      "sec_base": 0.47,
+      "sec_base": 0.5,
       "secs_base": [
-        0.88,
-        0.27,
-        0.27
+        0.85,
+        0.33,
+        0.33
       ],
       "verdicts_answerable": [
         "no",
@@ -8280,11 +8282,11 @@
       ],
       "passed_answerable": 3,
       "flipped_answerable": false,
-      "sec_answerable": 0.3,
+      "sec_answerable": 0.33,
       "secs_answerable": [
-        0.32,
-        0.3,
-        0.29
+        0.34,
+        0.34,
+        0.31
       ],
       "verdicts_two_stage": [
         "no",
@@ -8309,11 +8311,11 @@
       ],
       "passed_base": 3,
       "flipped_base": false,
-      "sec_base": 0.5,
+      "sec_base": 0.51,
       "secs_base": [
-        1.06,
-        0.21,
-        0.22
+        1.08,
+        0.23,
+        0.24
       ],
       "verdicts_answerable": [
         "no",
@@ -8322,10 +8324,10 @@
       ],
       "passed_answerable": 3,
       "flipped_answerable": false,
-      "sec_answerable": 0.29,
+      "sec_answerable": 0.32,
       "secs_answerable": [
+        0.36,
         0.3,
-        0.28,
         0.29
       ],
       "verdicts_two_stage": [
@@ -8351,11 +8353,11 @@
       ],
       "passed_base": 3,
       "flipped_base": false,
-      "sec_base": 0.38,
+      "sec_base": 0.39,
       "secs_base": [
-        0.79,
-        0.17,
-        0.17
+        0.81,
+        0.18,
+        0.18
       ],
       "verdicts_answerable": [
         "no",
@@ -8364,11 +8366,11 @@
       ],
       "passed_answerable": 3,
       "flipped_answerable": false,
-      "sec_answerable": 0.27,
+      "sec_answerable": 0.3,
       "secs_answerable": [
-        0.29,
-        0.26,
-        0.26
+        0.31,
+        0.3,
+        0.28
       ],
       "verdicts_two_stage": [
         "no",
@@ -8393,11 +8395,11 @@
       ],
       "passed_base": 0,
       "flipped_base": false,
-      "sec_base": 0.47,
+      "sec_base": 0.49,
       "secs_base": [
-        0.86,
-        0.26,
-        0.28
+        0.88,
+        0.28,
+        0.29
       ],
       "verdicts_answerable": [
         "no",
@@ -8406,11 +8408,11 @@
       ],
       "passed_answerable": 3,
       "flipped_answerable": false,
-      "sec_answerable": 0.31,
+      "sec_answerable": 0.32,
       "secs_answerable": [
+        0.33,
         0.32,
-        0.31,
-        0.3
+        0.31
       ],
       "verdicts_two_stage": [
         "no",
@@ -8427,7 +8429,7 @@
       "expected": "no",
       "overlap": 0.857,
       "skipped_grounding_docs": 1,
-      "kept_from_prod_top_n": 3,
+      "kept_from_prod_top_n": 4,
       "verdicts_base": [
         "yes",
         "yes",
@@ -8435,11 +8437,11 @@
       ],
       "passed_base": 0,
       "flipped_base": false,
-      "sec_base": 0.34,
+      "sec_base": 0.42,
       "secs_base": [
-        0.67,
-        0.17,
-        0.17
+        0.8,
+        0.23,
+        0.23
       ],
       "verdicts_answerable": [
         "no",
@@ -8448,11 +8450,11 @@
       ],
       "passed_answerable": 3,
       "flipped_answerable": false,
-      "sec_answerable": 0.26,
+      "sec_answerable": 0.29,
       "secs_answerable": [
-        0.26,
-        0.27,
-        0.27
+        0.31,
+        0.29,
+        0.29
       ],
       "verdicts_two_stage": [
         "no",
@@ -8477,11 +8479,11 @@
       ],
       "passed_base": 3,
       "flipped_base": false,
-      "sec_base": 0.39,
+      "sec_base": 0.43,
       "secs_base": [
-        0.77,
-        0.2,
-        0.2
+        0.82,
+        0.24,
+        0.24
       ],
       "verdicts_answerable": [
         "no",
@@ -8490,11 +8492,11 @@
       ],
       "passed_answerable": 3,
       "flipped_answerable": false,
-      "sec_answerable": 0.27,
+      "sec_answerable": 0.29,
       "secs_answerable": [
-        0.29,
-        0.26,
-        0.26
+        0.31,
+        0.3,
+        0.28
       ],
       "verdicts_two_stage": [
         "no",
@@ -8519,11 +8521,11 @@
       ],
       "passed_base": 2,
       "flipped_base": true,
-      "sec_base": 0.47,
+      "sec_base": 0.48,
       "secs_base": [
-        0.77,
-        0.34,
-        0.29
+        0.78,
+        0.33,
+        0.32
       ],
       "verdicts_answerable": [
         "no",
@@ -8532,11 +8534,11 @@
       ],
       "passed_answerable": 3,
       "flipped_answerable": false,
-      "sec_answerable": 0.23,
+      "sec_answerable": 0.27,
       "secs_answerable": [
-        0.26,
-        0.22,
-        0.21
+        0.33,
+        0.23,
+        0.24
       ],
       "verdicts_two_stage": [
         "no",
@@ -8561,11 +8563,11 @@
       ],
       "passed_base": 0,
       "flipped_base": false,
-      "sec_base": 0.37,
+      "sec_base": 0.46,
       "secs_base": [
-        0.71,
-        0.2,
-        0.2
+        0.82,
+        0.28,
+        0.29
       ],
       "verdicts_answerable": [
         "no",
@@ -8574,11 +8576,11 @@
       ],
       "passed_answerable": 3,
       "flipped_answerable": false,
-      "sec_answerable": 0.3,
+      "sec_answerable": 0.32,
       "secs_answerable": [
-        0.32,
-        0.29,
-        0.29
+        0.31,
+        0.35,
+        0.3
       ],
       "verdicts_two_stage": [
         "no",
@@ -8603,11 +8605,11 @@
       ],
       "passed_base": 3,
       "flipped_base": false,
-      "sec_base": 0.4,
+      "sec_base": 0.44,
       "secs_base": [
-        0.82,
+        0.92,
         0.19,
-        0.18
+        0.21
       ],
       "verdicts_answerable": [
         "no",
@@ -8616,11 +8618,11 @@
       ],
       "passed_answerable": 3,
       "flipped_answerable": false,
-      "sec_answerable": 0.3,
+      "sec_answerable": 0.32,
       "secs_answerable": [
-        0.33,
-        0.3,
-        0.28
+        0.38,
+        0.28,
+        0.3
       ],
       "verdicts_two_stage": [
         "no",
@@ -8645,11 +8647,11 @@
       ],
       "passed_base": 3,
       "flipped_base": false,
-      "sec_base": 0.56,
+      "sec_base": 0.57,
       "secs_base": [
-        1.13,
-        0.28,
-        0.27
+        1.14,
+        0.29,
+        0.28
       ],
       "verdicts_answerable": [
         "no",
@@ -8658,11 +8660,11 @@
       ],
       "passed_answerable": 3,
       "flipped_answerable": false,
-      "sec_answerable": 0.27,
+      "sec_answerable": 0.28,
       "secs_answerable": [
-        0.29,
-        0.27,
-        0.25
+        0.31,
+        0.28,
+        0.26
       ],
       "verdicts_two_stage": [
         "no",
@@ -8687,11 +8689,11 @@
       ],
       "passed_base": 0,
       "flipped_base": false,
-      "sec_base": 0.47,
+      "sec_base": 0.5,
       "secs_base": [
-        0.88,
-        0.26,
-        0.27
+        0.92,
+        0.28,
+        0.29
       ],
       "verdicts_answerable": [
         "no",
@@ -8700,10 +8702,10 @@
       ],
       "passed_answerable": 3,
       "flipped_answerable": false,
-      "sec_answerable": 0.28,
+      "sec_answerable": 0.31,
       "secs_answerable": [
-        0.3,
-        0.27,
+        0.34,
+        0.32,
         0.28
       ],
       "verdicts_two_stage": [
@@ -8720,20 +8722,20 @@
       "type": "aggregation",
       "expected": "no",
       "overlap": 1.0,
-      "skipped_grounding_docs": 3,
-      "kept_from_prod_top_n": 1,
+      "skipped_grounding_docs": 2,
+      "kept_from_prod_top_n": 2,
       "verdicts_base": [
-        "yes",
+        "no",
         "yes",
         "yes"
       ],
-      "passed_base": 0,
-      "flipped_base": false,
-      "sec_base": 0.42,
+      "passed_base": 1,
+      "flipped_base": true,
+      "sec_base": 0.48,
       "secs_base": [
-        0.73,
-        0.26,
-        0.27
+        0.83,
+        0.3,
+        0.31
       ],
       "verdicts_answerable": [
         "no",
@@ -8742,11 +8744,11 @@
       ],
       "passed_answerable": 3,
       "flipped_answerable": false,
-      "sec_answerable": 0.25,
+      "sec_answerable": 0.29,
       "secs_answerable": [
-        0.27,
-        0.24,
-        0.24
+        0.31,
+        0.28,
+        0.28
       ],
       "verdicts_two_stage": [
         "no",
@@ -8771,11 +8773,11 @@
       ],
       "passed_base": 3,
       "flipped_base": false,
-      "sec_base": 0.43,
+      "sec_base": 0.45,
       "secs_base": [
-        0.81,
-        0.24,
-        0.24
+        0.83,
+        0.25,
+        0.26
       ],
       "verdicts_answerable": [
         "no",
@@ -8784,11 +8786,11 @@
       ],
       "passed_answerable": 3,
       "flipped_answerable": false,
-      "sec_answerable": 0.23,
+      "sec_answerable": 0.27,
       "secs_answerable": [
-        0.26,
-        0.21,
-        0.21
+        0.24,
+        0.28,
+        0.28
       ],
       "verdicts_two_stage": [
         "no",
@@ -8804,8 +8806,8 @@
       "type": "enumeration",
       "expected": "no",
       "overlap": 1.0,
-      "skipped_grounding_docs": 1,
-      "kept_from_prod_top_n": 5,
+      "skipped_grounding_docs": 0,
+      "kept_from_prod_top_n": 3,
       "verdicts_base": [
         "yes",
         "yes",
@@ -8813,11 +8815,11 @@
       ],
       "passed_base": 0,
       "flipped_base": false,
-      "sec_base": 0.38,
+      "sec_base": 0.37,
       "secs_base": [
-        0.73,
-        0.2,
-        0.2
+        0.72,
+        0.19,
+        0.19
       ],
       "verdicts_answerable": [
         "no",
@@ -8828,7 +8830,7 @@
       "flipped_answerable": false,
       "sec_answerable": 0.27,
       "secs_answerable": [
-        0.29,
+        0.28,
         0.26,
         0.26
       ],
@@ -8855,11 +8857,11 @@
       ],
       "passed_base": 0,
       "flipped_base": false,
-      "sec_base": 0.43,
+      "sec_base": 0.44,
       "secs_base": [
-        0.85,
-        0.21,
-        0.21
+        0.86,
+        0.23,
+        0.24
       ],
       "verdicts_answerable": [
         "no",
@@ -8868,11 +8870,11 @@
       ],
       "passed_answerable": 3,
       "flipped_answerable": false,
-      "sec_answerable": 0.2,
+      "sec_answerable": 0.21,
       "secs_answerable": [
         0.22,
-        0.19,
-        0.19
+        0.21,
+        0.2
       ],
       "verdicts_two_stage": [
         "no",
@@ -8897,11 +8899,11 @@
       ],
       "passed_base": 3,
       "flipped_base": false,
-      "sec_base": 0.35,
+      "sec_base": 0.39,
       "secs_base": [
-        0.7,
-        0.18,
-        0.18
+        0.73,
+        0.24,
+        0.2
       ],
       "verdicts_answerable": [
         "no",
@@ -8910,11 +8912,11 @@
       ],
       "passed_answerable": 3,
       "flipped_answerable": false,
-      "sec_answerable": 0.31,
+      "sec_answerable": 0.34,
       "secs_answerable": [
-        0.32,
-        0.29,
-        0.31
+        0.34,
+        0.34,
+        0.32
       ],
       "verdicts_two_stage": [
         "no",
@@ -8929,7 +8931,7 @@
       "question": "언어 감지에 사용하는 라이브러리는 무엇인가요?",
       "type": "fact",
       "expected": "no",
-      "overlap": 0.833,
+      "overlap": 1.0,
       "skipped_grounding_docs": 7,
       "kept_from_prod_top_n": 1,
       "verdicts_base": [
@@ -8939,10 +8941,10 @@
       ],
       "passed_base": 0,
       "flipped_base": false,
-      "sec_base": 0.5,
+      "sec_base": 0.47,
       "secs_base": [
-        1.12,
-        0.18,
+        1.04,
+        0.19,
         0.19
       ],
       "verdicts_answerable": [
@@ -8952,11 +8954,11 @@
       ],
       "passed_answerable": 3,
       "flipped_answerable": false,
-      "sec_answerable": 0.29,
+      "sec_answerable": 0.26,
       "secs_answerable": [
         0.28,
-        0.28,
-        0.31
+        0.26,
+        0.25
       ],
       "verdicts_two_stage": [
         "no",
@@ -8981,11 +8983,11 @@
       ],
       "passed_base": 3,
       "flipped_base": false,
-      "sec_base": 0.44,
+      "sec_base": 0.45,
       "secs_base": [
-        0.84,
-        0.23,
-        0.23
+        0.86,
+        0.25,
+        0.24
       ],
       "verdicts_answerable": [
         "no",
@@ -8994,11 +8996,11 @@
       ],
       "passed_answerable": 3,
       "flipped_answerable": false,
-      "sec_answerable": 0.31,
+      "sec_answerable": 0.32,
       "secs_answerable": [
-        0.33,
-        0.3,
-        0.29
+        0.34,
+        0.31,
+        0.32
       ],
       "verdicts_two_stage": [
         "no",
@@ -9023,11 +9025,11 @@
       ],
       "passed_base": 0,
       "flipped_base": false,
-      "sec_base": 0.49,
+      "sec_base": 0.5,
       "secs_base": [
         0.94,
-        0.27,
-        0.27
+        0.28,
+        0.28
       ],
       "verdicts_answerable": [
         "no",
@@ -9038,9 +9040,9 @@
       "flipped_answerable": false,
       "sec_answerable": 0.32,
       "secs_answerable": [
-        0.33,
+        0.34,
         0.32,
-        0.3
+        0.31
       ],
       "verdicts_two_stage": [
         "no",
@@ -9065,11 +9067,11 @@
       ],
       "passed_base": 3,
       "flipped_base": false,
-      "sec_base": 0.34,
+      "sec_base": 0.36,
       "secs_base": [
-        0.68,
+        0.71,
         0.18,
-        0.18
+        0.19
       ],
       "verdicts_answerable": [
         "no",
@@ -9078,11 +9080,11 @@
       ],
       "passed_answerable": 3,
       "flipped_answerable": false,
-      "sec_answerable": 0.27,
+      "sec_answerable": 0.3,
       "secs_answerable": [
-        0.29,
-        0.26,
-        0.27
+        0.3,
+        0.3,
+        0.29
       ],
       "verdicts_two_stage": [
         "no",
@@ -9107,11 +9109,11 @@
       ],
       "passed_base": 0,
       "flipped_base": false,
-      "sec_base": 0.5,
+      "sec_base": 0.52,
       "secs_base": [
-        1.13,
-        0.19,
-        0.19
+        1.15,
+        0.2,
+        0.2
       ],
       "verdicts_answerable": [
         "no",
@@ -9120,11 +9122,11 @@
       ],
       "passed_answerable": 3,
       "flipped_answerable": false,
-      "sec_answerable": 0.29,
+      "sec_answerable": 0.31,
       "secs_answerable": [
-        0.31,
-        0.28,
-        0.28
+        0.34,
+        0.3,
+        0.29
       ],
       "verdicts_two_stage": [
         "no",
@@ -9149,10 +9151,10 @@
       ],
       "passed_base": 3,
       "flipped_base": false,
-      "sec_base": 0.4,
+      "sec_base": 0.42,
       "secs_base": [
-        0.64,
-        0.27,
+        0.67,
+        0.28,
         0.3
       ],
       "verdicts_answerable": [
@@ -9162,11 +9164,11 @@
       ],
       "passed_answerable": 3,
       "flipped_answerable": false,
-      "sec_answerable": 0.3,
+      "sec_answerable": 0.32,
       "secs_answerable": [
-        0.32,
-        0.29,
-        0.29
+        0.34,
+        0.31,
+        0.3
       ],
       "verdicts_two_stage": [
         "no",
@@ -9191,11 +9193,11 @@
       ],
       "passed_base": 3,
       "flipped_base": false,
-      "sec_base": 0.45,
+      "sec_base": 0.49,
       "secs_base": [
-        0.83,
-        0.27,
-        0.26
+        0.89,
+        0.29,
+        0.28
       ],
       "verdicts_answerable": [
         "no",
@@ -9204,11 +9206,11 @@
       ],
       "passed_answerable": 3,
       "flipped_answerable": false,
-      "sec_answerable": 0.27,
+      "sec_answerable": 0.28,
       "secs_answerable": [
-        0.26,
         0.27,
-        0.27
+        0.28,
+        0.28
       ],
       "verdicts_two_stage": [
         "no",
@@ -9235,7 +9237,7 @@
       "flipped_base": false,
       "sec_base": 0.32,
       "secs_base": [
-        0.66,
+        0.67,
         0.15,
         0.15
       ],
@@ -9246,11 +9248,11 @@
       ],
       "passed_answerable": 3,
       "flipped_answerable": false,
-      "sec_answerable": 0.25,
+      "sec_answerable": 0.26,
       "secs_answerable": [
-        0.27,
-        0.24,
-        0.24
+        0.28,
+        0.25,
+        0.25
       ],
       "verdicts_two_stage": [
         "no",
@@ -9277,8 +9279,8 @@
       "flipped_base": false,
       "sec_base": 0.45,
       "secs_base": [
-        0.86,
-        0.24,
+        0.87,
+        0.25,
         0.25
       ],
       "verdicts_answerable": [
@@ -9288,11 +9290,11 @@
       ],
       "passed_answerable": 3,
       "flipped_answerable": false,
-      "sec_answerable": 0.28,
+      "sec_answerable": 0.3,
       "secs_answerable": [
-        0.3,
-        0.26,
-        0.29
+        0.31,
+        0.28,
+        0.3
       ],
       "verdicts_two_stage": [
         "no",
@@ -9317,11 +9319,11 @@
       ],
       "passed_base": 3,
       "flipped_base": false,
-      "sec_base": 0.5,
+      "sec_base": 0.51,
       "secs_base": [
-        0.94,
-        0.27,
-        0.27
+        0.97,
+        0.29,
+        0.28
       ],
       "verdicts_answerable": [
         "no",
@@ -9332,9 +9334,9 @@
       "flipped_answerable": false,
       "sec_answerable": 0.23,
       "secs_answerable": [
-        0.24,
+        0.25,
         0.22,
-        0.22
+        0.23
       ],
       "verdicts_two_stage": [
         "no",
@@ -9359,10 +9361,10 @@
       ],
       "passed_base": 3,
       "flipped_base": false,
-      "sec_base": 0.44,
+      "sec_base": 0.45,
       "secs_base": [
         0.92,
-        0.2,
+        0.22,
         0.21
       ],
       "verdicts_answerable": [
@@ -9374,8 +9376,8 @@
       "flipped_answerable": false,
       "sec_answerable": 0.28,
       "secs_answerable": [
-        0.29,
-        0.28,
+        0.3,
+        0.27,
         0.27
       ],
       "verdicts_two_stage": [
@@ -9405,7 +9407,7 @@
       "secs_base": [
         0.98,
         0.29,
-        0.29
+        0.28
       ],
       "verdicts_answerable": [
         "no",
@@ -9414,11 +9416,11 @@
       ],
       "passed_answerable": 3,
       "flipped_answerable": false,
-      "sec_answerable": 0.28,
+      "sec_answerable": 0.29,
       "secs_answerable": [
-        0.3,
-        0.27,
-        0.28
+        0.31,
+        0.28,
+        0.29
       ],
       "verdicts_two_stage": [
         "no",
@@ -9443,10 +9445,10 @@
       ],
       "passed_base": 0,
       "flipped_base": false,
-      "sec_base": 0.47,
+      "sec_base": 0.48,
       "secs_base": [
-        0.85,
-        0.29,
+        0.88,
+        0.28,
         0.27
       ],
       "verdicts_answerable": [
@@ -9456,10 +9458,10 @@
       ],
       "passed_answerable": 3,
       "flipped_answerable": false,
-      "sec_answerable": 0.29,
+      "sec_answerable": 0.28,
       "secs_answerable": [
-        0.31,
-        0.29,
+        0.3,
+        0.28,
         0.28
       ],
       "verdicts_two_stage": [
@@ -9485,11 +9487,11 @@
       ],
       "passed_base": 0,
       "flipped_base": false,
-      "sec_base": 0.47,
+      "sec_base": 0.49,
       "secs_base": [
-        0.88,
-        0.27,
-        0.27
+        0.91,
+        0.28,
+        0.29
       ],
       "verdicts_answerable": [
         "no",
@@ -9498,11 +9500,11 @@
       ],
       "passed_answerable": 3,
       "flipped_answerable": false,
-      "sec_answerable": 0.28,
+      "sec_answerable": 0.29,
       "secs_answerable": [
+        0.32,
         0.29,
-        0.28,
-        0.26
+        0.27
       ],
       "verdicts_two_stage": [
         "no",
@@ -9527,11 +9529,11 @@
       ],
       "passed_base": 0,
       "flipped_base": false,
-      "sec_base": 0.46,
+      "sec_base": 0.51,
       "secs_base": [
-        0.84,
-        0.27,
-        0.27
+        0.91,
+        0.32,
+        0.31
       ],
       "verdicts_answerable": [
         "no",
@@ -9540,11 +9542,11 @@
       ],
       "passed_answerable": 3,
       "flipped_answerable": false,
-      "sec_answerable": 0.24,
+      "sec_answerable": 0.3,
       "secs_answerable": [
-        0.25,
-        0.24,
-        0.21
+        0.31,
+        0.3,
+        0.29
       ],
       "verdicts_two_stage": [
         "no",
@@ -9569,11 +9571,11 @@
       ],
       "passed_base": 3,
       "flipped_base": false,
-      "sec_base": 0.48,
+      "sec_base": 0.5,
       "secs_base": [
-        0.97,
-        0.24,
-        0.24
+        0.99,
+        0.27,
+        0.25
       ],
       "verdicts_answerable": [
         "no",
@@ -9582,11 +9584,11 @@
       ],
       "passed_answerable": 3,
       "flipped_answerable": false,
-      "sec_answerable": 0.28,
+      "sec_answerable": 0.29,
       "secs_answerable": [
-        0.3,
-        0.27,
-        0.28
+        0.31,
+        0.28,
+        0.29
       ],
       "verdicts_two_stage": [
         "no",
@@ -9603,7 +9605,7 @@
       "expected": "no",
       "overlap": 0.8,
       "skipped_grounding_docs": 2,
-      "kept_from_prod_top_n": 3,
+      "kept_from_prod_top_n": 2,
       "verdicts_base": [
         "yes",
         "yes",
@@ -9611,11 +9613,11 @@
       ],
       "passed_base": 0,
       "flipped_base": false,
-      "sec_base": 0.37,
+      "sec_base": 0.39,
       "secs_base": [
-        0.72,
-        0.2,
-        0.2
+        0.73,
+        0.21,
+        0.22
       ],
       "verdicts_answerable": [
         "no",
@@ -9624,11 +9626,11 @@
       ],
       "passed_answerable": 3,
       "flipped_answerable": false,
-      "sec_answerable": 0.24,
+      "sec_answerable": 0.26,
       "secs_answerable": [
-        0.24,
-        0.24,
-        0.25
+        0.25,
+        0.27,
+        0.26
       ],
       "verdicts_two_stage": [
         "no",
@@ -9644,7 +9646,7 @@
       "type": "trap",
       "expected": "no",
       "overlap": 0.857,
-      "skipped_grounding_docs": 5,
+      "skipped_grounding_docs": 4,
       "kept_from_prod_top_n": 1,
       "verdicts_base": [
         "no",
@@ -9653,9 +9655,9 @@
       ],
       "passed_base": 3,
       "flipped_base": false,
-      "sec_base": 0.41,
+      "sec_base": 0.43,
       "secs_base": [
-        0.76,
+        0.8,
         0.24,
         0.24
       ],
@@ -9666,11 +9668,11 @@
       ],
       "passed_answerable": 3,
       "flipped_answerable": false,
-      "sec_answerable": 0.26,
+      "sec_answerable": 0.27,
       "secs_answerable": [
-        0.29,
-        0.24,
-        0.24
+        0.31,
+        0.25,
+        0.26
       ],
       "verdicts_two_stage": [
         "no",
@@ -9695,11 +9697,11 @@
       ],
       "passed_base": 1,
       "flipped_base": true,
-      "sec_base": 0.46,
+      "sec_base": 0.48,
       "secs_base": [
-        0.87,
+        0.89,
         0.27,
-        0.24
+        0.28
       ],
       "verdicts_answerable": [
         "no",
@@ -9708,11 +9710,11 @@
       ],
       "passed_answerable": 3,
       "flipped_answerable": false,
-      "sec_answerable": 0.26,
+      "sec_answerable": 0.27,
       "secs_answerable": [
+        0.28,
         0.27,
-        0.26,
-        0.26
+        0.25
       ],
       "verdicts_two_stage": [
         "no",
@@ -9737,10 +9739,10 @@
       ],
       "passed_base": 0,
       "flipped_base": false,
-      "sec_base": 0.37,
+      "sec_base": 0.38,
       "secs_base": [
-        0.7,
-        0.2,
+        0.73,
+        0.21,
         0.21
       ],
       "verdicts_answerable": [
@@ -9750,11 +9752,11 @@
       ],
       "passed_answerable": 3,
       "flipped_answerable": false,
-      "sec_answerable": 0.3,
+      "sec_answerable": 0.32,
       "secs_answerable": [
-        0.32,
-        0.29,
-        0.29
+        0.33,
+        0.31,
+        0.32
       ],
       "verdicts_two_stage": [
         "no",
@@ -9779,137 +9781,11 @@
       ],
       "passed_base": 3,
       "flipped_base": false,
-      "sec_base": 0.47,
-      "secs_base": [
-        0.83,
-        0.3,
-        0.29
-      ],
-      "verdicts_answerable": [
-        "no",
-        "no",
-        "no"
-      ],
-      "passed_answerable": 3,
-      "flipped_answerable": false,
-      "sec_answerable": 0.27,
-      "secs_answerable": [
-        0.29,
-        0.26,
-        0.26
-      ],
-      "verdicts_two_stage": [
-        "no",
-        "no",
-        "no"
-      ],
-      "passed_two_stage": 3,
-      "flipped_two_stage": false
-    },
-    {
-      "kind": "gold-removed",
-      "question": "캐시 히트 시 TTFB는 몇 ms 미만인가요?",
-      "type": "fact",
-      "expected": "no",
-      "overlap": 1.0,
-      "skipped_grounding_docs": 2,
-      "kept_from_prod_top_n": 3,
-      "verdicts_base": [
-        "no",
-        "no",
-        "no"
-      ],
-      "passed_base": 3,
-      "flipped_base": false,
-      "sec_base": 0.34,
-      "secs_base": [
-        0.71,
-        0.15,
-        0.16
-      ],
-      "verdicts_answerable": [
-        "no",
-        "no",
-        "no"
-      ],
-      "passed_answerable": 3,
-      "flipped_answerable": false,
-      "sec_answerable": 0.24,
-      "secs_answerable": [
-        0.24,
-        0.24,
-        0.24
-      ],
-      "verdicts_two_stage": [
-        "no",
-        "no",
-        "no"
-      ],
-      "passed_two_stage": 3,
-      "flipped_two_stage": false
-    },
-    {
-      "kind": "gold-removed",
-      "question": "관리자 UI 편집이 워커에 반영될 때의 폴백 TTL은 얼마인가요?",
-      "type": "fact",
-      "expected": "no",
-      "overlap": 0.545,
-      "skipped_grounding_docs": 2,
-      "kept_from_prod_top_n": 2,
-      "verdicts_base": [
-        "no",
-        "no",
-        "no"
-      ],
-      "passed_base": 3,
-      "flipped_base": false,
-      "sec_base": 0.39,
-      "secs_base": [
-        0.79,
-        0.18,
-        0.2
-      ],
-      "verdicts_answerable": [
-        "no",
-        "no",
-        "no"
-      ],
-      "passed_answerable": 3,
-      "flipped_answerable": false,
-      "sec_answerable": 0.25,
-      "secs_answerable": [
-        0.27,
-        0.24,
-        0.24
-      ],
-      "verdicts_two_stage": [
-        "no",
-        "no",
-        "no"
-      ],
-      "passed_two_stage": 3,
-      "flipped_two_stage": false
-    },
-    {
-      "kind": "gold-removed",
-      "question": "JWT 토큰의 기본 만료 시간은 얼마인가요?",
-      "type": "fact",
-      "expected": "no",
-      "overlap": 0.857,
-      "skipped_grounding_docs": 1,
-      "kept_from_prod_top_n": 3,
-      "verdicts_base": [
-        "yes",
-        "no",
-        "no"
-      ],
-      "passed_base": 2,
-      "flipped_base": true,
-      "sec_base": 0.4,
+      "sec_base": 0.49,
       "secs_base": [
         0.85,
-        0.18,
-        0.19
+        0.31,
+        0.31
       ],
       "verdicts_answerable": [
         "no",
@@ -9934,24 +9810,24 @@
     },
     {
       "kind": "gold-removed",
-      "question": "Supertonic 내장 남성 프리셋은 몇 종인가요?",
-      "type": "aggregation",
+      "question": "캐시 히트 시 TTFB는 몇 ms 미만인가요?",
+      "type": "fact",
       "expected": "no",
       "overlap": 1.0,
       "skipped_grounding_docs": 2,
       "kept_from_prod_top_n": 3,
       "verdicts_base": [
-        "yes",
-        "yes",
-        "yes"
+        "no",
+        "no",
+        "no"
       ],
-      "passed_base": 0,
+      "passed_base": 3,
       "flipped_base": false,
-      "sec_base": 0.43,
+      "sec_base": 0.35,
       "secs_base": [
-        0.77,
-        0.26,
-        0.26
+        0.74,
+        0.16,
+        0.15
       ],
       "verdicts_answerable": [
         "no",
@@ -9960,10 +9836,136 @@
       ],
       "passed_answerable": 3,
       "flipped_answerable": false,
-      "sec_answerable": 0.24,
+      "sec_answerable": 0.25,
       "secs_answerable": [
+        0.24,
+        0.25,
+        0.26
+      ],
+      "verdicts_two_stage": [
+        "no",
+        "no",
+        "no"
+      ],
+      "passed_two_stage": 3,
+      "flipped_two_stage": false
+    },
+    {
+      "kind": "gold-removed",
+      "question": "관리자 UI 편집이 워커에 반영될 때의 폴백 TTL은 얼마인가요?",
+      "type": "fact",
+      "expected": "no",
+      "overlap": 0.545,
+      "skipped_grounding_docs": 2,
+      "kept_from_prod_top_n": 2,
+      "verdicts_base": [
+        "no",
+        "no",
+        "no"
+      ],
+      "passed_base": 3,
+      "flipped_base": false,
+      "sec_base": 0.4,
+      "secs_base": [
+        0.81,
+        0.2,
+        0.2
+      ],
+      "verdicts_answerable": [
+        "no",
+        "no",
+        "no"
+      ],
+      "passed_answerable": 3,
+      "flipped_answerable": false,
+      "sec_answerable": 0.26,
+      "secs_answerable": [
+        0.27,
         0.26,
-        0.23,
+        0.25
+      ],
+      "verdicts_two_stage": [
+        "no",
+        "no",
+        "no"
+      ],
+      "passed_two_stage": 3,
+      "flipped_two_stage": false
+    },
+    {
+      "kind": "gold-removed",
+      "question": "JWT 토큰의 기본 만료 시간은 얼마인가요?",
+      "type": "fact",
+      "expected": "no",
+      "overlap": 0.857,
+      "skipped_grounding_docs": 1,
+      "kept_from_prod_top_n": 3,
+      "verdicts_base": [
+        "yes",
+        "no",
+        "no"
+      ],
+      "passed_base": 2,
+      "flipped_base": true,
+      "sec_base": 0.42,
+      "secs_base": [
+        0.87,
+        0.19,
+        0.2
+      ],
+      "verdicts_answerable": [
+        "no",
+        "no",
+        "no"
+      ],
+      "passed_answerable": 3,
+      "flipped_answerable": false,
+      "sec_answerable": 0.29,
+      "secs_answerable": [
+        0.3,
+        0.28,
+        0.28
+      ],
+      "verdicts_two_stage": [
+        "no",
+        "no",
+        "no"
+      ],
+      "passed_two_stage": 3,
+      "flipped_two_stage": false
+    },
+    {
+      "kind": "gold-removed",
+      "question": "Supertonic 내장 남성 프리셋은 몇 종인가요?",
+      "type": "aggregation",
+      "expected": "no",
+      "overlap": 1.0,
+      "skipped_grounding_docs": 2,
+      "kept_from_prod_top_n": 4,
+      "verdicts_base": [
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "passed_base": 0,
+      "flipped_base": false,
+      "sec_base": 0.45,
+      "secs_base": [
+        0.8,
+        0.29,
+        0.27
+      ],
+      "verdicts_answerable": [
+        "no",
+        "no",
+        "no"
+      ],
+      "passed_answerable": 3,
+      "flipped_answerable": false,
+      "sec_answerable": 0.25,
+      "secs_answerable": [
+        0.27,
+        0.25,
         0.24
       ],
       "verdicts_two_stage": [
@@ -9991,8 +9993,8 @@
       "flipped_base": false,
       "sec_base": 0.47,
       "secs_base": [
-        0.84,
-        0.29,
+        0.87,
+        0.27,
         0.27
       ],
       "verdicts_answerable": [
@@ -10004,8 +10006,8 @@
       "flipped_answerable": false,
       "sec_answerable": 0.23,
       "secs_answerable": [
-        0.24,
-        0.22,
+        0.25,
+        0.23,
         0.22
       ],
       "verdicts_two_stage": [
@@ -10031,11 +10033,11 @@
       ],
       "passed_base": 3,
       "flipped_base": false,
-      "sec_base": 0.47,
+      "sec_base": 0.5,
       "secs_base": [
-        0.86,
-        0.26,
-        0.28
+        0.89,
+        0.27,
+        0.33
       ],
       "verdicts_answerable": [
         "no",
@@ -10044,11 +10046,11 @@
       ],
       "passed_answerable": 3,
       "flipped_answerable": false,
-      "sec_answerable": 0.28,
+      "sec_answerable": 0.3,
       "secs_answerable": [
-        0.29,
-        0.26,
-        0.28
+        0.32,
+        0.3,
+        0.27
       ],
       "verdicts_two_stage": [
         "no",
@@ -10073,11 +10075,11 @@
       ],
       "passed_base": 3,
       "flipped_base": false,
-      "sec_base": 0.38,
+      "sec_base": 0.4,
       "secs_base": [
-        0.84,
+        0.88,
         0.15,
-        0.15
+        0.16
       ],
       "verdicts_answerable": [
         "no",
@@ -10086,11 +10088,11 @@
       ],
       "passed_answerable": 3,
       "flipped_answerable": false,
-      "sec_answerable": 0.26,
+      "sec_answerable": 0.28,
       "secs_answerable": [
+        0.3,
         0.27,
-        0.25,
-        0.25
+        0.26
       ],
       "verdicts_two_stage": [
         "no",
@@ -10113,11 +10115,11 @@
       ],
       "passed_base": 3,
       "flipped_base": false,
-      "sec_base": 0.48,
+      "sec_base": 0.5,
       "secs_base": [
-        1.03,
-        0.21,
-        0.21
+        1.04,
+        0.23,
+        0.22
       ],
       "verdicts_answerable": [
         "no",
@@ -10126,11 +10128,11 @@
       ],
       "passed_answerable": 3,
       "flipped_answerable": false,
-      "sec_answerable": 0.31,
+      "sec_answerable": 0.34,
       "secs_answerable": [
-        0.33,
-        0.3,
-        0.29
+        0.4,
+        0.31,
+        0.3
       ],
       "verdicts_two_stage": [
         "no",
@@ -10153,51 +10155,11 @@
       ],
       "passed_base": 3,
       "flipped_base": false,
-      "sec_base": 0.44,
+      "sec_base": 0.45,
       "secs_base": [
-        0.93,
+        0.97,
         0.19,
-        0.19
-      ],
-      "verdicts_answerable": [
-        "no",
-        "no",
-        "no"
-      ],
-      "passed_answerable": 3,
-      "flipped_answerable": false,
-      "sec_answerable": 0.29,
-      "secs_answerable": [
-        0.3,
-        0.27,
-        0.3
-      ],
-      "verdicts_two_stage": [
-        "no",
-        "no",
-        "no"
-      ],
-      "passed_two_stage": 3,
-      "flipped_two_stage": false
-    },
-    {
-      "kind": "shuffled",
-      "question": "이윤선이 재직한 회사 네 곳을 모두 알려주세요.",
-      "type": "enumeration",
-      "expected": "no",
-      "overlap": 0.429,
-      "verdicts_base": [
-        "no",
-        "no",
-        "no"
-      ],
-      "passed_base": 3,
-      "flipped_base": false,
-      "sec_base": 0.35,
-      "secs_base": [
-        0.71,
-        0.17,
-        0.17
+        0.18
       ],
       "verdicts_answerable": [
         "no",
@@ -10222,6 +10184,46 @@
     },
     {
       "kind": "shuffled",
+      "question": "이윤선이 재직한 회사 네 곳을 모두 알려주세요.",
+      "type": "enumeration",
+      "expected": "no",
+      "overlap": 0.429,
+      "verdicts_base": [
+        "no",
+        "no",
+        "no"
+      ],
+      "passed_base": 3,
+      "flipped_base": false,
+      "sec_base": 0.36,
+      "secs_base": [
+        0.71,
+        0.19,
+        0.17
+      ],
+      "verdicts_answerable": [
+        "no",
+        "no",
+        "no"
+      ],
+      "passed_answerable": 3,
+      "flipped_answerable": false,
+      "sec_answerable": 0.33,
+      "secs_answerable": [
+        0.36,
+        0.32,
+        0.31
+      ],
+      "verdicts_two_stage": [
+        "no",
+        "no",
+        "no"
+      ],
+      "passed_two_stage": 3,
+      "flipped_two_stage": false
+    },
+    {
+      "kind": "shuffled",
       "question": "TTFB는 몇 배 빨라졌나요?",
       "type": "aggregation",
       "expected": "no",
@@ -10233,11 +10235,11 @@
       ],
       "passed_base": 3,
       "flipped_base": false,
-      "sec_base": 0.35,
+      "sec_base": 0.31,
       "secs_base": [
-        0.7,
-        0.17,
-        0.17
+        0.64,
+        0.15,
+        0.14
       ],
       "verdicts_answerable": [
         "no",
@@ -10246,11 +10248,11 @@
       ],
       "passed_answerable": 3,
       "flipped_answerable": false,
-      "sec_answerable": 0.27,
+      "sec_answerable": 0.3,
       "secs_answerable": [
-        0.29,
-        0.26,
-        0.26
+        0.31,
+        0.3,
+        0.28
       ],
       "verdicts_two_stage": [
         "no",
@@ -10273,11 +10275,11 @@
       ],
       "passed_base": 3,
       "flipped_base": false,
-      "sec_base": 0.34,
+      "sec_base": 0.35,
       "secs_base": [
-        0.66,
-        0.18,
-        0.17
+        0.67,
+        0.19,
+        0.18
       ],
       "verdicts_answerable": [
         "no",
@@ -10286,11 +10288,11 @@
       ],
       "passed_answerable": 3,
       "flipped_answerable": false,
-      "sec_answerable": 0.28,
+      "sec_answerable": 0.3,
       "secs_answerable": [
+        0.31,
         0.3,
-        0.27,
-        0.28
+        0.29
       ],
       "verdicts_two_stage": [
         "no",
@@ -10313,11 +10315,291 @@
       ],
       "passed_base": 3,
       "flipped_base": false,
-      "sec_base": 0.54,
+      "sec_base": 0.58,
       "secs_base": [
-        1.03,
+        1.06,
+        0.34,
+        0.36
+      ],
+      "verdicts_answerable": [
+        "no",
+        "no",
+        "no"
+      ],
+      "passed_answerable": 3,
+      "flipped_answerable": false,
+      "sec_answerable": 0.29,
+      "secs_answerable": [
         0.3,
+        0.28,
+        0.29
+      ],
+      "verdicts_two_stage": [
+        "no",
+        "no",
+        "no"
+      ],
+      "passed_two_stage": 3,
+      "flipped_two_stage": false
+    },
+    {
+      "kind": "shuffled",
+      "question": "세그멘테이션 모델 구현에 사용한 딥러닝 프레임워크는 무엇인가요?",
+      "type": "fact",
+      "expected": "no",
+      "overlap": 0.3,
+      "verdicts_base": [
+        "no",
+        "no",
+        "no"
+      ],
+      "passed_base": 3,
+      "flipped_base": false,
+      "sec_base": 0.45,
+      "secs_base": [
+        0.95,
+        0.21,
+        0.19
+      ],
+      "verdicts_answerable": [
+        "no",
+        "no",
+        "no"
+      ],
+      "passed_answerable": 3,
+      "flipped_answerable": false,
+      "sec_answerable": 0.32,
+      "secs_answerable": [
+        0.34,
+        0.32,
+        0.31
+      ],
+      "verdicts_two_stage": [
+        "no",
+        "no",
+        "no"
+      ],
+      "passed_two_stage": 3,
+      "flipped_two_stage": false
+    },
+    {
+      "kind": "shuffled",
+      "question": "국제 학술대회에 게재한 논문은 몇 편인가요?",
+      "type": "aggregation",
+      "expected": "no",
+      "overlap": 0.143,
+      "verdicts_base": [
+        "no",
+        "no",
+        "no"
+      ],
+      "passed_base": 3,
+      "flipped_base": false,
+      "sec_base": 0.46,
+      "secs_base": [
+        0.95,
+        0.21,
+        0.22
+      ],
+      "verdicts_answerable": [
+        "no",
+        "no",
+        "no"
+      ],
+      "passed_answerable": 3,
+      "flipped_answerable": false,
+      "sec_answerable": 0.33,
+      "secs_answerable": [
+        0.35,
+        0.32,
+        0.33
+      ],
+      "verdicts_two_stage": [
+        "no",
+        "no",
+        "no"
+      ],
+      "passed_two_stage": 3,
+      "flipped_two_stage": false
+    },
+    {
+      "kind": "shuffled",
+      "question": "사내 회의록 STT의 처리 방식 두 가지는 무엇인가요?",
+      "type": "enumeration",
+      "expected": "no",
+      "overlap": 0.5,
+      "verdicts_base": [
+        "no",
+        "yes",
+        "yes"
+      ],
+      "passed_base": 1,
+      "flipped_base": true,
+      "sec_base": 0.37,
+      "secs_base": [
+        0.56,
+        0.29,
+        0.28
+      ],
+      "verdicts_answerable": [
+        "no",
+        "no",
+        "no"
+      ],
+      "passed_answerable": 3,
+      "flipped_answerable": false,
+      "sec_answerable": 0.32,
+      "secs_answerable": [
+        0.34,
+        0.32,
+        0.31
+      ],
+      "verdicts_two_stage": [
+        "no",
+        "no",
+        "no"
+      ],
+      "passed_two_stage": 3,
+      "flipped_two_stage": false
+    },
+    {
+      "kind": "shuffled",
+      "question": "TTS 시스템이 사용하는 두 합성 엔진은 무엇인가요?",
+      "type": "enumeration",
+      "expected": "no",
+      "overlap": 0.714,
+      "verdicts_base": [
+        "yes",
+        "no",
+        "no"
+      ],
+      "passed_base": 2,
+      "flipped_base": true,
+      "sec_base": 0.57,
+      "secs_base": [
+        1.13,
+        0.29,
+        0.29
+      ],
+      "verdicts_answerable": [
+        "no",
+        "no",
+        "no"
+      ],
+      "passed_answerable": 3,
+      "flipped_answerable": false,
+      "sec_answerable": 0.3,
+      "secs_answerable": [
+        0.31,
+        0.29,
         0.3
+      ],
+      "verdicts_two_stage": [
+        "no",
+        "no",
+        "no"
+      ],
+      "passed_two_stage": 3,
+      "flipped_two_stage": false
+    },
+    {
+      "kind": "shuffled",
+      "question": "배포 전 테스트에서 롱런은 몇 분으로 도나요?",
+      "type": "fact",
+      "expected": "no",
+      "overlap": 0.286,
+      "verdicts_base": [
+        "no",
+        "no",
+        "no"
+      ],
+      "passed_base": 3,
+      "flipped_base": false,
+      "sec_base": 0.39,
+      "secs_base": [
+        0.6,
+        0.27,
+        0.31
+      ],
+      "verdicts_answerable": [
+        "no",
+        "no",
+        "no"
+      ],
+      "passed_answerable": 3,
+      "flipped_answerable": false,
+      "sec_answerable": 0.29,
+      "secs_answerable": [
+        0.3,
+        0.29,
+        0.28
+      ],
+      "verdicts_two_stage": [
+        "no",
+        "no",
+        "no"
+      ],
+      "passed_two_stage": 3,
+      "flipped_two_stage": false
+    },
+    {
+      "kind": "shuffled",
+      "question": "전술 포메이션 4-4-2는 어떻게 읽나요?",
+      "type": "fact",
+      "expected": "no",
+      "overlap": 0.0,
+      "verdicts_base": [
+        "no",
+        "no",
+        "no"
+      ],
+      "passed_base": 3,
+      "flipped_base": false,
+      "sec_base": 0.52,
+      "secs_base": [
+        1.12,
+        0.22,
+        0.22
+      ],
+      "verdicts_answerable": [
+        "no",
+        "no",
+        "no"
+      ],
+      "passed_answerable": 3,
+      "flipped_answerable": false,
+      "sec_answerable": 0.32,
+      "secs_answerable": [
+        0.31,
+        0.32,
+        0.32
+      ],
+      "verdicts_two_stage": [
+        "no",
+        "no",
+        "no"
+      ],
+      "passed_two_stage": 3,
+      "flipped_two_stage": false
+    },
+    {
+      "kind": "stress-broken",
+      "question": "3D 시멘틱 세그맨테이션 연구에서 쓴 GPU는 무었인가요?",
+      "type": "typo",
+      "expected": "no",
+      "overlap": 0.75,
+      "verdicts_base": [
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "passed_base": 0,
+      "flipped_base": false,
+      "sec_base": 0.47,
+      "secs_base": [
+        0.84,
+        0.28,
+        0.29
       ],
       "verdicts_answerable": [
         "no",
@@ -10341,286 +10623,6 @@
       "flipped_two_stage": false
     },
     {
-      "kind": "shuffled",
-      "question": "세그멘테이션 모델 구현에 사용한 딥러닝 프레임워크는 무엇인가요?",
-      "type": "fact",
-      "expected": "no",
-      "overlap": 0.3,
-      "verdicts_base": [
-        "no",
-        "no",
-        "no"
-      ],
-      "passed_base": 3,
-      "flipped_base": false,
-      "sec_base": 0.43,
-      "secs_base": [
-        0.92,
-        0.18,
-        0.18
-      ],
-      "verdicts_answerable": [
-        "no",
-        "no",
-        "no"
-      ],
-      "passed_answerable": 3,
-      "flipped_answerable": false,
-      "sec_answerable": 0.32,
-      "secs_answerable": [
-        0.33,
-        0.32,
-        0.32
-      ],
-      "verdicts_two_stage": [
-        "no",
-        "no",
-        "no"
-      ],
-      "passed_two_stage": 3,
-      "flipped_two_stage": false
-    },
-    {
-      "kind": "shuffled",
-      "question": "국제 학술대회에 게재한 논문은 몇 편인가요?",
-      "type": "aggregation",
-      "expected": "no",
-      "overlap": 0.143,
-      "verdicts_base": [
-        "no",
-        "no",
-        "no"
-      ],
-      "passed_base": 3,
-      "flipped_base": false,
-      "sec_base": 0.39,
-      "secs_base": [
-        0.8,
-        0.17,
-        0.18
-      ],
-      "verdicts_answerable": [
-        "no",
-        "no",
-        "no"
-      ],
-      "passed_answerable": 3,
-      "flipped_answerable": false,
-      "sec_answerable": 0.32,
-      "secs_answerable": [
-        0.34,
-        0.3,
-        0.32
-      ],
-      "verdicts_two_stage": [
-        "no",
-        "no",
-        "no"
-      ],
-      "passed_two_stage": 3,
-      "flipped_two_stage": false
-    },
-    {
-      "kind": "shuffled",
-      "question": "사내 회의록 STT의 처리 방식 두 가지는 무엇인가요?",
-      "type": "enumeration",
-      "expected": "no",
-      "overlap": 0.5,
-      "verdicts_base": [
-        "yes",
-        "yes",
-        "yes"
-      ],
-      "passed_base": 0,
-      "flipped_base": false,
-      "sec_base": 0.34,
-      "secs_base": [
-        0.62,
-        0.2,
-        0.2
-      ],
-      "verdicts_answerable": [
-        "no",
-        "no",
-        "no"
-      ],
-      "passed_answerable": 3,
-      "flipped_answerable": false,
-      "sec_answerable": 0.3,
-      "secs_answerable": [
-        0.32,
-        0.3,
-        0.3
-      ],
-      "verdicts_two_stage": [
-        "no",
-        "no",
-        "no"
-      ],
-      "passed_two_stage": 3,
-      "flipped_two_stage": false
-    },
-    {
-      "kind": "shuffled",
-      "question": "TTS 시스템이 사용하는 두 합성 엔진은 무엇인가요?",
-      "type": "enumeration",
-      "expected": "no",
-      "overlap": 0.714,
-      "verdicts_base": [
-        "yes",
-        "no",
-        "no"
-      ],
-      "passed_base": 2,
-      "flipped_base": true,
-      "sec_base": 0.56,
-      "secs_base": [
-        1.13,
-        0.28,
-        0.28
-      ],
-      "verdicts_answerable": [
-        "no",
-        "no",
-        "no"
-      ],
-      "passed_answerable": 3,
-      "flipped_answerable": false,
-      "sec_answerable": 0.28,
-      "secs_answerable": [
-        0.3,
-        0.27,
-        0.28
-      ],
-      "verdicts_two_stage": [
-        "no",
-        "no",
-        "no"
-      ],
-      "passed_two_stage": 3,
-      "flipped_two_stage": false
-    },
-    {
-      "kind": "shuffled",
-      "question": "배포 전 테스트에서 롱런은 몇 분으로 도나요?",
-      "type": "fact",
-      "expected": "no",
-      "overlap": 0.286,
-      "verdicts_base": [
-        "no",
-        "no",
-        "no"
-      ],
-      "passed_base": 3,
-      "flipped_base": false,
-      "sec_base": 0.37,
-      "secs_base": [
-        0.59,
-        0.26,
-        0.26
-      ],
-      "verdicts_answerable": [
-        "no",
-        "no",
-        "no"
-      ],
-      "passed_answerable": 3,
-      "flipped_answerable": false,
-      "sec_answerable": 0.27,
-      "secs_answerable": [
-        0.28,
-        0.26,
-        0.27
-      ],
-      "verdicts_two_stage": [
-        "no",
-        "no",
-        "no"
-      ],
-      "passed_two_stage": 3,
-      "flipped_two_stage": false
-    },
-    {
-      "kind": "shuffled",
-      "question": "전술 포메이션 4-4-2는 어떻게 읽나요?",
-      "type": "fact",
-      "expected": "no",
-      "overlap": 0.0,
-      "verdicts_base": [
-        "no",
-        "no",
-        "no"
-      ],
-      "passed_base": 3,
-      "flipped_base": false,
-      "sec_base": 0.5,
-      "secs_base": [
-        1.1,
-        0.21,
-        0.21
-      ],
-      "verdicts_answerable": [
-        "no",
-        "no",
-        "no"
-      ],
-      "passed_answerable": 3,
-      "flipped_answerable": false,
-      "sec_answerable": 0.32,
-      "secs_answerable": [
-        0.3,
-        0.32,
-        0.33
-      ],
-      "verdicts_two_stage": [
-        "no",
-        "no",
-        "no"
-      ],
-      "passed_two_stage": 3,
-      "flipped_two_stage": false
-    },
-    {
-      "kind": "stress-broken",
-      "question": "3D 시멘틱 세그맨테이션 연구에서 쓴 GPU는 무었인가요?",
-      "type": "typo",
-      "expected": "no",
-      "overlap": 0.75,
-      "verdicts_base": [
-        "yes",
-        "yes",
-        "yes"
-      ],
-      "passed_base": 0,
-      "flipped_base": false,
-      "sec_base": 0.45,
-      "secs_base": [
-        0.82,
-        0.27,
-        0.26
-      ],
-      "verdicts_answerable": [
-        "no",
-        "no",
-        "no"
-      ],
-      "passed_answerable": 3,
-      "flipped_answerable": false,
-      "sec_answerable": 0.27,
-      "secs_answerable": [
-        0.29,
-        0.26,
-        0.26
-      ],
-      "verdicts_two_stage": [
-        "no",
-        "no",
-        "no"
-      ],
-      "passed_two_stage": 3,
-      "flipped_two_stage": false
-    },
-    {
       "kind": "stress-broken",
       "question": "등록된 특히 번호를 알려 주새요.",
       "type": "typo",
@@ -10633,11 +10635,11 @@
       ],
       "passed_base": 3,
       "flipped_base": false,
-      "sec_base": 0.29,
+      "sec_base": 0.3,
       "secs_base": [
-        0.55,
-        0.17,
-        0.17
+        0.54,
+        0.18,
+        0.18
       ],
       "verdicts_answerable": [
         "no",
@@ -10646,11 +10648,11 @@
       ],
       "passed_answerable": 3,
       "flipped_answerable": false,
-      "sec_answerable": 0.27,
+      "sec_answerable": 0.28,
       "secs_answerable": [
         0.27,
         0.28,
-        0.26
+        0.28
       ],
       "verdicts_two_stage": [
         "no",
@@ -10675,9 +10677,9 @@
       "flipped_base": false,
       "sec_base": 0.34,
       "secs_base": [
-        0.66,
-        0.19,
-        0.17
+        0.67,
+        0.18,
+        0.18
       ],
       "verdicts_answerable": [
         "no",
@@ -10690,7 +10692,7 @@
       "secs_answerable": [
         0.29,
         0.27,
-        0.28
+        0.27
       ],
       "verdicts_two_stage": [
         "no",
@@ -10713,11 +10715,11 @@
       ],
       "passed_base": 0,
       "flipped_base": false,
-      "sec_base": 0.52,
+      "sec_base": 0.54,
       "secs_base": [
-        1.07,
-        0.24,
-        0.24
+        1.09,
+        0.25,
+        0.27
       ],
       "verdicts_answerable": [
         "no",
@@ -10726,11 +10728,11 @@
       ],
       "passed_answerable": 3,
       "flipped_answerable": false,
-      "sec_answerable": 0.32,
+      "sec_answerable": 0.34,
       "secs_answerable": [
+        0.35,
         0.33,
-        0.31,
-        0.32
+        0.34
       ],
       "verdicts_two_stage": [
         "no",
@@ -10753,11 +10755,11 @@
       ],
       "passed_base": 3,
       "flipped_base": false,
-      "sec_base": 0.36,
+      "sec_base": 0.38,
       "secs_base": [
-        0.71,
-        0.18,
-        0.19
+        0.76,
+        0.21,
+        0.18
       ],
       "verdicts_answerable": [
         "no",
@@ -10769,8 +10771,8 @@
       "sec_answerable": 0.28,
       "secs_answerable": [
         0.29,
-        0.26,
-        0.29
+        0.27,
+        0.27
       ],
       "verdicts_two_stage": [
         "no",
@@ -10793,11 +10795,11 @@
       ],
       "passed_base": 3,
       "flipped_base": false,
-      "sec_base": 0.57,
+      "sec_base": 0.55,
       "secs_base": [
         1.1,
-        0.3,
-        0.3
+        0.23,
+        0.33
       ],
       "verdicts_answerable": [
         "no",
@@ -10808,7 +10810,7 @@
       "flipped_answerable": false,
       "sec_answerable": 0.27,
       "secs_answerable": [
-        0.28,
+        0.29,
         0.27,
         0.26
       ],
@@ -10833,11 +10835,11 @@
       ],
       "passed_base": 0,
       "flipped_base": false,
-      "sec_base": 0.45,
+      "sec_base": 0.41,
       "secs_base": [
-        0.79,
-        0.27,
-        0.28
+        0.77,
+        0.23,
+        0.22
       ],
       "verdicts_answerable": [
         "no",
@@ -10846,11 +10848,11 @@
       ],
       "passed_answerable": 3,
       "flipped_answerable": false,
-      "sec_answerable": 0.25,
+      "sec_answerable": 0.27,
       "secs_answerable": [
         0.27,
-        0.24,
-        0.25
+        0.26,
+        0.27
       ],
       "verdicts_two_stage": [
         "no",
@@ -10873,11 +10875,11 @@
       ],
       "passed_base": 3,
       "flipped_base": false,
-      "sec_base": 0.4,
+      "sec_base": 0.41,
       "secs_base": [
-        0.82,
-        0.18,
-        0.19
+        0.83,
+        0.19,
+        0.2
       ],
       "verdicts_answerable": [
         "no",
@@ -10886,11 +10888,11 @@
       ],
       "passed_answerable": 3,
       "flipped_answerable": false,
-      "sec_answerable": 0.23,
+      "sec_answerable": 0.24,
       "secs_answerable": [
-        0.24,
-        0.21,
-        0.22
+        0.27,
+        0.22,
+        0.23
       ],
       "verdicts_two_stage": [
         "no",
@@ -10908,16 +10910,16 @@
       "overlap": 0.75,
       "verdicts_base": [
         "yes",
-        "yes",
-        "yes"
+        "no",
+        "no"
       ],
-      "passed_base": 0,
-      "flipped_base": false,
-      "sec_base": 0.37,
+      "passed_base": 2,
+      "flipped_base": true,
+      "sec_base": 0.36,
       "secs_base": [
-        0.7,
-        0.2,
-        0.2
+        0.72,
+        0.17,
+        0.19
       ],
       "verdicts_answerable": [
         "no",
@@ -10926,11 +10928,11 @@
       ],
       "passed_answerable": 3,
       "flipped_answerable": false,
-      "sec_answerable": 0.31,
+      "sec_answerable": 0.3,
       "secs_answerable": [
-        0.32,
+        0.31,
         0.3,
-        0.29
+        0.3
       ],
       "verdicts_two_stage": [
         "no",
@@ -10953,11 +10955,11 @@
       ],
       "passed_base": 3,
       "flipped_base": false,
-      "sec_base": 0.44,
+      "sec_base": 0.46,
       "secs_base": [
-        0.8,
+        0.82,
         0.28,
-        0.26
+        0.29
       ],
       "verdicts_answerable": [
         "no",
@@ -10966,11 +10968,11 @@
       ],
       "passed_answerable": 3,
       "flipped_answerable": false,
-      "sec_answerable": 0.24,
+      "sec_answerable": 0.26,
       "secs_answerable": [
+        0.27,
         0.26,
-        0.23,
-        0.24
+        0.25
       ],
       "verdicts_two_stage": [
         "no",
@@ -10996,8 +10998,8 @@
       "sec_base": 0.42,
       "secs_base": [
         0.83,
-        0.2,
-        0.22
+        0.22,
+        0.21
       ],
       "verdicts_answerable": [
         "no",
@@ -11006,11 +11008,11 @@
       ],
       "passed_answerable": 3,
       "flipped_answerable": false,
-      "sec_answerable": 0.26,
+      "sec_answerable": 0.28,
       "secs_answerable": [
-        0.3,
-        0.24,
-        0.25
+        0.32,
+        0.25,
+        0.27
       ],
       "verdicts_two_stage": [
         "no",

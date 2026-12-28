@@ -2,9 +2,9 @@
   "env": {
     "llm_model": "qwen3.5:9b",
     "embed_model": "bge-m3",
-    "ollama_version": "0.40.19",
+    "ollama_version": "0.40.26",
     "vector_store": "faiss",
-    "index_chunks_md5": "db8b5ae09337676b10a72b90a3bff893",
+    "index_chunks_md5": "395b9c49338fb749d0ab464663d8a5e6",
     "n_chunks": 878,
     "params": {
       "VECTOR_STORE": "faiss",
@@ -20,6 +20,10 @@
       "GENERATE_PROMPT_VARIANT": "base",
       "EXCLUDE_DIAGRAMS": false,
       "MAX_REWRITES": 1,
+      "GRADE_PROMPT_VARIANT": "base",
+      "GRADE_MODEL": "",
+      "REWRITE_MERGE": "",
+      "REWRITE_TEMPERATURE": 0.3,
       "TYPE_ROUTING": true,
       "VERSION_FILTER": true,
       "TEAM_ROUTING": false,

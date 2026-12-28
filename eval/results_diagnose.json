@@ -334,7 +334,7 @@
       "tts/guide/engine/엔진_가이드.md",
       "tts/guide/engine/하드웨어_프로파일.md",
       "tts/guide/engine/합성_파라미터.md",
-      "tts/guide/onboarding/AIVOX_마이그레이션.md",
+      "tts/guide/onboarding/레거시TTS_마이그레이션.md",
       "tts/보고서_TTS_솔루션_실측요약_2026-07-21.md",
       "tts/서비스_설명서.md"
     ],
@@ -1803,7 +1803,7 @@
     "gold_sources": [
       "tts/guide/api/빠른시작.md",
       "tts/guide/architecture/프론트엔드_명세.md",
-      "tts/guide/onboarding/AIVOX_마이그레이션.md"
+      "tts/guide/onboarding/레거시TTS_마이그레이션.md"
     ],
     "answer_pass": true
   },
@@ -2284,7 +2284,7 @@
     "gold_sources": [
       "tts/guide/api/빠른시작.md",
       "tts/guide/architecture/프론트엔드_명세.md",
-      "tts/guide/onboarding/AIVOX_마이그레이션.md"
+      "tts/guide/onboarding/레거시TTS_마이그레이션.md"
     ],
     "answer_pass": true
   },
@@ -2362,7 +2362,7 @@
     ],
     "gold_sources": [
       "tts/guide/architecture/기능_명세.md",
-      "tts/guide/onboarding/AIVOX_마이그레이션.md"
+      "tts/guide/onboarding/레거시TTS_마이그레이션.md"
     ],
     "answer_pass": true
   },
@@ -2388,7 +2388,7 @@
       "tts/guide/architecture/기능_명세.md",
       "tts/guide/architecture/로직_레퍼런스_합성파이프라인.md",
       "tts/guide/engine/합성_파라미터.md",
-      "tts/guide/onboarding/AIVOX_마이그레이션.md"
+      "tts/guide/onboarding/레거시TTS_마이그레이션.md"
     ],
     "answer_pass": true
   },

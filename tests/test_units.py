@@ -2236,8 +2236,8 @@ def test_published_accuracy_comes_from_the_current_corpus():
     live_md5 = chunk_fingerprint(config.CHUNKS_PATH)
     n_chunks = sum(1 for _ in Path(config.CHUNKS_PATH).open(encoding="utf-8"))
 
-    runs = ["eval/results_140q_9b_corpus_db8b5ae0_run1.json",
-            "eval/results_140q_9b_corpus_db8b5ae0_run2.json"]
+    runs = ["eval/results_140q_9b_corpus_395b9c49_run1.json",
+            "eval/results_140q_9b_corpus_395b9c49_run2.json"]
     accs = []
     for rel in runs:
         data = json.loads((root / rel).read_text(encoding="utf-8"))
@@ -2316,7 +2316,7 @@ def test_loop_cost_and_benefit_were_measured_on_the_same_corpus():
 
     evidence = {
         "eval/results_node_profile.json": "비용 (노드별 지연 배분)",
-        "eval/results_ab_rewrite_9b_db8b5ae0.json": "편익 (루프 A/B)",
+        "eval/results_ab_rewrite_9b_395b9c49.json": "편익 (루프 A/B)",
         "eval/results_grade_9b.json": "판정기 정확도, 오탐",
     }
     for rel, role in evidence.items():
@@ -2336,12 +2336,18 @@ def test_loop_ab_latency_is_not_read_from_the_cached_repeats():
     """A/B 의 지연 비교가 프롬프트 캐시에 오염된 값을 쓰지 않는지 (§26).
 
     `run_condition` 은 같은 질문을 연속으로 repeat 회 돌린다. 2 회차부터는
-    ollama 프롬프트 캐시를 그대로 맞으므로 OFF, ON 이 양쪽 다 1 초로
-    수렴하고, `median_sec` 은 3 회의 중앙값이라 그 캐시된 값이 대표값이
-    된다 — 실제로 2 배 차이가 `1s → 1s` 로 사라져 "루프는 지연을 거의
-    안 쓴다" 는 반대 결론이 출력됐다.
+    ollama 프롬프트 캐시를 맞아 절대 지연이 절반 아래로 떨어지고,
+    `median_sec` 은 3 회의 중앙값을 **정수로 반올림**한 값이라 그 캐시된
+    값이 대표값이 된다 — 실제로 2 배 차이가 `1s → 1s` 로 사라져 "루프는
+    지연을 거의 안 쓴다" 는 반대 결론이 출력됐다.
 
-    그래서 1 회차를 따로 저장한다. 그 키가 사라지면 같은 함정으로 돌아간다.
+    처음에는 "캐시가 양쪽을 같은 값으로 수렴시킨다" 고 적었는데, 회차별
+    지연을 소수점까지 저장한 재측정(§28, `395b9c49`)에서 2 회차는 OFF
+    0.56s, ON 1.23s 로 배율이 남아 있었다. 차이를 지운 것은 캐시가 아니라
+    정수 반올림이다. 캐시는 절대값을 깎을 뿐이다.
+
+    그래서 1 회차를 따로 저장하고, 회차별 지연은 `secs` 에서 직접 계산한다.
+    그 키가 사라지면 같은 함정으로 돌아간다.
     """
     import json
     import sys
@@ -2355,16 +2361,25 @@ def test_loop_ab_latency_is_not_read_from_the_cached_repeats():
         "남으면 조건 간 지연 비교가 성립하지 않는다 (§26)")
 
     data = json.loads(
-        (root / "eval/results_ab_rewrite_9b_db8b5ae0.json").read_text(
+        (root / "eval/results_ab_rewrite_9b_395b9c49.json").read_text(
             encoding="utf-8"))
-    by = data["latency_by_repeat"]
-    # 캐시가 실제로 차이를 지웠다는 증거 자체를 고정한다. 이 관계가 깨지면
-    # (예: ollama 가 캐시를 안 쓰게 되면) 위 경고의 근거가 사라진 것이므로
-    # 다시 재고 §26 을 고쳐야 한다.
-    assert by["on"]["repeat1_median_sec"] > by["off"]["repeat1_median_sec"], (
+    import statistics
+
+    def by_repeat(rows):
+        return [statistics.median(r["secs"][i] for r in rows)
+                for i in range(data["repeat"])]
+
+    off_r, on_r = by_repeat(data["off"]), by_repeat(data["on"])
+    # 함정의 증거 자체를 고정한다. 이 관계가 깨지면 (예: ollama 가 캐시를
+    # 안 쓰게 되면) 위 경고의 근거가 사라진 것이므로 다시 재고 §26 을
+    # 고쳐야 한다.
+    assert on_r[0] > off_r[0], (
         "1 회차에서 ON 이 OFF 보다 느려야 한다 — 루프는 LLM 호출을 더 한다")
-    assert by["on"]["repeat2_median_sec"] == by["off"]["repeat2_median_sec"], (
-        "2 회차에서 양쪽이 같다는 것이 '캐시가 차이를 지운다' 의 근거다")
+    assert off_r[1] < off_r[0] / 2 and on_r[1] < on_r[0] / 2, (
+        "2 회차가 1 회차의 절반 아래라는 것이 '2 회차는 캐시를 맞은 값' 의 근거다")
+    assert data["off_median_sec"] == data["on_median_sec"], (
+        "반올림된 전 회차 중앙값이 양쪽 같다는 것이 '요약 필드는 차이를 "
+        "지운다' 의 근거다 — 조건 비교는 1 회차로만 한다")
     # 구제 0 문항 — 이 결론이 바뀌면 README §26 의 세 갈래가 통째로 바뀐다.
     assert data["rescued"] == [], (
         f"루프가 구제한 문항이 생겼다: {data['rescued']} — §26 을 다시 쓸 것")
