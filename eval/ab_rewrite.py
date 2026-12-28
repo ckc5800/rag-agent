@@ -9,7 +9,7 @@ README의 재작성률 30%는 "3건이 재작성 경로로 갔다"는 뜻일 뿐
 코퍼스에서 검색은 사실상 실패하지 않는다는 뜻이고, 그러면 루프가 개입할
 일이 애초에 없을 수도 있다.
 
-    OFF: MAX_REWRITES=0  → grade·rewrite 노드가 통째로 빠진 순수 RAG
+    OFF: MAX_REWRITES=0  → grade, rewrite 노드가 통째로 빠진 순수 RAG
     ON : MAX_REWRITES=1  → 현재 동작
 
 같은 질문을 양쪽에서 --repeat회씩 돌려 **질문별 통과 횟수**로 비교한다.
@@ -75,7 +75,7 @@ def run_condition(cases: list[dict], max_rewrites: int, repeat: int) -> list[dic
             # 연속으로 repeat회 돌리므로 2회차부터는 ollama 프롬프트 캐시를
             # 그대로 맞고, 3회의 중앙값은 그 캐시된 값이 대표값이 된다.
             # 실측(2026-12-27): 1회차 중앙값 OFF 2.00s / ON 4.00s 인데
-            # 2·3회차는 양쪽 다 1.00s 로 수렴해 차이가 사라졌다(§26).
+            # 2, 3회차는 양쪽 다 1.00s 로 수렴해 차이가 사라졌다(§26).
             "median_sec": round(sorted(secs)[len(secs) // 2]),
             # 캐시를 안 맞은 유일한 값. 지연은 이쪽으로 본다.
             "first_sec": round(secs[0], 2),
@@ -88,14 +88,14 @@ def run_condition(cases: list[dict], max_rewrites: int, repeat: int) -> list[dic
 def main() -> int:
     ap = argparse.ArgumentParser(description="corrective 루프 A/B")
     ap.add_argument("--repeat", type=int, default=3,
-                    help="조건별·질문별 반복 횟수 (3B 편차 때문에 기본 3)")
+                    help="조건별, 질문별 반복 횟수 (3B 편차 때문에 기본 3)")
     ap.add_argument("--limit", type=int, default=None, help="앞 N문항만")
     # 기본 평가셋(140문항)은 공개 정답률의 분모라 **문항을 더하면 그 수치가
     # 무효가 된다.** 검색이 실제로 실패하는 질의로 루프를 시험하려면 별도
     # 파일을 쓴다 — eval/eval_set_retrieval_stress.json (§26).
     ap.add_argument("--set", dest="eval_set", default=str(EVAL_SET),
                     help="평가셋 경로 (기본: eval_set.json)")
-    # 기본 경로로 쓰면 3b·58청크 때의 기록을 덮어쓴다. 그 기록은 "비용은
+    # 기본 경로로 쓰면 3b, 58청크 때의 기록을 덮어쓴다. 그 기록은 "비용은
     # 지금 코퍼스, 편익은 옛 코퍼스"라는 섞임을 보여 주는 증거라 남긴다(§26).
     ap.add_argument("--out", default=str(RESULTS),
                     help="결과 저장 경로 (기본: results_ab_rewrite.json)")
@@ -119,7 +119,7 @@ def main() -> int:
     _run(cases[0]["question"], graph=_bg())
     print()
 
-    print("── OFF: MAX_REWRITES=0 (grade·rewrite 없음) ──")
+    print("── OFF: MAX_REWRITES=0 (grade, rewrite 없음) ──")
     off = run_condition(cases, 0, args.repeat)
     print("\n── ON: MAX_REWRITES=1 (현재 동작) ──")
     on = run_condition(cases, 1, args.repeat)

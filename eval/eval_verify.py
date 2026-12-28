@@ -5,7 +5,7 @@ graph.verify는 "답변이 근거 문서에 실제로 기반하는가"를 사후
 grade는 eval_grade.py로 쟀으면서 verify는 안 쟀다 — 같은 부채다.
 
 **정답 라벨을 사람이 새로 붙이지 않는다** (eval_grade와 같은 원칙).
-evaluate.py가 저장한 결과 파일(질문·답변·실제 사용된 contexts·패턴 채점)을
+evaluate.py가 저장한 결과 파일(질문, 답변, 실제 사용된 contexts, 패턴 채점)을
 재료로, 저장된 답변에 verify 체인만 다시 돌려 판정을 채점과 대조한다:
 
     정답 중 실질 답변      → grounded=True 여야 한다 (아니면 오경보)

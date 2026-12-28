@@ -42,7 +42,7 @@ def main():
           f"엣지 {g.number_of_edges()}개 ({elapsed:.1f}초)")
 
     if g.number_of_edges() == 0:
-        raise SystemExit("트리플이 하나도 추출되지 않았습니다 — LLM_MODEL·Ollama 상태를 확인하세요.")
+        raise SystemExit("트리플이 하나도 추출되지 않았습니다 — LLM_MODEL, Ollama 상태를 확인하세요.")
 
     kg.save(g)
     print(f"그래프 저장: {kg.KG_PATH}")

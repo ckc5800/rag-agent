@@ -116,7 +116,7 @@ def main() -> int:
     args = ap.parse_args()
     out_path = Path(args.out)
 
-    print(f"모델 {config.LLM_MODEL} · 케이스별 {args.repeat}회\n")
+    print(f"모델 {config.LLM_MODEL} - 케이스별 {args.repeat}회\n")
     cases = build_cases()
 
     rows = []
@@ -182,7 +182,7 @@ def main() -> int:
     print(f"  기준선(항상 통과): {summary['always_sufficient_baseline']}%"
           "   ← 이걸 못 이기면 판정기는 비용만 쓰는 장치다")
     print(f"오탐(충분→재검색)  : {summary['false_positive_rate']}%  "
-          f"— 불필요한 재작성·지연")
+          f"— 불필요한 재작성, 지연")
     print(f"미탐(무관→통과)    : {summary['false_negative_rate']}%  "
           f"— 없는 사실을 지어낼 기회를 준다")
     print(f"파싱 실패          : {summary['unparsed_rate']}%  "

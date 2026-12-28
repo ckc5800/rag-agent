@@ -1,7 +1,7 @@
 """전역 손잡이 **조합** A/B — 따로 좋았던 값이 합쳐도 좋은가.
 
 qwen3.5:9b 재스윕(2026-12-27)에서 두 값이 각각 베이스라인보다 5문항 높게
-나왔다(eval/results_ab_top_n_9b.json · results_ab_context_order_9b.json):
+나왔다(eval/results_ab_top_n_9b.json, results_ab_context_order_9b.json):
 
     GENERATE_TOP_N  5(현행) 121 → 6: 125
     CONTEXT_ORDER   reversed(현행) 120 → ranked: 125
@@ -131,8 +131,8 @@ def main() -> int:
         total = sum(out[k]["tally"].values())
         r_want = sum(out[k]["refused"][c["question"]] for c in want)
         r_dont = sum(out[k]["refused"][c["question"]] for c in dont)
-        print(f"{k:<12}: 정답률 {total / n * 100:.0f}% ({total}/{n}) · "
-              f"지연 중앙값 {out[k]['median_sec']:.1f}s · "
+        print(f"{k:<12}: 정답률 {total / n * 100:.0f}% ({total}/{n}), "
+              f"지연 중앙값 {out[k]['median_sec']:.1f}s, "
               f"거부: 거부가정답 {r_want}/{len(want) * args.repeat}, "
               f"나머지 {r_dont}/{len(dont) * args.repeat}")
 
@@ -142,7 +142,7 @@ def main() -> int:
         a = sum(out["top6"]["tally"].values()) - base
         b = sum(out["ranked"]["tally"].values()) - base
         both = sum(out["top6_ranked"]["tally"].values()) - base
-        print(f"\n가산성: top6 {a:+d} · ranked {b:+d} · 단순합 {a + b:+d} "
+        print(f"\n가산성: top6 {a:+d} - ranked {b:+d} - 단순합 {a + b:+d} "
               f"vs 실제 조합 {both:+d}  → "
               f"{'상쇄' if both < min(a, b) else '가산에 못 미침' if both < a + b else '가산 이상'}")
 

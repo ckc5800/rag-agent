@@ -85,7 +85,7 @@ def main() -> int:
 
     routed_as = {c["question"]: should_use_team(c["question"]) for c in cases}
     n_routed = sum(1 for v in routed_as.values() if v)
-    print(f"{len(cases)}문항 × {args.repeat}회 · 팀으로 라우팅될 문항 {n_routed}개\n")
+    print(f"{len(cases)}문항 × {args.repeat}회, 팀으로 라우팅될 문항 {n_routed}개\n")
 
     hits = {k: Counter() for k in CONDITIONS}
     secs = {k: [] for k in CONDITIONS}

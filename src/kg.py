@@ -2,12 +2,12 @@
 질의에 등장하는 엔티티를 시드로 그래프를 순회해 관련 청크를 찾는다.
 
 동기: 이 코퍼스는 "이윤선-근무-회사", "프로젝트-사용-기술" 같은 개체 중심
-관계가 많고, enumeration·comparison형 질문(여러 청크에 흩어진 사실을 모아야
+관계가 많고, enumeration, comparison형 질문(여러 청크에 흩어진 사실을 모아야
 하는 질문)이 실제로 8+2문항 있다. 하이브리드 검색은 청크 단위라 이런 질문에
 불리할 수 있다는 것이 가설 — eval/eval_kg_retrieval.py로 검증한다.
 
 그래프 저장소: networkx MultiDiGraph, JSON(node-link) 직렬화. 서버 없이
-파일 하나로 끝난다는 점에서 FAISS·chunks.jsonl과 같은 원칙을 따른다.
+파일 하나로 끝난다는 점에서 FAISS, chunks.jsonl과 같은 원칙을 따른다.
 """
 import json
 import re
@@ -27,7 +27,7 @@ KG_PATH = config.BASE_DIR / "data" / "knowledge_graph.json"
 # bm25_tokenize가 Kiwi 형태소 분석으로 조사를 실제로 떼기 때문에("인피닉과"
 # → 어간 '인피닉') 조사가 붙어도 겹친다.
 #
-# 스윕(eval/sweep_seed_match_ratio.py, KLUE-RE·120문항, 2026-08) 결과 0.6은
+# 스윕(eval/sweep_seed_match_ratio.py, KLUE-RE, 120문항, 2026-08) 결과 0.6은
 # 최적이 아니었다:
 #
 #     ratio   평균 시드   kg_only@1   fused@1   fused@6
@@ -36,7 +36,7 @@ KG_PATH = config.BASE_DIR / "data" / "knowledge_graph.json"
 #     0.8     0.97        93%         85%       100%   (0.7과 동일 — 여기가 elbow)
 #
 # 0.7에서 평균 시드 수가 1.23→0.97로 줄면서(느슨한 매칭이 걷어내던 무관
-# 엔티티 감소) kg_only@1·fused@1이 오히려 오른다. 0.8·0.9는 0.7과 완전히
+# 엔티티 감소) kg_only@1, fused@1이 오히려 오른다. 0.8, 0.9는 0.7과 완전히
 # 같아 그 이상 올릴 이유가 없다 — 0.7이 "더 이상 엄격해져도 안 바뀌는"
 # 문턱이다. 0.7로 채택.
 SEED_MATCH_RATIO = 0.7
@@ -74,7 +74,7 @@ def _extract_llm():
 
 def extract_triples(text: str) -> list[Triple]:
     """청크 하나에서 트리플을 뽑는다. 파싱 실패면 빈 리스트(fail-open) —
-    grade·rerank와 같은 정책. 실패율은 ingest_kg.py가 세어 보고한다."""
+    grade, rerank와 같은 정책. 실패율은 ingest_kg.py가 세어 보고한다."""
     chain = EXTRACT_PROMPT | _extract_llm()
     result = chain.invoke({"text": text})
     parsed = result.get("parsed")
@@ -82,7 +82,7 @@ def extract_triples(text: str) -> list[Triple]:
 
 
 def normalize(name: str) -> str:
-    """노드 병합 키. 앞뒤·중복 공백 정리 + ASCII는 소문자화(대소문자 표기
+    """노드 병합 키. 앞뒤, 중복 공백 정리 + ASCII는 소문자화(대소문자 표기
     흔들림 병합), 한글은 대소문자가 없어 그대로 둔다."""
     s = re.sub(r"\s+", " ", name.strip())
     return s.lower() if s.isascii() else s

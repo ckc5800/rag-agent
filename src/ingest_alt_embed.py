@@ -18,7 +18,7 @@ from ingest import load_documents
 
 
 def main():
-    # base(ingest.py)와 같은 load_documents()를 그대로 재사용한다 — PDF·DOCX·
+    # base(ingest.py)와 같은 load_documents()를 그대로 재사용한다 — PDF, DOCX, 
     # HWPX 로더 추가(loaders.py) 이후 여기 자체 markdown-only 로직이 낡아
     # base(58청크)와 청크 수가 어긋난 채(51청크) 비교하던 결함을 고쳤다.
     # 임베딩 모델 외의 변수(코퍼스 구성)가 섞이면 recall 차이의 원인을

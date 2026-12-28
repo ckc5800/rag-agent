@@ -63,7 +63,7 @@ def main() -> int:
     cases = json.loads(EVAL_SET.read_text(encoding="utf-8"))
 
     dead = []
-    print(f"평가셋 {len(cases)}문항 · 코퍼스 {len(chunks)}청크\n")
+    print(f"평가셋 {len(cases)}문항, 코퍼스 {len(chunks)}청크\n")
 
     for case in cases:
         q = case["question"]

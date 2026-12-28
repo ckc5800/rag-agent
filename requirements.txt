@@ -5,8 +5,8 @@ langchain-community>=0.3
 langchain-text-splitters>=0.3
 faiss-cpu>=1.8
 # 비마크다운 코퍼스 포맷(loaders.py) — PDF/DOCX/HWPX 텍스트 추출 전용,
-# 전부 순수 파이썬이라 서버·모델 다운로드가 없다.
-# pypdf는 버전마다 수식·줄바꿈 추출이 달라 커밋된 chunks.jsonl과 어긋난다
+# 전부 순수 파이썬이라 서버, 모델 다운로드가 없다.
+# pypdf는 버전마다 수식, 줄바꿈 추출이 달라 커밋된 chunks.jsonl과 어긋난다
 # (test_committed_chunks_match_current_ingest_code). 인제스트한 버전으로 고정.
 pypdf==6.15.0
 python-docx>=1.1
@@ -15,7 +15,7 @@ python-hwpx>=6.0,<7
 rank_bm25>=0.2
 # BM25 한국어 형태소 분석기. 순수 정규식+bigram 방식(런던-런던 등 근사치)을
 # 대체 — 조사(JX/JKO 등)를 실제로 인식해서 떼어내고 복합명사를 정확히
-# 분해한다. JVM 불필요(Mecab/Kkma/Okt와 달리 순수 C++ 바인딩)라 서버·설치
+# 분해한다. JVM 불필요(Mecab/Kkma/Okt와 달리 순수 C++ 바인딩)라 서버, 설치
 # 부담이 없다는 게 이 프로젝트의 "파일 하나로 끝난다" 원칙에 맞는다.
 kiwipiepy>=0.20
 # 벡터 저장소 대안 — VECTOR_STORE=qdrant 로 교체 (서버 없이 임베디드 모드)
@@ -29,7 +29,7 @@ uvicorn>=0.30
 # mcp_agent.py가 죽는다 — 상한을 명시한다.
 mcp>=1.0,<2
 langchain-mcp-adapters>=0.1
-# Graph RAG 실험(kg.py) — 순수 파이썬, 서버 불필요. FAISS·chunks.jsonl과
+# Graph RAG 실험(kg.py) — 순수 파이썬, 서버 불필요. FAISS, chunks.jsonl과
 # 같은 "파일 하나로 끝난다" 원칙에 맞아 골랐다(cross-encoder를 rerank에서
 # 안 쓴 것과 같은 이유).
 networkx>=3.0

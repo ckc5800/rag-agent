@@ -105,7 +105,7 @@ def patterns_hit(docs: list, patterns: list[str]) -> bool:
 def lexical_overlap(question: str, docs: list) -> float:
     """질문 토큰 중 문맥에 등장하는 비율 — LLM 없는 공짜 판정기.
 
-    BM25 와 같은 토크나이저를 쓴다. 이 값으로 양성·음성이 갈리면
+    BM25 와 같은 토크나이저를 쓴다. 이 값으로 양성, 음성이 갈리면
     "판정을 싸게 만든다"(§26 ③)가 성립하고, 안 갈리면 그 선택지는
     이 코퍼스에서 죽는다.
     """
@@ -171,7 +171,7 @@ def build_cases(limit: int | None) -> tuple[list[dict], dict]:
         else:
             stats["conflict"] += 1
 
-    # ── gold-removed: 같은 질문·같은 검색기, 근거만 빠진 top-6
+    # ── gold-removed: 같은 질문, 같은 검색기, 근거만 빠진 top-6
     saved_top_k = config.TOP_K
     config.TOP_K = DEEP_K
     try:
@@ -280,7 +280,7 @@ def summarize(rows: list[dict], variant: str, repeat: int) -> dict:
 def two_stage_from_recorded(rows: list[dict], repeat: int) -> dict | None:
     """2단 판정(base → answerable 캐스케이드)을 **기록된 판정의 합성**으로 낸다.
 
-    새 호출이 필요 없다. 두 변형이 같은 케이스·같은 문맥에서 이미 판정했고
+    새 호출이 필요 없다. 두 변형이 같은 케이스, 같은 문맥에서 이미 판정했고
     temperature 0 에 흔들림 0/262 이므로, "1차가 통과시킨 것만 2차에 묻는다"
     는 정책의 결과는 두 판정 열의 AND 로 **정확히** 결정된다(추정이 아니다).
     1차 `no` 면 2차를 부르지 않으므로 호출 수도 같이 센다.
@@ -308,7 +308,7 @@ def two_stage_from_recorded(rows: list[dict], repeat: int) -> dict | None:
         r["flipped_two_stage"] = len(set(r["verdicts_two_stage"])) > 1
 
     out = summarize(rows, "two_stage", repeat)
-    out["derived_from"] = "base·answerable 의 기록된 판정 합성 (새 LLM 호출 없음)"
+    out["derived_from"] = "base, answerable 의 기록된 판정 합성 (새 LLM 호출 없음)"
     out["second_call_rate_pct"] = round(second_calls / total * 100, 1)
     out["judge_calls_per_query"] = round(1 + second_calls / total, 2)
     # answerable 단독과 판정이 갈리는 경우 = 1차만 no 라고 한 자리.
@@ -373,10 +373,10 @@ def main() -> int:
         s = data["summary"]
         print(f"재계산: {path}")
         for v in sorted(s):
-            print(f"  {v:12} 정확도 {s[v]['accuracy']}% · "
-                  f"미탐 {s[v]['false_negative_rate']}% · "
+            print(f"  {v:12} 정확도 {s[v]['accuracy']}%, "
+                  f"미탐 {s[v]['false_negative_rate']}%, "
                   f"오탐 {s[v]['false_positive_rate']}%"
-                  + (f" · 판정 호출 {s[v]['judge_calls_per_query']}배"
+                  + (f" - 판정 호출 {s[v]['judge_calls_per_query']}배"
                      if "judge_calls_per_query" in s[v] else ""))
         return 0
 
@@ -384,10 +384,10 @@ def main() -> int:
     print(f"케이스 구성 중 (검색만, LLM 없음) …")
     cases, stats = build_cases(args.limit)
     from graph import grade_model
-    print(f"판정 모델 {grade_model()} · 변형 {variants} · 케이스 {len(cases)}개 "
+    print(f"판정 모델 {grade_model()} - 변형 {variants} - 케이스 {len(cases)}개 "
           f"× {args.repeat}회\n")
-    print(f"  버린 케이스: 오라클 충돌 {stats['conflict']} · "
-          f"음성 6개 못 채움 {stats['short_negative']} · "
+    print(f"  버린 케이스: 오라클 충돌 {stats['conflict']} - "
+          f"음성 6개 못 채움 {stats['short_negative']} - "
           f"앵커 없음(거부 문항) {stats['no_anchor']}\n")
 
     # 첫 LLM 호출은 모델 적재(VRAM)를 포함한다 — 버리는 호출로 예열한다.
@@ -414,14 +414,14 @@ def main() -> int:
             row[f"passed_{variant}"] = n_ok
             row[f"flipped_{variant}"] = len(set(verdicts)) > 1
             # **회차 평균은 캐시 오염됐다 — 판정 비용으로 쓰지 말 것.** 같은
-            # 질문·같은 문맥을 연속 repeat회 넣으므로 2회차부터 ollama
+            # 질문, 같은 문맥을 연속 repeat회 넣으므로 2회차부터 ollama
             # 프롬프트 캐시를 그대로 맞는다(§26에서 A/B 지연을 통째로
             # 무효화한 결함과 같다). 비교가 필요하면 secs_*[0]만 쓴다.
             row[f"sec_{variant}"] = round((time.time() - t0) / args.repeat, 2)
             row[f"secs_{variant}"] = secs
             line.append(f"{variant[:4]} {n_ok}/{args.repeat}")
         config.GRADE_PROMPT_VARIANT = variants[0]
-        print(f"[{case['kind'][:13]:13}] {' · '.join(line)} "
+        print(f"[{case['kind'][:13]:13}] {', '.join(line)} "
               f"기대 {case['expected']:<4} "
               f"겹침 {case['overlap']:.2f} {case['question'][:38]}")
         rows.append(row)
@@ -461,9 +461,9 @@ def main() -> int:
         print(f"\n[{v}] 정확도 {s['accuracy']}% "
               f"(항상 통과 {s['always_sufficient_baseline']}% / "
               f"항상 차단 {s['always_insufficient_baseline']}%)")
-        print(f"     오탐 {s['false_positive_rate']}% · "
-              f"미탐 {s['false_negative_rate']}% · "
-              f"파싱실패 {s['unparsed_rate']}% · "
+        print(f"     오탐 {s['false_positive_rate']}%, "
+              f"미탐 {s['false_negative_rate']}%, "
+              f"파싱실패 {s['unparsed_rate']}%, "
               f"흔들림 {s['flip_cases']}/{len(rows)}")
     lb = out["lexical_baseline"]
     print(f"\nLLM 없는 어휘 겹침 판정기 최선: {lb['best']['accuracy']}% "

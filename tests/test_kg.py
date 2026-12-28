@@ -1,6 +1,6 @@
 """Graph RAG 결정적 로직 단위 테스트 — LLM/인덱스 없이 CI에서 돈다.
 (트리플 추출 자체는 LLM 호출이라 여기서 검증하지 않는다. add_triples 이후
-그래프 연산과, bm25_tokenize 기반 시드 매칭·랭킹만 순수 함수로 검증한다.)
+그래프 연산과, bm25_tokenize 기반 시드 매칭, 랭킹만 순수 함수로 검증한다.)
 """
 import sys
 from pathlib import Path

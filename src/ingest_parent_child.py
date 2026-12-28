@@ -9,7 +9,7 @@ Parent-Child는 이 타협을 없앤다:
     검색은 child 벡터로 하고, 찾은 child의 parent_id로 parent 원문을 가져와
     생성에 넘긴다.
 
-기존 hybrid_search()·grade()·generate() 로직은 그대로 두고, "검색 결과를
+기존 hybrid_search(), grade(), generate() 로직은 그대로 두고, "검색 결과를
 parent로 확장하는" 레이어만 이 파일과 graph_parent_child.py에 얹는다.
 정제(clean_markdown)와 다이어그램 분리(extract_diagrams)는 ingest.py 것을
 그대로 재사용한다 — 콘텐츠 정제는 청킹 전략과 무관한 별개 관심사다.

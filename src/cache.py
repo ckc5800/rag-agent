@@ -1,11 +1,11 @@
-"""응답 캐시 — 같은 질문·같은 설정 조합에 다시 LLM을 부르지 않는다.
+"""응답 캐시 — 같은 질문, 같은 설정 조합에 다시 LLM을 부르지 않는다.
 
-CPU 추론 기준 질문 하나에 60~150초가 걸린다(README 실측). 데모·면접
+CPU 추론 기준 질문 하나에 60~150초가 걸린다(README 실측). 데모, 면접
 자리에서 같은 질문이 반복되는 경우가 실제로 많아, 정답을 다시 계산하지
 않고 즉시 돌려주는 게 체감 차이가 크다.
 
 **graph.ask()가 아니라 api.py의 서빙 경계에만 건다.** graph.py 안에
-넣으면 ab_rewrite.py·ab_type_routing.py 같은 평가 스크립트가 같은 질문을
+넣으면 ab_rewrite.py, ab_type_routing.py 같은 평가 스크립트가 같은 질문을
 설정만 바꿔(MAX_REWRITES, TYPE_ROUTING 등) 반복 호출할 때 캐시가 예전
 설정의 답을 그대로 돌려줘 A/B 결과가 조용히 오염된다 — 이 프로젝트가
 가장 경계해온 실패 유형(지표가 조용히 거짓이 되는 것)이다. 그래서 캐시
@@ -28,8 +28,8 @@ _cache: dict[str, dict] | None = None
 def _index_fingerprint() -> str:
     """지금 검색이 보고 있는 코퍼스의 지문 (인제스트가 남긴 매니페스트).
 
-    knobs()로는 이걸 못 덮는다 — CHUNK_SIZE·CHUNK_OVERLAP·MIN_CHUNK_CHARS는
-    환경변수 손잡이가 아니라 일반 상수라 knobs()에 없고, 표·다이어그램 분리
+    knobs()로는 이걸 못 덮는다 — CHUNK_SIZE, CHUNK_OVERLAP, MIN_CHUNK_CHARS는
+    환경변수 손잡이가 아니라 일반 상수라 knobs()에 없고, 표, 다이어그램 분리
     같은 **코드 변경**이나 data/docs 편집은 애초에 손잡이가 아니다. 그래서
     청킹을 바꿔 재인제스트해도 캐시 키가 그대로였다 — 손으로 적은 목록이
     드리프트하던 것과 똑같은 사고가, 목록이 아니라 '손잡이'라는 범주 자체의
@@ -49,7 +49,7 @@ def _index_fingerprint() -> str:
 
 def _config_fingerprint() -> str:
     # config.knobs()가 환경변수 손잡이 전부를 돌려준다. 예전엔 여기에 손으로
-    # 적은 목록이 있었고 17개 중 10개만 들어 있어, HYDE·VERIFY_GROUNDING·
+    # 적은 목록이 있었고 17개 중 10개만 들어 있어, HYDE, VERIFY_GROUNDING, 
     # TEAM_ROUTING 등을 바꿔도 캐시 키가 그대로였다.
     knobs = "|".join(f"{k}={v}" for k, v in sorted(config.knobs().items()))
     return f"{knobs}|index={_index_fingerprint()}"
@@ -85,7 +85,7 @@ def put(question: str, result: dict) -> None:
 
 
 def clear() -> None:
-    """테스트·디버깅용. 파일도 함께 지운다."""
+    """테스트, 디버깅용. 파일도 함께 지운다."""
     global _cache
     with _lock:
         _cache = {}

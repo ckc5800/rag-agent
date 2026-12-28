@@ -1,7 +1,7 @@
 """손잡이 지문이 다시 드리프트하지 않는지 고정한다.
 
 cache.py와 runmeta.py가 각자 손으로 적은 목록을 들고 있다가 둘 다 새 손잡이를
-놓쳤다(17개 중 10개·5개). 그래서 HYDE=1로 띄우면 HYDE=0 시절 캐시 답이 그대로
+놓쳤다(17개 중 10개, 5개). 그래서 HYDE=1로 띄우면 HYDE=0 시절 캐시 답이 그대로
 나왔다 — 캐시 모듈이 막겠다고 선언한 사고다. config._env 통로 하나로 모았으니,
 그 통로를 우회하는 순간 실패하게 만든다.
 """
@@ -160,13 +160,13 @@ def test_graph_nodes_are_instrumented():
     g = graph.build_graph()
     assert {"route_strategy", "retrieve", "grade", "rewrite", "generate",
             "verify"} <= set(g.nodes)
-    # 노드 함수를 직접 부르면 timings가 안 붙는다(eval 스크립트·단위 테스트가
+    # 노드 함수를 직접 부르면 timings가 안 붙는다(eval 스크립트, 단위 테스트가
     # 직접 호출하므로 그래야 한다)
     assert "timings" not in graph.route_strategy({"question": "q"})
 
 
 def test_node_profile_summary_math():
-    """프로파일 집계가 지분·루프 비용·재작성 분리를 맞게 계산하는가.
+    """프로파일 집계가 지분, 루프 비용, 재작성 분리를 맞게 계산하는가.
 
     30분짜리 실행 끝에 집계에서 죽거나 틀린 숫자를 내면 그 시간을 버린다.
     LLM 없이 고정한다.
@@ -194,7 +194,7 @@ def test_node_profile_summary_math():
     assert s["extra_retrieve_sec"] == 1.0
     assert s["extra_retrieve_share_pct"] == 10.0
     assert s["loop_total_share_pct"] == 30.0
-    # 루프를 끈 반사실: 4.0(재작성 X 그대로) 과 2.0(2+3 중 grade·rewrite·
+    # 루프를 끈 반사실: 4.0(재작성 X 그대로) 과 2.0(2+3 중 grade, rewrite, 
     # 2회차검색을 뺀 generate 2.0 + retrieve 1.0 = 3.0) 의 중앙값
     assert s["est_median_total_if_loop_off"] == 3.5
 
@@ -240,7 +240,7 @@ def test_version_filter_hides_archives_unless_asked(monkeypatch):
     from langchain_core.documents import Document
 
     def pair(prefix, k):
-        """현행본·보관본을 번갈아 k개 — 거르지 않으면 절반이 보관본이다."""
+        """현행본, 보관본을 번갈아 k개 — 거르지 않으면 절반이 보관본이다."""
         out = []
         for i in range(k):
             old = i % 2 == 1
@@ -455,7 +455,7 @@ def test_two_stage_passes_unparsed_to_the_second_stage(monkeypatch):
 def test_two_stage_summary_is_composed_not_re_measured():
     """2단 지표가 **기록된 판정의 합성**으로 계산되는가 (§27).
 
-    두 변형이 같은 케이스·같은 문맥에서 이미 판정했고 temperature 0 이라,
+    두 변형이 같은 케이스, 같은 문맥에서 이미 판정했고 temperature 0 이라,
     캐스케이드의 결과는 AND 로 정확히 결정된다 — 새로 돌릴 필요가 없다.
     여기서 고정하는 것은 그 합성 규칙이다: 1차 no 면 그대로 no, 1차가
     통과시키면 2차의 판정을 따르고, 2차를 부른 횟수를 센다.
@@ -570,7 +570,7 @@ def test_ab_conditions_must_set_every_knob_they_compare():
 
     조건 A 가 REWRITE_MERGE 를 켜고 조건 B 가 그 값을 안 적으면, B 는 A 의
     설정을 물려받아 **두 조건이 같은 설정으로 돈다.** 이 저장소는 판정
-    스키마를 모델명만으로 캐싱해 같은 사고를 겪었다(§27). 가드는 인덱스·
+    스키마를 모델명만으로 캐싱해 같은 사고를 겪었다(§27). 가드는 인덱스, 
     모델 적재 **전에** 터져야 의미가 있다 — 40분 뒤에 알면 늦다.
     """
     import re

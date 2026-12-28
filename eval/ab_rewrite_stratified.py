@@ -1,7 +1,7 @@
 """corrective 루프 A/B — 본 평가셋 층화 표본(유형별 2문항)으로 재검증.
 
 ab_rewrite.py의 원래 A/B(10문항, OFF 50%→ON 60%)는 10문항 시절 평가셋
-기준이라 comparison·aggregation 유형이 아예 없었다. 평가셋 전체
+기준이라 comparison, aggregation 유형이 아예 없었다. 평가셋 전체
 (51×2조건×repeat)는 CPU 추론 기준 수 시간이 걸려 이번엔 유형별 2문항씩
 층화 표본(7유형×2=14문항)으로 시간을 줄이되 유형 다양성은 확보한다.
 
@@ -50,7 +50,7 @@ def main() -> int:
     total_calls = len(sample) * 2 * repeat
     print(f"{len(sample)}문항 × 2조건 × {repeat}회 = RAG 실행 {total_calls}회\n")
 
-    print("── OFF: MAX_REWRITES=0 (grade·rewrite 없음) ──")
+    print("── OFF: MAX_REWRITES=0 (grade, rewrite 없음) ──")
     off = run_condition(sample, 0, repeat)
     print("\n── ON: MAX_REWRITES=1 (현재 동작) ──")
     on = run_condition(sample, 1, repeat)
@@ -104,7 +104,7 @@ def main() -> int:
         print("  악화 질문: " + ", ".join(q[:30] for q in broken))
     print(f"\n주의: 전체 {n_total}문항이 아니라 유형별 {PER_TYPE}문항 층화 표본"
           f"({len(sample)}문항)이다. 10문항 원 A/B(50%->60%)와 직접 비교 불가"
-          " — 채점 기준·평가셋이 다르다.")
+          " — 채점 기준, 평가셋이 다르다.")
 
     RESULTS.write_text(json.dumps({
         "sample_size": len(sample), "per_type": PER_TYPE, "repeat": repeat,

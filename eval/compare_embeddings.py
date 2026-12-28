@@ -4,7 +4,7 @@ README 한계에 "임베딩은 bge-m3 하나만 써봤다. 비교 대상이 없�
 적어 둔 것을 겨냥한다. 청킹은 base와 완전히 동일(ingest_alt_embed.py가
 같은 800자 스플리터를 쓴다) — 임베딩 모델만 바뀐 상태에서 recall을 잰다.
 
-sweep_chunk_size.py·compare_semantic.py와 같은 앵커 기반 gold를 쓴다.
+sweep_chunk_size.py, compare_semantic.py와 같은 앵커 기반 gold를 쓴다.
 
     ollama pull nomic-embed-text
     python src/ingest_alt_embed.py

@@ -28,7 +28,7 @@ eval_coverage.py 의 첫 구현은 gold 를 "앵커가 걸린 청크 **전부**"
                           였는데, 서빙 스택만 적힌 7청크는 모델명을 안 담아
                           답이 안 된다. 개수를 세는 규칙은 그 1건을 나머지
                           5건의 잡음에 묻고 있었다.)
-                         집계·비교처럼 정답이 원문에 없는 유형은 이 검사를
+                         집계, 비교처럼 정답이 원문에 없는 유형은 이 검사를
                          적용할 수 없어 예전처럼 개수만 알린다
   [WARN] 라벨 누락     — PASS 인데 커버리지 MISS 이고, **컨텍스트에는 정답
                          패턴을 만족하는 청크가 있다**. 근거는 회수됐는데
@@ -69,14 +69,14 @@ def shallow_warning(q: str, anchor: str, cand: set[int], chunks: list[str],
     문서에 적힌 것(문서 코퍼스의 정상)과, 답이 없는 청크까지 근거로 세는 것
     (지표를 부풀리는 결함)은 다르다.
 
-    정답 패턴이 어느 청크에도 없으면 집계·비교처럼 답이 원문에 없는
+    정답 패턴이 어느 청크에도 없으면 집계, 비교처럼 답이 원문에 없는
     유형이므로 이 검사를 적용할 수 없다 — 그 경우만 예전처럼 개수를 알린다.
     """
     pats = pats or []
     grounded = {i for i in cand
                 if pats and all(re.search(p, chunks[i]) for p in pats)}
     if not grounded:
-        return (f"[과잉 앵커·검사불가] {q}\n      {anchor!r} → 청크 {len(cand)}개. "
+        return (f"[과잉 앵커, 검사불가] {q}\n      {anchor!r} → 청크 {len(cand)}개. "
                 f"정답이 원문에 없는 유형이라 겉핥기 판정 불가")
     shallow = cand - grounded
     if not shallow:
@@ -159,7 +159,7 @@ def main() -> int:
         if stamp != current:
             print(f"[skip] results.json 이 다른 인덱스에서 나왔다 "
                   f"(기록 {str(stamp)[:8]} vs 현재 {str(current)[:8]}) — "
-                  f"라벨 누락·근거 없이 맞음 교차검증을 건너뛴다.\n"
+                  f"라벨 누락, 근거 없이 맞음 교차검증을 건너뛴다.\n"
                   f"       `python eval/evaluate.py` 로 현재 인덱스에서 다시 잰 뒤 "
                   f"이 감사를 돌릴 것.\n")
             res = None

@@ -31,7 +31,7 @@ _NORM = re.compile(r"[^0-9A-Za-z가-힣]+")
 
 
 def grams(text: str, n: int = 5) -> set[str]:
-    """정규화한 문자 n-gram 집합. 공백·기호 차이에 둔감하게 비교하려고."""
+    """정규화한 문자 n-gram 집합. 공백, 기호 차이에 둔감하게 비교하려고."""
     s = _NORM.sub("", text)
     return {s[i:i + n] for i in range(max(0, len(s) - n + 1))}
 

@@ -59,11 +59,11 @@ def main() -> int:
     g = kg.load(klue_re.KLUE_GRAPH_PATH)
     store, bm25, chunks_by_index = load_klue_index()
     # LLM은 안 쓰지만 임베딩 모델이 융합 결과를 좌우하므로 함께 남긴다.
-    # (n_chunks·index_chunks_md5는 **원 코퍼스** 지문이라 KLUE 실험과는 무관 —
-    #  여기서 의미 있는 건 embed_model·host 쪽이다.)
+    # (n_chunks, index_chunks_md5는 **원 코퍼스** 지문이라 KLUE 실험과는 무관 —
+    #  여기서 의미 있는 건 embed_model, host 쪽이다.)
     env = run_metadata()
     print(f"그래프: 노드 {g.number_of_nodes()}개, 엣지 {g.number_of_edges()}개, "
-          f"질문 {len(cases)}건 · embed={env['embed_model']}\n")
+          f"질문 {len(cases)}건, embed={env['embed_model']}\n")
 
     def hy(q):
         return klue_re.hybrid_search(q, store, bm25, config.TOP_K)

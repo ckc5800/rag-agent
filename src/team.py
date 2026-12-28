@@ -29,7 +29,7 @@ class TeamState(TypedDict):
     answer: str
 
 
-# planner가 낼 수 있는 sub-질문 상한. 프롬프트 문구·파서 상한·
+# planner가 낼 수 있는 sub-질문 상한. 프롬프트 문구, 파서 상한, 
 # 스레드 수가 모두 이 값을 따른다 — 예전엔 셋에 3이 따로 적혀 있어서,
 # 프롬프트만 고치면 파서가 조용히 잘라내는 상태가 될 수 있었다.
 MAX_SUB_QUESTIONS = 3

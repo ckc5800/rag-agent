@@ -45,7 +45,7 @@ def main() -> int:
     store, bm25 = graph._load_indexes()
     gen_n = config.GENERATE_TOP_N
 
-    print(f"{n}문항 · GENERATE_TOP_N={gen_n} (generate가 실제로 보는 개수)\n")
+    print(f"{n}문항, GENERATE_TOP_N={gen_n} (generate가 실제로 보는 개수)\n")
     print(f"{'TOP_K':>6} {'recall@1':>9} {'recall@3':>9} "
           f"{f'recall@{gen_n}':>10} {'vec 단독':>9} {'bm25 단독':>10}")
 
@@ -80,7 +80,7 @@ def main() -> int:
     print("vec/bm25 단독 열은 같은 창에서 각 검색기만 썼을 때다 — 하이브리드가"
           "\n이 둘보다 높아야 융합이 값을 하는 것이다.")
     print(f"\n주의: 후보를 늘려도 generate가 받는 건 {gen_n}개로 동일하므로"
-          "\n      컨텍스트 길이·지연은 변하지 않는다. 순위만 좋아진다.")
+          "\n      컨텍스트 길이, 지연은 변하지 않는다. 순위만 좋아진다.")
 
     # 이 스크립트는 루프에서 config.TOP_K를 바꾸므로 지문의 params.TOP_K는
     # **마지막 스텝** 값이다. 스윕한 값 자체는 rows에 들어 있다.

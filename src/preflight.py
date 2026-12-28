@@ -25,7 +25,7 @@ if not OLLAMA_HOST.startswith("http"):
 
 
 def check_index() -> list[str]:
-    """인덱스·청크 파일 존재와 상호 일관성. 문제 메시지 목록을 돌려준다."""
+    """인덱스, 청크 파일 존재와 상호 일관성. 문제 메시지 목록을 돌려준다."""
     import graph
 
     problems = []

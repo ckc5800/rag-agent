@@ -5,7 +5,7 @@
               └ tool_calls 없음 → 최종 답변 → END
 
 기존 Corrective-RAG(graph.py)의 하이브리드 검색을 search_portfolio 도구로
-래핑하여, 질문 성격에 따라 검색·계산·날짜 조회를 multi-step으로 조합한다.
+래핑하여, 질문 성격에 따라 검색, 계산, 날짜 조회를 multi-step으로 조합한다.
 """
 import uuid
 

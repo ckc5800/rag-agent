@@ -119,8 +119,8 @@ def main() -> int:
         total = sum(out[v]["tally"].values())
         r_want = sum(out[v]["refused"][c["question"]] for c in want)
         r_dont = sum(out[v]["refused"][c["question"]] for c in dont)
-        print(f"{v}: 정답률 {total / n * 100:.0f}% ({total}/{n}) · "
-              f"지연 중앙값 {out[v]['median_sec']:.1f}s · "
+        print(f"{v}: 정답률 {total / n * 100:.0f}% ({total}/{n}), "
+              f"지연 중앙값 {out[v]['median_sec']:.1f}s, "
               f"거부: 거부가정답 {r_want}/{len(want) * args.repeat}, "
               f"나머지 {r_dont}/{len(dont) * args.repeat}")
 

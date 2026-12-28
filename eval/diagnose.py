@@ -5,21 +5,21 @@
 않는다** — 임베딩 호출만 있어 수십 초면 끝나고 결정적이다.
 
   1. 검색 층 — gold가 top-k에 오는가
-       · hybrid  : 프로덕션과 동일 (FAISS + BM25 RRF)
-       · vector  : 임베딩(bge-m3) 단독  ← 임베딩이 문제인지
-       · bm25    : 키워드 단독          ← 키워드가 문제인지
+       - hybrid  : 프로덕션과 동일 (FAISS + BM25 RRF)
+       - vector  : 임베딩(bge-m3) 단독  ← 임베딩이 문제인지
+       - bm25    : 키워드 단독          ← 키워드가 문제인지
      세 경로를 나란히 보면 "임베딩이 못 찾는데 BM25는 찾는다"처럼
      책임이 갈린다.
 
   2. 청킹 층 — 근거가 어떤 청크에 어떻게 들어 있는가
-       · 앵커를 담은 청크가 몇 개인가 (0이면 청킹이 근거를 파괴한 것)
-       · 그 청크의 길이·출처
-       · **앵커가 청크 경계에 걸쳐 잘렸는가**는 앵커가 사라진 것으로 드러난다
+       - 앵커를 담은 청크가 몇 개인가 (0이면 청킹이 근거를 파괴한 것)
+       - 그 청크의 길이, 출처
+       - **앵커가 청크 경계에 걸쳐 잘렸는가**는 앵커가 사라진 것으로 드러난다
 
   3. 생성 층 — 검색은 됐는데 답이 틀렸는가
      저장된 평가 결과(results.json)와 교차해 4분면으로 가른다.
-       검색O·정답O = 정상 / 검색O·정답X = **생성 문제**
-       검색X·정답X = **검색 문제** / 검색X·정답O = 모델이 알고 있었음
+       검색O, 정답O = 정상 / 검색O, 정답X = **생성 문제**
+       검색X, 정답X = **검색 문제** / 검색X, 정답O = 모델이 알고 있었음
 
     python eval/diagnose.py
 """
@@ -60,7 +60,7 @@ def main() -> int:
     store, bm25 = graph._load_indexes()
 
     rows = []
-    print(f"{len(cases)}문항 · 코퍼스 {len(chunks)}청크 (LLM 미사용)\n")
+    print(f"{len(cases)}문항, 코퍼스 {len(chunks)}청크 (LLM 미사용)\n")
     print(f"{'유형':<12} {'hyb':>4} {'vec':>4} {'bm25':>5} {'청크':>4}  질문")
     for c in cases:
         anchors = c["gold_anchors"]
@@ -112,10 +112,10 @@ def main() -> int:
                 and not (r["rank_bm25"] and r["rank_bm25"] <= 3)]
     print(f"\n  임베딩은 놓쳤는데 BM25가 top-3에 올린 문항: {len(only_kw)}")
     for r in only_kw:
-        print(f"     · {r['question'][:52]}")
+        print(f"     - {r['question'][:52]}")
     print(f"  BM25는 놓쳤는데 임베딩이 top-3에 올린 문항: {len(only_vec)}")
     for r in only_vec:
-        print(f"     · {r['question'][:52]}")
+        print(f"     - {r['question'][:52]}")
 
     # ── 2. 청킹 층 ──────────────────────────────────────
     print("\n===== 2. 청킹 층 =====")
@@ -123,34 +123,34 @@ def main() -> int:
     print(f"  근거 앵커를 담은 청크가 0개인 문항: {len(lost)}"
           "   ← 청킹이 근거를 잘라 없앤 경우")
     for r in lost:
-        print(f"     · {r['question'][:52]}  {r['anchors']}")
+        print(f"     - {r['question'][:52]}  {r['anchors']}")
     spread = [r for r in rows if r["gold_chunks"] >= 3]
     print(f"  근거가 3개 이상 청크에 흩어진 문항: {len(spread)}"
-          "   ← 열거·집계가 어려워지는 조건")
+          "   ← 열거, 집계가 어려워지는 조건")
     for r in spread:
-        print(f"     · {r['gold_chunks']}청크 {r['gold_sources']} "
+        print(f"     - {r['gold_chunks']}청크 {r['gold_sources']} "
               f"{r['question'][:40]}")
 
     # ── 3. 생성 층 (저장된 정답률과 교차) ────────────────
     if passed:
         print("\n===== 3. 검색 × 생성 4분면 =====")
-        quad = {"검색O·정답O": [], "검색O·정답X": [],
-                "검색X·정답O": [], "검색X·정답X": []}
+        quad = {"검색O, 정답O": [], "검색O, 정답X": [],
+                "검색X, 정답O": [], "검색X, 정답X": []}
         for r in rows:
             if r["answer_pass"] is None:
                 continue
             key = ("검색O" if r["in_top3"] else "검색X") + \
-                  ("·정답O" if r["answer_pass"] else "·정답X")
+                  (", 정답O" if r["answer_pass"] else ", 정답X")
             quad[key].append(r)
         for k, v in quad.items():
             print(f"  {k}: {len(v)}건")
-        print("\n  [검색O·정답X] = 생성 문제 (근거를 받고도 틀림)")
-        for r in quad["검색O·정답X"]:
-            print(f"     · ({r['type']}) rank {r['rank_hybrid']}  "
+        print("\n  [검색O, 정답X] = 생성 문제 (근거를 받고도 틀림)")
+        for r in quad["검색O, 정답X"]:
+            print(f"     - ({r['type']}) rank {r['rank_hybrid']}  "
                   f"{r['question'][:46]}")
-        print("\n  [검색X·정답X] = 검색 문제 (근거가 생성기에 안 감)")
-        for r in quad["검색X·정답X"]:
-            print(f"     · ({r['type']}) hybrid rank {r['rank_hybrid']} / "
+        print("\n  [검색X, 정답X] = 검색 문제 (근거가 생성기에 안 감)")
+        for r in quad["검색X, 정답X"]:
+            print(f"     - ({r['type']}) hybrid rank {r['rank_hybrid']} / "
                   f"vec {r['rank_vector']} / bm25 {r['rank_bm25']}  "
                   f"{r['question'][:40]}")
 

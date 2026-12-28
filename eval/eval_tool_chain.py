@@ -66,7 +66,7 @@ def main():
                 called, answer, err = [], "", f"{type(e).__name__}: {e}"
             elapsed = time.time() - t0
 
-            # 기대 도구를 전부 불렀는가 (순서·중복은 보지 않는다)
+            # 기대 도구를 전부 불렀는가 (순서, 중복은 보지 않는다)
             ok = set(case["expected"]).issubset(set(called))
             runs.append({
                 "called": called,
@@ -79,7 +79,7 @@ def main():
 
         n_pass = sum(r["pass"] for r in runs)
         med = sorted(r["sec"] for r in runs)[len(runs) // 2]
-        print(f"[{case['level']}단 · {case['label']}] "
+        print(f"[{case['level']}단, {case['label']}] "
               f"{n_pass}/{args.repeat} 성공, 중앙값 {med}s\n")
         summary.append({
             "level": case["level"], "label": case["label"],

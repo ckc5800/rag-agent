@@ -79,7 +79,7 @@ def main() -> int:
     print()
     for v in args.values:
         total = sum(out[v]["tally"].values())
-        print(f"RERANK={bool(v)}: 정답률 {total / n * 100:.0f}% ({total}/{n}) · "
+        print(f"RERANK={bool(v)}: 정답률 {total / n * 100:.0f}% ({total}/{n}), "
               f"지연 중앙값 {out[v]['median_sec']:.1f}s")
 
     if len(args.values) == 2:

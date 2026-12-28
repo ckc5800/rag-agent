@@ -2,7 +2,7 @@
 
 첫 측정(51문항 × 2회를 두 번, GENERATE_TOP_N=3 조건)은 전체 정답률에서
 재현되지 않았다(75%→80%, 74%→75%, 편차 ±6%p 안). 다만 두 실행 모두
-같은 방향(aggregation·temporal 개선)이었다 — "반복을 늘려 다시 재는 것이
+같은 방향(aggregation, temporal 개선)이었다 — "반복을 늘려 다시 재는 것이
 다음 순서"로 남겨 둔 TODO를 여기서 마무리한다. 지금은 GENERATE_TOP_N=5가
 기본이라 그 조건에서 다시 잰다(예전 측정은 TOP_N=3 시절).
 
@@ -122,8 +122,8 @@ def main() -> int:
         total = sum(out[v]["tally"].values())
         r_want = sum(out[v]["refused"][c["question"]] for c in want)
         r_dont = sum(out[v]["refused"][c["question"]] for c in dont)
-        print(f"W={v}: 정답률 {total / n * 100:.0f}% ({total}/{n}) · "
-              f"지연 중앙값 {out[v]['median_sec']:.1f}s · "
+        print(f"W={v}: 정답률 {total / n * 100:.0f}% ({total}/{n}), "
+              f"지연 중앙값 {out[v]['median_sec']:.1f}s, "
               f"거부: 거부가정답 {r_want}/{len(want) * args.repeat}, "
               f"나머지 {r_dont}/{len(dont) * args.repeat}")
 

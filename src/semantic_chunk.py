@@ -9,9 +9,9 @@
 주제 전환으로 보고 그 자리에서 자른다. `langchain_experimental`의
 SemanticChunker를 새 의존성으로 추가하는 대신, 이미 쓰는 bge-m3 임베딩과
 표준 라이브러리 수준(numpy만)으로 직접 구현했다 — 이 프로젝트가
-bm25_tokenize·RRF·calculate를 전부 이렇게 짜 온 것과 같은 방향이다.
+bm25_tokenize, RRF, calculate를 전부 이렇게 짜 온 것과 같은 방향이다.
 
-핵심 로직(find_breakpoints·merge_into_chunks)은 임베딩을 인자로 받는
+핵심 로직(find_breakpoints, merge_into_chunks)은 임베딩을 인자로 받는
 순수 함수라 실제 Ollama 호출 없이 유닛 테스트가 가능하다. I/O(문장 분리,
 임베딩 호출)는 `chunk_semantically()`가 감싼다.
 """

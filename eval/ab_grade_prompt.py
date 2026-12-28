@@ -17,7 +17,7 @@
         --out eval/results_ab_grade_prompt_stress.json
     python eval/ab_grade_prompt.py --repeat 1 --limit 3        # 연기 시험
 
-주의: LLM을 (문항 × 2 × repeat)회 호출한다. 9B·RTX2070 기준 질의당 약 5초.
+주의: LLM을 (문항 × 2 × repeat)회 호출한다. 9B, RTX2070 기준 질의당 약 5초.
 """
 import argparse
 import json
@@ -47,7 +47,7 @@ def parse_condition(value: str) -> dict:
         GRADE_PROMPT_VARIANT=a,REWRITE_MERGE=rrf    적은 그대로
 
     조건 이름에 설정을 적어 두면 결과 파일만 봐도 무엇과 무엇을 비교했는지
-    남는다 — 이 저장소에서 "어느 모델·어느 코퍼스의 숫자인지" 가 사라져
+    남는다 — 이 저장소에서 "어느 모델, 어느 코퍼스의 숫자인지" 가 사라져
     결론이 틀렸던 적이 있다(§26).
 
     값은 현재 config 값의 **타입에 맞춰** 변환한다. 문자열로 넣으면
@@ -122,7 +122,7 @@ def main() -> int:
     ap.add_argument("--out", default=str(RESULTS))
     args = ap.parse_args()
 
-    # 조건끼리 손잡이가 **새지 않는지** 먼저 본다 — 인덱스·모델을 적재하기
+    # 조건끼리 손잡이가 **새지 않는지** 먼저 본다 — 인덱스, 모델을 적재하기
     # 전에. 어떤 조건이 REWRITE_MERGE 를 켜고 다음 조건이 그 값을 안 적으면
     # 앞 조건의 설정이 그대로 남아 두 조건이 같은 설정으로 돈다. 이 저장소는
     # 그 사고를 이미 겪었다(판정 스키마를 모델명만으로 캐싱해 A/B 두 조건이

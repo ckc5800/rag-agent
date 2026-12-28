@@ -16,21 +16,21 @@ CONTEXT_ORDER)에 이미 나와 있다:
 
 **분류는 LLM이 아니라 규칙 기반이다.** pdm-agent의 원칙과 같다 — "탐지는
 결정적으로, 판단이 필요한 것만 모델에게." 정규식 오분류의 대가가 비대칭이라
-정밀도를 리콜보다 우선한다: fact·temporal·refusal 질문을 aggregation·
+정밀도를 리콜보다 우선한다: fact, temporal, refusal 질문을 aggregation, 
 enumeration으로 잘못 분류하면 원래 좋던 설정(reversed)을 나쁜 설정으로
-바꿔버리는데, 반대로 진짜 aggregation·enumeration 질문을 놓쳐 fact
+바꿔버리는데, 반대로 진짜 aggregation, enumeration 질문을 놓쳐 fact
 취급하면 그냥 기본값을 쓰는 것뿐이라 손해가 없다. 그래서 신호가 확실할
 때만 분류하고 애매하면 fact(기본값)로 둔다.
 
-51문항 평가셋으로 정밀도·재현율을 확인했다 — fact 19/19·temporal 4/4·
-refusal 10/10 오탐 없음, aggregation 6/6·comparison 2/2 전량 포착,
+51문항 평가셋으로 정밀도, 재현율을 확인했다 — fact 19/19, temporal 4/4, 
+refusal 10/10 오탐 없음, aggregation 6/6, comparison 2/2 전량 포착,
 enumeration은 8개 중 4개만 포착(나머지는 안전하게 fact로 폴백).
 
 **63문항 확장 후 재검증** — comparison이 2→8문항이 되자 2건을 놓쳤다.
 둘 다 "중 나중에" 형태였다("…중 나중에 시작한 쪽", "…중 나중에 취득한").
-기존 패턴은 "중 더/먼저"만 봤는데, 비교의 방향이 뒤쪽일 때(나중·늦게)를
+기존 패턴은 "중 더/먼저"만 봤는데, 비교의 방향이 뒤쪽일 때(나중, 늦게)를
 빠뜨린 것이다. 오탐은 여전히 0이므로 리콜만 넓힌다. 재검증 결과:
-fact 19/19·temporal 4/4·refusal 10/10 오탐 없음, comparison 8/8 포착.
+fact 19/19, temporal 4/4, refusal 10/10 오탐 없음, comparison 8/8 포착.
 
 **75문항에서 enumeration 리콜의 상한을 실측했다(2026-08).** 4/9로 절반도
 못 잡고 있어 넓히려 했는데, 놓친 5건을 형태별로 갈라 보니 **하나만 안전
@@ -39,8 +39,8 @@ fact 19/19·temporal 4/4·refusal 10/10 오탐 없음, comparison 8/8 포착.
     형태                놓친 enum   같은 형태의 다른 유형        판정
     'N가지'                 1       없음                        → 추가(안전)
     '어떤 X를 사용'          1       fact 2                      → 오탐 2, 손해
-    '알려주세요'             1       fact 1 · refusal 1          → 오탐 2, 손해
-    'X는 무엇인가요'         3       fact 6 · refusal 5 · cmp 1  → 오탐 12, 논외
+    '알려주세요'             1       fact 1, refusal 1          → 오탐 2, 손해
+    'X는 무엇인가요'         3       fact 6, refusal 5, cmp 1  → 오탐 12, 논외
 
 수사+'가지'만 받아 4/9 → 5/9(오탐 증가 0). 나머지 4건은 **어휘로는 못
 고친다** — "기술 스택은 무엇인가요"(목록)와 "OPIc 등급은 무엇인가요"(단일)는

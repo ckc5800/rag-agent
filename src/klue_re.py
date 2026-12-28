@@ -3,10 +3,10 @@
 
 동기: 이 프로젝트의 원 코퍼스(이력서 등 5개 문서, 48청크)는 하이브리드 검색이
 이미 recall@1 90%로 천장이라 Graph RAG가 힘을 쓸 여지가 없었다(README
-"Graph RAG 실험" 절). KLUE-RE는 위키피디아·뉴스 문장에 전문가가 (주어,관계,
+"Graph RAG 실험" 절). KLUE-RE는 위키피디아, 뉴스 문장에 전문가가 (주어,관계,
 목적어) 정답 라벨을 붙인 공개 데이터셋(3.2만 문장, cc-by-sa-4.0)이라:
   (1) LLM 추출 노이즈 없이 **정답 그래프**를 바로 만들 수 있고,
-  (2) 같은 인물·조직이 여러 문장에 흩어져 등장해 그래프가 유리할 수 있는
+  (2) 같은 인물, 조직이 여러 문장에 흩어져 등장해 그래프가 유리할 수 있는
       실제 구조(엔티티 중심의 다대다 관계)를 갖는다.
 
 문장을 "문서"가 아니라 "검색 단위"로 쓴다 — 실제 문서 하나가 여러 청크로
@@ -80,7 +80,7 @@ def _has_batchim(word: str) -> bool:
 
 
 def render_question(relation: str, subject: str) -> str:
-    """관계·주어로 질문 문장을 만든다. 받침 유무로 조사(은/는·이/가·을/를)를
+    """관계, 주어로 질문 문장을 만든다. 받침 유무로 조사(은/는, 이/가, 을/를)를
     맞춘다 — "는"만 기계적으로 붙이면 "이윤선는"처럼 비문이 된다."""
     b = _has_batchim(subject)
     return TEMPLATES[relation].format(
@@ -91,7 +91,7 @@ def render_question(relation: str, subject: str) -> str:
 def load_rows(oversample: int = 3000, stride: int | None = None):
     """원본 row(HF Dataset) — 결정적 계통 표본. `datasets` 라이브러리는 이
     함수 안에서만 임포트해, 이 모듈을 쓰지 않는 다른 코드가 무거운 의존성을
-    강제로 물지 않게 한다(visual-search·demand-forecast와 같은 계통 표본
+    강제로 물지 않게 한다(visual-search, demand-forecast와 같은 계통 표본
     원칙 — 무작위 시드 대신 결정적 stride)."""
     from datasets import load_dataset
 

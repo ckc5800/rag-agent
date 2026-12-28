@@ -58,7 +58,7 @@ def main():
     cases, grader = load_cases(args.type)
     grade = (lambda a, c: is_pass(a, c)) if args.type else \
             (lambda a, c: check(a, c["expected_keywords"]))
-    print(f"{len(cases)}문항 × {args.repeat}회 · 채점: {grader}\n")
+    print(f"{len(cases)}문항 × {args.repeat}회, 채점: {grader}\n")
 
     single = build_graph()
     team = build_team()

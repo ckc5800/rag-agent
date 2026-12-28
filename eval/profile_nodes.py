@@ -1,6 +1,6 @@
 """노드별 지연 프로파일 — corrective 루프가 비용을 얼마나 쓰는가.
 
-이 저장소는 recall·정답률·판정기 정확도를 다 쟀지만 **시간 배분은 안 쟀다.**
+이 저장소는 recall, 정답률, 판정기 정확도를 다 쟀지만 **시간 배분은 안 쟀다.**
 그래서 지금까지 못 하던 계산이 하나 있다:
 
     grade 판정기 정확도 87%, 오탐 20%(= 충분한데 재검색으로 보냄)  ← 이미 측정
@@ -164,7 +164,7 @@ def main() -> int:
     # 예열 — 안 하면 첫 질의의 콜드 스타트가 통째로 특정 노드 지분이 된다.
     # 2문항 스모크에서 grade 중앙값 24.9s / 지분 61.6% 가 나왔는데, 이건
     # 판정기가 느린 게 아니라 **그 시점에 ollama 가 9B 를 VRAM 에 올린
-    # 비용**이다(첫 LLM 호출이 grade 다). graph.warmup() 은 FAISS·BM25 만
+    # 비용**이다(첫 LLM 호출이 grade 다). graph.warmup() 은 FAISS, BM25 만
     # 적재하므로 모델 적재까지 밀어내려면 질의를 한 번 통째로 버려야 한다.
     if not args.no_warmup:
         print("예열 중 (인덱스 + 모델 적재, 결과는 버림)...", flush=True)
@@ -174,7 +174,7 @@ def main() -> int:
         print(f"  예열 {time.time() - t0:.1f}s\n", flush=True)
 
     rows = []
-    print(f"{len(cases)}문항 × {args.repeat}회 · 프로덕션 경로(graph.run)\n")
+    print(f"{len(cases)}문항 × {args.repeat}회, 프로덕션 경로(graph.run)\n")
     for i in range(args.repeat):
         for case in cases:
             q = case["question"]
@@ -214,9 +214,9 @@ def main() -> int:
     print(f"  루프 끈 경우 추정    {s['est_median_total_if_loop_off']}s"
           f"  (추정 — 실측은 eval/ab_rewrite.py)")
     print("\n  해석 지침: 비용(여기)과 편익(ab_rewrite)을 같이 놓고 판단할 것 —"
-          "\n  MAX_REWRITES=0으로 두면 grade·rewrite·2회차 검색이 통째로 빠진다."
+          "\n  MAX_REWRITES=0으로 두면 grade, rewrite, 2회차 검색이 통째로 빠진다."
           "\n  **편익 쪽 숫자의 출처를 먼저 확인할 것** — 저장된"
-          "\n  results_ab_rewrite.json 은 qwen2.5:3b · 58청크 때의 것이고,"
+          "\n  results_ab_rewrite.json 은 qwen2.5:3b, 58청크 때의 것이고,"
           "\n  이 저장소는 '지금 없는 코퍼스의 숫자를 들고 다니다' 한 번"
           "\n  틀린 적이 있다(§25). 코퍼스가 다르면 비율을 만들지 말 것.")
 

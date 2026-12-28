@@ -65,7 +65,7 @@ def test_normalize_keeps_space_when_unit_char_is_part_of_another_word():
     """단위 글자가 다른 낱말의 첫 글자면 건드리지 않는다.
 
     한국어는 단위에 조사가 바로 붙으므로(`11 월에`) `\\b` 로 경계를 요구하면
-    정작 흔한 형태를 놓친다 — 첫 구현이 그래서 9건 중 4건만 잡았다. 조사·어미만
+    정작 흔한 형태를 놓친다 — 첫 구현이 그래서 9건 중 4건만 잡았다. 조사, 어미만
     허용하도록 좁힌 결과, 아래는 공백이 남아야 한다.
     """
     assert normalize_punctuation("5 개별 항목") == "5 개별 항목"
@@ -234,7 +234,7 @@ def test_diagram_extraction_does_not_leave_extra_blank_lines():
 
 # ── Parent-Child 청킹 ──
 #
-# child로 검색·판정하고 generate 직전에만 parent로 확장한다. 같은 parent에
+# child로 검색, 판정하고 generate 직전에만 parent로 확장한다. 같은 parent에
 # 속한 child가 여러 개 뽑히면 parent 원문이 프롬프트에 중복으로 안 들어가야
 # 한다 — 확장 로직의 핵심은 사실상 이 중복 제거뿐이라 여기를 고정한다.
 
@@ -329,7 +329,7 @@ def test_bm25_normalizes_math_italic_unicode():
 
 
 def test_bm25_normalizes_circled_digits_and_superscripts():
-    # 원문자 글머리("①②③")·위첨자("N²")도 같은 이유로 ASCII 숫자와
+    # 원문자 글머리("①②③"), 위첨자("N²")도 같은 이유로 ASCII 숫자와
     # 겹치는 토큰이 0개였다 — NFKC 정규화로 표준형(ASCII)에 맞춘다.
     from graph import bm25_tokenize
     assert set(bm25_tokenize("1 Navigator")) & set(bm25_tokenize("① Navigator"))
@@ -361,7 +361,7 @@ def test_bm25_keeps_serial_number_as_single_token():
 
 
 def test_bm25_josa_particle_does_not_break_ascii_token_match():
-    # "Throughput은"(SL+JX 조사)과 "Throughput:"(SL+SP 기호)이 조사·기호를
+    # "Throughput은"(SL+JX 조사)과 "Throughput:"(SL+SP 기호)이 조사, 기호를
     # 버리고 둘 다 'throughput' 하나로 겹친다 — 원래 런 기반 수정의 동기가
     # 됐던 결함(README "BM25 토크나이저 결함")을 Kiwi로도 재확인.
     from graph import bm25_tokenize
@@ -624,7 +624,7 @@ def _corpus_and_cases():
 def test_extractive_answer_patterns_match_the_corpus():
     """원문에서 그대로 뽑아 답하는 유형은 패턴이 코퍼스에 있어야 한다.
 
-    집계·비교는 제외한다 — "2023년 논문 몇 편?"의 답 '3편'은 표의 행을
+    집계, 비교는 제외한다 — "2023년 논문 몇 편?"의 답 '3편'은 표의 행을
     세야 나오는 값이라 원문에 없는 게 정상이다. 이 유형은 앵커로 검증한다.
     """
     import re
@@ -853,7 +853,7 @@ def test_eval_set_composition():
 # ChatOllama.with_structured_output()으로 모델 출력 자체를 GradeVerdict
 # 스키마에 강제해 이 파싱 버그 클래스를 없앴다("아닙니다"가 음절 분해상
 # "아니"와 매치 안 되는 것 같은 문제가 구조적으로 발생할 수 없다). 파싱
-# 관련 회귀 테스트(아닙니다·아니면·사족 등)는 그 파서와 함께 사라졌다 —
+# 관련 회귀 테스트(아닙니다, 아니면, 사족 등)는 그 파서와 함께 사라졌다 —
 # 스키마가 boolean이라 애초에 그런 모호성이 없다.
 #
 # LCEL 체인(GRADE_PROMPT | 구조화 LLM)의 실제 동작은 LLM 호출이 필요해
@@ -889,7 +889,7 @@ def test_grade_node_routes_explicit_negative(monkeypatch):
 
 # ── rewrite 출력 가드 ──
 #
-# 예전에는 LLM 출력 전체가 그대로 검색 질의가 됐다 — 접두어·설명까지
+# 예전에는 LLM 출력 전체가 그대로 검색 질의가 됐다 — 접두어, 설명까지
 # BM25 토큰으로 들어갔고, 빈 출력에 대한 가드도 없었다.
 
 def test_clean_rewrite_strips_prefix_and_quotes():
@@ -996,8 +996,8 @@ def test_every_node_output_key_is_declared_in_state():
 
 # ── 유형별 라우팅 (route.py) ──
 #
-# fact·temporal·refusal에서 오탐이 나면 원래 좋던 기본 설정을 나쁜 설정으로
-# 바꿔버리므로(README의 NEIGHBOR_WINDOW·CONTEXT_ORDER 실측 참고), 그 세
+# fact, temporal, refusal에서 오탐이 나면 원래 좋던 기본 설정을 나쁜 설정으로
+# 바꿔버리므로(README의 NEIGHBOR_WINDOW, CONTEXT_ORDER 실측 참고), 그 세
 # 유형에서 오탐 0건인 것을 회귀 테스트로 고정한다. enumeration은 리콜이
 # 낮아도(안전하게 fact로 폴백) 손해가 없어 여기서는 안 다룬다.
 
@@ -1259,7 +1259,7 @@ def test_health_reflects_preflight_problems(monkeypatch):
 # ── groundedness 검증 (graph.verify) ──
 #
 # generate 직후 답변이 근거에 실제로 기반하는지 사후 확인하는 관측
-# 노드다. grade·rerank와 같은 원칙(fail-open, 조용히 흡수하지 않음)을
+# 노드다. grade, rerank와 같은 원칙(fail-open, 조용히 흡수하지 않음)을
 # 따르는지, 그리고 꺼져 있으면 LLM을 아예 안 부르는지를 확인한다.
 
 def test_verify_skips_llm_call_when_disabled(monkeypatch):
@@ -1376,14 +1376,14 @@ def test_chunk_semantically_uses_injected_embed_fn():
 
 # ── 라우팅 배선 회귀 테스트 ──
 #
-# 유형별 라우팅은 오래 `graph.ask()` 안에서만 걸려 있었고, 정작 실사용·평가
-# 경로(api.py·cli.py·eval/evaluate.py)는 `graph.invoke()`를 직접 불러 **라우팅을
+# 유형별 라우팅은 오래 `graph.ask()` 안에서만 걸려 있었고, 정작 실사용, 평가
+# 경로(api.py, cli.py, eval/evaluate.py)는 `graph.invoke()`를 직접 불러 **라우팅을
 # 통째로 건너뛰고 있었다**. 그래서 TYPE_ROUTING=1을 켜도 서빙에 반영되지 않았고,
 # evaluate.py로 잰 "켠 전후" 수치는 같은 코드 경로를 두 번 잰 것이었다.
 # 진입점을 graph.run()으로 모아 고쳤으니, 그 계약이 깨지지 않는지 고정한다.
 
 def test_strategy_flows_from_node_to_context_docs(monkeypatch):
-    """route_strategy가 실은 전략이 grade·generate까지 전달되는가.
+    """route_strategy가 실은 전략이 grade, generate까지 전달되는가.
 
     라우팅이 그래프 밖(run의 컨텍스트 매니저)에 있던 시절, 실사용 경로가
     graph.invoke를 직접 불러 라우팅을 통째로 건너뛴 적이 있다. 이제는
@@ -1441,7 +1441,7 @@ def test_enumeration_catches_numeral_plus_gaji():
 def test_classifier_keeps_precision_on_lookalike_fact_questions():
     """리콜을 넓힐 때 정밀도가 깨지지 않는지 고정한다.
 
-    'X는 무엇인가요'·'어떤 X를 사용'은 표면형이 같아도 대부분 fact/refusal이라
+    'X는 무엇인가요', '어떤 X를 사용'은 표면형이 같아도 대부분 fact/refusal이라
     (75문항 실측: 무엇인가요 16건 중 enumeration은 3건뿐) 잡으면 손해다.
     이 문항들이 fact로 남아 있어야 한다.
     """
@@ -1496,7 +1496,7 @@ def test_rrf_fuse_dedups_by_content_and_keeps_first_seen():
 def test_rrf_fuse_doc_in_more_lists_ranks_higher():
     from graph import rrf_fuse
     # 같은 랭크라면 더 많은 목록에 등장한 문서가 위로 온다 — HyDE 목록을
-    # "추가"하는 설계의 근거: 질의·가상 단락 양쪽에서 잡히면 표가 겹친다.
+    # "추가"하는 설계의 근거: 질의, 가상 단락 양쪽에서 잡히면 표가 겹친다.
     both = _doc("질의와 가상 단락 양쪽에서 잡힌 청크")
     only = _doc("한쪽에서만 잡힌 청크")
     fused = rrf_fuse([[only, both], [both], [both]])
@@ -1509,8 +1509,8 @@ def test_hyde_term_query_keeps_only_novel_ascii_terms():
     hypo = ("딥러닝 프레임워크 중 하나로 사용된 것은 TensorFlow입니다. "
             "이 프레임워크는 세그멘테이션 모델 구현에 유용하게 활용되었습니다.")
     out = hyde_term_query(q, hypo)
-    # 다리가 되는 영숫자 용어만 남는다 — 질의 중복(세그멘테이션·모델)과
-    # 한국어 일반 어휘(유용·활용)는 1차 실측에서 확인된 희석 요인이라 버린다.
+    # 다리가 되는 영숫자 용어만 남는다 — 질의 중복(세그멘테이션, 모델)과
+    # 한국어 일반 어휘(유용, 활용)는 1차 실측에서 확인된 희석 요인이라 버린다.
     assert out == "tensorflow"
 
 
@@ -1549,7 +1549,7 @@ def test_table_row_wrapped_across_lines_stays_in_one_block():
     r"""셀 안에 줄바꿈이 있으면 이어지는 줄이 들여쓰기된 채 '|'로 시작한다.
 
     '^\|'로 잡으면 한 표가 두 조각으로 끊긴다 — publications.md의
-    2021.03·2018.04 행이 실제로 그렇다.
+    2021.03, 2018.04 행이 실제로 그렇다.
     """
     from ingest import extract_tables
 
@@ -1642,7 +1642,7 @@ def test_retrieval_set_has_no_refusal_questions():
 
 
 def test_whole_chunks_are_never_neighbor_expanded(monkeypatch):
-    """통짜 청크(다이어그램·표)에는 이웃을 붙이지 않는다.
+    """통짜 청크(다이어그램, 표)에는 이웃을 붙이지 않는다.
 
     표를 추가하기 전엔 `kind == "diagram"`만 걸렀다. 표도 이미 완결된
     블록이라, 앞뒤를 붙이면 문서의 다른 부분이 딸려 들어가 오염된다.
@@ -1763,7 +1763,7 @@ def test_search_tool_sees_whole_chunks(monkeypatch):
     """도구 레이어가 본 파이프라인과 같은 청크를 본다.
 
     예전엔 상위 4개를 600자로 잘라 넘겼다 — 800자 산문은 25%가 날아가고,
-    표(1,773자)·다이어그램(5,079자)은 뭉개져 "몇 편인가" 같은 질문이
+    표(1,773자), 다이어그램(5,079자)은 뭉개져 "몇 편인가" 같은 질문이
     원리적으로 불가능해진다.
     """
     import config
@@ -1784,7 +1784,7 @@ def test_search_tool_sees_whole_chunks(monkeypatch):
 def test_planner_prompt_and_parser_share_one_cap(monkeypatch):
     """프롬프트에 적힌 상한과 파서가 실제로 자르는 개수가 같아야 한다.
 
-    예전엔 "최대 3개"가 프롬프트·파서·독스트링 세 곳에 따로 적혀 있었다.
+    예전엔 "최대 3개"가 프롬프트, 파서, 독스트링 세 곳에 따로 적혀 있었다.
     프롬프트만 고치면 파서가 조용히 잘라내는 상태가 된다 — planner가 5개를
     내도 2개가 소리 없이 버려진다.
     """
@@ -1890,7 +1890,7 @@ def test_whole_chunks_sit_next_to_their_placeholder():
     """통짜 청크는 자기 플레이스홀더 바로 뒤에 온다.
 
     끝에 몰아 두면 이웃 확장(chunk_index ± w)이 본문에서 표에 도달하지
-    못한다 — aggregation·enumeration은 라우팅으로 이웃 확장이 켜져 있어
+    못한다 — aggregation, enumeration은 라우팅으로 이웃 확장이 켜져 있어
     조용히 손해를 본다.
     """
     from langchain_core.documents import Document
@@ -1914,7 +1914,7 @@ def test_whole_chunks_sit_next_to_their_placeholder():
 
 
 def test_neighbor_expansion_does_not_pull_whole_chunks(monkeypatch):
-    """이웃 확장은 통짜 청크(다이어그램·표)를 끌어오지 않는다.
+    """이웃 확장은 통짜 청크(다이어그램, 표)를 끌어오지 않는다.
 
     출발점에서만 빼고 이웃 유입을 안 막으면, 통짜 청크를 문서 위치에 맞게
     배치한 뒤 5,079자짜리 다이어그램이 옆 청크에 통째로 붙는다(실측: 한
@@ -1941,7 +1941,7 @@ def test_neighbor_expansion_does_not_pull_whole_chunks(monkeypatch):
 def test_cache_key_changes_with_the_corpus(tmp_path, monkeypatch):
     """청킹을 바꿔 재인제스트하면 캐시 키도 달라진다.
 
-    CHUNK_SIZE·MIN_CHUNK_CHARS는 환경변수 손잡이가 아니라 일반 상수라
+    CHUNK_SIZE, MIN_CHUNK_CHARS는 환경변수 손잡이가 아니라 일반 상수라
     knobs()에 없고, 표 분리 같은 코드 변경이나 data/docs 편집은 애초에
     손잡이가 아니다. 인덱스 지문을 키에 넣어 그 범주 구멍을 막는다.
     """
@@ -1967,7 +1967,7 @@ def test_unsupported_extension_is_reported(tmp_path, monkeypatch, capsys):
     """지원하지 않는 확장자는 조용히 빠지지 않는다.
 
     warn_empty_sources는 **로드된** 문서만 본다. 확장자가 아예 안 걸리는
-    파일(.txt·.pptx)은 그 그물에 안 잡혀, 넣었는데 검색이 안 될 때 단서가
+    파일(.txt, .pptx)은 그 그물에 안 잡혀, 넣었는데 검색이 안 될 때 단서가
     없었다 — 스캔 PDF 때 만든 경고와 같은 상황이다.
     """
     import config
@@ -2131,7 +2131,7 @@ def test_comparison_date_labels_point_at_the_right_side():
         checked += 1
         assert hit and not bad, (
             f"비교 문항의 정답 날짜가 반대쪽을 가리킨다: {q!r}\n"
-            f"  앵커 날짜 {sorted(set(dates))} · 방향 "
+            f"  앵커 날짜 {sorted(set(dates))} - 방향 "
             f"{'나중' if later else '먼저'} → 정답이어야 할 날짜 {as_text}\n"
             f"  패턴 {pats} (정답쪽 일치={hit}, 반대쪽 일치={bad})")
 
@@ -2142,7 +2142,7 @@ def test_permissive_variant_only_swaps_the_refusal_clause():
     """permissive 가 base 보다 **길어지지 않았는지**.
 
     이 저장소는 프롬프트에 줄을 더해 다른 곳이 깨지는 것을 세 번 겪었다
-    (§9 targeted · §15 한자 가드 · §17 집계 주입). permissive 를 "조금 더
+    (§9 targeted, §15 한자 가드, §17 집계 주입). permissive 를 "조금 더
     보강" 하는 순간 그 실험이 재현되므로, 교체 한 곳 말고는 같아야 한다는
     것을 게이트로 둔다.
     """
@@ -2211,7 +2211,7 @@ def test_aggregation_route_no_longer_narrows_top_n():
 def test_published_accuracy_comes_from_the_current_corpus():
     """공개 수치의 근거 파일이 **현재 코퍼스**의 것인지 (§25).
 
-    이력서·포트폴리오에 올려 둔 수치가 872 청크 시절 (§21 표) 것인 채로
+    이력서, 포트폴리오에 올려 둔 수치가 872 청크 시절 (§21 표) 것인 채로
     남아 있었다. 코퍼스가 878 청크로 바뀐 뒤에도 그 절대값을 "현재
     시스템의 정확도" 로 들고 다닌 것이다. 코퍼스가 또 바뀌면 같은 일이
     조용히 반복되므로, 근거 파일의 지문을 인덱스 매니페스트와 대조한다.
@@ -2264,7 +2264,7 @@ def test_corpus_does_not_state_its_own_accuracy():
     """색인 대상 코퍼스가 **이 시스템의 정답률**을 담지 않는지 (§25).
 
     `data/docs/resume.md` 는 코퍼스이자 이력서 사본이라, 그 안에
-    "140문항 88.6·89.3%" 가 적혀 있었다. 숫자를 고치면 코퍼스가 바뀌고 →
+    "140문항 88.6, 89.3%" 가 적혀 있었다. 숫자를 고치면 코퍼스가 바뀌고 →
     색인 md5 가 바뀌고 → 그 숫자를 만든 측정이 무효가 되고 → 다시 재면
     숫자가 또 달라진다. 고정점이 보장되지 않는 자기참조라 갱신이
     종결되지 않는다. 종결되는 형태는 코퍼스에서 숫자를 빼는 것뿐이므로,
@@ -2293,10 +2293,10 @@ def test_corpus_does_not_state_its_own_accuracy():
 
 
 def test_loop_cost_and_benefit_were_measured_on_the_same_corpus():
-    """교정 루프의 비용·편익 근거가 **같은 지문** 위에 있는지 (§26).
+    """교정 루프의 비용, 편익 근거가 **같은 지문** 위에 있는지 (§26).
 
     §14 ② 는 "비용만 없다" 고 적어 뒀지만, 그 자리에 쓰여 있던 편익 수치
-    (grade 정확도 87%·오탐 20%, 루프가 구제한 문항 수) 는 전부 qwen2.5:3b ·
+    (grade 정확도 87%, 오탐 20%, 루프가 구제한 문항 수) 는 전부 qwen2.5:3b , 
     58 청크 때의 것이었다. 비용을 현재 코퍼스에서 재고 그 숫자들과 비율을
     만들었으면, §25 에서 막 고친 것과 같은 종류의 오류가 된다 — 분자와
     분모가 다른 시스템의 것이 된다.
@@ -2317,7 +2317,7 @@ def test_loop_cost_and_benefit_were_measured_on_the_same_corpus():
     evidence = {
         "eval/results_node_profile.json": "비용 (노드별 지연 배분)",
         "eval/results_ab_rewrite_9b_db8b5ae0.json": "편익 (루프 A/B)",
-        "eval/results_grade_9b.json": "판정기 정확도·오탐",
+        "eval/results_grade_9b.json": "판정기 정확도, 오탐",
     }
     for rel, role in evidence.items():
         env = json.loads((root / rel).read_text(encoding="utf-8"))["env"]
@@ -2325,7 +2325,7 @@ def test_loop_cost_and_benefit_were_measured_on_the_same_corpus():
             f"{rel} ({role}) 은 다른 코퍼스의 측정이다\n"
             f"  결과 파일: {env['index_chunks_md5']} ({env['n_chunks']} 청크)\n"
             f"  현재 코퍼스: {live_md5}\n"
-            f"  → 비용·편익은 같은 지문 위에서만 비교할 수 있다 (§26)")
+            f"  → 비용, 편익은 같은 지문 위에서만 비교할 수 있다 (§26)")
         assert env["llm_model"] == config.LLM_MODEL, (
             f"{rel} ({role}) 은 {env['llm_model']} 측정인데 현재 모델은 "
             f"{config.LLM_MODEL} 이다 — 오탐 20% 가 3b 의 속성이었던 것처럼, "
@@ -2336,7 +2336,7 @@ def test_loop_ab_latency_is_not_read_from_the_cached_repeats():
     """A/B 의 지연 비교가 프롬프트 캐시에 오염된 값을 쓰지 않는지 (§26).
 
     `run_condition` 은 같은 질문을 연속으로 repeat 회 돌린다. 2 회차부터는
-    ollama 프롬프트 캐시를 그대로 맞으므로 OFF·ON 이 양쪽 다 1 초로
+    ollama 프롬프트 캐시를 그대로 맞으므로 OFF, ON 이 양쪽 다 1 초로
     수렴하고, `median_sec` 은 3 회의 중앙값이라 그 캐시된 값이 대표값이
     된다 — 실제로 2 배 차이가 `1s → 1s` 로 사라져 "루프는 지연을 거의
     안 쓴다" 는 반대 결론이 출력됐다.
@@ -2392,7 +2392,7 @@ def test_stress_set_labels_are_copied_from_the_main_eval_set():
 
     assert len(base) == 140, (
         f"기본 평가셋이 {len(base)}문항이다 — 공개 수치 125/140 의 분모가 "
-        f"바뀌었으면 그 수치부터 다시 재야 한다 (§25·§26)")
+        f"바뀌었으면 그 수치부터 다시 재야 한다 (§25, §26)")
 
     for c in stress:
         src = base.get(c["original_question"])
@@ -2458,7 +2458,7 @@ def test_stress_ab_has_a_retrieval_failure_precondition():
 def test_grade_false_negative_is_measured_on_same_topic_negatives():
     """미탐 수치가 **어려운 음성** 위에서 나왔는지 (§27).
 
-    같은 노드·같은 모델인데 6.7%(§6)와 57%(§26)가 갈렸다. 갈린 것은 음성
+    같은 노드, 같은 모델인데 6.7%(§6)와 57%(§26)가 갈렸다. 갈린 것은 음성
     케이스의 난이도였다 — 기존 셋의 음성은 대부분 다른 질문의 문서를 통째로
     붙인 것이고, 프로덕션의 실패("같은 주제인데 묻는 값만 없음")는 1케이스
     뿐이었다. 쉬운 음성만 모으면 미탐은 얼마든지 낮게 나온다.
@@ -2527,11 +2527,11 @@ def test_grade_prompt_default_follows_the_end_to_end_measurement():
     if max(acc["answerable"], acc["two_stage"]) <= acc["base"]:
         assert config.GRADE_PROMPT_VARIANT == "base", (
             f"종단 정답률이 base {acc['base']}% 인데 어느 변형도 그것을 넘지 "
-            f"못했다(answerable {acc['answerable']}% · two_stage "
+            f"못했다(answerable {acc['answerable']}%, two_stage "
             f"{acc['two_stage']}%) — 그런데 기본값이 "
             f"{config.GRADE_PROMPT_VARIANT} 다 (§27)")
 
-    # 변수·대조군이 갈라져 있어야 한다. 합계만 보면 재작성 여부가 같아
+    # 변수, 대조군이 갈라져 있어야 한다. 합계만 보면 재작성 여부가 같아
     # 경로가 동일한 문항의 흔들림이 효과를 덮는다.
     assert ab["verdict_changed"]["questions"] > 0
     assert ab["control_same_verdict"]["questions"] > 0
@@ -2796,3 +2796,42 @@ def test_rewrite_changes_the_context_so_the_null_result_means_something():
     assert keeps > st.median(same), (
         "융합이 원래 문맥을 재검색보다 더 많이 들고 있어야 "
         "'문맥을 지켰는데도 답이 같다' 가 성립한다")
+
+
+def test_dots_that_are_not_prose_are_left_alone():
+    """가운뎃점을 글에서 걷어낼 때 **기능하는 자리**는 남겨 둬야 한다.
+
+    2026-12-28 에 README 와 주석의 가운뎃점을 쉼표로 바꿨다. 아래 자리는
+    바꾸지 않았다. 바꾸면 **측정 조건 자체가 바뀌기** 때문이다.
+
+      - 모델에게 가는 글 (판정 스키마 설명, 프롬프트) — §27 의 262케이스
+        측정이 이 문구 위에 있다
+      - 평가셋 질문 템플릿 — 질문이 바뀌면 기록된 결과와 비교가 안 된다
+      - 채점기 경계 정규식 — 가운뎃점이 "답 뒤에 올 수 있는 구두점" 목록에
+        들어 있다(§7 의 한국어 경계 문제)
+      - `eval/eval_set.json` 의 앵커, `eval/retrieval_set.json` 의 gold —
+        코퍼스 본문과 대조하는 문자열이다
+      - `eval/results_*.json`, `data/docs/` — 기록과 코퍼스
+
+    이 게이트는 나중에 "아직 남은 가운뎃점" 으로 보고 지우는 것을 막는다.
+    """
+    from pathlib import Path
+
+    root = Path(__file__).resolve().parent.parent
+    must_keep = {
+        "src/graph.py": 4,       # AnswerableVerdict 설명 2곳 + 프롬프트 2곳
+        "src/kg.py": 4,          # 트리플 추출 프롬프트
+        "src/klue_re.py": 1,     # KLUE-RE 질문 템플릿
+        "src/team.py": 1,        # 팀 합성 프롬프트
+        "eval/evaluate.py": 1,   # 채점기 경계 정규식
+    }
+    for rel, n in must_keep.items():
+        got = (root / rel).read_text(encoding="utf-8").count("·")
+        assert got == n, (
+            f"{rel} 의 가운뎃점이 {n}개에서 {got}개로 바뀌었다 — 이 자리는 "
+            f"모델에게 가는 글이거나 매칭에 쓰이므로 글 정리 대상이 아니다")
+
+    # 글 쪽은 반대로 하나도 없어야 한다
+    for rel in ("README.md", "src/config.py", "tests/test_knobs.py"):
+        t = (root / rel).read_text(encoding="utf-8")
+        assert "·" not in t, f"{rel} 에 가운뎃점이 남아 있다"

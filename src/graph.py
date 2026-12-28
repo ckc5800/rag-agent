@@ -43,7 +43,7 @@ def timed(fn):
     """노드를 감싸 소요 시간을 State에 남긴다.
 
     end-to-end 지연은 tracelog가 원래 기록했지만 **배분은 없었다** — 이
-    저장소는 recall·정확도·판정기 정확도까지 다 재면서 정작 자기 파이프라인이
+    저장소는 recall, 정확도, 판정기 정확도까지 다 재면서 정작 자기 파이프라인이
     시간을 어디에 쓰는지는 안 쟀다. "grade가 87% 정확하다"는 알아도 "grade가
     전체의 몇 %를 먹는다"는 답할 수 없었다.
 
@@ -68,7 +68,7 @@ class AgentState(TypedDict):
     rewrite_failed: bool   # 재작성이 쓸 만한 질의를 못 만들었는가
     answer: str
     sources: list[str]
-    contexts: list[str]     # 실제로 프롬프트에 들어간 청크 본문 (평가·심판용)
+    contexts: list[str]     # 실제로 프롬프트에 들어간 청크 본문 (평가, 심판용)
     strategy: dict         # 유형 라우팅이 정한 컨텍스트 전략 ({}면 전역 기본값)
     timings: Annotated[dict, _merge_timings]   # 노드별 소요 시간(초), 재방문은 누적
     grounded: bool | None          # verify 노드 결과 (VERIFY_GROUNDING 꺼지면 None)
@@ -86,7 +86,7 @@ _has_superseded = False
 
 # 시점을 묻는 질문인가. route.py와 같은 원칙 — 탐지는 결정적으로, 정밀도 우선.
 # 오탐(현재 질문을 과거로 봄)은 보관본이 후보에 섞여 답이 흔들리는 손해라
-# 비대칭이 크다. 그래서 "예전·이전 버전·당시" 같은 확실한 신호만 본다.
+# 비대칭이 크다. 그래서 "예전, 이전 버전, 당시" 같은 확실한 신호만 본다.
 _HISTORICAL = re.compile(
     r"이전\s*(버전|판)|예전|과거|옛\s*(버전|판)|구\s*버전|당시|"
     r"\bv\d+\s*(에서|에는|의)|(\d{4})\s*년\s*(기준|당시|버전|판)|"
@@ -101,17 +101,17 @@ def wants_history(question: str) -> bool:
 # 천단위 콤마 제거. Kiwi는 숫자를 SN 태그로 인식하지만 콤마를 그대로
 # 형태(form)에 남긴다("2,292" ≠ "2292") — 지우지 않으면 겹치는 토큰이
 # 0개. 반대로 "Jenkins, ArgoCD" 같은 열거 콤마는 사이에 공백이 있어
-# \d{3}에 걸리지 않는다 — 코퍼스 전수 검사로 확인(portfolio.md 24,000·
-# 32,768·9,600·2,048 등 전부 천단위였고 목록 용도의 무공백 콤마 나열은
+# \d{3}에 걸리지 않는다 — 코퍼스 전수 검사로 확인(portfolio.md 24,000, 
+# 32,768, 9,600, 2,048 등 전부 천단위였고 목록 용도의 무공백 콤마 나열은
 # 0건이었다).
 _THOUSANDS_COMMA = re.compile(r"(?<=\d),(?=\d{3}(?:\D|$))")
 
 _kiwi = None
 _kiwi_lock = threading.Lock()
 
-# 체언(N*)·용언 어간(V*)·부사(MA*)·어근(XR)·외국어(SL)·한자(SH)·숫자(SN)·
-# URL·이메일·일련번호(W_*, 예: "10-2538225-0000"→W_SERIAL)만 남긴다.
-# 조사(JK*/JX/JC)·어미(E*)·순수 기호(SF/SP/SS/SE/SO/SW)는 버린다 — 이게 곧
+# 체언(N*), 용언 어간(V*), 부사(MA*), 어근(XR), 외국어(SL), 한자(SH), 숫자(SN), 
+# URL, 이메일, 일련번호(W_*, 예: "10-2538225-0000"→W_SERIAL)만 남긴다.
+# 조사(JK*/JX/JC), 어미(E*), 순수 기호(SF/SP/SS/SE/SO/SW)는 버린다 — 이게 곧
 # '회사들'에서 '들'(XSN)을 떼고 '회사'만 남기는 지점이라 별도 bigram
 # 없이도 조사가 붙은 질의가 겹친다.
 _KEEP_TAG_PREFIXES = ("N", "V", "MA", "XR", "W")
@@ -128,31 +128,31 @@ def _get_kiwi() -> Kiwi:
 
 
 def bm25_tokenize(text: str) -> list[str]:
-    """Kiwi 형태소 분석으로 어간·명사·숫자·외국어 토큰만 추출한다.
+    """Kiwi 형태소 분석으로 어간, 명사, 숫자, 외국어 토큰만 추출한다.
 
     이전엔 문자 종류별 런(run) 분해 + 한글 bigram으로 조사 문제를
     우회했다("회사들" ↔ "회사"가 bigram '회사'로 겹침). 하지만 bigram은
     형태소 경계를 모르는 근사치라 노이즈 토큰이 섞이고('회사들을' →
-    '사들'·'들을' 같은 의미 없는 조각까지 토큰화됨), 진짜 복합명사
+    '사들', '들을' 같은 의미 없는 조각까지 토큰화됨), 진짜 복합명사
     분해("화자분할" → "화자"+"분할")는 못 했다.
 
     Kiwi는 형태소 경계를 실제로 알아서 이 둘을 한 번에 해결한다 —
     "회사들을" → 어간 '회사'만 남고(들=XSN 접미사, 을=JKO 조사는 버림),
-    "화자분할"·"화자 분할" 둘 다 ['화자','분할']로 동일하게 분해된다.
-    영문·숫자도 SL/SN 태그로 그대로 보존되어 "Throughput은"(SL+JX)과
+    "화자분할", "화자 분할" 둘 다 ['화자','분할']로 동일하게 분해된다.
+    영문, 숫자도 SL/SN 태그로 그대로 보존되어 "Throughput은"(SL+JX)과
     "Throughput:"(SL+SP)이 똑같이 'throughput' 하나로 겹친다 — 예전엔
-    구두점·조사가 토큰에 눌어붙어 겹치는 토큰이 0개였던 자리다.
+    구두점, 조사가 토큰에 눌어붙어 겹치는 토큰이 0개였던 자리다.
 
     다만 Kiwi도 두 가지는 직접 안 해준다:
       1. 천단위 콤마를 형태(form)에 그대로 남긴다 — 지우지 않으면
          "2,292"(SN)과 "2292"(SN)가 다른 토큰이 된다. 토큰화 전에 지운다.
-      2. 수학 이탤릭 유니코드("𝐼𝑜𝑈")·원문자 글머리("①②③")·위첨자("N²")는
+      2. 수학 이탤릭 유니코드("𝐼𝑜𝑈"), 원문자 글머리("①②③"), 위첨자("N²")는
          PDF 수식 추출(pypdf)이 그대로 뽑아내는데, NFKC로 정규화하지
          않으면 "IoU"와 별개 문자로 인식한다. 토큰화 전에 NFKC를 한 번
          통과시킨다(완성형 한글 음절은 NFKC에서도 NFC와 동일해 영향 없음).
 
     "password_changed_at"처럼 밑줄로 이어붙인 식별자는 Kiwi가
-    'password'·'changed'·'at' 세 개의 SL 토큰(+ SW 기호, 버려짐)으로
+    'password', 'changed', 'at' 세 개의 SL 토큰(+ SW 기호, 버려짐)으로
     쪼갠다 — 예전엔 통짜 토큰으로 유지했지만, 질의도 똑같이 쪼개지므로
     BM25 매칭 자체는 깨지지 않는다(eval_retrieval.py로 회귀 없음 확인).
     "10-2538225-0000" 같은 일련번호는 Kiwi가 W_SERIAL 태그로 통째로
@@ -209,13 +209,13 @@ def check_index_consistency() -> None:
             f"({manifest.get('n_chunks')}청크, "
             f"chunk_size={manifest.get('chunk_size')})\n"
             f"  현재 chunks.jsonl: {actual}\n"
-            "서로 다른 청킹을 벡터·BM25가 각각 쓰게 되므로 검색 결과를 믿을 수 "
+            "서로 다른 청킹을 벡터, BM25가 각각 쓰게 되므로 검색 결과를 믿을 수 "
             "없습니다. `python src/ingest.py`로 재구축하세요.\n"
             "(sweep_chunk_size.py를 중단했다면 이 상태가 됩니다.)")
 
 
 def _load_indexes():
-    """FAISS·BM25 인덱스를 한 번만 만들어 재사용한다 (스레드 안전).
+    """FAISS, BM25 인덱스를 한 번만 만들어 재사용한다 (스레드 안전).
 
     api.py의 `/ask`는 동기 핸들러라 FastAPI가 스레드풀에서 돌린다. 락 없이
     지연 초기화하면, 첫 요청이 BM25를 만드는 동안(수백 ms) 들어온 두 번째
@@ -258,7 +258,7 @@ def _load_indexes():
 
 
 def warmup() -> None:
-    """인덱스를 미리 적재한다 (서버 기동 시 1회 — 첫 요청 지연·경합 제거)."""
+    """인덱스를 미리 적재한다 (서버 기동 시 1회 — 첫 요청 지연, 경합 제거)."""
     _load_indexes()
 
 
@@ -277,7 +277,7 @@ def rrf_fuse(doc_lists: list[list[Document]]) -> list[Document]:
         for rank, doc in enumerate(docs):
             # 전체 내용 해시로 중복 판별 (접두어가 같은 서로 다른 청크의 충돌 방지)
             key = hashlib.md5(doc.page_content.encode("utf-8")).hexdigest()
-            # 같은 사실이 resume.md·portfolio.md 양쪽에 중복돼 내용까지 같으면
+            # 같은 사실이 resume.md, portfolio.md 양쪽에 중복돼 내용까지 같으면
             # 두 Document가 같은 키로 합쳐진다. 나중 것으로 덮어쓰면 출처가
             # 검색 순서에 따라 임의로 바뀌므로, 먼저 본 것(상위 랭크)을 유지한다.
             by_key.setdefault(key, doc)
@@ -294,8 +294,8 @@ def hybrid_search(query: str) -> list[Document]:
     BM25를 결합해 검색 재현율을 보완한다.
 
     HYDE가 켜져 있으면 가상 답변 단락(hypothetical_doc)으로 검색한 순위
-    목록 2개(벡터·BM25)를 **추가**해 4개를 융합한다. 질의 목록을 대체하지
-    않는 게 요점이다 — 질의·가상 단락 양쪽에서 잡히는 청크는 표가 겹쳐
+    목록 2개(벡터, BM25)를 **추가**해 4개를 융합한다. 질의 목록을 대체하지
+    않는 게 요점이다 — 질의, 가상 단락 양쪽에서 잡히는 청크는 표가 겹쳐
     올라가고, 이미 질의만으로 잘 찾던 문항의 신호는 그대로 남는다.
     """
     vectorstore, bm25 = _load_indexes()
@@ -334,7 +334,7 @@ def hybrid_search(query: str) -> list[Document]:
 _llm_cache: dict[tuple[str, float, bool, int], ChatOllama] = {}
 
 
-# 판정(grade)·생성(generate)은 재현성이 중요하므로 temperature 0으로 고정.
+# 판정(grade), 생성(generate)은 재현성이 중요하므로 temperature 0으로 고정.
 # 질문 재작성(rewrite)만 다양성이 필요해 0.3을 사용한다.
 def get_llm(temperature: float = 0.0,
             model: str | None = None) -> ChatOllama:
@@ -360,7 +360,7 @@ def get_llm(temperature: float = 0.0,
 class RerankOrder(BaseModel):
     """RRF 순위를 LLM이 다시 매긴다 — listwise, 한 번의 호출로.
 
-    diagnose.py가 지목한 병목(검색O·정답X 10건)에 대한 시도다. RRF는
+    diagnose.py가 지목한 병목(검색O, 정답X 10건)에 대한 시도다. RRF는
     등수만 합치는 결정적 융합이라 의미상 진짜 관련도는 못 본다. 문서마다
     따로 점수를 매기는 pointwise 리랭킹은 TOP_K개만큼 LLM을 더 불러야
     해서 이미 느린 CPU 추론에 안 맞고, cross-encoder 모델을 새로 추가하면
@@ -432,7 +432,7 @@ def retrieve(state: AgentState) -> dict:
 # ("근무한 회사들" 질문이 실제로 그 상태였다 — README v6 기록).
 def context_docs(documents: list[Document],
                  strategy: dict | None = None) -> list[Document]:
-    """grade·generate가 공통으로 봐야 할 상위 N개.
+    """grade, generate가 공통으로 봐야 할 상위 N개.
 
     호출 시점에 config를 읽는다 — A/B 스크립트가 런타임에 바꿀 수 있어야 한다.
     이웃 확장(NEIGHBOR_WINDOW)도 여기서 적용해 grade와 generate가 끝까지
@@ -465,7 +465,7 @@ def order_for_prompt(docs: list[Document]) -> list[Document]:
 
 def expand_with_neighbors(docs: list[Document],
                           window: int | None = None) -> list[Document]:
-    """각 청크를 인덱스상 이웃과 합쳐 문맥을 넓힌다 (순위·개수는 유지).
+    """각 청크를 인덱스상 이웃과 합쳐 문맥을 넓힌다 (순위, 개수는 유지).
 
     `NEIGHBOR_WINDOW=0`이면 아무것도 하지 않는다(기본값).
 
@@ -475,7 +475,7 @@ def expand_with_neighbors(docs: list[Document],
     있고, 그 청크가 담는 내용만 앞뒤로 넓어진다.
 
     청크가 800자 상한에서 잘리며 문장이 끊긴 경우를 이어 붙이는 효과도
-    있다. 통짜 청크(다이어그램·표)는 이미 완결돼 있어 확장하지 않는다.
+    있다. 통짜 청크(다이어그램, 표)는 이미 완결돼 있어 확장하지 않는다.
     """
     w = config.NEIGHBOR_WINDOW if window is None else window
     if w <= 0 or not docs:
@@ -483,13 +483,13 @@ def expand_with_neighbors(docs: list[Document],
 
     # _chunks_by_index()는 chunks.jsonl만 읽는다 — 벡터 인덱스가 필요 없다.
     # 예전엔 여기서 _load_indexes()를 불러 FAISS 적재와 BM25 구축까지 하고
-    # 있었는데 쓰지도 않는 작업이었고, 인덱스 없는 환경(새 클론·CI)에서
+    # 있었는데 쓰지도 않는 작업이었고, 인덱스 없는 환경(새 클론, CI)에서
     # 이 경로만으로 RuntimeError가 났다.
     by_index = _chunks_by_index()
     out = []
     for d in docs:
         i = d.metadata.get("chunk_index")
-        # kind가 있으면 통짜 청크다(다이어그램·표). 이미 완결된 블록이라
+        # kind가 있으면 통짜 청크다(다이어그램, 표). 이미 완결된 블록이라
         # 앞뒤를 붙이면 문서의 다른 부분이 딸려 들어가 오히려 오염된다.
         if i is None or d.metadata.get("kind"):
             out.append(d)
@@ -499,7 +499,7 @@ def expand_with_neighbors(docs: list[Document],
         for j in range(i - w, i + w + 1):
             n = by_index.get(j)
             # 문서 경계를 넘지 않는다 — 다른 문서의 텍스트를 붙이면 노이즈다.
-            # 통짜 청크(다이어그램·표)도 끌어오지 않는다. 확장 **출발점**에서만
+            # 통짜 청크(다이어그램, 표)도 끌어오지 않는다. 확장 **출발점**에서만
             # 빼고 이웃으로 딸려 오는 건 막지 않았는데, 통짜 청크를 문서 위치에
             # 맞게 배치하자마자 실제로 물렸다 — "재직한 회사 네 곳" 문항의
             # 컨텍스트가 5,871 → 10,182자로 불어나며(다이어그램 유입) 두 실행
@@ -725,7 +725,7 @@ def clean_rewrite(raw: str, original: str) -> str | None:
     """재작성 출력 정리. 쓸 수 없으면 None.
 
     grade 파싱에는 공을 들였는데 여기는 출력 전체를 그대로 검색어로 쓰고
-    있었다. 첫 줄만 취하고(모델이 설명을 덧붙인다), 접두어·인용부호를
+    있었다. 첫 줄만 취하고(모델이 설명을 덧붙인다), 접두어, 인용부호를
     떼고, 빈 출력이나 원 질문과 똑같은 결과는 실패로 본다 — 같은 질의로
     재검색하면 같은 결과가 나올 뿐이다.
     """
@@ -794,8 +794,8 @@ def hyde_term_query(query: str, hypo: str) -> str | None:
 
     어휘 격차의 실체는 "프레임워크"(질의)와 "Tensorflow"(문서)처럼
     한국어 일반명사와 영문 기술 명칭 사이의 골이다 — 다리가 되는 토큰은
-    가상 단락 속 영숫자 용어이고, 나머지(세그멘테이션·모델·구현 같은
-    질의 중복·일반 어휘)는 1차 실측에서 그 다리를 희석시킨 주범이었다.
+    가상 단락 속 영숫자 용어이고, 나머지(세그멘테이션, 모델, 구현 같은
+    질의 중복, 일반 어휘)는 1차 실측에서 그 다리를 희석시킨 주범이었다.
     질의에 이미 있는 토큰은 원래 목록 2개가 처리하므로 중복시키지 않는다.
 
     한국어 동의어 격차("회사"↔"기업")는 이 필터가 못 다룬다 — 영숫자만
@@ -835,9 +835,9 @@ _BASE_RULES = (
     # 위 줄의 "한국어로 답하세요"만으로는 안 잡힌다. 100문항 실측에서 답변
     # 10개에 한자가 섞였고 그중 3개는 내용이 맞는데 숫자를 중국어로 써서
     # 틀렸다(共有2项 / 论文有1篇 / 共计1年1个月). 이탈 방식이 일정하다 —
-    # 한글 단어 중간에 한자 한 글자가 나오고(특許·언语) 거기서부터 문장
+    # 한글 단어 중간에 한자 한 글자가 나오고(특許, 언语) 거기서부터 문장
     # 전체가 중국어로 넘어간다. temperature 0.0이라 재생성해도 같은 자리에서
-    # 똑같이 이탈하고, 온도를 0.5·0.8로 올려도 5문항 중 4개가 재발했다.
+    # 똑같이 이탈하고, 온도를 0.5, 0.8로 올려도 5문항 중 4개가 재발했다.
     # 글자 단위를 직접 금지하는 이 한 줄만 다섯 문항 전부를 되돌렸다.
     "답변은 한자를 쓰지 말고 한글과 숫자로만 작성하세요.\n"
 )
@@ -872,8 +872,8 @@ _TAIL = "\n문서:\n{context}\n\n질문: {question}\n\n답변:"
 # 반대로 거부가 정답인 유형은 19/19 로 7b(17/19)보다 나았으므로, 고칠 것은
 # 모델이 아니라 문턱이다.
 #
-# 프롬프트를 늘리면 어딘가가 짧아진다는 것을 이 저장소는 세 번 겪었다(§9 targeted ·
-# §15 한자 가드 · §17 집계 주입). 그래서 더하지 않고 같은 길이로 바꾼다.
+# 프롬프트를 늘리면 어딘가가 짧아진다는 것을 이 저장소는 세 번 겪었다(§9 targeted , 
+# §15 한자 가드, §17 집계 주입). 그래서 더하지 않고 같은 길이로 바꾼다.
 _PERMISSIVE_RULES = _BASE_RULES.replace(
     "관련 정보가 정말로 전혀 없을 때만 '문서에서 찾을 수 없습니다'라고 답하고, "
     "문서에 없는 내용을 지어내지 마세요.\n",
@@ -903,7 +903,7 @@ _HANJA = re.compile(r"[一-鿿]")
 
 # 이탈한 답변을 **입력으로** 주고 고쳐 쓰게 한다. 다시 생성하지 않는다.
 #
-# 재생성은 온도를 어떻게 줘도 안 된다 — 같은 문맥·같은 질문이면 매번 같은
+# 재생성은 온도를 어떻게 줘도 안 된다 — 같은 문맥, 같은 질문이면 매번 같은
 # 자리로 되돌아온다. 가장 질긴 문항("32개 언" 다음이 语로 새는 경우)은
 # t0.5에서 0/5, t1.0에서도 0/5였다. 반면 망가진 답변을 넣고 고쳐 쓰게 하면
 # t0.0에서 3/3 깨끗했다. 이탈을 만드는 것은 샘플링 운이 아니라 그 문맥에서
@@ -975,7 +975,7 @@ def _drop_hanja(answer: str) -> str:
     #
     # 알려진 한계: 답변이 한 문장이고 그 안에 중국어 단위 표현만 박힌 경우는
     # 세 겹 모두 통과한다("Supertonic 내장 남성 프리셋은 M1~M5共计5种"). 교정은
-    # 한국어 부분만 다시 쓰고 `共计5种`을 그대로 둔다(t0.0·0.5·0.8 동일), 필터는
+    # 한국어 부분만 다시 쓰고 `共计5种`을 그대로 둔다(t0.0, 0.5, 0.8 동일), 필터는
     # 버릴 문장이 그것뿐이라 빈 문자열이 된다. 온도를 올린 재시도도 실측에서
     # 무용해 넣지 않았다 — 140문항 중 1건이고, 안 되는 겹을 더 쌓지 않는다.
     return _korean_sentences_only(repaired) or answer
@@ -1039,7 +1039,7 @@ def verify(state: AgentState) -> dict:
     """답변이 근거에 실제로 기반하는지 사후 확인한다.
 
     generate 직후에 붙는 관측 노드다 — 판정 실패든(unparsed) 아니든
-    **답변 자체는 절대 안 바꾼다**(fail-open, grade·rewrite와 같은 정책).
+    **답변 자체는 절대 안 바꾼다**(fail-open, grade, rewrite와 같은 정책).
     지금은 결과를 State에 기록만 하고 라우팅을 바꾸지 않는다. 재생성
     루프를 붙이는 건(예: grounded=False면 generate를 다시) 다음 단계고,
     A/B로 값을 하는지부터 재는 게 먼저다 — 이 프로젝트가 반복해서 배운
@@ -1069,12 +1069,12 @@ def route_strategy(state: AgentState) -> dict:
     예전엔 run()이 컨텍스트 매니저로 **전역 config를 잠깐 바꿨다가 되돌리는**
     방식이었다. 세 가지가 걸렸다:
 
-      · FastAPI는 동기 핸들러를 스레드풀에서 돌린다. 두 요청이 동시에 들어오면
+      - FastAPI는 동기 핸들러를 스레드풀에서 돌린다. 두 요청이 동시에 들어오면
         전역을 서로 덮어써서, aggregation 질문이 켠 GENERATE_TOP_N=3을 옆
         스레드의 fact 질문이 읽는다. 코드 주석에 "알려진 한계"로 적혀 있었다.
-      · 스트리밍 경로는 제너레이터라 run()을 못 쓰고 api.py가 컨텍스트 매니저를
+      - 스트리밍 경로는 제너레이터라 run()을 못 쓰고 api.py가 컨텍스트 매니저를
         직접 열어야 했다 — 라우팅이 붙는 자리가 결국 둘로 갈렸다.
-      · 라우팅이 그래프 밖에 있어 LangGraph 추적·스트리밍에 안 보였다.
+      - 라우팅이 그래프 밖에 있어 LangGraph 추적, 스트리밍에 안 보였다.
 
     전략을 State로 나르면 셋 다 사라진다. 전역을 안 건드리니 스레드 안전하고,
     스트리밍도 그냥 그래프를 돌리면 되고, 노드라서 추적에 잡힌다.
@@ -1094,11 +1094,11 @@ def needs_grading(state: AgentState) -> str:
     decide_next가 `rewrites >= MAX_REWRITES`면 무조건 generate로 보내므로,
     그 상태에서 실행되는 grade의 판정 결과는 **라우팅을 바꿀 수 없다** —
     3B 호출 한 번이 통째로 버려진다. 두 군데서 발생했다:
-      · 메인 경로의 2회차(재작성 후 재검색) grade
-      · team.py의 worker 전부 (rewrites=MAX_REWRITES로 시작해 재작성을 끈다)
+      - 메인 경로의 2회차(재작성 후 재검색) grade
+      - team.py의 worker 전부 (rewrites=MAX_REWRITES로 시작해 재작성을 끈다)
     멀티홉 sub-질문 3개면 무의미한 호출 3회다. 여기서 잘라낸다.
 
-    MAX_REWRITES=0이면 grade·rewrite가 통째로 빠져 순수 RAG가 된다 —
+    MAX_REWRITES=0이면 grade, rewrite가 통째로 빠져 순수 RAG가 된다 —
     corrective 루프의 A/B(eval/ab_rewrite.py)가 이걸 이용한다.
     """
     return "generate" if state["rewrites"] >= config.MAX_REWRITES else "grade"
@@ -1144,8 +1144,8 @@ def run(question: str, graph=None) -> dict:
     """질의 1건을 **라우팅을 적용해** 실행하고 State 전체를 반환한다.
 
     이 함수가 생긴 이유 — 예전엔 `_type_routing`을 `ask()` 안에서만 걸었는데,
-    정작 실사용·평가 경로는 `graph.invoke()`를 직접 불러서 **라우팅을 통째로
-    건너뛰고 있었다**(api.py·cli.py·eval/evaluate.py). 즉 `TYPE_ROUTING=1`을
+    정작 실사용, 평가 경로는 `graph.invoke()`를 직접 불러서 **라우팅을 통째로
+    건너뛰고 있었다**(api.py, cli.py, eval/evaluate.py). 즉 `TYPE_ROUTING=1`을
     켜도 서빙에는 반영되지 않았고, evaluate.py로 잰 "라우팅 켠 전후" 수치는
     같은 코드 경로를 두 번 잰 것이라 애초에 차이가 나올 수 없었다(실측으로
     확인: aggregation 질문 실행 중 관측된 (NEIGHBOR_WINDOW, GENERATE_TOP_N)이
@@ -1173,12 +1173,12 @@ def uses_team(question: str) -> bool:
 
 
 def ask(question: str) -> dict:
-    """질의 1건에 답한다 — 서빙·평가가 공유하는 단일 진입점.
+    """질의 1건에 답한다 — 서빙, 평가가 공유하는 단일 진입점.
 
     TEAM_ROUTING이 켜져 있고 멀티홉 질문이면 team.py로 보낸다. 팀 경로는
     하위 답변을 종합하므로 rewrites 개념이 없어 0으로 채운다(질의 재작성은
     worker 안에서 별도로 일어난다). 어느 경로를 탔는지는 `route` 키로
-    돌려준다 — 서빙 로그·평가에서 구분할 수 있어야 한다.
+    돌려준다 — 서빙 로그, 평가에서 구분할 수 있어야 한다.
     """
     if uses_team(question):
         import team

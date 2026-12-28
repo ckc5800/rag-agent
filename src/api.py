@@ -18,7 +18,7 @@ graph = None
 @asynccontextmanager
 async def lifespan(app: FastAPI):
     global graph
-    check_all()            # 인덱스·Ollama 확인 — 첫 요청 때 500으로 알지 않도록
+    check_all()            # 인덱스, Ollama 확인 — 첫 요청 때 500으로 알지 않도록
     graph = build_graph()  # 그래프는 시작 시 1회만 컴파일
     # 인덱스도 기동 시 적재한다. 지연 초기화에 맡기면 첫 요청이 인덱스를
     # 만드는 동안 들어온 두 번째 요청과 경합하고(graph._load_indexes 주석),
@@ -31,7 +31,7 @@ app = FastAPI(title="Portfolio RAG Agent", lifespan=lifespan)
 
 
 class AskRequest(BaseModel):
-    # 상한이 없으면 임의 길이 입력이 그대로 임베딩·LLM으로 간다
+    # 상한이 없으면 임의 길이 입력이 그대로 임베딩, LLM으로 간다
     question: str = Field(min_length=1, max_length=2000)
 
 
@@ -75,7 +75,7 @@ def ask(req: AskRequest):
             result = dict(run(req.question, graph=graph))
             result["route"] = "single"
     except Exception as e:                                   # noqa: BLE001
-        # 대부분 Ollama 다운·모델 언로드다. 스택트레이스 대신 원인을 준다.
+        # 대부분 Ollama 다운, 모델 언로드다. 스택트레이스 대신 원인을 준다.
         raise HTTPException(
             status_code=503,
             detail=f"추론 백엔드 오류: {type(e).__name__}: {e}") from e
@@ -99,7 +99,7 @@ def ask_stream(req: AskRequest):
     """토큰 스트리밍 버전. 60~150초(README 실측) 무응답 대기 대신 generate
     단계의 토큰을 SSE로 흘려보낸다.
 
-    retrieve·grade·rewrite는 원래대로 블로킹으로 돈다 — 어차피 짧고
+    retrieve, grade, rewrite는 원래대로 블로킹으로 돈다 — 어차피 짧고
     (grade 구조화 출력은 한 번에 완성돼야 하는 JSON이라 스트리밍이 의미
     없다), 사용자가 오래 기다리는 구간은 generate 하나다. LangGraph의
     stream_mode=["messages","values"]가 그래프 노드별로 태깅된 토큰
@@ -152,7 +152,7 @@ def ask_stream(req: AskRequest):
             "route": "single",
             # /ask 와 같은 키를 넣는다. 두 엔드포인트가 **같은 캐시**를
             # 공유하므로 payload 모양이 다르면 어느 쪽이 먼저 채웠느냐에 따라
-            # 응답 필드가 달라진다(pydantic 기본값이 가려줄 뿐 로그·프로파일
+            # 응답 필드가 달라진다(pydantic 기본값이 가려줄 뿐 로그, 프로파일
             # 에서는 스트리밍 질의만 배분이 비어 보인다).
             "timings": {k: round(v, 3)
                         for k, v in (final_state.get("timings") or {}).items()},

@@ -124,9 +124,9 @@ def main() -> int:
     cases = [c for c in json.loads(EVAL_SET.read_text(encoding="utf-8"))
              if c.get("type") in TARGET_TYPES]
     n = len(cases) * args.repeat
-    # 환경 지문은 **조합 루프가 config·route.ROUTES를 변형하기 전에** 찍는다.
+    # 환경 지문은 **조합 루프가 config, route.ROUTES를 변형하기 전에** 찍는다.
     env = run_metadata()
-    print(f"{len(cases)}문항(aggregation·enumeration) × {len(args.variants)}조합 "
+    print(f"{len(cases)}문항(aggregation, enumeration) × {len(args.variants)}조합 "
           f"× {args.repeat}회 (model={env['llm_model']})\n")
 
     def snapshot(done: dict) -> None:

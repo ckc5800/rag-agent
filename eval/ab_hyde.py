@@ -11,7 +11,7 @@ README 한계에 "HyDE나 동의어 확장이 정공법이지만 둘 다 미측�
 
   1. retrieval_set.json (14문항, md5 gold) — gold_rank 이동을 문항별로
   2. eval_set.json 커버리지 (앵커 경로, 거부 제외) — satisfied@k/best_cov.
-     recall류 지표는 "하나라도 회수"라 집계·열거의 실패를 숨기기 때문이다.
+     recall류 지표는 "하나라도 회수"라 집계, 열거의 실패를 숨기기 때문이다.
 
 ON 조건은 질의당 LLM 호출 1회(가상 단락 생성)가 추가된다. temperature 0
 이고 채점에 LLM이 없어 반복이 필요 없다 — 3B 생성 편차(±6%p)가 끼어들

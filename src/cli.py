@@ -7,7 +7,7 @@ from preflight import check_all
 
 
 def main():
-    check_all()          # 인덱스·Ollama 확인 (실패 시 안내 후 종료)
+    check_all()          # 인덱스, Ollama 확인 (실패 시 안내 후 종료)
     graph = build_graph()
     warmup()             # 첫 질문 지연 제거
     print("포트폴리오 RAG Agent (종료: q)")

@@ -1,6 +1,6 @@
 """RRF_K 스윕 — "표준값" 60을 실측 없이 그냥 썼던 것을 처음 검증한다.
 
-graph.hybrid_search·kg.fused_search가 공유하는 RRF 완충 상수
+graph.hybrid_search, kg.fused_search가 공유하는 RRF 완충 상수
 (score = Σ 1/(K+rank))를 도입 당시 "표준값"이라는 이유만으로 60으로
 정하고 스윕한 적이 없었다. K가 작을수록 상위 랭크 차이가 점수에 크게
 반영되고(순위에 민감), K가 클수록 랭크 차이가 완만해진다(더 평평한 융합).
@@ -52,10 +52,10 @@ def main() -> int:
     args = ap.parse_args()
 
     cases = json.loads(RETRIEVAL_SET.read_text(encoding="utf-8"))
-    # LLM은 안 쓰지만 임베딩 모델·인덱스 지문이 recall을 좌우하므로 함께 남긴다.
+    # LLM은 안 쓰지만 임베딩 모델, 인덱스 지문이 recall을 좌우하므로 함께 남긴다.
     env = run_metadata()
-    print(f"{len(cases)}문항 · 현재 코드 값 RRF_K={config.RRF_K} "
-          f"· embed={env['embed_model']} · 인덱스 {env['n_chunks']}청크\n")
+    print(f"{len(cases)}문항, 현재 코드 값 RRF_K={config.RRF_K} "
+          f"- embed={env['embed_model']} - 인덱스 {env['n_chunks']}청크\n")
     print(f"{'RRF_K':>6} {'recall@1':>9} {'recall@3':>9} {'recall@6':>9} {'MRR':>7}")
 
     rows = []
@@ -76,7 +76,7 @@ def main() -> int:
               f"{summary['recall@6']:>8}% {summary['mrr']:>7}")
 
     best = max(rows, key=lambda r: (r["recall@1"], r["mrr"]))
-    print(f"\nrecall@1·MRR 기준 최댓값: RRF_K={best['rrf_k']} "
+    print(f"\nrecall@1, MRR 기준 최댓값: RRF_K={best['rrf_k']} "
           f"({best['recall@1']}%, MRR {best['mrr']})")
     print(f"현재 코드 값: RRF_K={config.RRF_K}")
 

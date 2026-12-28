@@ -1,6 +1,6 @@
 """시맨틱 청킹 인제스트 — 별도 인덱스로 기본 파이프라인과 나란히 비교한다.
 
-정제(clean_markdown)·다이어그램 분리(extract_diagrams)는 ingest.py 것을
+정제(clean_markdown), 다이어그램 분리(extract_diagrams)는 ingest.py 것을
 그대로 재사용한다 — 콘텐츠 정제는 청킹 전략과 무관한 별개 관심사다
 (ingest_parent_child.py와 같은 원칙).
 

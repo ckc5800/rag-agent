@@ -50,12 +50,12 @@ import config  # noqa: E402
 
 # config.knobs()가 손잡이 전부를 돌려주므로 손으로 고른 몇 개가 아니라
 # 전수로 확인한다. 예전엔 4개만 적어 뒀고, 그 목록 자체가 드리프트했다
-# (cache.py·runmeta.py가 같은 병으로 실제 버그를 냈다).
+# (cache.py, runmeta.py가 같은 병으로 실제 버그를 냈다).
 for name, value in sorted(config.knobs().items()):
     if name not in readme:
         problems.append(
             f"[손잡이 미문서화] {name}(기본 {value}) 가 README에 없음 — "
-            "손잡이를 노출했으면 무엇인지·왜 그 기본값인지 적어야 한다")
+            "손잡이를 노출했으면 무엇인지, 왜 그 기본값인지 적어야 한다")
 
 # 3b. A/B 스크립트의 실행 경로가 명시돼 있는가
 #
@@ -86,11 +86,11 @@ for name in re.findall(r"`(TOP_K|GENERATE_TOP_N|NEIGHBOR_WINDOW|CONTEXT_ORDER|"
     if not hasattr(config, name):
         problems.append(f"[손잡이 없음] README가 {name}을 언급하는데 config에 없음")
 
-# 6. A/B·스윕 스크립트가 환경 지문(runmeta)을 기록하는가
+# 6. A/B, 스윕 스크립트가 환경 지문(runmeta)을 기록하는가
 #
 # 이 저장소는 "90% vs 74%가 비교 가능한지 판단할 근거가 결과 파일에 없다"로
 # 한 번 데였고 runmeta.py를 만들었다. 그런데 실제로 쓰는 건 evaluate.py
-# 하나뿐이었고 A/B·스윕 9개가 전부 빠져 있었다 — 3B 결과와 14B 결과가 한
+# 하나뿐이었고 A/B, 스윕 9개가 전부 빠져 있었다 — 3B 결과와 14B 결과가 한
 # 폴더에 섞여도 파일만 보고는 구분할 수 없었다. 관례를 사람 기억이 아니라
 # 빌드로 강제한다.
 for p in sorted((REPO / "eval").glob("ab_*.py")) + sorted((REPO / "eval").glob("sweep_*.py")):
@@ -98,13 +98,13 @@ for p in sorted((REPO / "eval").glob("ab_*.py")) + sorted((REPO / "eval").glob("
     if "run_metadata" not in src:
         problems.append(
             f"[지문 누락] {p.name} 이 결과를 저장하는데 runmeta.run_metadata()를 "
-            "기록하지 않음 (모델·인덱스를 모르면 나중에 비교 불가)")
+            "기록하지 않음 (모델, 인덱스를 모르면 나중에 비교 불가)")
 
 # 6-b. **산출물에도 지문이 실제로 들어갔는가.**
 #
 # 위 검사는 스크립트 소스만 본다 — 그래서 "게이트는 통과하는데 결과 파일엔
 # 지문이 없는" 구멍이 남았다(실측: 14개 중 8개). 지문을 넣기 **전에** 돌려
-# 둔 결과가 그대로 남아 3b·7b·14b 결과와 한 폴더에 섞이는데, 정작 파일만
+# 둔 결과가 그대로 남아 3b, 7b, 14b 결과와 한 폴더에 섞이는데, 정작 파일만
 # 봐서는 구분할 수 없다 — 지문을 도입한 이유가 바로 그거였다.
 #
 # 새로 만드는 결과에는 지문을 강제하되, 지문 도입 이전 산출물은 **명시적으로

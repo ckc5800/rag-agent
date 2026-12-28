@@ -1,4 +1,4 @@
-"""Parent-Child RAG — child로 검색·판정하고 parent로 생성한다.
+"""Parent-Child RAG — child로 검색, 판정하고 parent로 생성한다.
 
 기본 graph.py와 흐름은 동일하다(retrieve → grade → generate, 부족하면
 rewrite). 다른 건 generate 직전 한 지점뿐이다:
@@ -39,7 +39,7 @@ from graph import (
 class ParentChildState(TypedDict):
     question: str
     query: str
-    documents: list[Document]     # child 문서 (검색·판정용)
+    documents: list[Document]     # child 문서 (검색, 판정용)
     rewrites: int
     grade: str
     rewrite_failed: bool
@@ -153,7 +153,7 @@ def rewrite(state: ParentChildState) -> dict:
 
 
 # parent를 몇 개까지 생성에 넘길지 — base의 GENERATE_TOP_N과 맞춰서
-# child·parent 두 파이프라인이 같은 "몇 번의 기회"를 받게 한다.
+# child, parent 두 파이프라인이 같은 "몇 번의 기회"를 받게 한다.
 #
 # 지금은 별도 상수를 두지 않는다. context_docs()가 이미 config.GENERATE_TOP_N
 # 으로 자르므로 그 결과를 그대로 쓰면 예산이 자동으로 같아진다. 예전엔
@@ -174,7 +174,7 @@ def rewrite(state: ParentChildState) -> dict:
 #   - "논문 몇 편?" — parent-child가 풀던 문제였는데, **base도 top-5에서는
 #     5/5로 통과한다.** base의 top-N을 3→5로 올린 것 자체가 이 문제를
 #     해결해 버려서, parent-child가 더 이상 유일한 해법이 아니다.
-#   - TTS TTFB 질문 — 여전히 base·parent-child 둘 다 5/5 (동률 유지).
+#   - TTS TTFB 질문 — 여전히 base, parent-child 둘 다 5/5 (동률 유지).
 #   - child 검색 recall@1: 78%(BM25 토크나이저 공유 개선으로 56%→78%
 #     올랐지만) vs base 89% — 여전히 base보다 낮다.
 #   - 9문항 비교(compare_parent_child.py)에서 생성 답변 품질도 두 파이프
@@ -182,8 +182,8 @@ def rewrite(state: ParentChildState) -> dict:
 #
 # 결론: 지금 base 설정(top-5)에서는 parent-child가 base 대비 뚜렷한 이점을
 # 못 준다. 애초에 풀려던 문제가 더 단순한 수정(top-N 확장)으로 해결됐기
-# 때문이다. 코드·테스트는 유지하되(그 자체로 유효한 청킹 실험이고 정보
-# 희석·recall-정답률 괴리 등 배운 것은 남는다), base를 여전히 기본
+# 때문이다. 코드, 테스트는 유지하되(그 자체로 유효한 청킹 실험이고 정보
+# 희석, recall-정답률 괴리 등 배운 것은 남는다), base를 여전히 기본
 # 파이프라인으로 둔다. child 인덱스 recall이 base를 넘어서거나, base의
 # top-5로도 못 푸는 새로운 실패 사례가 나오면 다시 볼 만하다.
 
@@ -191,7 +191,7 @@ def generate(state: ParentChildState) -> dict:
     # 여기가 기본 graph.py와의 유일한 실질적 차이다: context_docs로 뽑은
     # 상위 child들을 parent로 확장해서 생성 프롬프트에 넣는다. parent가
     # child보다 훨씬 크므로(800자 vs 300자) 개수는 context_docs가 정한다.
-    # 배치 순서·프롬프트 변형은 base와 동일하게 config를 그대로 따른다.
+    # 배치 순서, 프롬프트 변형은 base와 동일하게 config를 그대로 따른다.
     top_children = context_docs(state["documents"])
     parents = expand_to_parents(top_children)
     context = context_text(order_for_prompt(parents))

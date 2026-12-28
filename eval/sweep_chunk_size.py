@@ -10,7 +10,7 @@
 
 원래는 아래 ANCHORS 10문항("하나라도 포함하면 gold")만 쟀다. 그런데
 (1) 10문항은 이미 두 번 잘못된 결론을 만들었고, (2) "하나라도 회수"
-정의는 집계·열거처럼 근거 전수가 필요한 질문의 실패를 숨긴다 —
+정의는 집계, 열거처럼 근거 전수가 필요한 질문의 실패를 숨긴다 —
 eval_coverage.py가 그 이유로 존재한다. 그래서 같은 스윕에서
 **eval_set의 gold_anchor_sets(정본 의미론 — 경로별 전수 충족, 65문항)**
 도 함께 잰다. 10문항 표는 예전 결과와의 연속성을 위해 유지한다.
@@ -203,7 +203,7 @@ def main():
     rows = []
     for size in args.sizes:
         overlap = max(20, size // 8)          # 원래 비율(800:100)을 유지
-        print(f"청크 {size}자(overlap {overlap}) 구축·평가 중...", flush=True)
+        print(f"청크 {size}자(overlap {overlap}) 구축, 평가 중...", flush=True)
         rows.append(build_and_eval(size, overlap, cov_cases))
 
     print("\n===== 청크 크기 스윕 (검색 단독, 앵커 기반 gold) =====")
@@ -236,8 +236,8 @@ def main():
                 print(f"    - {q[:56]}")
 
     out = Path(__file__).parent / "results_chunk_sweep.json"
-    # 이 스크립트는 인덱스를 매 스텝 덮어쓰므로 지문의 n_chunks·md5는
-    # **마지막 스텝** 값이다. 비교에 쓸 건 embed_model·host 쪽이다.
+    # 이 스크립트는 인덱스를 매 스텝 덮어쓰므로 지문의 n_chunks, md5는
+    # **마지막 스텝** 값이다. 비교에 쓸 건 embed_model, host 쪽이다.
     out.write_text(json.dumps({"env": run_metadata(), "rows": rows},
                               ensure_ascii=False, indent=2), encoding="utf-8")
     print(f"\n저장: {out}")

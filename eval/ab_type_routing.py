@@ -1,8 +1,8 @@
-"""유형별 라우팅(TYPE_ROUTING) A/B — aggregation·enumeration 문항만 잰다.
+"""유형별 라우팅(TYPE_ROUTING) A/B — aggregation, enumeration 문항만 잰다.
 
-route.ROUTES는 aggregation·enumeration 유형에만 오버라이드를 건다. 다른
+route.ROUTES는 aggregation, enumeration 유형에만 오버라이드를 건다. 다른
 유형(fact/temporal/comparison/trap/refusal)은 오버라이드가 없어 TYPE_ROUTING
-on/off가 코드상 동일하게 동작하므로, 이 A/B는 라벨이 aggregation·
+on/off가 코드상 동일하게 동작하므로, 이 A/B는 라벨이 aggregation, 
 enumeration인 문항만 대상으로 한다(75문항 중 16문항).
 
 **대상 안에서 다시 둘로 갈라 본다.** 라벨이 그 유형이라고 다 라우팅되는 게
@@ -69,7 +69,7 @@ def main() -> int:
 
     cases = [c for c in json.loads(EVAL_SET.read_text(encoding="utf-8"))
               if c.get("type") in TARGET_TYPES]
-    print(f"{len(cases)}문항 (aggregation·enumeration만) × 2조건 × "
+    print(f"{len(cases)}문항 (aggregation, enumeration만) × 2조건 × "
           f"{args.repeat}회 = RAG 실행 {len(cases) * 2 * args.repeat}회\n")
 
     print("── OFF: TYPE_ROUTING=False (기존 전역 기본값) ──")
@@ -77,11 +77,11 @@ def main() -> int:
     print("\n── ON: TYPE_ROUTING=True (유형별 오버라이드) ──")
     on = run_condition(cases, True, args.repeat)
 
-    # **라벨이 aggregation·enumeration이라고 다 라우팅되는 게 아니다.**
+    # **라벨이 aggregation, enumeration이라고 다 라우팅되는 게 아니다.**
     # 분류기는 정밀도 우선이라 애매하면 fact로 폴백하고(enumeration 리콜 5/9),
     # 폴백된 문항은 ON/OFF가 **완전히 같은 코드 경로**다. 둘을 섞어 합계를
     # 내면 그 노이즈가 효과를 덮는다 — 실제로 75문항 측정에서 헤드라인은
-    # 71%→71% 동률인데, 갈라 보니 라우팅된 쪽은 +4판정·악화 0이고 악화로
+    # 71%→71% 동률인데, 갈라 보니 라우팅된 쪽은 +4판정, 악화 0이고 악화로
     # 잡힌 2건은 전부 폴백(=코드 동일) 문항이었다. 그래서 나눠서 보고한다.
     # 폴백 문항은 버리지 않고 **대조군**으로 쓴다 — 그 열의 흔들림이 곧
     # 이 실행의 노이즈 크기다.

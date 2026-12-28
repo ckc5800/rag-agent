@@ -90,7 +90,7 @@ def extract_diagrams(text: str) -> tuple[str, list[Document]]:
 # 문자 기준 분할이 안 맞고, 잘리면 "몇 편인가" 같은 집계 질문이 **원리적으로
 # 답할 수 없게** 된다(세려면 표 전체가 필요하다).
 #
-# 실측으로 확인한 것: publications.md의 표가 청크 3개(행 2·2·8개)로 쪼개져
+# 실측으로 확인한 것: publications.md의 표가 청크 3개(행 2, 2, 8개)로 쪼개져
 # 있었다. 평가셋 집계 7문항 중 4문항이 그 표를 세야 답이 나온다("제1저자
 # 논문 몇 편", "2023년에 게재한 논문 몇 편", "한국자동차공학회 몇 편",
 # "한국항공우주학회 몇 편"). 표가 온전하면 필터어를 포함한 행을 세는 것만으로
@@ -98,7 +98,7 @@ def extract_diagrams(text: str) -> tuple[str, list[Document]]:
 # 잘려 있던 문제였다.
 #
 # 줄 앞 공백을 허용해야 한다. 셀 안에 줄바꿈이 있으면 이어지는 줄이
-# 들여쓰기된 채 '|'로 시작한다(publications.md의 2021.03·2018.04 행).
+# 들여쓰기된 채 '|'로 시작한다(publications.md의 2021.03, 2018.04 행).
 # '^\|'로 잡으면 한 표가 두 조각으로 끊긴다.
 _TABLE = re.compile(r"(?:^[ \t]*\|.*$\n?){3,}", re.M)
 _TABLE_SEPARATOR = re.compile(r"^[ \t]*\|[\s|:-]+$", re.M)
@@ -127,7 +127,7 @@ def extract_tables(text: str) -> tuple[str, list[Document]]:
         # 직전 헤딩을 표 앞에 붙인다. 안 붙이면 표가 자기 이름을 잃는다 —
         # patents.md는 본문이 "# 특허 + 플레이스홀더"뿐이라 MIN_CHUNK_CHARS에
         # 걸려 통째로 버려지는데, 표 안에는 '특허'라는 단어가 없다(열 이름이
-        # 등록번·논문명이다). 그대로 두면 **'특허'가 인덱스에서 사라진다.**
+        # 등록번, 논문명이다). 그대로 두면 **'특허'가 인덱스에서 사라진다.**
         heading = _LAST_HEADING.findall(text[:m.start()])
         prefix = f"{heading[-1].strip()}\n\n" if heading else ""
         tables.append(prefix + blk.strip())
@@ -155,7 +155,7 @@ def _strip_notion_link(m: re.Match) -> str:
 def clean_markdown(text: str) -> str:
     """노션 내보내기 노이즈 제거.
 
-    색상 매크로·인코딩 링크는 안의 텍스트만 남기고, 이미지 임베드와
+    색상 매크로, 인코딩 링크는 안의 텍스트만 남기고, 이미지 임베드와
     HTML 태그는 지운다. 정제 규칙을 늘릴 때는 inspect_data.py로
     "무엇이 남아 있는지" 먼저 확인하는 것이 순서다.
     """
@@ -192,12 +192,12 @@ def _version_of(path: Path) -> tuple[str, bool]:
 
 
 def load_documents() -> tuple[list[Document], list[Document]]:
-    """(본문 문서, 통짜 청크) — 다이어그램·표는 이미 청크 단위로 완성돼 있다.
+    """(본문 문서, 통짜 청크) — 다이어그램, 표는 이미 청크 단위로 완성돼 있다.
     (반환값 이름이 diagrams인 것은 하위호환 — 표도 같은 목록에 실린다.)
 
     확장자로 포맷을 나눈다: .md는 마크다운 정제+다이어그램 분리를 거치고,
     .pdf/.docx는 loaders.py로 텍스트만 뽑는다(비마크다운이라 노션 노이즈
-    정제·다이어그램 분리 대상이 아니다 — 대신 loaders.py 안에서 자체적으로
+    정제, 다이어그램 분리 대상이 아니다 — 대신 loaders.py 안에서 자체적으로
     공백만 정리한다).
     """
     docs, diagrams = [], []
@@ -214,7 +214,7 @@ def load_documents() -> tuple[list[Document], list[Document]]:
         stamp = {"source": name, "version": version, "superseded": superseded}
         if path.suffix == ".md":
             # 다이어그램을 **먼저** 떼어내고 본문만 정제한다. 반대 순서면 정제
-            # 규칙(이미지·마크다운 링크·HTML 태그)이 펜스 안의 그림까지
+            # 규칙(이미지, 마크다운 링크, HTML 태그)이 펜스 안의 그림까지
             # 건드린다 — 통짜로 보존하는 게 다이어그램 청크의 존재 이유인데
             # 그게 깨진다. (현재 코퍼스의 다이어그램 3개는 정제 규칙에 걸리는
             # 게 없어 이 순서 변경으로 청크 내용은 바뀌지 않는다. 앞으로를
@@ -245,11 +245,11 @@ def place_whole_chunks(chunks: list[Document],
                        whole: list[Document]) -> list[Document]:
     """통짜 청크를 **자기 플레이스홀더가 있는 청크 바로 뒤**에 끼워 넣는다.
 
-    예전엔 리스트 끝에 이어붙였다. 그러면 chunk_index·doc_index가 문서 내
+    예전엔 리스트 끝에 이어붙였다. 그러면 chunk_index, doc_index가 문서 내
     실제 위치와 달라지는데, 이게 조용히 손해를 낸다 — 이웃 확장은
     `chunk_index ± w`를 같은 source 안에서 찾으므로 표가 맨 끝에 있으면
     **본문에서 표로 도달할 수 없다.** 하필 TYPE_ROUTING이 이웃 확장을 켜는
-    유형이 aggregation·enumeration이고, 그 표가 정확히 그 질문들의 근거다
+    유형이 aggregation, enumeration이고, 그 표가 정확히 그 질문들의 근거다
     (publications.md 표는 #53, 그 문서의 본문 청크는 앞쪽에 있었다).
 
     본문에는 `[표: 1]` 같은 참조만 남으므로, 그 자리에 실물을 붙여 둔다.
@@ -274,14 +274,14 @@ def annotate_positions(chunks: list[Document]) -> None:
 
     지금까지 메타데이터가 {source, kind}뿐이라 할 수 없던 것들이 있다:
 
-      · **이웃 확장** — 검색된 청크의 앞뒤를 함께 넘기는 방식. 근거를 더
+      - **이웃 확장** — 검색된 청크의 앞뒤를 함께 넘기는 방식. 근거를 더
         넣으려고 하위 랭크 청크를 추가하면 프롬프트 맨 앞(모델이 가장 못 보는
         자리)에 놓여 소용이 없다는 것을 두 번 확인했다(top-6, TOP_K=15).
         이웃 확장은 **상위 랭크 청크의 자리를 유지한 채** 그 주변만 넓힌다.
-      · 정밀 인용 — 지금은 출처가 'resume.md'까지고 문서 어디인지 알 수 없다.
+      - 정밀 인용 — 지금은 출처가 'resume.md'까지고 문서 어디인지 알 수 없다.
 
-    부모를 '섹션'으로 잡는 방식은 이 코퍼스에서 안 된다. resume.md·
-    publications.md·patents.md에 마크다운 헤딩이 각 1개(제목)뿐이다.
+    부모를 '섹션'으로 잡는 방식은 이 코퍼스에서 안 된다. resume.md, 
+    publications.md, patents.md에 마크다운 헤딩이 각 1개(제목)뿐이다.
     그래서 문서 내 순번을 쓴다 — 헤딩 유무와 무관하게 항상 성립한다.
 
     page_content를 바꾸지 않으므로 gold 라벨(내용 md5)은 무효화되지 않는다.
@@ -303,11 +303,11 @@ def build_chunks(docs: list[Document], whole: list[Document],
     """문서 → 최종 청크 목록. (청크, 버려진 조각 수)
 
     **청킹 순서를 정의하는 단 하나의 자리다.** 예전엔 이 파이프라인이 세 군데
-    있었고(ingest.main·sweep_chunk_size·테스트) 스윕 쪽만 통짜 청크 배치와
+    있었고(ingest.main, sweep_chunk_size, 테스트) 스윕 쪽만 통짜 청크 배치와
     위치 메타데이터를 빠뜨려, 스윕이 프로덕션과 다른 코퍼스를 재고 있었다.
-    이 저장소가 캐시 키·실행 지문에서 이미 두 번 당한 병이라 자리를 합친다.
+    이 저장소가 캐시 키, 실행 지문에서 이미 두 번 당한 병이라 자리를 합친다.
 
-    size·overlap을 주면 그 값으로 자른다(스윕 전용). 안 주면 config를 쓴다.
+    size, overlap을 주면 그 값으로 자른다(스윕 전용). 안 주면 config를 쓴다.
     """
     splitter = RecursiveCharacterTextSplitter(
         chunk_size=config.CHUNK_SIZE if size is None else size,
@@ -333,7 +333,7 @@ def warn_empty_sources(docs, chunks) -> list[str]:
     원인을 찾을 단서가 없었다(inspect_data의 출처별 청크 수에서 그 파일이
     그냥 안 보일 뿐이다).
 
-    본문은 짧아도 표·다이어그램이 청크를 내면 정상이므로, 파일 단위로
+    본문은 짧아도 표, 다이어그램이 청크를 내면 정상이므로, 파일 단위로
     최종 청크 기여도를 본다.
     """
     indexed = {c.metadata.get("source") for c in chunks}
@@ -349,7 +349,7 @@ def main():
     if not docs:
         raise SystemExit(f"문서가 없습니다: {config.DOCS_DIR}")
     print(f"{len(docs)}개 문서 로드 "
-          f"(통짜 청크 {len(diagrams)}개 분리 — 다이어그램·표)")
+          f"(통짜 청크 {len(diagrams)}개 분리 — 다이어그램, 표)")
 
     chunks, dropped = build_chunks(docs, diagrams)
     if not chunks:
@@ -357,7 +357,7 @@ def main():
             f"인덱싱할 청크가 없습니다 — {dropped}개가 전부 "
             f"MIN_CHUNK_CHARS({config.MIN_CHUNK_CHARS}자) 미만입니다.")
 
-    # 산문 통계를 통짜 청크와 분리해서 찍는다 — 다이어그램·표는 800자 상한이
+    # 산문 통계를 통짜 청크와 분리해서 찍는다 — 다이어그램, 표는 800자 상한이
     # 적용 안 된 통짜(수 KB)라 섞으면 "평균/최대"가 산문 실태를 안 보여준다.
     prose = [c for c in chunks if not c.metadata.get("kind")]
     if prose:
@@ -372,7 +372,7 @@ def main():
 
     if diagrams:
         dlen = sorted(len(d.page_content) for d in diagrams)
-        print(f"+ 통짜 청크 {len(diagrams)}개 (다이어그램·표, 상한 미적용) — "
+        print(f"+ 통짜 청크 {len(diagrams)}개 (다이어그램, 표, 상한 미적용) — "
               f"길이 {dlen[0]}~{dlen[-1]}자")
     warn_empty_sources(docs, chunks)
     print(f"총 {len(chunks)}개 청크")
