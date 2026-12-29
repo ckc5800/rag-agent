@@ -637,7 +637,7 @@ def grade_prompt() -> ChatPromptTemplate:
     return _GRADE_PROMPTS["base" if variant == "two_stage" else variant]
 
 
-_structured_grade_cache: dict[tuple[str, str], object] = {}
+_structured_grade_cache: dict[tuple, object] = {}
 
 
 def _structured_grade_llm(variant: str | None = None):
@@ -649,10 +649,16 @@ def _structured_grade_llm(variant: str | None = None):
     # GRADE_PROMPT_VARIANT를 런타임에 바꿔도 **먼저 만든 스키마가 그대로
     # 재사용돼** 두 조건이 같은 판정을 내렸다 — config를 갈아끼우는 이
     # 저장소의 A/B 방식에서는 증상 없이 효과만 0으로 나오는 종류다.
+    # NUM_CTX 와 LLM_REASONING 도 키에 넣는다. get_llm() 의 캐시 키에는
+    # 둘 다 들어 있지만, **이 바깥 캐시가 먼저 맞으면 get_llm() 을 아예
+    # 부르지 않는다** — 그래서 NUM_CTX 를 바꾼 두 번째 조건이 첫 조건의
+    # 래퍼를 그대로 재사용했다. 바로 위 주석이 적어 둔 것과 같은 종류의
+    # 버그다(증상 없이 효과만 0으로 나온다). 지금 저장소에서 NUM_CTX 를
+    # 손잡이로 A/B 하는 스크립트가 있으므로 실제로 물 수 있는 자리였다.
     variant = variant or config.GRADE_PROMPT_VARIANT
     if variant == "two_stage":
         variant = "base"
-    key = (grade_model(), variant)
+    key = (grade_model(), variant, config.NUM_CTX, config.LLM_REASONING)
     if key not in _structured_grade_cache:
         _structured_grade_cache[key] = get_llm(
             model=key[0]).with_structured_output(
@@ -808,10 +814,17 @@ def hyde_term_query(query: str, hypo: str) -> str | None:
 
 
 def hypothetical_doc(query: str) -> str | None:
-    """질의에 대한 가상 답변 단락. 같은 (모델, 질의)는 재사용한다 —
+    """질의에 대한 가상 답변 단락. 같은 설정의 같은 질의는 재사용한다 —
     temperature 0이라 같은 출력이 나올 자리에 LLM을 다시 부를 이유가
-    없고, corrective 루프의 재검색이나 평가 반복에서 호출이 겹친다."""
-    key = (config.LLM_MODEL, query)
+    없고, corrective 루프의 재검색이나 평가 반복에서 호출이 겹친다.
+
+    키에 LLM_REASONING 을 넣는다. temperature 만 보고 (모델, 질의) 로
+    키를 잡아 두면 **사고 모드를 손잡이로 A/B 할 때** 첫 조건이 만든
+    가상 문서가 두 번째 조건으로 새어 검색 입력이 같아진다 — grade,
+    verify 래퍼 캐시에서 고친 것과 같은 종류다. 이쪽은 결과 캐시라
+    래퍼보다 티가 안 나고, HyDE 는 검색 앞단이라 영향이 전 노드로 간다.
+    """
+    key = (config.LLM_MODEL, config.LLM_REASONING, query)
     if key not in _hyde_cache:
         raw = (HYDE_PROMPT | get_llm()).invoke({"question": query}).content
         _hyde_cache[key] = clean_hypothetical(raw)
@@ -1024,15 +1037,16 @@ VERIFY_PROMPT = ChatPromptTemplate.from_template(
     "확인하세요.\n\n문서:\n{context}\n\n답변: {answer}"
 )
 
-_structured_verify_cache: dict[str, object] = {}
+_structured_verify_cache: dict[tuple, object] = {}
 
 
 def _structured_verify_llm():
-    model = config.LLM_MODEL
-    if model not in _structured_verify_cache:
-        _structured_verify_cache[model] = get_llm().with_structured_output(
+    # 키는 _structured_grade_llm 과 같은 이유로 모델명만으로는 부족하다.
+    key = (config.LLM_MODEL, config.NUM_CTX, config.LLM_REASONING)
+    if key not in _structured_verify_cache:
+        _structured_verify_cache[key] = get_llm().with_structured_output(
             GroundednessVerdict, include_raw=True)
-    return _structured_verify_cache[model]
+    return _structured_verify_cache[key]
 
 
 def verify(state: AgentState) -> dict:

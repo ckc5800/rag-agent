@@ -1,0 +1,347 @@
+{
+  "env": {
+    "llm_model": "qwen3.5:9b",
+    "embed_model": "bge-m3",
+    "ollama_version": "0.40.26",
+    "vector_store": "faiss",
+    "index_chunks_md5": "f1ad2440386a3d368035dcb7287767b9",
+    "n_chunks": 878,
+    "params": {
+      "VECTOR_STORE": "faiss",
+      "LLM_MODEL": "qwen3.5:9b",
+      "EMBED_MODEL": "bge-m3",
+      "LLM_REASONING": false,
+      "NUM_CTX": 6144,
+      "TOP_K": 6,
+      "RRF_K": 60,
+      "GENERATE_TOP_N": 6,
+      "NEIGHBOR_WINDOW": 0,
+      "CONTEXT_ORDER": "reversed",
+      "GENERATE_PROMPT_VARIANT": "base",
+      "EXCLUDE_DIAGRAMS": false,
+      "MAX_REWRITES": 1,
+      "GRADE_PROMPT_VARIANT": "base",
+      "GRADE_MODEL": "",
+      "REWRITE_MERGE": "",
+      "REWRITE_TEMPERATURE": 0.3,
+      "TYPE_ROUTING": true,
+      "VERSION_FILTER": true,
+      "TEAM_ROUTING": false,
+      "HYDE": false,
+      "HYDE_MODE": "full",
+      "RERANK": false,
+      "VERIFY_GROUNDING": false,
+      "CHUNK_SIZE": 800,
+      "CHUNK_OVERLAP": 100
+    },
+    "host": {
+      "os": "Windows-10-10.0.19045-SP0",
+      "python": "3.14.4",
+      "gpu": "NVIDIA GeForce RTX 2070"
+    }
+  },
+  "params": {
+    "top_k": [
+      6,
+      8,
+      10,
+      12,
+      15
+    ],
+    "gen_n": [
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "num_ctx": 6144,
+    "n_questions": 140,
+    "n_coverage_labelled": 121,
+    "n_chunks": 878,
+    "token_count": "ollama prompt_eval_count — 추정 아님"
+  },
+  "baseline": "6/6",
+  "grid": {
+    "6/6": {
+      "top_k": 6,
+      "generate_top_n": 6,
+      "satisfied_n": 116,
+      "satisfied_pct": 95.9,
+      "rescued": [],
+      "broken": [],
+      "longest_prompt_chars": 9308,
+      "longest_prompt_tokens": 4779,
+      "longest_prompt_node": "verify",
+      "longest_prompt_question": "제2저자로 참여한 논문은 몇 편인가요?",
+      "fits_num_ctx": true
+    },
+    "8/6": {
+      "top_k": 8,
+      "generate_top_n": 6,
+      "satisfied_n": 116,
+      "satisfied_pct": 95.9,
+      "rescued": [],
+      "broken": [],
+      "longest_prompt_chars": 9383,
+      "longest_prompt_tokens": 4831,
+      "longest_prompt_node": "verify",
+      "longest_prompt_question": "제2저자로 참여한 논문은 몇 편인가요?",
+      "fits_num_ctx": true
+    },
+    "8/7": {
+      "top_k": 8,
+      "generate_top_n": 7,
+      "satisfied_n": 116,
+      "satisfied_pct": 95.9,
+      "rescued": [],
+      "broken": [],
+      "longest_prompt_chars": 10789,
+      "longest_prompt_tokens": 5566,
+      "longest_prompt_node": "verify",
+      "longest_prompt_question": "제2저자로 참여한 논문은 몇 편인가요?",
+      "fits_num_ctx": true
+    },
+    "8/8": {
+      "top_k": 8,
+      "generate_top_n": 8,
+      "satisfied_n": 116,
+      "satisfied_pct": 95.9,
+      "rescued": [],
+      "broken": [],
+      "longest_prompt_chars": 12205,
+      "longest_prompt_tokens": 6581,
+      "longest_prompt_node": "verify",
+      "longest_prompt_question": "3D 시맨틱 세그멘테이션 연구에서 융합한 센서 두 가지는 무엇인가요?",
+      "fits_num_ctx": false
+    },
+    "10/6": {
+      "top_k": 10,
+      "generate_top_n": 6,
+      "satisfied_n": 115,
+      "satisfied_pct": 95.0,
+      "rescued": [],
+      "broken": [
+        "3D 시맨틱 세그멘테이션 연구에서 사용한 GPU는 무엇인가요?"
+      ],
+      "longest_prompt_chars": 10212,
+      "longest_prompt_tokens": 5090,
+      "longest_prompt_node": "verify",
+      "longest_prompt_question": "2022년에 게재한 논문은 몇 편인가요?",
+      "fits_num_ctx": true
+    },
+    "10/7": {
+      "top_k": 10,
+      "generate_top_n": 7,
+      "satisfied_n": 116,
+      "satisfied_pct": 95.9,
+      "rescued": [],
+      "broken": [],
+      "longest_prompt_chars": 10971,
+      "longest_prompt_tokens": 5566,
+      "longest_prompt_node": "verify",
+      "longest_prompt_question": "제2저자로 참여한 논문은 몇 편인가요?",
+      "fits_num_ctx": true
+    },
+    "10/8": {
+      "top_k": 10,
+      "generate_top_n": 8,
+      "satisfied_n": 116,
+      "satisfied_pct": 95.9,
+      "rescued": [],
+      "broken": [],
+      "longest_prompt_chars": 12205,
+      "longest_prompt_tokens": 6581,
+      "longest_prompt_node": "verify",
+      "longest_prompt_question": "3D 시맨틱 세그멘테이션 연구에서 융합한 센서 두 가지는 무엇인가요?",
+      "fits_num_ctx": false
+    },
+    "10/9": {
+      "top_k": 10,
+      "generate_top_n": 9,
+      "satisfied_n": 118,
+      "satisfied_pct": 97.5,
+      "rescued": [
+        "TTFB는 몇 배 빨라졌나요?",
+        "세그멘테이션 모델 구현에 사용한 딥러닝 프레임워크는 무엇인가요?"
+      ],
+      "broken": [],
+      "longest_prompt_chars": 13581,
+      "longest_prompt_tokens": 7316,
+      "longest_prompt_node": "verify",
+      "longest_prompt_question": "3D 시맨틱 세그멘테이션 연구에서 융합한 센서 두 가지는 무엇인가요?",
+      "fits_num_ctx": false
+    },
+    "10/10": {
+      "top_k": 10,
+      "generate_top_n": 10,
+      "satisfied_n": 118,
+      "satisfied_pct": 97.5,
+      "rescued": [
+        "TTFB는 몇 배 빨라졌나요?",
+        "세그멘테이션 모델 구현에 사용한 딥러닝 프레임워크는 무엇인가요?"
+      ],
+      "broken": [],
+      "longest_prompt_chars": 15630,
+      "longest_prompt_tokens": 8267,
+      "longest_prompt_node": "verify",
+      "longest_prompt_question": "3D 시맨틱 세그멘테이션 연구에서 융합한 센서 두 가지는 무엇인가요?",
+      "fits_num_ctx": false
+    },
+    "12/6": {
+      "top_k": 12,
+      "generate_top_n": 6,
+      "satisfied_n": 115,
+      "satisfied_pct": 95.0,
+      "rescued": [],
+      "broken": [
+        "3D 시맨틱 세그멘테이션 연구에서 사용한 GPU는 무엇인가요?"
+      ],
+      "longest_prompt_chars": 9949,
+      "longest_prompt_tokens": 4987,
+      "longest_prompt_node": "verify",
+      "longest_prompt_question": "2023년에 게재한 논문은 몇 편인가요?",
+      "fits_num_ctx": true
+    },
+    "12/7": {
+      "top_k": 12,
+      "generate_top_n": 7,
+      "satisfied_n": 115,
+      "satisfied_pct": 95.0,
+      "rescued": [],
+      "broken": [
+        "3D 시맨틱 세그멘테이션 연구에서 사용한 GPU는 무엇인가요?"
+      ],
+      "longest_prompt_chars": 10971,
+      "longest_prompt_tokens": 5425,
+      "longest_prompt_node": "verify",
+      "longest_prompt_question": "한국자동차공학회에 게재한 논문은 몇 편인가요?",
+      "fits_num_ctx": true
+    },
+    "12/8": {
+      "top_k": 12,
+      "generate_top_n": 8,
+      "satisfied_n": 115,
+      "satisfied_pct": 95.0,
+      "rescued": [],
+      "broken": [
+        "3D 시맨틱 세그멘테이션 연구에서 사용한 GPU는 무엇인가요?"
+      ],
+      "longest_prompt_chars": 12130,
+      "longest_prompt_tokens": 6581,
+      "longest_prompt_node": "verify",
+      "longest_prompt_question": "3D 시맨틱 세그멘테이션 연구에서 융합한 센서 두 가지는 무엇인가요?",
+      "fits_num_ctx": false
+    },
+    "12/9": {
+      "top_k": 12,
+      "generate_top_n": 9,
+      "satisfied_n": 117,
+      "satisfied_pct": 96.7,
+      "rescued": [
+        "세그멘테이션 모델 구현에 사용한 딥러닝 프레임워크는 무엇인가요?"
+      ],
+      "broken": [],
+      "longest_prompt_chars": 13581,
+      "longest_prompt_tokens": 7316,
+      "longest_prompt_node": "verify",
+      "longest_prompt_question": "3D 시맨틱 세그멘테이션 연구에서 융합한 센서 두 가지는 무엇인가요?",
+      "fits_num_ctx": false
+    },
+    "12/10": {
+      "top_k": 12,
+      "generate_top_n": 10,
+      "satisfied_n": 118,
+      "satisfied_pct": 97.5,
+      "rescued": [
+        "TTFB는 몇 배 빨라졌나요?",
+        "세그멘테이션 모델 구현에 사용한 딥러닝 프레임워크는 무엇인가요?"
+      ],
+      "broken": [],
+      "longest_prompt_chars": 15630,
+      "longest_prompt_tokens": 8267,
+      "longest_prompt_node": "verify",
+      "longest_prompt_question": "3D 시맨틱 세그멘테이션 연구에서 융합한 센서 두 가지는 무엇인가요?",
+      "fits_num_ctx": false
+    },
+    "15/6": {
+      "top_k": 15,
+      "generate_top_n": 6,
+      "satisfied_n": 113,
+      "satisfied_pct": 93.4,
+      "rescued": [],
+      "broken": [
+        "3D 시맨틱 세그멘테이션 연구에서 사용한 GPU는 무엇인가요?",
+        "vLLM 전용 언어와 Supertonic 전용 언어 중 수가 적은 쪽은 몇 개인가요?",
+        "등록된 특허 건수와 2023년에 게재한 논문 편수 중 더 많은 쪽은 몇 편인가요?"
+      ],
+      "longest_prompt_chars": 9949,
+      "longest_prompt_tokens": 4987,
+      "longest_prompt_node": "verify",
+      "longest_prompt_question": "2023년에 게재한 논문은 몇 편인가요?",
+      "fits_num_ctx": true
+    },
+    "15/7": {
+      "top_k": 15,
+      "generate_top_n": 7,
+      "satisfied_n": 114,
+      "satisfied_pct": 94.2,
+      "rescued": [],
+      "broken": [
+        "3D 시맨틱 세그멘테이션 연구에서 사용한 GPU는 무엇인가요?",
+        "등록된 특허 건수와 2023년에 게재한 논문 편수 중 더 많은 쪽은 몇 편인가요?"
+      ],
+      "longest_prompt_chars": 10971,
+      "longest_prompt_tokens": 5425,
+      "longest_prompt_node": "verify",
+      "longest_prompt_question": "한국자동차공학회에 게재한 논문은 몇 편인가요?",
+      "fits_num_ctx": true
+    },
+    "15/8": {
+      "top_k": 15,
+      "generate_top_n": 8,
+      "satisfied_n": 115,
+      "satisfied_pct": 95.0,
+      "rescued": [],
+      "broken": [
+        "3D 시맨틱 세그멘테이션 연구에서 사용한 GPU는 무엇인가요?"
+      ],
+      "longest_prompt_chars": 12263,
+      "longest_prompt_tokens": 6593,
+      "longest_prompt_node": "verify",
+      "longest_prompt_question": "3D 시맨틱 세그멘테이션 연구에서 융합한 센서 두 가지는 무엇인가요?",
+      "fits_num_ctx": false
+    },
+    "15/9": {
+      "top_k": 15,
+      "generate_top_n": 9,
+      "satisfied_n": 117,
+      "satisfied_pct": 96.7,
+      "rescued": [
+        "세그멘테이션 모델 구현에 사용한 딥러닝 프레임워크는 무엇인가요?"
+      ],
+      "broken": [],
+      "longest_prompt_chars": 14029,
+      "longest_prompt_tokens": 7731,
+      "longest_prompt_node": "verify",
+      "longest_prompt_question": "3D 시맨틱 세그멘테이션 연구에서 융합한 센서 두 가지는 무엇인가요?",
+      "fits_num_ctx": false
+    },
+    "15/10": {
+      "top_k": 15,
+      "generate_top_n": 10,
+      "satisfied_n": 117,
+      "satisfied_pct": 96.7,
+      "rescued": [
+        "세그멘테이션 모델 구현에 사용한 딥러닝 프레임워크는 무엇인가요?"
+      ],
+      "broken": [],
+      "longest_prompt_chars": 15480,
+      "longest_prompt_tokens": 8466,
+      "longest_prompt_node": "verify",
+      "longest_prompt_question": "3D 시맨틱 세그멘테이션 연구에서 융합한 센서 두 가지는 무엇인가요?",
+      "fits_num_ctx": false
+    }
+  },
+  "gain_inside_budget": []
+}

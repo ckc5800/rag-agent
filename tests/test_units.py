@@ -2968,3 +2968,456 @@ def test_the_140q_regression_is_pinned_to_the_corpus_it_was_measured_on():
     assert mine_rw == rec_rw, (
         f"base, 온도 0 의 재작성 문항이 기록과 다르다 "
         f"(차집합 {len(mine_rw ^ rec_rw)}문항)")
+
+
+def _load_depth_probe():
+    import json
+    from pathlib import Path
+    root = Path(__file__).resolve().parent.parent
+    return json.loads((root / "eval" / "results_coverage_depth.json")
+                      .read_text(encoding="utf-8"))
+
+
+def _load_fusion_sweep():
+    import json
+    from pathlib import Path
+    root = Path(__file__).resolve().parent.parent
+    return json.loads((root / "eval" / "results_fusion.json")
+                      .read_text(encoding="utf-8"))
+
+
+def test_depth_probe_reproduces_the_published_coverage():
+    """깊이 탐침의 대조 패스가 공개된 satisfied@6 을 재현하는가 (§29).
+
+    탐침은 `hybrid_search()` 를 TOP_K 를 바꿔 가며 부른다. 그 조작이
+    현행 경로까지 건드렸으면 아래 깊이, 컷오프 수치는 전부 무의미하다.
+    그래서 탐침은 컷오프를 원래 값으로 되돌린 패스를 하나 더 돌리고,
+    이 게이트가 그 값을 `results_coverage.json` 의 기록과 맞춘다.
+
+    계측기를 먼저 고정하라는 이 저장소의 수칙(§23)이 여기서는
+    "대조 패스를 결과 파일에 남겨라" 로 나타난다.
+    """
+    import json
+    from pathlib import Path
+
+    d = _load_depth_probe()
+    root = Path(__file__).resolve().parent.parent
+    published = json.loads((root / "eval" / "results_coverage.json")
+                           .read_text(encoding="utf-8"))
+
+    assert d["control"]["k"] == d["params"]["cutoff"]
+    assert round(d["control"]["satisfied_pct"]) == \
+        published["overall"]["@6"]["satisfied"], (
+        f"대조 패스 {d['control']['satisfied_pct']}% 가 공개된 "
+        f"{published['overall']['@6']['satisfied']}% 와 다르다 — "
+        f"TOP_K 를 바꾸는 조작이 현행 경로를 오염시켰다는 뜻이고, "
+        f"깊이 곡선과 컷오프 표를 쓸 수 없다")
+    assert d["control"]["satisfied_n"] + len(
+        [r for r in d["cases"] if r["ctrl_rank"] > d["params"]["cutoff"]]
+    ) == d["params"]["n_cases"]
+
+
+def _load_cutoff_ab():
+    """컷오프 A/B 기록 — 대조 조건이 현행 설정의 140문항 실행이다."""
+    import json
+    from pathlib import Path
+
+    root = Path(__file__).resolve().parent.parent
+    return json.loads((root / "eval" / "results_ab_cutoff_140q.json")
+                      .read_text(encoding="utf-8"))
+
+
+def test_retrieval_branch_ceiling_is_five_questions():
+    """검색 쪽 갈래의 상한이 몇 문항인지 (§29).
+
+    §27 은 "satisfied@6 95% 라 여지가 작음" 이라고만 적었다. 몇 문항인지,
+    그 문항들이 종단에서 실제로 틀리는지는 안 적혀 있었다. 조인해 보니
+    **근거를 못 올린 5문항은 5문항 전부 종단에서 틀리고**(satisfied@6 이
+    실패를 100% 예측한다), 반대로 틀린 14문항 중 8문항은 근거가 멀쩡히
+    올라와 있다 — 그 8문항은 검색을 아무리 고쳐도 안 고쳐진다.
+
+    이 비율이 바뀌면 README 의 "상한 5문항, 3.6%p" 가 틀린 값이 된다.
+
+    처음 쟀을 때는 6문항이었는데 그중 하나가 **검색 실패가 아니라 라벨
+    결함** 이었다. 두 사실을 다 담은 청크(resume.md 의 기능 확장 줄)가
+    1위에 올라와 있는데 gold 앵커가 엉뚱한 청크를 가리켰다. 앵커를 고치자
+    5가 됐다 — 이 게이트의 앞 판은 그걸 물라고 6으로 박아 둔 것이었다.
+
+    두 기록은 같은 코퍼스다. 앞 판은 깊이 탐침(395b9c49)과 종단
+    기록(db8b5ae0)의 지문이 달라 "실패 문항이 두 코퍼스에서 같다" 를
+    근거로 조인했는데, 지금은 컷오프 A/B 의 대조 조건이 탐침과 같은
+    코퍼스의 140문항 기록이라 조인이 필요 없다. 지문이 어긋나면 터진다.
+    """
+    d = _load_depth_probe()
+    ab = _load_cutoff_ab()
+
+    assert d["env"]["index_chunks_md5"] == ab["env"]["index_chunks_md5"], (
+        f"깊이 탐침({d['env']['index_chunks_md5'][:8]})과 종단 기록"
+        f"({ab['env']['index_chunks_md5'][:8]})의 코퍼스가 다르다 — "
+        f"두 기록을 조인한 상한 계산이 무효다")
+
+    cut = d["params"]["cutoff"]
+    base_rows = ab["conditions"][ab["summary"]["values"][0]]
+    fail = {r["question"] for r in base_rows if r["passed"] == 0}
+    blocked = {r["question"] for r in d["cases"] if r["ctrl_rank"] > cut}
+    covered = {r["question"] for r in d["cases"] if r["ctrl_rank"] <= cut}
+
+    assert len(blocked) == 5, f"근거를 못 올린 문항이 {len(blocked)}개다 (5 아님)"
+    assert blocked <= fail, (
+        f"근거를 못 올리고도 종단에서 통과한 문항 {sorted(blocked - fail)} — "
+        f"'satisfied@6 실패가 종단 실패를 100% 예측한다' 가 깨졌다")
+    assert len(fail & covered) == 8, (
+        f"근거는 올라왔는데 틀린 문항이 {len(fail & covered)}개다 (8 아님) — "
+        f"검색으로 못 고치는 몫의 크기가 바뀌었다")
+
+
+def test_cutoff_gains_cost_nothing_on_the_retrieval_metric():
+    """컷오프를 올리면 구제만 있고 망가짐이 없는가 (§29).
+
+    README 는 "TOP_K=20 에서 119/121, 망가진 문항 0" 이라고 적는다.
+    검색 지표에서 손해가 없다는 뜻이고, 그래서 이 갈래의 비용이 검색이
+    아니라 **문맥 예산** 이라는 결론으로 이어진다. 망가짐이 생기면 그
+    결론의 전제가 바뀐다.
+    """
+    d = _load_depth_probe()
+    cuts = d["cutoffs"]
+    assert cuts, "컷오프 표가 비었다 — --cutoffs 없이 돌린 기록이다"
+
+    prev = d["control"]["satisfied_n"]
+    for k in sorted(cuts, key=int):
+        row = cuts[k]
+        assert not row["broken"], (
+            f"컷오프 {k} 에서 망가진 문항 {row['broken']} — "
+            f"'검색 지표에서는 손해가 없다' 가 깨졌다")
+        assert row["satisfied_n"] >= prev, (
+            f"컷오프 {k} 에서 커버리지가 {prev} → {row['satisfied_n']} 로 "
+            f"내려갔다 — 단조가 아니면 '올릴수록 좋아진다' 를 못 쓴다")
+        prev = row["satisfied_n"]
+    assert cuts["20"]["satisfied_n"] - d["control"]["satisfied_n"] == 4
+
+
+def test_the_fusion_rule_is_not_what_blocks_those_six():
+    """RRF_K 를 1~1000 으로 흔들어도 같은 115문항인가 (§29).
+
+    §'RRF_K 스윕' 은 KLUE-RE 120문항에서 **recall@k** 로 재고 "K=5~200
+    평평" 이라고 적었다. recall@k 는 앵커를 하나라도 맞히면 성공이라
+    앵커가 둘 이상 모여야 답이 되는 문항의 실패를 못 본다 —
+    `eval_coverage.py` 가 따로 쓰여진 이유다. 그 결함을 보는 지표
+    (satisfied@6) 위에서 다시 재니 평평한 정도가 아니라 **문항 집합까지
+    동일** 했다.
+
+    이게 "융합을 손봐도 소용없다" 의 근거이므로, 한 값이라도 다른
+    문항을 내면 README 의 결론을 다시 써야 한다.
+    """
+    d = _load_fusion_sweep()
+    s = d["summary"]
+    rrf = {k: v for k, v in s.items() if k.startswith("rrf@")}
+    assert len(rrf) >= 5, f"RRF_K 값이 {len(rrf)}개뿐이다"
+
+    ns = {v["satisfied_n"] for v in rrf.values()}
+    assert len(ns) == 1, f"RRF_K 값마다 satisfied 가 다르다: {sorted(ns)}"
+    for name, v in rrf.items():
+        assert not v["rescued"] and not v["broken"], (
+            f"{name} 이 현행과 다른 문항 집합을 낸다 "
+            f"(구제 {v['rescued']}, 망가짐 {v['broken']}) — "
+            f"'융합 상수는 이 코퍼스에서 작동하지 않는다' 가 깨졌다")
+
+    # 대조군 — 융합이 각 검색기 단독보다 나은가. 이게 아니면 융합을
+    # 고치고 말고를 따질 일이 아니라 융합을 걷어낼 일이다.
+    hybrid = s["rrf@60"]["satisfied_n"]
+    assert hybrid > s["벡터 단독"]["satisfied_n"] > s["BM25 단독"]["satisfied_n"], (
+        f"융합 {hybrid} / 벡터 {s['벡터 단독']['satisfied_n']} / "
+        f"BM25 {s['BM25 단독']['satisfied_n']} — 융합이 단독을 못 이긴다")
+    assert hybrid > d["random_baseline_satisfied_pct"]
+
+
+def test_the_fusion_sweep_recomputation_matched_production():
+    """오프라인 재계산이 프로덕션 경로와 같았다는 확인이 기록에 남는가 (§29).
+
+    융합 비교는 검색을 한 번만 돌리고 융합만 다시 계산한다. 그 재계산이
+    `hybrid_search()` 와 어긋나면 표 전체가 무의미하므로, 스윕은 문항마다
+    rrf@60 재계산을 프로덕션 출력과 대조하고 하나라도 어긋나면 중단한다.
+    기록에 그 사실이 남아 있어야 나중에 이 표를 믿을 수 있다.
+    """
+    d = _load_fusion_sweep()
+    assert "instrument_check" in d["params"]
+    assert d["params"]["n_cases"] == len(d["cases"])
+    names = set(d["summary"])
+    assert "rrf@60" in names and "번갈아" in names, (
+        f"대안 융합이 빠졌다: {sorted(names)}")
+    # 완전히 다른 규칙(번갈아 뽑기)이 같은 집합을 낸다는 것이
+    # "융합 규칙이 구속조건이 아니다" 의 가장 강한 형태다
+    assert not d["summary"]["번갈아"]["rescued"]
+    assert not d["summary"]["번갈아"]["broken"]
+
+
+def _eval_set_and_corpus():
+    import json
+    from pathlib import Path
+    root = Path(__file__).resolve().parent.parent
+    cases = json.loads((root / "eval" / "eval_set.json")
+                       .read_text(encoding="utf-8"))
+    chunks = [json.loads(line)["page_content"]
+              for line in (root / "data" / "chunks.jsonl")
+              .read_text(encoding="utf-8").splitlines() if line.strip()]
+    return cases, chunks
+
+
+def test_no_pattern_matches_with_a_digit_on_its_left():
+    """숫자 패턴이 더 긴 숫자의 꼬리에 걸리지 않는가 (§29).
+
+    `11\\s*개` 가 "511개" 에, `3\\.09` 가 "2023.09" 에 걸리는 유형이다.
+    §10 에서 `50\\s*ms` 가 "250ms" 에 걸리는 것을 5건 막았는데, 그때는
+    손으로 찾았고 다시 들어오는 것을 막는 장치가 없었다. 감사를 돌려 보니
+    7문항에 9건이 쌓여 있었다 — 전부 **그 실행에서는** 올바른 값에
+    걸려서 정답률을 부풀리지는 않았지만, 다음 실행에서 오답을 통과시킬
+    자리였다.
+
+    오른쪽 인접은 막지 않는다. 소수 반올림 허용(`0[.]27` 로 0.2739 를
+    받음)이나 긴 번호의 접두 일치(`102538225` 로 1025382250000 을 받음)로
+    의도된 것이라, 같이 막으면 멀쩡한 패턴을 못 쓴다.
+    """
+    import re
+
+    cases, chunks = _eval_set_and_corpus()
+    bad = []
+    for case in cases:
+        for p in case.get("answer_patterns") or []:
+            if not re.search(r"\d{2,}", p):
+                continue
+            for t in chunks:
+                for m in re.finditer(p, t):
+                    if m.start() and t[m.start() - 1].isdigit():
+                        bad.append((case["question"][:40], p,
+                                    t[max(0, m.start() - 14):m.end() + 6]))
+                        break
+                if bad and bad[-1][1] == p:
+                    break
+    assert not bad, (
+        "더 긴 숫자 안에서도 매치되는 패턴 "
+        + "; ".join(f"{q}: {p!r} …{s}…" for q, p, s in bad[:4])
+        + " — 경계를 붙이지 않으면 오답이 통과한다. "
+          "eval/audit_patterns.py 가 후보를 찍어 준다")
+
+
+def test_refusal_cases_do_not_carry_patterns_the_scorer_never_reads():
+    """거부 문항에 죽은 라벨이 다시 들어오지 않는가 (§29).
+
+    `is_pass` 는 `expect_refusal` 에서 먼저 돌아가 `answer_patterns` 를
+    읽지 않는다. 거기에 거부 문구("찾을 수 없")를 적어 두면 두 가지가
+    동시에 일어난다 — 채점에는 아무 영향이 없고, `audit_patterns.py` 의
+    누출 검사(코퍼스에 답이 생겼는지 보는 검사)가 그 문구를 코퍼스에서
+    찾다가 당연히 못 찾고 **영원히 통과** 한다. 검사가 있는 척하면서
+    아무것도 안 보는 상태다. 4문항에서 그랬다.
+    """
+    import re
+
+    cases, _ = _eval_set_and_corpus()
+    phrase = re.compile(r"찾을 수 없|정보가 없|포함되어 있지 않|"
+                        r"확인할 수 없|없습니다")
+    dead = [c["question"][:44] for c in cases
+            if c.get("expect_refusal") and (c.get("answer_patterns") or [])
+            and all(phrase.search(p) for p in c["answer_patterns"])]
+    assert not dead, (
+        f"거부 문항 {len(dead)}개가 채점기가 읽지 않는 거부 문구를 "
+        f"answer_patterns 에 들고 있다: {dead} — 누출 검사가 무력화된다")
+
+    # expected_keywords 쪽에도 같은 일이 있었다 — 원래 일반 문항이던 것을
+    # expect_refusal 로 바꾸면서 옛 정답 라벨('24')을 두고 간 자리다.
+    # 채점기는 안 읽고, 누출 검사로 쓰자니 '24' 가 "24000 Hz" 에도 걸린다.
+    stale = [c["question"][:44] for c in cases
+             if c.get("expect_refusal") and c.get("expected_keywords")]
+    assert not stale, (
+        f"거부 문항 {len(stale)}개가 옛 정답 라벨을 expected_keywords 에 "
+        f"들고 있다: {stale} — 채점기가 읽지 않는 라벨이다")
+
+
+def test_the_two_corrected_labels_now_accept_the_recorded_answers():
+    """고친 라벨 둘이 실제 기록된 답변을 받는가 (§29).
+
+    둘 다 **정답을 오답으로 세고 있던** 자리다:
+
+      기능 확장   패턴이 `음성\\s*복제|ICL` 만 받았는데 코퍼스는
+                 "화자 목소리를 복제하는 기능", 모델은 "목소리 톤과 억양을
+                 실시간 복제 (In-Context Learning)" 라고 적는다. 코퍼스도
+                 정답도 쓰지 않는 표기를 요구하고 있었다
+      TTFB 개선   패턴이 `2292`, `334` 를 요구했는데 코퍼스는 "비교 기준
+                 TTFB 1,943ms → 985ms (49% 단축). 아래 로그의 2,292ms →
+                 334ms" 로 두 기준을 구분해 적어 둔다. 모델은 코퍼스가
+                 비교 기준이라고 명시한 쪽을 답했다. 같은 평가셋의
+                 "몇 배 빨라졌나" 문항은 `49\\s*%` 를 정답으로 받고 있어
+                 내부적으로도 어긋나 있었다
+
+    기록된 답변으로 고정해 둬야, 나중에 패턴을 다시 좁혔을 때 바로 문다.
+    """
+    import json
+    import sys
+    from pathlib import Path
+
+    root = Path(__file__).resolve().parent.parent
+    sys.path.insert(0, str(root / "src"))
+    sys.path.insert(0, str(root / "eval"))
+    from evaluate import is_pass
+
+    cases, _ = _eval_set_and_corpus()
+    byq = {c["question"]: c for c in cases}
+    rec = json.loads(
+        (root / "eval" / "results_140q_9b_corpus_db8b5ae0_run1.json")
+        .read_text(encoding="utf-8"))
+    rows = {c["question"]: c for c in rec["cases"]}
+
+    for q in ("TTS 프로젝트의 기능 확장으로 구현한 기능들을 알려주세요.",
+              "TTS 프로젝트에서 TTFB를 얼마나 개선했나요?"):
+        assert is_pass(rows[q]["answer"], byq[q]), (
+            f"{q[:30]} 의 기록된 답변이 다시 떨궈진다 — 패턴을 좁혔다면 "
+            f"그 답변이 왜 오답인지 README 에 적을 것")
+        assert not rows[q]["pass"], (
+            f"{q[:30]} 가 기록 시점에는 통과로 적혀 있다 — 이 게이트의 "
+            f"전제(당시 오답으로 세고 있었다)가 사라졌다")
+
+
+def test_the_trap_question_still_rejects_the_wrong_answer():
+    """덫 문항을 고치다 오답을 통과시키지 않았는가 (§29).
+
+    `3저자` 에 공백 허용(`3\\s*저자`)을 붙였더니 **오답이 통과했다.**
+    모델은 "제 2 저자로 참여한 논문은 1 편입니다" 라고 틀리게 단언하고
+    근거로 3저자 논문을 댔는데, 그 인용문의 "3 저자" 가 패턴에 걸렸다.
+    부분문자열 채점기는 "주장"과 "인용"을 구분하지 못한다.
+
+    그래서 긍정형으로 좁혔다 — 이 덫의 정답은 **없다고 말하는 것** 이다.
+    고치려다 반대 방향으로 깨뜨린 자리라 게이트로 남긴다.
+    """
+    import json
+    import sys
+    from pathlib import Path
+
+    root = Path(__file__).resolve().parent.parent
+    sys.path.insert(0, str(root / "src"))
+    sys.path.insert(0, str(root / "eval"))
+    from evaluate import is_pass
+
+    cases, _ = _eval_set_and_corpus()
+    byq = {c["question"]: c for c in cases}
+    q = "제2저자로 참여한 논문은 몇 편인가요?"
+    rec = json.loads(
+        (root / "eval" / "results_140q_9b_corpus_db8b5ae0_run1.json")
+        .read_text(encoding="utf-8"))
+    ans = next(c["answer"] for c in rec["cases"] if c["question"] == q)
+
+    assert "1 편입니다" in ans or "1편입니다" in ans, \
+        "기록된 답변이 더 이상 '1편' 이라고 단언하지 않는다 — 이 게이트의 전제가 바뀌었다"
+    assert not is_pass(ans, byq[q]), (
+        f"덫 문항의 오답이 통과한다. 패턴 {byq[q]['answer_patterns']!r} 이 "
+        f"답변의 주장이 아니라 근거 인용에 걸린 것인지 확인할 것")
+
+
+def test_structured_output_caches_key_on_every_knob_they_read():
+    """grade, verify 의 구조화 출력 래퍼가 NUM_CTX 변경을 반영하는가.
+
+    `get_llm()` 의 캐시 키에는 NUM_CTX 가 들어 있지만, 그 위를 덮는
+    `_structured_grade_cache` / `_structured_verify_cache` 가 먼저 맞으면
+    `get_llm()` 은 호출조차 되지 않는다. 그래서 NUM_CTX 를 바꿔 A/B 하면
+    두 번째 조건이 첫 조건의 래퍼를 그대로 써서 **증상 없이 효과만 0으로**
+    나온다. §29 에서 컷오프 A/B 가 NUM_CTX 를 손잡이로 쓰므로 실제로 물
+    수 있는 자리였다. 같은 저장소에서 판정 변형 캐시로 한 번 겪은 버그다.
+    """
+    import config
+    import graph
+
+    before = (config.NUM_CTX, config.LLM_REASONING)
+    try:
+        graph._structured_grade_cache.clear()
+        graph._structured_verify_cache.clear()
+        config.NUM_CTX = 4096
+        g1, v1 = graph._structured_grade_llm(), graph._structured_verify_llm()
+        config.NUM_CTX = 8192
+        g2, v2 = graph._structured_grade_llm(), graph._structured_verify_llm()
+        assert g1 is not g2, (
+            "NUM_CTX 를 바꿨는데 grade 가 같은 래퍼를 돌려줬다 — "
+            "NUM_CTX 를 손잡이로 쓰는 A/B 가 조용히 무효가 된다")
+        assert v1 is not v2, (
+            "NUM_CTX 를 바꿨는데 verify 가 같은 래퍼를 돌려줬다")
+
+        # HyDE 는 결과 캐시라 래퍼보다 티가 안 나지만 검색 앞단이어서
+        # 새면 영향이 전 노드로 간다. 사고 모드를 바꾸면 키가 갈려야 한다.
+        graph._hyde_cache.clear()
+        graph._hyde_cache[(config.LLM_MODEL, config.LLM_REASONING, "q")] = "x"
+        config.LLM_REASONING = not config.LLM_REASONING
+        assert (config.LLM_MODEL, config.LLM_REASONING,
+                "q") not in graph._hyde_cache, (
+            "LLM_REASONING 을 바꿨는데 HyDE 캐시가 그대로 맞는다 — "
+            "사고 모드 A/B 에서 첫 조건의 가상 문서가 두 번째로 샌다")
+    finally:
+        config.NUM_CTX, config.LLM_REASONING = before
+        graph._structured_grade_cache.clear()
+        graph._structured_verify_cache.clear()
+        graph._hyde_cache.clear()   # 가짜 항목을 다른 테스트로 흘리지 않는다
+
+
+def test_the_cutoff_gain_does_not_survive_end_to_end():
+    """검색 지표가 오른 설정이 종단에서는 더 나빴는가 (§29).
+
+    컷오프를 올리면 검색 지표는 **망가짐 0 으로** 오른다(satisfied@6
+    95.9% → 97.5%, 구제 2). 그 이득이 종단으로 넘어오는지가 이 갈래의
+    채택 여부를 정하는 유일한 질문이고, 답은 아니오였다 — 구제 3문항을
+    받는 대신 9문항이 망가져 정답률이 90.0% → 85.7% 로 내려갔다.
+
+    README §29 의 미채택 결론이 이 숫자 위에 서 있다. 뒤집히면(종단에서도
+    이득이면) 결론을 바꿔야 하므로 여기서 물게 한다. 같은 저장소가 Kiwi,
+    HyDE 에서 이미 두 번 본 모양 — 검색 지표의 이득은 종단으로 안 넘어온다.
+    """
+    ab = _load_cutoff_ab()
+    ctrl_name, treat_name = ab["summary"]["values"][:2]
+    ctrl = ab["conditions"][ctrl_name]
+    treat = ab["conditions"][treat_name]
+
+    assert "GENERATE_TOP_N=6" in ctrl_name and "GENERATE_TOP_N=9" in treat_name, (
+        f"조건 순서가 바뀌었다: {ctrl_name!r} / {treat_name!r}")
+
+    by_q = {r["question"]: r["passed"] for r in ctrl}
+    rescued = [r["question"] for r in treat
+               if r["passed"] and not by_q.get(r["question"])]
+    broken = [r["question"] for r in treat
+              if not r["passed"] and by_q.get(r["question"])]
+
+    assert sum(r["passed"] for r in treat) < sum(r["passed"] for r in ctrl), (
+        "컷오프를 올린 조건이 종단에서 더 좋거나 같다 — §29 의 미채택 "
+        "결론('검색 지표의 이득이 종단에서 뒤집힌다')을 다시 써야 한다")
+    assert len(broken) > len(rescued), (
+        f"망가진 문항({len(broken)})이 구제({len(rescued)})보다 많지 않다")
+
+
+def test_ab_records_store_full_answers_so_they_can_be_rescored():
+    """A/B 기록을 현행 채점기로 다시 채점하면 기록과 일치하는가 (§29).
+
+    `ab_grade_prompt.py` 는 답변을 200자로 **잘라서** 저장하고 있었다.
+    그러면 라벨을 고친 뒤 재채점할 때 패턴이 맞는 자리가 잘린 뒤쪽에 있는
+    문항이 까닭 없이 실패로 뒤집힌다 — 실제로 26문항 기록에서 9문항이
+    잘렸고 1문항이 거짓으로 뒤집혔다. 다른 결과 파일은 원래부터 전문을
+    담는데 이 스크립트만 잘랐다.
+
+    자름이 돌아오거나 라벨이 기록과 어긋나면 여기서 터진다.
+    """
+    import sys
+    from pathlib import Path
+
+    root = Path(__file__).resolve().parent.parent
+    sys.path[:0] = [str(root / "src"), str(root / "eval")]
+    from evaluate import is_pass
+
+    cases, _ = _eval_set_and_corpus()
+    spec = {c["question"]: c for c in cases}
+    ab = _load_cutoff_ab()
+
+    mismatch = []
+    for name, rows in ab["conditions"].items():
+        for r in rows:
+            answer = r["answers"][0]
+            assert len(answer) != 200, (
+                f"답변이 정확히 200자다 — 자름이 돌아왔을 수 있다: "
+                f"{r['question'][:40]}")
+            if bool(is_pass(answer, spec[r["question"]])) != bool(r["passed"]):
+                mismatch.append((name.split(",")[1], r["question"][:40]))
+    assert not mismatch, (
+        f"현행 채점기가 기록과 다른 판정을 내는 문항 {len(mismatch)}개: "
+        f"{mismatch[:4]} — 라벨이 기록 이후 바뀌었거나 답변이 잘렸다")

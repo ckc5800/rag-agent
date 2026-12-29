@@ -45,8 +45,8 @@
     "question": "등록된 특히 번호를 알려 주새요.",
     "type": "fact",
     "answer_patterns": [
-      "2538225",
-      "2538231"
+      "(?<!\\d)102538225|(?<!\\d)2538225(?!\\d)",
+      "(?<!\\d)102538231|(?<!\\d)2538231(?!\\d)"
     ],
     "perturbation": "typo",
     "original_question": "등록된 특허 번호를 알려주세요.",
@@ -118,7 +118,7 @@
     "question": "아이티엔은 몇 개 도메인을 지원하나요?",
     "type": "aggregation",
     "answer_patterns": [
-      "11\\s*개"
+      "(?<!\\d)11\\s*개"
     ],
     "perturbation": "translit",
     "original_question": "ITN은 몇 개 도메인을 지원하나요?"

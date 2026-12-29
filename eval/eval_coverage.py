@@ -45,6 +45,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "src"))
 
 import config  # noqa: E402
 from graph import hybrid_search  # noqa: E402
+from runmeta import run_metadata  # noqa: E402
 
 EVAL_SET = Path(__file__).parent / "eval_set.json"
 RESULTS = Path(__file__).parent / "results_coverage.json"
@@ -171,8 +172,11 @@ def main() -> int:
         print(f"  {t:<12}{len(by_type[t]):>3}{a['satisfied']:>10}%"
               f"{a['best_cov']:>9}%{a['any_anchor']:>6}%")
 
+    # 지문을 같이 적는다. 이 파일만 env 가 없어서, 종단 기록과 조인할 때
+    # "같은 코퍼스의 숫자인가" 를 파일만 보고 판단할 수 없었다(§29).
     RESULTS.write_text(json.dumps(
-        {"overall": overall, "baseline": base,
+        {"env": run_metadata(),
+         "overall": overall, "baseline": base,
          "by_type": {t: agg(s) for t, s in by_type.items()}, "cases": rows},
         ensure_ascii=False, indent=2), encoding="utf-8")
     print(f"\n저장: {RESULTS}")

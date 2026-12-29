@@ -1,4 +1,45 @@
 {
+  "env": {
+    "llm_model": "qwen3.5:9b",
+    "embed_model": "bge-m3",
+    "ollama_version": "0.40.26",
+    "vector_store": "faiss",
+    "index_chunks_md5": "f1ad2440386a3d368035dcb7287767b9",
+    "n_chunks": 878,
+    "params": {
+      "VECTOR_STORE": "faiss",
+      "LLM_MODEL": "qwen3.5:9b",
+      "EMBED_MODEL": "bge-m3",
+      "LLM_REASONING": false,
+      "NUM_CTX": 6144,
+      "TOP_K": 6,
+      "RRF_K": 60,
+      "GENERATE_TOP_N": 6,
+      "NEIGHBOR_WINDOW": 0,
+      "CONTEXT_ORDER": "reversed",
+      "GENERATE_PROMPT_VARIANT": "base",
+      "EXCLUDE_DIAGRAMS": false,
+      "MAX_REWRITES": 1,
+      "GRADE_PROMPT_VARIANT": "base",
+      "GRADE_MODEL": "",
+      "REWRITE_MERGE": "",
+      "REWRITE_TEMPERATURE": 0.3,
+      "TYPE_ROUTING": true,
+      "VERSION_FILTER": true,
+      "TEAM_ROUTING": false,
+      "HYDE": false,
+      "HYDE_MODE": "full",
+      "RERANK": false,
+      "VERIFY_GROUNDING": false,
+      "CHUNK_SIZE": 800,
+      "CHUNK_OVERLAP": 100
+    },
+    "host": {
+      "os": "Windows-10-10.0.19045-SP0",
+      "python": "3.14.4",
+      "gpu": "NVIDIA GeForce RTX 2070"
+    }
+  },
   "overall": {
     "@1": {
       "satisfied": 58,
@@ -11,12 +52,12 @@
       "any_anchor": 88
     },
     "@5": {
-      "satisfied": 93,
-      "best_cov": 94,
+      "satisfied": 94,
+      "best_cov": 95,
       "any_anchor": 95
     },
     "@6": {
-      "satisfied": 95,
+      "satisfied": 96,
       "best_cov": 96,
       "any_anchor": 97
     }
@@ -46,9 +87,9 @@
   "by_type": {
     "fact": {
       "@1": {
-        "satisfied": 64,
-        "best_cov": 64,
-        "any_anchor": 64
+        "satisfied": 62,
+        "best_cov": 62,
+        "any_anchor": 62
       },
       "@3": {
         "satisfied": 89,
@@ -73,9 +114,9 @@
         "any_anchor": 72
       },
       "@3": {
-        "satisfied": 89,
-        "best_cov": 89,
-        "any_anchor": 89
+        "satisfied": 83,
+        "best_cov": 83,
+        "any_anchor": 83
       },
       "@5": {
         "satisfied": 94,
@@ -90,23 +131,23 @@
     },
     "enumeration": {
       "@1": {
-        "satisfied": 27,
-        "best_cov": 33,
+        "satisfied": 33,
+        "best_cov": 37,
         "any_anchor": 40
       },
       "@3": {
-        "satisfied": 67,
-        "best_cov": 70,
+        "satisfied": 73,
+        "best_cov": 73,
         "any_anchor": 73
       },
       "@5": {
-        "satisfied": 80,
-        "best_cov": 83,
+        "satisfied": 87,
+        "best_cov": 87,
         "any_anchor": 87
       },
       "@6": {
-        "satisfied": 87,
-        "best_cov": 90,
+        "satisfied": 93,
+        "best_cov": 93,
         "any_anchor": 93
       }
     },
@@ -502,7 +543,7 @@
         445,
         47,
         8,
-        819,
+        794,
         667
       ],
       "per_k": {
@@ -533,18 +574,18 @@
       "type": "fact",
       "n_paths": 1,
       "retrieved": [
-        664,
         783,
-        36,
+        664,
         735,
-        808,
-        165
+        36,
+        165,
+        808
       ],
       "per_k": {
         "@1": {
-          "satisfied": true,
-          "best_cov": 1.0,
-          "any_anchor": true
+          "satisfied": false,
+          "best_cov": 0.0,
+          "any_anchor": false
         },
         "@3": {
           "satisfied": true,
@@ -569,11 +610,11 @@
       "n_paths": 1,
       "retrieved": [
         36,
-        861,
         172,
-        874,
         142,
-        569
+        874,
+        569,
+        842
       ],
       "per_k": {
         "@1": {
@@ -608,7 +649,7 @@
         852,
         835,
         834,
-        3
+        868
       ],
       "per_k": {
         "@1": {
@@ -712,8 +753,8 @@
         60,
         836,
         179,
-        788,
-        272
+        272,
+        183
       ],
       "per_k": {
         "@1": {
@@ -851,8 +892,8 @@
         5,
         852,
         856,
-        69,
         665,
+        69,
         766
       ],
       "per_k": {
@@ -1059,11 +1100,11 @@
       "n_paths": 2,
       "retrieved": [
         602,
-        833,
+        36,
         150,
-        664,
+        833,
         609,
-        3
+        664
       ],
       "per_k": {
         "@1": {
@@ -3016,7 +3057,7 @@
     {
       "question": "TTS 프로젝트의 기능 확장으로 구현한 기능들을 알려주세요.",
       "type": "enumeration",
-      "n_paths": 1,
+      "n_paths": 2,
       "retrieved": [
         23,
         833,
@@ -3027,23 +3068,23 @@
       ],
       "per_k": {
         "@1": {
-          "satisfied": false,
-          "best_cov": 0.5,
+          "satisfied": true,
+          "best_cov": 1.0,
           "any_anchor": true
         },
         "@3": {
-          "satisfied": false,
-          "best_cov": 0.5,
+          "satisfied": true,
+          "best_cov": 1.0,
           "any_anchor": true
         },
         "@5": {
-          "satisfied": false,
-          "best_cov": 0.5,
+          "satisfied": true,
+          "best_cov": 1.0,
           "any_anchor": true
         },
         "@6": {
-          "satisfied": false,
-          "best_cov": 0.5,
+          "satisfied": true,
+          "best_cov": 1.0,
           "any_anchor": true
         }
       }
@@ -3265,10 +3306,10 @@
       "retrieved": [
         874,
         203,
+        783,
         172,
         818,
-        185,
-        800
+        185
       ],
       "per_k": {
         "@1": {
@@ -3277,9 +3318,9 @@
           "any_anchor": false
         },
         "@3": {
-          "satisfied": true,
-          "best_cov": 1.0,
-          "any_anchor": true
+          "satisfied": false,
+          "best_cov": 0.0,
+          "any_anchor": false
         },
         "@5": {
           "satisfied": true,
@@ -3333,12 +3374,12 @@
       "type": "enumeration",
       "n_paths": 1,
       "retrieved": [
+        786,
         834,
         151,
         164,
-        817,
-        833,
-        812
+        812,
+        817
       ],
       "per_k": {
         "@1": {
@@ -3443,7 +3484,7 @@
         757,
         756,
         604,
-        2
+        783
       ],
       "per_k": {
         "@1": {
@@ -3475,10 +3516,10 @@
       "retrieved": [
         169,
         681,
+        756,
         608,
         757,
-        180,
-        794
+        180
       ],
       "per_k": {
         "@1": {
@@ -3685,10 +3726,10 @@
       "retrieved": [
         700,
         696,
-        851,
         848,
         695,
-        7
+        7,
+        42
       ],
       "per_k": {
         "@1": {
@@ -4001,8 +4042,8 @@
         783,
         608,
         617,
+        772,
         165,
-        747,
         745
       ],
       "per_k": {
@@ -4282,7 +4323,7 @@
         515,
         158,
         171,
-        734,
+        772,
         586
       ],
       "per_k": {

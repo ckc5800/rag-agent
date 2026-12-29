@@ -320,7 +320,11 @@ def test_structured_grade_llm_is_cached_per_variant(monkeypatch):
     second = graph._structured_grade_llm()
 
     assert first is not second
-    assert set(graph._structured_grade_cache) == {
+    # 키 앞 두 자리(모델, 변형)만 본다. 튜플 전체를 박아 두면 키에 판별자를
+    # 더할 때마다 이 게이트가 터지는데, 여기서 지키려는 것은 "변형마다 다른
+    # 항목"이지 키의 길이가 아니다 — 실제로 NUM_CTX 를 키에 더하다 터졌고,
+    # 그건 고쳐야 할 결함이 아니라 더 좁아진 키였다.
+    assert {k[:2] for k in graph._structured_grade_cache} == {
         (config.LLM_MODEL, "base"), (config.LLM_MODEL, "answerable")}
     graph._structured_grade_cache.clear()
 

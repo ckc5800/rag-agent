@@ -7,8 +7,7 @@
       "85"
     ],
     "answer_patterns": [
-      "2292",
-      "334"
+      "1943[^0-9]{0,40}985|2292[^0-9]{0,40}334|49\\s*%"
     ],
     "type": "fact",
     "gold_anchors": [
@@ -64,8 +63,8 @@
       "2538231"
     ],
     "answer_patterns": [
-      "2538225",
-      "2538231"
+      "(?<!\\d)102538225|(?<!\\d)2538225(?!\\d)",
+      "(?<!\\d)102538231|(?<!\\d)2538231(?!\\d)"
     ],
     "type": "fact",
     "gold_anchors": [
@@ -124,12 +123,6 @@
   },
   {
     "question": "TTS 시스템의 동시 처리 채널은 몇 개로 확장했나요?",
-    "expected_keywords": [
-      "24"
-    ],
-    "answer_patterns": [
-      "찾을 수 없|정보가 없|포함되어 있지 않|확인할 수 없"
-    ],
     "type": "refusal",
     "expect_refusal": true,
     "note": "2026-09-22 — 12→24 채널 확장은 출처가 없어 포트폴리오에서 철회된 수치. 코퍼스에 근거 없음(앵커가 무관한 total_steps 12→24 에 걸려 있었음)"
@@ -195,8 +188,8 @@
     "question": "TTS 시스템의 Throughput은 얼마에서 얼마로 개선됐나요?",
     "type": "fact",
     "answer_patterns": [
-      "0\\.68|0\\.73",
-      "1\\.41|3\\.09"
+      "(?<!\\d)0\\.68(?!\\d)|(?<!\\d)0\\.73(?!\\d)",
+      "(?<!\\d)1\\.41(?!\\d)|(?<!\\d)3\\.09(?!\\d)"
     ],
     "gold_anchors": [
       "0.68 → 1.41"
@@ -335,9 +328,6 @@
   {
     "question": "문자 오류율(CER)은 몇 퍼센트인가요?",
     "type": "refusal",
-    "answer_patterns": [
-      "찾을 수 없|정보가 없|포함되어 있지 않|확인할 수 없"
-    ],
     "expect_refusal": true,
     "note": "2026-09-22 코퍼스 동기화로 근거 삭제 — 출처 없어 포트폴리오에서 철회된 수치(CER 3~5%·2.3초·동시 채널 12)라 거부가 정답"
   },
@@ -553,7 +543,7 @@
     "question": "TTFB는 몇 배 빨라졌나요?",
     "type": "aggregation",
     "answer_patterns": [
-      "2\\s*배|49\\s*%|약\\s*2"
+      "2\\s*배|49\\s*%|약\\s*2(?!\\d)"
     ],
     "gold_anchors": [
       "49% 단축"
@@ -667,7 +657,7 @@
     "question": "제2저자로 참여한 논문은 몇 편인가요?",
     "type": "trap",
     "answer_patterns": [
-      "3저자|세\\s*번째|공저|없"
+      "없|0\\s*편|해당\\s*사항"
     ],
     "gold_anchors": [
       "3저자(DBpia 저자 순서 기준)"
@@ -917,7 +907,7 @@
     "question": "Throughput은 최적화를 모두 마친 뒤 최종적으로 몇 rps가 됐나요?",
     "type": "fact",
     "answer_patterns": [
-      "3\\.09"
+      "(?<!\\d)3\\.09(?!\\d)"
     ],
     "gold_anchor_sets": [
       [
@@ -946,18 +936,12 @@
   {
     "question": "TTS 프로젝트 착수 배경에서 언급된 기존 시스템의 응답 시간은 몇 초였나요?",
     "type": "refusal",
-    "answer_patterns": [
-      "찾을 수 없|정보가 없|포함되어 있지 않|확인할 수 없"
-    ],
     "expect_refusal": true,
     "note": "2026-09-22 코퍼스 동기화로 근거 삭제 — 출처 없어 포트폴리오에서 철회된 수치(CER 3~5%·2.3초·동시 채널 12)라 거부가 정답"
   },
   {
     "question": "동시 처리 채널은 확장하기 전에 몇 개였나요?",
     "type": "refusal",
-    "answer_patterns": [
-      "찾을 수 없|정보가 없|포함되어 있지 않|확인할 수 없"
-    ],
     "expect_refusal": true,
     "note": "2026-09-22 코퍼스 동기화로 근거 삭제 — 출처 없어 포트폴리오에서 철회된 수치(CER 3~5%·2.3초·동시 채널 12)라 거부가 정답"
   },
@@ -1416,7 +1400,7 @@
     "question": "Dice loss와 Focal loss 중 단독 사용 시 2D MIoU가 더 높은 쪽의 수치는 얼마인가요?",
     "type": "comparison",
     "answer_patterns": [
-      "0[.]27"
+      "(?<!\\d)0[.]27"
     ],
     "gold_anchors": [
       "0.2739",
@@ -1488,7 +1472,7 @@
     "question": "TTS 프로젝트의 기능 확장으로 구현한 기능들을 알려주세요.",
     "type": "enumeration",
     "answer_patterns": [
-      "음성\\s*복제|ICL",
+      "음성\\s*복제|ICL|In-Context\\s*Learning|목소리[^.]{0,24}복제",
       "OpenAI"
     ],
     "gold_anchors": [
@@ -1498,6 +1482,10 @@
     "gold_anchor_sets": [
       [
         "음성복제",
+        "OpenAI TTS API 호환"
+      ],
+      [
+        "화자 목소리를 복제하는 기능",
         "OpenAI TTS API 호환"
       ]
     ]
@@ -1607,7 +1595,7 @@
     "question": "ITN은 몇 개 도메인을 지원하나요?",
     "type": "aggregation",
     "answer_patterns": [
-      "11\\s*개"
+      "(?<!\\d)11\\s*개"
     ],
     "gold_anchors": [
       "11개 도메인 ITN"
@@ -1954,7 +1942,7 @@
     "question": "앞쪽 무음 패딩은 단축되기 전에 몇 ms였나요?",
     "type": "trap",
     "answer_patterns": [
-      "500"
+      "(?<!\\d)500(?!\\d)"
     ],
     "gold_anchors": [
       "단축 500→200"
@@ -1999,7 +1987,7 @@
     "question": "ITN 골든 회귀 테스트는 몇 개 카테고리인가요?",
     "type": "aggregation",
     "answer_patterns": [
-      "24\\s*개"
+      "(?<!\\d)24\\s*개"
     ],
     "gold_anchors": [
       "24개 카테고리"

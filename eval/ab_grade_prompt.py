@@ -106,7 +106,13 @@ def run_condition(cases: list[dict], value: str, repeat: int) -> list[dict]:
             # 2회차부터는 ollama 프롬프트 캐시를 맞는다(§26).
             "first_sec": round(secs[0], 2),
             "secs": [round(x, 2) for x in secs],
-            "answers": [a[:200] for a in answers],
+            # 전문을 저장한다. 200자로 자르면 rescore.py 로 다시 채점할 수
+            # 없다 — 채점 패턴이 맞는 자리가 잘린 뒤쪽에 있을 수 있어서,
+            # 라벨을 고친 뒤 재채점하면 멀쩡한 통과가 실패로 뒤집힌다
+            # (§29 에서 26문항 기록 중 9문항이 잘려 1문항이 거짓으로
+            # 뒤집혔다). 평가셋 기록(results_140q_*.json)은 원래부터
+            # 전문을 담는데 이 스크립트만 잘라 두고 있었다.
+            "answers": answers,
         })
     return rows
 
